@@ -58,19 +58,19 @@ body.bg2 .orbpane{
   background-color:#EDDDBE;   /* 띠 그림의 종이색과 맞춰 이음매를 지운다 */
 }
 
-/* ---- 3안 · 둥근 창 ---- */
+/* ---- 3안 · 둥근 창 (2026-12-02 · 원목 B안 = 짙은 호두·고서) ---- */
 body.bg3 .cover{background:var(--cream);border-bottom:1px solid var(--gold)}
 body.bg3 .cover::before{
   content:"";
   display:block;
-  width:152px;
-  height:198px;
+  width:176px;
+  height:235px;
   margin:16px auto 2px;
-  background:transparent url(../assets/img/bg_library_window.png) center/contain no-repeat;
+  background:transparent url(../assets/img/bg_wood_B_window.webp) center/contain no-repeat;
 }
 body.bg3 .cover-in{padding-top:14px}
 body.bg3 .orbpane{
-  background-image:url(../assets/img/bg_library_arch.jpg);
+  background-image:url(../assets/img/bg_wood_B_arch_375.webp);
   background-size:cover;
   background-position:center center;
 }
@@ -80,6 +80,7 @@ body.bg3 .orbpane{
   body.bg1 .cover{padding:16px}
   body.bg1 .cover-in{padding:22px 24px 20px}
   body.bg2 .cover::before{height:184px}
-  body.bg3 .cover::before{width:184px;height:240px;margin-top:22px}
+  body.bg3 .cover::before{width:220px;height:293px;margin-top:22px}
+  body.bg3 .orbpane{background-image:url(../assets/img/bg_wood_B_arch_1280.webp)}
   .orbpane{max-width:400px}
 }
