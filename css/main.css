@@ -266,6 +266,21 @@ footer .wrap{padding:22px 18px 36px}
 .drawbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .drawbar .btn{flex:1 1 150px;min-height:44px;font-size:12.5px}
 
+/* 대문: 원소·모드 표 — 칸 전체가 그 별자리 해설로 가는 링크 */
+.elmap{margin:12px 0 0;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.elmap-row{display:grid;grid-template-columns:46px repeat(3,1fr)}
+.elmap-row>*{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 3px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:11px;line-height:1.35;letter-spacing:-0.02em;text-align:center}
+.elmap-head>*{min-height:32px;background:var(--cream2);color:var(--gold-d);font-size:10px;letter-spacing:0.1em;font-weight:600}
+.elmap .el{justify-content:flex-start;padding-left:9px;background:var(--cream2);color:var(--leaf);font-family:var(--serif);letter-spacing:0.06em}
+.elmap a{flex-direction:column;gap:2px;background:var(--cream);color:var(--deep);text-decoration:none;transition:background .15s}
+.elmap a:hover,.elmap a:focus-visible{background:var(--cream2);box-shadow:inset 0 0 0 1px var(--mid)}
+.elmap a .gl{font-size:12px;line-height:1;color:var(--gold-d)}
+.elmap a .nm{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:3px}
+.elmap-note{margin-top:8px;font-size:10.5px;line-height:1.7;color:var(--leaf)}
+.elmap-note b{color:var(--deep)}
+@media (min-width:640px){.elmap-row{grid-template-columns:70px repeat(3,1fr)}.elmap-row>*{min-height:46px;font-size:12.5px}.elmap a{flex-direction:row;gap:6px}}
+@media (min-width:760px){.elmap{max-width:720px}}
+
 /* 별자리 상세 */
 .signpanel{margin-top:14px;border:1px solid var(--gold);background:var(--cream2);padding:14px}
 .sp-head{display:flex;gap:12px;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--gold)}
@@ -284,6 +299,16 @@ footer .wrap{padding:22px 18px 36px}
 .blk p{font-size:12.5px;line-height:1.82;color:#232920}
 .sp-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .sp-foot .btn{flex:1 1 160px;min-height:44px;font-size:12.5px}
+
+/* 별자리 상세 · 태양 × 별자리 해설 조각 */
+.sunpiece{border:1px solid var(--gold);background:var(--cream2);padding:14px 13px 12px}
+.sunpiece .sun-hl{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--deep);letter-spacing:-0.01em;margin-bottom:9px}
+.sunpiece .sun-bd{font-size:13px;line-height:1.9;color:#232920}
+.sunpiece .sun-sh{margin-top:11px;border-left:2px solid var(--gold-d);border-radius:0 8px 8px 0;background:var(--cream);padding:8px 10px;font-size:12px;line-height:1.75;color:#3a443a}
+.sunpiece .sun-sh b{color:var(--gold-d);font-weight:600;letter-spacing:0.1em;font-size:10px;margin-right:6px}
+.sun-kw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:11px}
+.sun-kw .lab{font-size:9.5px;letter-spacing:0.14em;color:var(--gold-d);margin-right:2px}
+@media (min-width:640px){.sunpiece{padding:17px 17px 14px}.sunpiece .sun-hl{font-size:19px}}
 
 /* 가격 */
 .prices{display:grid;gap:10px;margin-top:8px}

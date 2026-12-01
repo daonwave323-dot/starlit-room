@@ -101,12 +101,9 @@
       preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    grid.addEventListener('click', function (e) {
-      var a = e.target.closest('.sign-chip');
-      if (!a) return;
-      e.preventDefault();
-      previewSign(a.getAttribute('data-id'));
-    });
+    /* 칸은 각각 sign.html?id=… 링크입니다. 누르면 그 별자의 해설 화면으로 바로 갑니다.
+       (예전에는 여기서 preventDefault로 미리보기만 띄워, 눌러도 넘어가지 않는 것처럼 보였습니다.)
+       미리보기는 아래 '오늘의 별자리 뽑기'에서 그대로 씁니다. */
 
     var draw = document.getElementById('drawSign');
     if (draw) draw.addEventListener('click', function () {

@@ -2,8 +2,9 @@
 (function () {
   'use strict';
   var T = window.TARARIN, L = window.LOVE, C = window.CELEBS || [];
-  /* id가 없으면 저장된 생년월일로 계산한 태양 자리로 엽니다. 둘 다 없을 때만 12별자리 선택으로 보냅니다. */
-  var got = window.TR.resolveSign(new URLSearchParams(location.search).get('id'));
+  /* 주소의 id(또는 sign)가 없으면 저장된 생년월일로 계산한 태양 자리로 엽니다. 둘 다 없을 때만 12별자리 선택으로 보냅니다. */
+  var q = new URLSearchParams(location.search);
+  var got = window.TR.resolveSign(q.get('id') || q.get('sign'));
   if (!got.id) { location.replace('index.html?pick=sign#signs'); return; }
   var id = got.id;
   var s = T.signs.filter(function (x) { return x.id === id; })[0] || window.TR.signById(id);

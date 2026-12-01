@@ -96,22 +96,36 @@
     <div class="note-box" style="margin-bottom:12px">
       <b>원소 · 모드 한 장</b> — 12별자리는 네 원소와 세 모드가 만나 만들어집니다. 같은 별자리끼리도 원소가 같으면 반응이 닮고, 모드가 같으면 속도가 닮습니다.
     </div>
-    <div style="overflow-x:auto;margin-bottom:14px">
-      <table style="width:100%;border-collapse:collapse;font-size:10.5px;min-width:320px">
-        <thead><tr>
-          <th style="text-align:left;padding:5px 4px;border-bottom:1px solid var(--gold);color:var(--gold-d);font-weight:600">원소</th>
-          <th style="padding:5px 4px;border-bottom:1px solid var(--gold);color:var(--gold-d);font-weight:600">활동</th>
-          <th style="padding:5px 4px;border-bottom:1px solid var(--gold);color:var(--gold-d);font-weight:600">고정</th>
-          <th style="padding:5px 4px;border-bottom:1px solid var(--gold);color:var(--gold-d);font-weight:600">변통</th>
-        </tr></thead>
-        <tbody>
-          <tr><td style="padding:5px 4px;border-bottom:1px solid var(--silver);color:var(--leaf)">불</td><td style="text-align:center;border-bottom:1px solid var(--silver)">양</td><td style="text-align:center;border-bottom:1px solid var(--silver)">사자</td><td style="text-align:center;border-bottom:1px solid var(--silver)">사수</td></tr>
-          <tr><td style="padding:5px 4px;border-bottom:1px solid var(--silver);color:var(--leaf)">흙</td><td style="text-align:center;border-bottom:1px solid var(--silver)">염소</td><td style="text-align:center;border-bottom:1px solid var(--silver)">황소</td><td style="text-align:center;border-bottom:1px solid var(--silver)">처녀</td></tr>
-          <tr><td style="padding:5px 4px;border-bottom:1px solid var(--silver);color:var(--leaf)">공기</td><td style="text-align:center;border-bottom:1px solid var(--silver)">천칭</td><td style="text-align:center;border-bottom:1px solid var(--silver)">물병</td><td style="text-align:center;border-bottom:1px solid var(--silver)">쌍둥이</td></tr>
-          <tr><td style="padding:5px 4px;color:var(--leaf)">물</td><td style="text-align:center">게</td><td style="text-align:center">전갈</td><td style="text-align:center">물고기</td></tr>
-        </tbody>
-      </table>
+    <div class="elmap" aria-label="원소와 모드로 나눈 12별자리 표입니다. 별자리 이름을 누르면 그 별자리 해설로 이동합니다.">
+      <div class="elmap-row elmap-head">
+        <span class="el">원소</span><span>활동</span><span>고정</span><span>변통</span>
+      </div>
+      <div class="elmap-row">
+        <span class="el">불</span>
+        <a href="sign.html?id=aries" aria-label="양자리 해설 보기"><span class="gl" aria-hidden="true">♈&#xFE0E;</span><span class="nm">양자리</span></a>
+        <a href="sign.html?id=leo" aria-label="사자자리 해설 보기"><span class="gl" aria-hidden="true">♌&#xFE0E;</span><span class="nm">사자자리</span></a>
+        <a href="sign.html?id=sagittarius" aria-label="사수자리 해설 보기"><span class="gl" aria-hidden="true">♐&#xFE0E;</span><span class="nm">사수자리</span></a>
+      </div>
+      <div class="elmap-row">
+        <span class="el">흙</span>
+        <a href="sign.html?id=capricorn" aria-label="염소자리 해설 보기"><span class="gl" aria-hidden="true">♑&#xFE0E;</span><span class="nm">염소자리</span></a>
+        <a href="sign.html?id=taurus" aria-label="황소자리 해설 보기"><span class="gl" aria-hidden="true">♉&#xFE0E;</span><span class="nm">황소자리</span></a>
+        <a href="sign.html?id=virgo" aria-label="처녀자리 해설 보기"><span class="gl" aria-hidden="true">♍&#xFE0E;</span><span class="nm">처녀자리</span></a>
+      </div>
+      <div class="elmap-row">
+        <span class="el">공기</span>
+        <a href="sign.html?id=libra" aria-label="천칭자리 해설 보기"><span class="gl" aria-hidden="true">♎&#xFE0E;</span><span class="nm">천칭자리</span></a>
+        <a href="sign.html?id=aquarius" aria-label="물병자리 해설 보기"><span class="gl" aria-hidden="true">♒&#xFE0E;</span><span class="nm">물병자리</span></a>
+        <a href="sign.html?id=gemini" aria-label="쌍둥이자리 해설 보기"><span class="gl" aria-hidden="true">♊&#xFE0E;</span><span class="nm">쌍둥이자리</span></a>
+      </div>
+      <div class="elmap-row">
+        <span class="el">물</span>
+        <a href="sign.html?id=cancer" aria-label="게자리 해설 보기"><span class="gl" aria-hidden="true">♋&#xFE0E;</span><span class="nm">게자리</span></a>
+        <a href="sign.html?id=scorpio" aria-label="전갈자리 해설 보기"><span class="gl" aria-hidden="true">♏&#xFE0E;</span><span class="nm">전갈자리</span></a>
+        <a href="sign.html?id=pisces" aria-label="물고기자리 해설 보기"><span class="gl" aria-hidden="true">♓&#xFE0E;</span><span class="nm">물고기자리</span></a>
+      </div>
     </div>
+    <p class="elmap-note">표의 <b>이름을 누르면</b> 그 별자리 해설로 갑니다 — 태양이 그 자리에 있을 때의 문장부터 읽습니다.</p>
 
     <div class="signs" id="signs-grid"></div>
     <div class="drawbar">
