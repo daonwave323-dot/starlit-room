@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별빛 서재 · 해설 조각 1차 — 태양 × 별자리 12</title>
+<meta name="description" content="별빛 서재(Starlit Room) 해설 조각 초안. 태양이 별자리 12개에 놓였을 때의 해설 12조각.">
+<style>
+:root{
+  --ink:#1C2018; --deep:#1E3A31; --mid:#2F5445; --leaf:#4E6E5C;
+  --gold:#C9B78A; --gold-d:#8C6B22; --cream:#FBF3DC; --cream2:#EFE4C8;
+  --silver2:#8C9A93;
+  --serif:"Nanum Myeongjo","Noto Serif KR","Batang","바탕",serif;
+  --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.75;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 56px}
+.eyebrow{font-size:10px;letter-spacing:0.3em;color:var(--gold-d)}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:400;color:var(--deep);
+  margin:8px 0 6px;letter-spacing:-0.02em}
+.sub{font-size:12.5px;line-height:1.7;color:var(--leaf)}
+.note{margin-top:16px;border:1px solid var(--gold);border-radius:10px;background:var(--cream2);
+  padding:12px 14px;font-size:12.5px;line-height:1.75;color:#3a443a}
+.note b{color:var(--gold-d);font-weight:600;letter-spacing:0.06em;font-size:10.5px;margin-right:6px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
+.toc a{border:1px solid var(--gold);border-radius:999px;padding:5px 11px;font-size:11.5px;
+  color:var(--deep);text-decoration:none;background:transparent;min-height:30px;display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.card{border:1px solid var(--gold);border-radius:14px;background:var(--cream2);padding:16px 15px 13px}
+.card .top{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.glyph{flex:0 0 34px;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;
+  background:var(--cream);display:flex;align-items:center;justify-content:center;
+  font-size:17px;line-height:1;color:var(--gold-d)}
+.nm{font-family:var(--serif);font-size:17px;color:var(--deep);letter-spacing:0.03em;line-height:1.2}
+.range{margin-left:auto;font-size:10.5px;color:var(--silver2);letter-spacing:0.04em;white-space:nowrap}
+.hl{font-family:var(--serif);font-size:16.5px;font-weight:400;line-height:1.55;color:var(--deep);
+  letter-spacing:-0.01em;margin-bottom:8px}
+.bd{font-size:14px;line-height:1.85;color:#232920}
+.sh{margin-top:11px;border-left:2px solid var(--gold-d);border-radius:0 8px 8px 0;
+  background:var(--cream);padding:8px 10px;font-size:12.5px;line-height:1.7;color:#3a443a}
+.sh b{color:var(--gold-d);font-weight:600;letter-spacing:0.1em;font-size:10px;margin-right:6px}
+.kw{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.kw li{font-size:10.5px;line-height:1.6;color:var(--leaf);border:1px solid var(--gold);
+  border-radius:999px;padding:2px 9px;background:var(--cream)}
+.code{font-size:9.5px;letter-spacing:0.16em;color:var(--silver2);margin-top:9px}
+.foot{margin-top:22px;border-top:1px solid var(--gold);padding-top:12px;
+  font-size:11.5px;line-height:1.8;color:var(--leaf)}
+.foot code{font-family:var(--sans);font-size:11px;color:var(--mid)}
+@media (min-width:760px){
+  .wrap{padding:32px 24px 64px}
+  h1{font-size:31px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .card{padding:18px 17px 15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">별빛 서재 · Starlit Room</div>
+  <h1>태양 × 별자리 12</h1>
+  <p class="sub">해설 조각 1차 검수용. 태양 — 정체성과 의지의 중심. 12조각 초안. 2026년 12월 2일.</p>
+
+  <div class="note"><b>보는 법</b>카드마다 별자리 이름·기호·한 줄 후킹(headline)·본문(body)·그늘(shadow)·해석 근거(keywords)를 놓았습니다.
+  문장은 전부 새로 썼고, 다른 사이트 문장은 참조하지 않았습니다. 근거는 원소 · 양태 · 지배 행성 순서입니다.</div>
+
+  <nav class="toc">
+    <a href="#aries">♈ 양자리</a><a href="#taurus">♉ 황소자리</a><a href="#gemini">♊ 쌍둥이자리</a><a href="#cancer">♋ 게자리</a><a href="#leo">♌ 사자자리</a><a href="#virgo">♍ 처녀자리</a><a href="#libra">♎ 천칭자리</a><a href="#scorpio">♏ 전갈자리</a><a href="#sagittarius">♐ 사수자리</a><a href="#capricorn">♑ 염소자리</a><a href="#aquarius">♒ 물병자리</a><a href="#pisces">♓ 물고기자리</a>
+  </nav>
+
+  <div class="grid">
+    <article class="card" id="aries">
+      <div class="top"><span class="glyph">♈</span><span class="nm">양자리</span><span class="range">3.21 – 4.19</span></div>
+      <h2 class="hl">일단 부딪혀 보고 나서 생각하는 쪽이지.</h2>
+      <p class="bd">태양이 양자리에 있으면 삶의 중심이 &#x27;시작&#x27;에 놓여. 봄의 문을 여는 자리답게 남들이 준비할 때 먼저 발을 들이고, 그 속도 하나로 사람들을 끌고 가지. 다만 불이 먼저 튀는 만큼 마무리에서 힘이 빠지고, 화부터 내고 나서 혼자 민망해하는 일도 잦아. 오늘은 뛰어들기 전에 한 줄만 적어 봐, 그 한 줄이 네 속도를 끝까지 데려가 줄 테니까.</p>
+      <p class="sh"><b>그늘</b>먼저 지르고 나서 수습하는 쪽이라, 끝맺음에서 자주 힘이 빠져.</p>
+      <ul class="kw"><li>불</li><li>활동</li><li>화성</li></ul>
+      <div class="code">aries · sun</div>
+    </article>
+    <article class="card" id="taurus">
+      <div class="top"><span class="glyph">♉</span><span class="nm">황소자리</span><span class="range">4.20 – 5.20</span></div>
+      <h2 class="hl">한번 자리 잡으면 좀처럼 안 움직이는 게 무기야.</h2>
+      <p class="bd">태양이 황소자리에 앉으면 중심이 손에 잡히는 것에 놓여서, 봄이 무르익는 자리답게 맛과 촉감으로 세상을 먼저 판단하고 한번 정한 건 쉽게 놓지 않아. 그래서 네가 붙잡은 일은 대개 끝까지 간다는 평을 듣지. 한 가지 걸리는 건, 그 튼튼함이 고집으로 보일 때가 있다는 거야. 익숙한 것 하나만 일부러 조금 바꿔 봐, 달라져도 무너지지 않는다는 걸 네 몸이 먼저 알 거야.</p>
+      <p class="sh"><b>그늘</b>편해진 자리를 놓지 못해, 바뀌어야 할 때도 버티는 쪽을 골라.</p>
+      <ul class="kw"><li>흙</li><li>고정</li><li>금성</li></ul>
+      <div class="code">taurus · sun</div>
+    </article>
+    <article class="card" id="gemini">
+      <div class="top"><span class="glyph">♊</span><span class="nm">쌍둥이자리</span><span class="range">5.21 – 6.21</span></div>
+      <h2 class="hl">머릿속 채널이 한두 개가 아닌 거, 알지?</h2>
+      <p class="bd">태양이 쌍둥이자리에 걸치면 중심이 오가고 나누는 일에 놓여서, 봄의 끝자락답게 세상이 다 말을 걸어오는 것처럼 느껴져. 배운 걸 누군가에게 옮길 때 제일 또렷해지고, 모르는 사이에 사람과 사람을 잇는 자리에 서 있곤 하지. 그런데 관심이 여기저기 번져서 시작한 일들이 책상 위에 나란히 쌓이기 쉬워. 오늘은 하나만 골라 끝까지 말해 봐, 그게 제일 어려운 일인 걸 너도 알잖아.</p>
+      <p class="sh"><b>그늘</b>관심이 옮겨 가는 동안, 끝맺지 못한 것들이 책상 위에 쌓여.</p>
+      <ul class="kw"><li>공기</li><li>변통</li><li>수성</li></ul>
+      <div class="code">gemini · sun</div>
+    </article>
+    <article class="card" id="cancer">
+      <div class="top"><span class="glyph">♋</span><span class="nm">게자리</span><span class="range">6.22 – 7.22</span></div>
+      <h2 class="hl">챙기다가 정작 자기 몫을 놓치는 자리.</h2>
+      <p class="bd">태양이 게자리로 올라서면 중심이 돌보는 곳에 놓여서, 여름이 시작되는 자리답게 해가 가장 높은 때에 오히려 그늘을 찾아. 사람과 자리를 먼저 살펴 울타리를 만들고, 네가 있는 곳에 사람이 모이는 것도 그 때문이야. 다만 서운함을 말없이 쌓아 두었다가 한 번에 꺼내는 버릇이 있어서, 그때 상대는 영문을 몰라. 오늘은 작은 서운함 하나를 그 자리에서 말해 봐, 쌓아 두면 네가 더 다쳐.</p>
+      <p class="sh"><b>그늘</b>서운함을 말없이 쌓아 두었다가, 한 번에 쏟아 내.</p>
+      <ul class="kw"><li>물</li><li>활동</li><li>달</li></ul>
+      <div class="code">cancer · sun</div>
+    </article>
+    <article class="card" id="leo">
+      <div class="top"><span class="glyph">♌</span><span class="nm">사자자리</span><span class="range">7.23 – 8.22</span></div>
+      <h2 class="hl">빛나고 싶은 게 아니라, 빛나야 숨이 쉬어지는 쪽.</h2>
+      <p class="bd">사자자리에 태양을 두면 중심이 표현하는 일에 놓여서, 한여름의 자리답게 누가 봐 주지 않아도 이미 빛의 한가운데에 서 있어. 네가 웃으면 자리 전체가 밝아지는 걸 사람들이 알아. 대신 그 빛을 못 봐 주는 순간이 유난히 아프게 들어와서, 무시당했다고 느끼면 하루가 통째로 무너지기도 해. 오늘은 스스로에게 잘했다고 한 번 말해 줘, 제일 필요한 관객이 너잖아.</p>
+      <p class="sh"><b>그늘</b>인정받지 못한 하루가 통째로 무너질 만큼, 바깥 시선에 기대.</p>
+      <ul class="kw"><li>불</li><li>고정</li><li>태양</li></ul>
+      <div class="code">leo · sun</div>
+    </article>
+    <article class="card" id="virgo">
+      <div class="top"><span class="glyph">♍</span><span class="nm">처녀자리</span><span class="range">8.23 – 9.22</span></div>
+      <h2 class="hl">고치는 손이 생각보다 먼저 나가는 사람.</h2>
+      <p class="bd">태양이 처녀자리에 머물면 중심이 제대로 해 두는 일에 놓여서, 여름이 물러가는 자리답게 남은 것을 골라내고 손에 잡히는 대로 정리해. 네가 지나간 자리가 조용히 깔끔해지는 건 착각이 아니야. 문제는 그 기준이 자기 자신에게는 제일 가혹하게 돌아와서, 여든을 해 놓고 남은 둘만 보며 자책하지. 끝낸 것부터 세어 봐, 그게 네 방식에 맞는 칭찬이니까.</p>
+      <p class="sh"><b>그늘</b>여든을 해 놓고 남은 둘만 보며, 자기 기준으로 자기를 재단해.</p>
+      <ul class="kw"><li>흙</li><li>변통</li><li>수성</li></ul>
+      <div class="code">virgo · sun</div>
+    </article>
+    <article class="card" id="libra">
+      <div class="top"><span class="glyph">♎</span><span class="nm">천칭자리</span><span class="range">9.23 – 10.22</span></div>
+      <h2 class="hl">둘 다 좋다고 하다가 정작 자기 몫을 잃지.</h2>
+      <p class="bd">태양이 천칭자리에 놓이면 중심이 사람과 사람 사이에 놓여서, 낮과 밤이 같아지는 추분답게 어느 쪽으로도 기울지 않으려고 애써. 그러다 보면 네가 접착제 역할을 하고 있다는 걸 나중에야 알지. 다만 모두를 만족시키려다 결정을 미루고, 정작 네 몫은 마지막에 남아. 오늘은 작은 것 하나만 네 쪽으로 정해 봐, 그 정도로 다치는 사람은 없으니까.</p>
+      <p class="sh"><b>그늘</b>눈치를 보다 결정을 미루고, 자기 몫을 맨 뒤로 밀어.</p>
+      <ul class="kw"><li>공기</li><li>활동</li><li>금성</li></ul>
+      <div class="code">libra · sun</div>
+    </article>
+    <article class="card" id="scorpio">
+      <div class="top"><span class="glyph">♏</span><span class="nm">전갈자리</span><span class="range">10.23 – 11.22</span></div>
+      <h2 class="hl">확인되기 전엔 한 글자도 안 내놓지.</h2>
+      <p class="bd">태양이 전갈자리에 들면 중심이 끝까지 보는 일에 놓여서, 낙엽이 진 자리답게 겉으로 드러난 것보다 그 아래를 먼저 의심해. 한번 마음을 열면 깊이 들어가고, 그래서 네 말은 적어도 무게가 있어. 다만 그 깊이가 의심으로 돌아설 때가 있어서, 확인하기 전에 먼저 문을 닫아 두기도 하지. 오늘은 한 사람에게 모르는 척 물어봐, 꼭 알아야 할 것만.</p>
+      <p class="sh"><b>그늘</b>확인하기 전에 먼저 문을 닫아, 없던 일도 일처럼 만들어.</p>
+      <ul class="kw"><li>물</li><li>고정</li><li>명왕성·화성</li></ul>
+      <div class="code">scorpio · sun</div>
+    </article>
+    <article class="card" id="sagittarius">
+      <div class="top"><span class="glyph">♐</span><span class="nm">사수자리</span><span class="range">11.23 – 12.21</span></div>
+      <h2 class="hl">지도 없이 떠나도 길은 어떻게든 찾는 쪽.</h2>
+      <p class="bd">태양이 사수자리에 서면 중심이 더 넓은 쪽에 놓여서, 늦가을답게 지금 있는 방보다 저 너머를 먼저 봐. 배운 것에서 뜻을 뽑아 말하는 재주가 있어서, 네 말을 들으면 사람들이 한 번쯤 멀리 보게 돼. 그 시원함이 약속을 가볍게 만들 때가 있어서, 세부를 안 챙긴 채 떠나 버리기도 하지. 계획의 마지막 한 줄까지 적어 봐, 그게 너를 지켜 줄 테니까.</p>
+      <p class="sh"><b>그늘</b>멀리 보는 대신 세부를 놓쳐, 약속이 가벼워질 때가 있어.</p>
+      <ul class="kw"><li>불</li><li>변통</li><li>목성</li></ul>
+      <div class="code">sagittarius · sun</div>
+    </article>
+    <article class="card" id="capricorn">
+      <div class="top"><span class="glyph">♑</span><span class="nm">염소자리</span><span class="range">12.22 – 1.19</span></div>
+      <h2 class="hl">가장 어두운 날에 해가 다시 오른다는 걸 아는 자리.</h2>
+      <p class="bd">태양이 염소자리에 오르면 중심이 쌓아 올리는 일에 놓여서, 밤이 가장 긴 동지에 태어난 자리답게 어두운 시간을 견디는 법을 몸으로 알아. 그래서 남들이 지칠 때도 한 칸씩 올라가지. 다만 그 단단함이 자기 자신에게는 너무 가혹해서, 쉬는 걸 게으름이라 부르며 감정을 뒤로 미뤄. 일정에 쉬는 시간을 먼저 넣어 봐, 그게 네가 제일 못 하는 일이잖아.</p>
+      <p class="sh"><b>그늘</b>쉬는 시간을 게으름이라 부르고, 감정은 늘 뒤로 미뤄.</p>
+      <ul class="kw"><li>흙</li><li>활동</li><li>토성</li></ul>
+      <div class="code">capricorn · sun</div>
+    </article>
+    <article class="card" id="aquarius">
+      <div class="top"><span class="glyph">♒</span><span class="nm">물병자리</span><span class="range">1.20 – 2.18</span></div>
+      <h2 class="hl">무리 안에 있어도 한 발짝 밖에서 보고 있어.</h2>
+      <p class="bd">물병자리에 태양이 있으면 중심이 한 발 떨어져 보는 일에 놓여서, 겨울 한가운데답게 모두가 안으로 모일 때 바깥을 봐. 남들이 당연하게 여기는 걸 이상하다고 먼저 알아채는 건, 네가 튀는 게 아니라 일찍 본 거야. 다만 그 거리감이 사람에게는 서운함으로 남아, 마음은 잘 보여 주지 않으니까. 오늘은 가까운 사람에게 이유라도 한 줄 설명해 봐, 그 한 줄이 거리를 좁혀.</p>
+      <p class="sh"><b>그늘</b>설명 없이 거리를 두니, 사람에게는 서운함으로만 남아.</p>
+      <ul class="kw"><li>공기</li><li>고정</li><li>천왕성·토성</li></ul>
+      <div class="code">aquarius · sun</div>
+    </article>
+    <article class="card" id="pisces">
+      <div class="top"><span class="glyph">♓</span><span class="nm">물고기자리</span><span class="range">2.19 – 3.20</span></div>
+      <h2 class="hl">남의 감정이 먼저 들어오는 문이 열려 있어.</h2>
+      <p class="bd">물고기자리에 태양을 두면 중심이 이어지고 스며드는 일에 놓여서, 얼음이 녹는 겨울 끝자락답게 경계가 무르고 남의 기분이 먼저 들어와. 네가 말없이 알아채는 건 그 때문이야. 그 문이 늘 열려 있으면 누가 들어온 건지, 네 감정인지 헷갈려서, 하루가 남의 것으로 다 채워지기도 해. 문을 한 번 닫아 봐, 혼자 있는 시간도 네 몫이니까.</p>
+      <p class="sh"><b>그늘</b>경계가 무른 만큼, 남의 감정과 내 감정이 뒤섞여.</p>
+      <ul class="kw"><li>물</li><li>변통</li><li>해왕성·목성</li></ul>
+      <div class="code">pisces · sun</div>
+    </article>
+  </div>
+
+  <p class="foot">원본 데이터 <code>data/interpretations/planets.json</code> · 이 화면은 <code>_dev/gen_interp_preview.py</code>로 생성합니다.<br>
+  다음 조각: 달 · 수성 · 금성 · 화성 · 목성 · 토성 · 천왕성 · 해왕성 · 명왕성 × 12 → 12하우스 → 8각도 → 행성 × 하우스 120.</p>
+</div>
+</body>
+</html>

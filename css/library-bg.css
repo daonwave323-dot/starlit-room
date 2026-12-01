@@ -1,0 +1,85 @@
+/* =========================================================
+   별빛 서재 · 책장 배경 (2026-12-01)
+   이름이 '서재'인데 서재 느낌이 없다는 지적에 따라 대문과
+   수정구 화면 뒤에 책장 벽을 넣었습니다.
+
+   변형은 body 클래스 하나로 바꿉니다: bg1 / bg2 / bg3
+     bg1  벽 전체가 책장 (크림 판을 책장 위에 올린 액자형)
+     bg2  위쪽만 책장 띠, 아래는 크림 여백
+     bg3  둥근 창으로만 책장이 보이는 좁은 연출
+
+   원칙
+   - 글자는 배경 위에 직접 얹지 않습니다. 크림 단색 판으로 덮습니다.
+   - 그림은 assets/img/ 안의 파일만 상대경로로 부릅니다. 외부 CDN 없음.
+   - 루나 그림은 원본에서 배경만 지운 컷아웃(luna_orb_*_cut.webp)이라
+     그림 자체는 손대지 않았습니다.
+   ========================================================= */
+
+/* ---- 수정구 화면 공통: 루나 뒤로 책장 ---- */
+.orbpane{
+  border:1px solid var(--gold);
+  background-color:var(--cream2);
+  background-repeat:no-repeat;
+}
+.orbpane img{border:0;background:none}
+
+/* ---- 1안 · 벽 전체가 책장 ---- */
+body.bg1 .cover{
+  padding:22px 14px;
+  background:var(--cream2) url(../assets/img/bg_library_wall.jpg) center top/cover no-repeat;
+  border-bottom:1px solid var(--gold);
+}
+body.bg1 .cover-in{
+  max-width:720px;
+  background:var(--cream);
+  border:1px solid var(--gold);
+  padding:16px 15px 15px;
+}
+body.bg1 .orbpane{
+  background-image:url(../assets/img/bg_library_wall.jpg);
+  background-size:cover;
+  background-position:center 42%;
+}
+
+/* ---- 2안 · 위쪽 책장 띠 + 아래 크림 ---- */
+body.bg2 .cover{background:var(--cream);border-bottom:1px solid var(--gold)}
+body.bg2 .cover::before{
+  content:"";
+  display:block;
+  height:118px;
+  background:var(--cream2) url(../assets/img/bg_library_band.jpg) center 26%/cover no-repeat;
+  border-bottom:1px solid var(--gold);
+}
+body.bg2 .cover-in{padding-top:16px}
+body.bg2 .orbpane{
+  background-image:url(../assets/img/bg_library_band.jpg);
+  background-size:100% auto;
+  background-position:center top;
+  background-color:#EDDDBE;   /* 띠 그림의 종이색과 맞춰 이음매를 지운다 */
+}
+
+/* ---- 3안 · 둥근 창 ---- */
+body.bg3 .cover{background:var(--cream);border-bottom:1px solid var(--gold)}
+body.bg3 .cover::before{
+  content:"";
+  display:block;
+  width:152px;
+  height:198px;
+  margin:16px auto 2px;
+  background:transparent url(../assets/img/bg_library_window.png) center/contain no-repeat;
+}
+body.bg3 .cover-in{padding-top:14px}
+body.bg3 .orbpane{
+  background-image:url(../assets/img/bg_library_arch.jpg);
+  background-size:cover;
+  background-position:center center;
+}
+
+/* ---- 데스크톱 ---- */
+@media (min-width:700px){
+  body.bg1 .cover{padding:16px}
+  body.bg1 .cover-in{padding:22px 24px 20px}
+  body.bg2 .cover::before{height:184px}
+  body.bg3 .cover::before{width:184px;height:240px;margin-top:22px}
+  .orbpane{max-width:400px}
+}

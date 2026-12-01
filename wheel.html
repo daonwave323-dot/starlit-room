@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별빛 서재 · 차트 원판</title>
+<meta name="description" content="출생차트 원판 — 행성 10, 하우스 12, 각도 5종, 노드. 플라시두스 기준.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="별빛 서재 Starlit Room">
+<meta property="og:title" content="차트 원판 — 별빛 서재"><meta property="og:description" content="행성 10 · 하우스 12 · 각도 · 노드. 계산 근거를 함께 보여 줍니다.">
+<meta property="og:image" content="assets/share/share-og-luna-1200x630.jpg"><meta property="og:url" content="https://tararin.com/wheel">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="차트 원판 — 별빛 서재">
+<link rel="icon" href="static/luna/avatar-64.png">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body data-need-birth data-birth-strip data-step="차트 원판 보기" data-next="세 줄 요약 보기" data-next-href="summary.html">
+<div class="top"><div class="wrap">
+  <a class="brand" href="index.html">별빛 서재<small>STARLIT ROOM</small></a>
+  <div class="topmeta">03<br>차트 원판</div>
+</div></div>
+<nav class="nav"><div class="wrap">
+  <a href="index.html">대문</a><a href="index.html#signs">별자리</a><a href="birth.html" class="on">내 차트</a><a href="synastry.html">궁합</a>
+  <a href="sky.html">오늘의 하늘</a><a href="tarot.html">타로</a><a href="talisman.html">인장</a><a href="library.html">보관함</a>
+</div></nav>
+
+<div class="cover"><div class="cover-in">
+  <div class="eyebrow">03 · 차트 원판 · 플라시두스 기준</div>
+  <h1>하늘을 <em>한 장</em>으로<br>옮겨 놓았습니다</h1>
+  <p class="lede" style="margin-top:10px">바깥 고리는 12궁, 안쪽은 하우스, 그 사이에 행성 열 개가 놓입니다. 가운데에서 선이 뻗은 것이 각도입니다.</p>
+  <div class="datestamp" id="chartStamp">예시 차트 · 1995. 11. 01. 02:45 · 서울</div>
+  <div class="btnrow">
+    <a class="btn" href="summary.html">세 줄 요약 보기</a>
+    <button class="btn ghost" id="tourStart" type="button">차트 읽기 일곱 걸음</button>
+  </div>
+</div></div>
+
+<main><div class="sheet"><div class="sheet-in">
+  <section class="sec" id="wheelSec">
+    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">원판 + 각도</span></div>
+    <h2>차트 원판</h2>
+    <p class="sub">각도선은 삼분·육분이 금빛, 사분·대립이 붉은빛, 합이 굵은 크림색입니다. 목록에서 하나를 누르면 그 선만 남습니다.</p>
+    <details class="term" style="margin-bottom:12px"><summary>각도·하우스·노드가 뭐예요?</summary>
+      <p><b>각도</b>는 행성 두 개가 원 위에서 이루는 각이에요. 삼분(120°)·육분(60°)은 편하게 이어지는 쪽, 사분(90°)·대립(180°)은 부딪히는 쪽으로 읽습니다. <b>하우스</b>는 삶을 열두 칸으로 나눈 자리이고, <b>노드</b>는 이미 익숙한 쪽과 아직 낯선 쪽을 가리킵니다.</p>
+    </details>
+    <div class="wheelbox" id="wheelHost">
+      <div id="wheel"></div>
+      <div class="wheelcap"><span id="wheelCaption">예시 값 · 실제 계산 아님</span><span>플라시두스</span></div>
+      <div class="planetkey" aria-hidden="true"><img src="assets/img/old-style/planet_01_sun.png" alt=""><img src="assets/img/old-style/planet_02_moon.png" alt=""><img src="assets/img/old-style/planet_03_mercury.png" alt=""><img src="assets/img/old-style/planet_04_venus.png" alt=""><img src="assets/img/old-style/planet_05_mars.png" alt=""><img src="assets/img/old-style/planet_06_jupiter.png" alt=""><img src="assets/img/old-style/planet_07_saturn.png" alt=""><img src="assets/img/old-style/planet_08_uranus.png" alt=""><img src="assets/img/old-style/planet_09_neptune.png" alt=""><img src="assets/img/old-style/planet_10_pluto.png" alt=""></div>
+    </div>
+
+    <div id="aspectListWrap" style="margin-top:14px">
+      <div class="bandline"><span class="lab">각도</span><span class="ln"></span><span class="hint">가까운 것부터</span></div>
+      <figure class="bandart" style="margin:4px 0 10px"><img src="static/img/aspect-strip-1200x220.png" alt="" loading="lazy" aria-hidden="true"></figure>
+      <div id="aspectList"></div>
+    </div>
+    <div id="aspectRead" class="pread" style="display:none"></div>
+
+    <div id="nodeWrap" style="margin-top:16px">
+      <div class="bandline"><span class="lab">노드</span><span class="ln"></span><span class="hint">익숙한 쪽 · 낯선 쪽</span></div>
+      <div id="nodeButtons" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div id="nodeRead" class="pread" style="display:none"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="planetsSec">
+    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">10개 · 눌러서 펼치기</span></div>
+    <h2>행성 열 개</h2>
+    <p class="sub">행성마다 맡은 자리가 다릅니다. 누르면 이 사람의 자리에서 읽은 여섯 문장이 열립니다.</p>
+    <div class="plist" id="planetList"></div>
+    <div class="pread" id="planetRead" style="display:none"></div>
+  </section>
+
+  <section class="sec" id="housesSec">
+    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">12개</span></div>
+    <h2>하우스 열두 개</h2>
+    <p class="sub">하우스는 사는 영역입니다. 각 하우스에 어느 별자리가 왔는지에 따라 같은 영역도 다르게 나타납니다.</p>
+    <div class="plist" id="houseList"></div>
+    <div class="pread" id="houseRead" style="display:none"></div>
+    <p class="marginnote" id="houseLockNote" style="display:none">출생 시각이 없어 하우스와 상승궁은 열지 않았습니다. <a href="birth.html">출생시간을 넣으면 열립니다.</a></p>
+  </section>
+
+  <section class="sec">
+    <div class="basis" style="margin-top:0">
+      <details>
+        <summary>이 해설은 이렇게 계산했어요 <span class="plus">＋</span></summary>
+        <div class="bbody">
+          아래 표가 이 화면의 모든 문장에 쓰인 값입니다. 값이 보이지 않는 해설은 해설이 아니라 추측이라, 표를 화면에 같이 올립니다.
+          <span class="flag" id="basisFlag">예시 값</span> <span id="basisNote">아직 출생 정보가 없어 예시 차트로 보여 드립니다.</span>
+          <table>
+            <thead><tr><th>천체</th><th>자리</th><th>황경</th></tr></thead>
+            <tbody id="basisRows"></tbody>
+          </table>
+          <p style="font-size:10.5px;color:var(--silver2);margin-top:6px">하우스 분할: 플라시두스 · 황도: 트로피컬 · 천체력: VSOP87D / ELP-2000/82 · 각도 허용 오브: 합·대립 8°/6° · 삼분 7°/6° · 사각 6°/5° · 육분 5°/4°(태양·달/행성) · 노드: 트루 노드</p>
+        </div>
+      </details>
+    </div>
+    <div class="btnrow" style="margin-top:14px"><a class="btn" href="summary.html">세 줄 요약으로</a><a class="btn ghost" href="report.html">전체 해설 미리 보기</a></div>
+  </section>
+</div></div></main>
+
+<footer><div class="wrap">
+  <div class="fbrand">별빛 서재</div>
+  <p class="notice">이 화면의 값은 적어 주신 출생 정보로 브라우저 안에서 계산한 천체 위치입니다(플라시두스 · 트로피컬 · VSOP87/ELP2000). 생년월일이 아직 없을 때만 <b>예시 값</b>으로 열립니다.</p>
+  <p class="notice">이 서비스는 오락 목적이며, 학술적·법적·의학적·재무적 조언이 아닙니다. 미래를 단정하지 않습니다.</p>
+  <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+  <div class="pgno"><span>별빛 서재 · 차트 원판</span><span>2026. 12. 01</span></div>
+</div></footer>
+
+<div id="tourRoot" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/celebs.js"></script>
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/aspects.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/houses.js"></script>
+<script src="_engine/astro.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

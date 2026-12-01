@@ -1,0 +1,994 @@
+[
+ {
+  "lab": "1900-02-15",
+  "jdTT": 2415065.999979,
+  "trueNodeApparent": 257.67015,
+  "dpsiArcsec": 18.3,
+  "meanNode": 256.747,
+  "nodeSpeed": -0.2267
+ },
+ {
+  "lab": "1900-05-15",
+  "jdTT": 2415154.999982,
+  "trueNodeApparent": 250.94944,
+  "dpsiArcsec": 15.14,
+  "meanNode": 252.0341,
+  "nodeSpeed": -0.0065
+ },
+ {
+  "lab": "1900-08-15",
+  "jdTT": 2415246.999986,
+  "trueNodeApparent": 247.83889,
+  "dpsiArcsec": 16.99,
+  "meanNode": 247.1624,
+  "nodeSpeed": -0.0566
+ },
+ {
+  "lab": "1900-11-15",
+  "jdTT": 2415338.99999,
+  "trueNodeApparent": 241.8645,
+  "dpsiArcsec": 14.15,
+  "meanNode": 242.2906,
+  "nodeSpeed": -0.0202
+ },
+ {
+  "lab": "1905-02-15",
+  "jdTT": 2416892.000059,
+  "trueNodeApparent": 159.3875,
+  "dpsiArcsec": -4.73,
+  "meanNode": 160.0533,
+  "nodeSpeed": -0.0229
+ },
+ {
+  "lab": "1905-05-15",
+  "jdTT": 2416981.000063,
+  "trueNodeApparent": 156.03249,
+  "dpsiArcsec": -8.53,
+  "meanNode": 155.3404,
+  "nodeSpeed": -0.0673
+ },
+ {
+  "lab": "1905-08-15",
+  "jdTT": 2417073.000066,
+  "trueNodeApparent": 150.20572,
+  "dpsiArcsec": -7.26,
+  "meanNode": 150.4686,
+  "nodeSpeed": -0.0032
+ },
+ {
+  "lab": "1905-11-15",
+  "jdTT": 2417165.00007,
+  "trueNodeApparent": 145.60596,
+  "dpsiArcsec": -11.39,
+  "meanNode": 145.5968,
+  "nodeSpeed": -0.1643
+ },
+ {
+  "lab": "1910-02-15",
+  "jdTT": 2418718.000131,
+  "trueNodeApparent": 63.51438,
+  "dpsiArcsec": -14.08,
+  "meanNode": 63.3595,
+  "nodeSpeed": -0.024
+ },
+ {
+  "lab": "1910-05-15",
+  "jdTT": 2418807.000134,
+  "trueNodeApparent": 58.26753,
+  "dpsiArcsec": -15.27,
+  "meanNode": 58.6466,
+  "nodeSpeed": 0.0085
+ },
+ {
+  "lab": "1910-08-15",
+  "jdTT": 2418899.000138,
+  "trueNodeApparent": 54.16325,
+  "dpsiArcsec": -12.66,
+  "meanNode": 53.7748,
+  "nodeSpeed": -0.0409
+ },
+ {
+  "lab": "1910-11-15",
+  "jdTT": 2418991.000142,
+  "trueNodeApparent": 49.24652,
+  "dpsiArcsec": -14.41,
+  "meanNode": 48.9031,
+  "nodeSpeed": 0.0064
+ },
+ {
+  "lab": "1915-02-15",
+  "jdTT": 2420544.000204,
+  "trueNodeApparent": 326.50818,
+  "dpsiArcsec": 10.81,
+  "meanNode": 326.6657,
+  "nodeSpeed": 0.0013
+ },
+ {
+  "lab": "1915-05-15",
+  "jdTT": 2420633.000207,
+  "trueNodeApparent": 321.54961,
+  "dpsiArcsec": 9.09,
+  "meanNode": 321.9528,
+  "nodeSpeed": -0.219
+ },
+ {
+  "lab": "1915-08-15",
+  "jdTT": 2420725.00021,
+  "trueNodeApparent": 317.32185,
+  "dpsiArcsec": 12.43,
+  "meanNode": 317.0811,
+  "nodeSpeed": -0.0101
+ },
+ {
+  "lab": "1915-11-15",
+  "jdTT": 2420817.000213,
+  "trueNodeApparent": 311.9796,
+  "dpsiArcsec": 11.35,
+  "meanNode": 312.2093,
+  "nodeSpeed": -0.0283
+ },
+ {
+  "lab": "1920-02-15",
+  "jdTT": 2422370.000251,
+  "trueNodeApparent": 229.90965,
+  "dpsiArcsec": 14.78,
+  "meanNode": 229.972,
+  "nodeSpeed": -0.11
+ },
+ {
+  "lab": "1920-05-15",
+  "jdTT": 2422460.000253,
+  "trueNodeApparent": 225.63311,
+  "dpsiArcsec": 11.04,
+  "meanNode": 225.2061,
+  "nodeSpeed": 0.0018
+ },
+ {
+  "lab": "1920-08-15",
+  "jdTT": 2422552.000254,
+  "trueNodeApparent": 219.73953,
+  "dpsiArcsec": 12.67,
+  "meanNode": 220.3344,
+  "nodeSpeed": -0.1622
+ },
+ {
+  "lab": "1920-11-15",
+  "jdTT": 2422644.000256,
+  "trueNodeApparent": 216.42403,
+  "dpsiArcsec": 8.86,
+  "meanNode": 215.4626,
+  "nodeSpeed": -0.03
+ },
+ {
+  "lab": "1925-02-15",
+  "jdTT": 2424197.000276,
+  "trueNodeApparent": 133.64383,
+  "dpsiArcsec": -11.64,
+  "meanNode": 133.2253,
+  "nodeSpeed": -0.0059
+ },
+ {
+  "lab": "1925-05-15",
+  "jdTT": 2424286.000276,
+  "trueNodeApparent": 127.73829,
+  "dpsiArcsec": -14.52,
+  "meanNode": 128.5124,
+  "nodeSpeed": -0.0047
+ },
+ {
+  "lab": "1925-08-15",
+  "jdTT": 2424378.000277,
+  "trueNodeApparent": 124.65916,
+  "dpsiArcsec": -13.27,
+  "meanNode": 123.6406,
+  "nodeSpeed": 0.0252
+ },
+ {
+  "lab": "1925-11-15",
+  "jdTT": 2424470.000278,
+  "trueNodeApparent": 117.77074,
+  "dpsiArcsec": -16.91,
+  "meanNode": 118.7689,
+  "nodeSpeed": -0.1899
+ },
+ {
+  "lab": "1930-02-15",
+  "jdTT": 2426023.000283,
+  "trueNodeApparent": 35.30672,
+  "dpsiArcsec": -8.56,
+  "meanNode": 36.5316,
+  "nodeSpeed": -0.1113
+ },
+ {
+  "lab": "1930-05-15",
+  "jdTT": 2426112.000283,
+  "trueNodeApparent": 32.69422,
+  "dpsiArcsec": -10.01,
+  "meanNode": 31.8187,
+  "nodeSpeed": -0.0616
+ },
+ {
+  "lab": "1930-08-15",
+  "jdTT": 2426204.000283,
+  "trueNodeApparent": 25.67363,
+  "dpsiArcsec": -6.77,
+  "meanNode": 26.9469,
+  "nodeSpeed": 0.0034
+ },
+ {
+  "lab": "1930-11-15",
+  "jdTT": 2426296.000283,
+  "trueNodeApparent": 23.43233,
+  "dpsiArcsec": -7.57,
+  "meanNode": 22.0752,
+  "nodeSpeed": 0.0251
+ },
+ {
+  "lab": "1935-02-15",
+  "jdTT": 2427849.00028,
+  "trueNodeApparent": 301.07554,
+  "dpsiArcsec": 16.31,
+  "meanNode": 299.8378,
+  "nodeSpeed": 0.0112
+ },
+ {
+  "lab": "1935-05-15",
+  "jdTT": 2427938.000279,
+  "trueNodeApparent": 293.96183,
+  "dpsiArcsec": 14.05,
+  "meanNode": 295.1249,
+  "nodeSpeed": -0.1671
+ },
+ {
+  "lab": "1935-08-15",
+  "jdTT": 2428030.000279,
+  "trueNodeApparent": 291.75814,
+  "dpsiArcsec": 17.33,
+  "meanNode": 290.2532,
+  "nodeSpeed": -0.0572
+ },
+ {
+  "lab": "1935-11-15",
+  "jdTT": 2428122.000279,
+  "trueNodeApparent": 284.02057,
+  "dpsiArcsec": 15.34,
+  "meanNode": 285.3814,
+  "nodeSpeed": 0.016
+ },
+ {
+  "lab": "1940-02-15",
+  "jdTT": 2429675.000283,
+  "trueNodeApparent": 201.5446,
+  "dpsiArcsec": 8.03,
+  "meanNode": 203.1441,
+  "nodeSpeed": 0.011
+ },
+ {
+  "lab": "1940-05-15",
+  "jdTT": 2429765.000284,
+  "trueNodeApparent": 199.50174,
+  "dpsiArcsec": 4.52,
+  "meanNode": 198.3783,
+  "nodeSpeed": 0.0178
+ },
+ {
+  "lab": "1940-08-15",
+  "jdTT": 2429857.000286,
+  "trueNodeApparent": 192.21418,
+  "dpsiArcsec": 5.47,
+  "meanNode": 193.5065,
+  "nodeSpeed": -0.1396
+ },
+ {
+  "lab": "1940-11-15",
+  "jdTT": 2429949.000287,
+  "trueNodeApparent": 190.39203,
+  "dpsiArcsec": 1.05,
+  "meanNode": 188.6348,
+  "nodeSpeed": -0.1219
+ },
+ {
+  "lab": "1945-02-15",
+  "jdTT": 2431502.000314,
+  "trueNodeApparent": 107.79464,
+  "dpsiArcsec": -15.26,
+  "meanNode": 106.3975,
+  "nodeSpeed": -0.0909
+ },
+ {
+  "lab": "1945-05-15",
+  "jdTT": 2431591.000315,
+  "trueNodeApparent": 100.02249,
+  "dpsiArcsec": -17.9,
+  "meanNode": 101.6846,
+  "nodeSpeed": 0.0046
+ },
+ {
+  "lab": "1945-08-15",
+  "jdTT": 2431683.000316,
+  "trueNodeApparent": 98.18498,
+  "dpsiArcsec": -16.2,
+  "meanNode": 96.8128,
+  "nodeSpeed": -0.0187
+ },
+ {
+  "lab": "1945-11-15",
+  "jdTT": 2431775.000318,
+  "trueNodeApparent": 90.60057,
+  "dpsiArcsec": -18.58,
+  "meanNode": 91.9411,
+  "nodeSpeed": -0.0748
+ },
+ {
+  "lab": "1950-02-15",
+  "jdTT": 2433328.000335,
+  "trueNodeApparent": 8.11726,
+  "dpsiArcsec": -1.18,
+  "meanNode": 9.7038,
+  "nodeSpeed": -0.1208
+ },
+ {
+  "lab": "1950-05-15",
+  "jdTT": 2433417.000337,
+  "trueNodeApparent": 6.65291,
+  "dpsiArcsec": -2.8,
+  "meanNode": 4.9909,
+  "nodeSpeed": -0.0852
+ },
+ {
+  "lab": "1950-08-15",
+  "jdTT": 2433509.000338,
+  "trueNodeApparent": 358.71157,
+  "dpsiArcsec": 1.2,
+  "meanNode": 0.1192,
+  "nodeSpeed": -0.0268
+ },
+ {
+  "lab": "1950-11-15",
+  "jdTT": 2433601.000339,
+  "trueNodeApparent": 356.69755,
+  "dpsiArcsec": 0.36,
+  "meanNode": 355.2474,
+  "nodeSpeed": -0.0271
+ },
+ {
+  "lab": "1955-02-15",
+  "jdTT": 2435154.000352,
+  "trueNodeApparent": 274.17442,
+  "dpsiArcsec": 18.34,
+  "meanNode": 273.0101,
+  "nodeSpeed": 0.0099
+ },
+ {
+  "lab": "1955-05-15",
+  "jdTT": 2435243.000353,
+  "trueNodeApparent": 266.83758,
+  "dpsiArcsec": 16.14,
+  "meanNode": 268.2972,
+  "nodeSpeed": -0.0036
+ },
+ {
+  "lab": "1955-08-15",
+  "jdTT": 2435335.000354,
+  "trueNodeApparent": 264.9694,
+  "dpsiArcsec": 18.5,
+  "meanNode": 263.4255,
+  "nodeSpeed": -0.0584
+ },
+ {
+  "lab": "1955-11-15",
+  "jdTT": 2435427.000356,
+  "trueNodeApparent": 257.36511,
+  "dpsiArcsec": 15.39,
+  "meanNode": 258.5537,
+  "nodeSpeed": -0.0259
+ },
+ {
+  "lab": "1960-02-15",
+  "jdTT": 2436980.000383,
+  "trueNodeApparent": 174.78918,
+  "dpsiArcsec": 0.19,
+  "meanNode": 176.3165,
+  "nodeSpeed": 0.0066
+ },
+ {
+  "lab": "1960-05-15",
+  "jdTT": 2437070.000384,
+  "trueNodeApparent": 172.53945,
+  "dpsiArcsec": -3.54,
+  "meanNode": 171.5506,
+  "nodeSpeed": -0.0829
+ },
+ {
+  "lab": "1960-08-15",
+  "jdTT": 2437162.000385,
+  "trueNodeApparent": 165.75468,
+  "dpsiArcsec": -2.97,
+  "meanNode": 166.6789,
+  "nodeSpeed": -0.0306
+ },
+ {
+  "lab": "1960-11-15",
+  "jdTT": 2437254.000386,
+  "trueNodeApparent": 162.97775,
+  "dpsiArcsec": -7,
+  "meanNode": 161.8071,
+  "nodeSpeed": -0.0647
+ },
+ {
+  "lab": "1965-02-15",
+  "jdTT": 2438807.000407,
+  "trueNodeApparent": 80.73566,
+  "dpsiArcsec": -15.21,
+  "meanNode": 79.5698,
+  "nodeSpeed": -0.1554
+ },
+ {
+  "lab": "1965-05-15",
+  "jdTT": 2438896.00041,
+  "trueNodeApparent": 73.81543,
+  "dpsiArcsec": -17.8,
+  "meanNode": 74.857,
+  "nodeSpeed": -0.0276
+ },
+ {
+  "lab": "1965-08-15",
+  "jdTT": 2438988.000412,
+  "trueNodeApparent": 70.79488,
+  "dpsiArcsec": -14.88,
+  "meanNode": 69.9852,
+  "nodeSpeed": -0.1673
+ },
+ {
+  "lab": "1965-11-15",
+  "jdTT": 2439080.000415,
+  "trueNodeApparent": 64.73005,
+  "dpsiArcsec": -16.56,
+  "meanNode": 65.1135,
+  "nodeSpeed": 0.0132
+ },
+ {
+  "lab": "1970-02-15",
+  "jdTT": 2440633.000464,
+  "trueNodeApparent": 341.94016,
+  "dpsiArcsec": 6.29,
+  "meanNode": 342.8762,
+  "nodeSpeed": -0.0356
+ },
+ {
+  "lab": "1970-05-15",
+  "jdTT": 2440722.000467,
+  "trueNodeApparent": 338.81192,
+  "dpsiArcsec": 5.18,
+  "meanNode": 338.1633,
+  "nodeSpeed": -0.0122
+ },
+ {
+  "lab": "1970-08-15",
+  "jdTT": 2440814.000469,
+  "trueNodeApparent": 332.81456,
+  "dpsiArcsec": 8.92,
+  "meanNode": 333.2916,
+  "nodeSpeed": -0.0145
+ },
+ {
+  "lab": "1970-11-15",
+  "jdTT": 2440906.000472,
+  "trueNodeApparent": 328.67006,
+  "dpsiArcsec": 7.43,
+  "meanNode": 328.4198,
+  "nodeSpeed": -0.1792
+ },
+ {
+  "lab": "1975-02-15",
+  "jdTT": 2442459.000528,
+  "trueNodeApparent": 246.25341,
+  "dpsiArcsec": 17.07,
+  "meanNode": 246.1826,
+  "nodeSpeed": -0.1461
+ },
+ {
+  "lab": "1975-05-15",
+  "jdTT": 2442548.000531,
+  "trueNodeApparent": 240.92469,
+  "dpsiArcsec": 14.25,
+  "meanNode": 241.4697,
+  "nodeSpeed": 0.0093
+ },
+ {
+  "lab": "1975-08-15",
+  "jdTT": 2442640.000533,
+  "trueNodeApparent": 237.0705,
+  "dpsiArcsec": 15.67,
+  "meanNode": 236.5979,
+  "nodeSpeed": -0.0127
+ },
+ {
+  "lab": "1975-11-15",
+  "jdTT": 2442732.000536,
+  "trueNodeApparent": 231.80331,
+  "dpsiArcsec": 12.17,
+  "meanNode": 231.7262,
+  "nodeSpeed": -0.0001
+ },
+ {
+  "lab": "1980-02-15",
+  "jdTT": 2444285.000586,
+  "trueNodeApparent": 149.27325,
+  "dpsiArcsec": -7.39,
+  "meanNode": 149.4889,
+  "nodeSpeed": -0.0002
+ },
+ {
+  "lab": "1980-05-15",
+  "jdTT": 2444375.000589,
+  "trueNodeApparent": 144.61971,
+  "dpsiArcsec": -11.37,
+  "meanNode": 144.7231,
+  "nodeSpeed": -0.1869
+ },
+ {
+  "lab": "1980-08-15",
+  "jdTT": 2444467.000591,
+  "trueNodeApparent": 140.18457,
+  "dpsiArcsec": -10.22,
+  "meanNode": 139.8513,
+  "nodeSpeed": -0.001
+ },
+ {
+  "lab": "1980-11-15",
+  "jdTT": 2444559.000593,
+  "trueNodeApparent": 134.61623,
+  "dpsiArcsec": -13.63,
+  "meanNode": 134.9796,
+  "nodeSpeed": 0.0011
+ },
+ {
+  "lab": "1985-02-15",
+  "jdTT": 2446112.00063,
+  "trueNodeApparent": 52.69327,
+  "dpsiArcsec": -12.08,
+  "meanNode": 52.7424,
+  "nodeSpeed": -0.1004
+ },
+ {
+  "lab": "1985-05-15",
+  "jdTT": 2446201.000631,
+  "trueNodeApparent": 48.20803,
+  "dpsiArcsec": -13.67,
+  "meanNode": 48.0295,
+  "nodeSpeed": 0.018
+ },
+ {
+  "lab": "1985-08-15",
+  "jdTT": 2446293.000633,
+  "trueNodeApparent": 42.8021,
+  "dpsiArcsec": -10.22,
+  "meanNode": 43.1577,
+  "nodeSpeed": -0.1987
+ },
+ {
+  "lab": "1985-11-15",
+  "jdTT": 2446385.000634,
+  "trueNodeApparent": 39.16823,
+  "dpsiArcsec": -11.76,
+  "meanNode": 38.286,
+  "nodeSpeed": -0.0417
+ },
+ {
+  "lab": "1990-02-15",
+  "jdTT": 2447938.000659,
+  "trueNodeApparent": 316.41554,
+  "dpsiArcsec": 12.85,
+  "meanNode": 316.0488,
+  "nodeSpeed": -0.0127
+ },
+ {
+  "lab": "1990-05-15",
+  "jdTT": 2448027.000661,
+  "trueNodeApparent": 310.25232,
+  "dpsiArcsec": 11.72,
+  "meanNode": 311.3359,
+  "nodeSpeed": -0.0215
+ },
+ {
+  "lab": "1990-08-15",
+  "jdTT": 2448119.000663,
+  "trueNodeApparent": 307.23618,
+  "dpsiArcsec": 14.7,
+  "meanNode": 306.4641,
+  "nodeSpeed": 0.0176
+ },
+ {
+  "lab": "1990-11-15",
+  "jdTT": 2448211.000665,
+  "trueNodeApparent": 300.66924,
+  "dpsiArcsec": 12.9,
+  "meanNode": 301.5924,
+  "nodeSpeed": -0.2183
+ },
+ {
+  "lab": "1995-02-15",
+  "jdTT": 2449764.000705,
+  "trueNodeApparent": 218.3603,
+  "dpsiArcsec": 12.58,
+  "meanNode": 219.3552,
+  "nodeSpeed": -0.2058
+ },
+ {
+  "lab": "1995-05-15",
+  "jdTT": 2449853.000707,
+  "trueNodeApparent": 215.55553,
+  "dpsiArcsec": 8.65,
+  "meanNode": 214.6423,
+  "nodeSpeed": -0.0298
+ },
+ {
+  "lab": "1995-08-15",
+  "jdTT": 2449945.00071,
+  "trueNodeApparent": 208.77324,
+  "dpsiArcsec": 9.81,
+  "meanNode": 209.7705,
+  "nodeSpeed": -0.0121
+ },
+ {
+  "lab": "1995-11-15",
+  "jdTT": 2450037.000712,
+  "trueNodeApparent": 206.16652,
+  "dpsiArcsec": 6.1,
+  "meanNode": 204.8988,
+  "nodeSpeed": -0.0039
+ },
+ {
+  "lab": "2000-02-15",
+  "jdTT": 2451590.000739,
+  "trueNodeApparent": 123.57719,
+  "dpsiArcsec": -13.37,
+  "meanNode": 122.6616,
+  "nodeSpeed": 0.0201
+ },
+ {
+  "lab": "2000-05-15",
+  "jdTT": 2451680.00074,
+  "trueNodeApparent": 116.70454,
+  "dpsiArcsec": -16.55,
+  "meanNode": 117.8958,
+  "nodeSpeed": -0.1579
+ },
+ {
+  "lab": "2000-08-15",
+  "jdTT": 2451772.000741,
+  "trueNodeApparent": 114.49158,
+  "dpsiArcsec": -14.65,
+  "meanNode": 113.024,
+  "nodeSpeed": -0.0623
+ },
+ {
+  "lab": "2000-11-15",
+  "jdTT": 2451864.000741,
+  "trueNodeApparent": 106.76869,
+  "dpsiArcsec": -17.8,
+  "meanNode": 108.1523,
+  "nodeSpeed": -0.0098
+ },
+ {
+  "lab": "2005-02-15",
+  "jdTT": 2453417.000749,
+  "trueNodeApparent": 24.60878,
+  "dpsiArcsec": -6.2,
+  "meanNode": 25.9151,
+  "nodeSpeed": 0.0132
+ },
+ {
+  "lab": "2005-05-15",
+  "jdTT": 2453506.000749,
+  "trueNodeApparent": 22.27203,
+  "dpsiArcsec": -6.98,
+  "meanNode": 21.2022,
+  "nodeSpeed": -0.0225
+ },
+ {
+  "lab": "2005-08-15",
+  "jdTT": 2453598.00075,
+  "trueNodeApparent": 15.04216,
+  "dpsiArcsec": -3.73,
+  "meanNode": 16.3304,
+  "nodeSpeed": -0.0789
+ },
+ {
+  "lab": "2005-11-15",
+  "jdTT": 2453690.00075,
+  "trueNodeApparent": 13.14061,
+  "dpsiArcsec": -4.93,
+  "meanNode": 11.4587,
+  "nodeSpeed": -0.0796
+ },
+ {
+  "lab": "2010-02-15",
+  "jdTT": 2455243.000765,
+  "trueNodeApparent": 290.68225,
+  "dpsiArcsec": 17.52,
+  "meanNode": 289.2215,
+  "nodeSpeed": -0.1096
+ },
+ {
+  "lab": "2010-05-15",
+  "jdTT": 2455332.000766,
+  "trueNodeApparent": 282.8043,
+  "dpsiArcsec": 15.27,
+  "meanNode": 284.5086,
+  "nodeSpeed": -0.0723
+ },
+ {
+  "lab": "2010-08-15",
+  "jdTT": 2455424.000766,
+  "trueNodeApparent": 281.15281,
+  "dpsiArcsec": 17.88,
+  "meanNode": 279.6369,
+  "nodeSpeed": -0.0283
+ },
+ {
+  "lab": "2010-11-15",
+  "jdTT": 2455516.000767,
+  "trueNodeApparent": 273.6014,
+  "dpsiArcsec": 15.83,
+  "meanNode": 274.7651,
+  "nodeSpeed": -0.0534
+ },
+ {
+  "lab": "2015-02-15",
+  "jdTT": 2457069.000784,
+  "trueNodeApparent": 190.94077,
+  "dpsiArcsec": 5.18,
+  "meanNode": 192.528,
+  "nodeSpeed": -0.1079
+ },
+ {
+  "lab": "2015-05-15",
+  "jdTT": 2457158.000785,
+  "trueNodeApparent": 189.25536,
+  "dpsiArcsec": 1.14,
+  "meanNode": 187.8151,
+  "nodeSpeed": -0.0174
+ },
+ {
+  "lab": "2015-08-15",
+  "jdTT": 2457250.000786,
+  "trueNodeApparent": 181.42097,
+  "dpsiArcsec": 2.24,
+  "meanNode": 182.9433,
+  "nodeSpeed": -0.0757
+ },
+ {
+  "lab": "2015-11-15",
+  "jdTT": 2457342.000788,
+  "trueNodeApparent": 179.45818,
+  "dpsiArcsec": -2.01,
+  "meanNode": 178.0716,
+  "nodeSpeed": -0.1395
+ },
+ {
+  "lab": "2020-02-15",
+  "jdTT": 2458895.000803,
+  "trueNodeApparent": 97.20633,
+  "dpsiArcsec": -16.01,
+  "meanNode": 95.8344,
+  "nodeSpeed": -0.0121
+ },
+ {
+  "lab": "2020-05-15",
+  "jdTT": 2458985.000803,
+  "trueNodeApparent": 89.71258,
+  "dpsiArcsec": -18.07,
+  "meanNode": 91.0686,
+  "nodeSpeed": -0.0336
+ },
+ {
+  "lab": "2020-08-15",
+  "jdTT": 2459077.000803,
+  "trueNodeApparent": 87.74386,
+  "dpsiArcsec": -16.04,
+  "meanNode": 86.1968,
+  "nodeSpeed": -0.0195
+ },
+ {
+  "lab": "2020-11-15",
+  "jdTT": 2459169.000803,
+  "trueNodeApparent": 80.0756,
+  "dpsiArcsec": -18.55,
+  "meanNode": 81.3251,
+  "nodeSpeed": -0.0407
+ },
+ {
+  "lab": "2025-02-15",
+  "jdTT": 2460722.0008,
+  "trueNodeApparent": 357.56718,
+  "dpsiArcsec": 1.61,
+  "meanNode": 359.0879,
+  "nodeSpeed": 0.0042
+ },
+ {
+  "lab": "2025-05-15",
+  "jdTT": 2460811.0008,
+  "trueNodeApparent": 355.45918,
+  "dpsiArcsec": 0.45,
+  "meanNode": 354.375,
+  "nodeSpeed": -0.1703
+ },
+ {
+  "lab": "2025-08-15",
+  "jdTT": 2460903.0008,
+  "trueNodeApparent": 348.57078,
+  "dpsiArcsec": 3.93,
+  "meanNode": 349.5033,
+  "nodeSpeed": 0.0163
+ },
+ {
+  "lab": "2025-11-15",
+  "jdTT": 2460995.0008,
+  "trueNodeApparent": 346.13014,
+  "dpsiArcsec": 3.15,
+  "meanNode": 344.6316,
+  "nodeSpeed": -0.0366
+ },
+ {
+  "lab": "2030-02-15",
+  "jdTT": 2462548.0008,
+  "trueNodeApparent": 263.61565,
+  "dpsiArcsec": 18.58,
+  "meanNode": 262.3944,
+  "nodeSpeed": -0.0848
+ },
+ {
+  "lab": "2030-05-15",
+  "jdTT": 2462637.0008,
+  "trueNodeApparent": 256.4425,
+  "dpsiArcsec": 15.49,
+  "meanNode": 257.6815,
+  "nodeSpeed": -0.046
+ },
+ {
+  "lab": "2030-08-15",
+  "jdTT": 2462729.0008,
+  "trueNodeApparent": 253.72948,
+  "dpsiArcsec": 17.83,
+  "meanNode": 252.8098,
+  "nodeSpeed": -0.1754
+ },
+ {
+  "lab": "2030-11-15",
+  "jdTT": 2462821.0008,
+  "trueNodeApparent": 247.34688,
+  "dpsiArcsec": 14.8,
+  "meanNode": 247.938,
+  "nodeSpeed": 0.029
+ },
+ {
+  "lab": "2035-02-15",
+  "jdTT": 2464374.000802,
+  "trueNodeApparent": 164.7301,
+  "dpsiArcsec": -3.21,
+  "meanNode": 165.7009,
+  "nodeSpeed": 0.0057
+ },
+ {
+  "lab": "2035-05-15",
+  "jdTT": 2464463.000802,
+  "trueNodeApparent": 161.81638,
+  "dpsiArcsec": -6.66,
+  "meanNode": 160.988,
+  "nodeSpeed": 0.0029
+ },
+ {
+  "lab": "2035-08-15",
+  "jdTT": 2464555.000802,
+  "trueNodeApparent": 155.52513,
+  "dpsiArcsec": -5.88,
+  "meanNode": 156.1163,
+  "nodeSpeed": -0.0336
+ },
+ {
+  "lab": "2035-11-15",
+  "jdTT": 2464647.000802,
+  "trueNodeApparent": 151.79311,
+  "dpsiArcsec": -10.1,
+  "meanNode": 151.2445,
+  "nodeSpeed": -0.1937
+ },
+ {
+  "lab": "2040-02-15",
+  "jdTT": 2466200.000807,
+  "trueNodeApparent": 69.46672,
+  "dpsiArcsec": -14.51,
+  "meanNode": 69.0074,
+  "nodeSpeed": -0.1484
+ },
+ {
+  "lab": "2040-05-15",
+  "jdTT": 2466290.000808,
+  "trueNodeApparent": 63.76455,
+  "dpsiArcsec": -16.37,
+  "meanNode": 64.2416,
+  "nodeSpeed": 0.0145
+ },
+ {
+  "lab": "2040-08-15",
+  "jdTT": 2466382.000808,
+  "trueNodeApparent": 59.71766,
+  "dpsiArcsec": -13.82,
+  "meanNode": 59.3698,
+  "nodeSpeed": -0.0038
+ },
+ {
+  "lab": "2040-11-15",
+  "jdTT": 2466474.000808,
+  "trueNodeApparent": 54.64224,
+  "dpsiArcsec": -15.22,
+  "meanNode": 54.4981,
+  "nodeSpeed": -0.0037
+ },
+ {
+  "lab": "2045-02-15",
+  "jdTT": 2468027.000816,
+  "trueNodeApparent": 331.78926,
+  "dpsiArcsec": 9.39,
+  "meanNode": 332.261,
+  "nodeSpeed": -0.0094
+ },
+ {
+  "lab": "2045-05-15",
+  "jdTT": 2468116.000816,
+  "trueNodeApparent": 327.6209,
+  "dpsiArcsec": 7.6,
+  "meanNode": 327.5481,
+  "nodeSpeed": -0.1872
+ },
+ {
+  "lab": "2045-08-15",
+  "jdTT": 2468208.000817,
+  "trueNodeApparent": 322.76389,
+  "dpsiArcsec": 11.41,
+  "meanNode": 322.6763,
+  "nodeSpeed": -0.0096
+ },
+ {
+  "lab": "2045-11-15",
+  "jdTT": 2468300.000817,
+  "trueNodeApparent": 317.54096,
+  "dpsiArcsec": 10.24,
+  "meanNode": 317.8046,
+  "nodeSpeed": -0.0066
+ },
+ {
+  "lab": "2050-02-15",
+  "jdTT": 2469853.000827,
+  "trueNodeApparent": 235.34119,
+  "dpsiArcsec": 15.51,
+  "meanNode": 235.5675,
+  "nodeSpeed": -0.0028
+ },
+ {
+  "lab": "2050-05-15",
+  "jdTT": 2469942.000828,
+  "trueNodeApparent": 230.88531,
+  "dpsiArcsec": 12.51,
+  "meanNode": 230.8546,
+  "nodeSpeed": 0.0083
+ },
+ {
+  "lab": "2050-08-15",
+  "jdTT": 2470034.000829,
+  "trueNodeApparent": 225.84579,
+  "dpsiArcsec": 13.97,
+  "meanNode": 225.9829,
+  "nodeSpeed": -0.2035
+ },
+ {
+  "lab": "2050-11-15",
+  "jdTT": 2470126.000829,
+  "trueNodeApparent": 221.78042,
+  "dpsiArcsec": 9.95,
+  "meanNode": 221.1111,
+  "nodeSpeed": -0.0179
+ }
+]
