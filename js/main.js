@@ -428,7 +428,7 @@
     }
     html += '</div>';
 
-    html += '<div class="libsec"><div class="refund"><div class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" fill="none" stroke="#4E6E5C" stroke-width="1.4"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" fill="none" stroke="#4E6E5C" stroke-width="1.4"/></svg></div>' +
+    html += '<div class="libsec"><div class="privacy"><div class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" fill="none" stroke="#4E6E5C" stroke-width="1.4"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" fill="none" stroke="#4E6E5C" stroke-width="1.4"/></svg></div>' +
       '<div class="tx"><b>저장된 것은 이 브라우저 안에만 있습니다</b><span>생년월일·출생지·뽑은 카드는 서버로 보내지 않고 이 기기의 브라우저 저장소에만 둡니다.</span></div></div>' +
       '<button class="btn ghost wide" id="wipe" style="margin-top:10px">저장된 정보 모두 지우기</button></div>';
     host.innerHTML = html;

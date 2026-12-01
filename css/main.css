@@ -324,13 +324,13 @@ footer .wrap{padding:22px 18px 36px}
 .season-slot{margin-top:12px;border:1px dashed var(--gold);padding:11px 12px;font-size:11px;line-height:1.7;color:#5f675c}
 .season-slot b{color:var(--deep)}
 
-/* 7일 환불 띠 */
-.refund{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--accent);background:#F1F4EC;padding:11px 12px;margin-top:12px}
-.refund .ic{flex:0 0 18px;width:18px;height:18px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.refund .ic svg{width:11px;height:11px}
-.refund .tx{font-size:11.5px;line-height:1.7;color:#2c3a2a}
-.refund .tx b{color:var(--deep)}
-.refund .tx span{display:block;color:#5b6a58;font-size:10.5px;margin-top:2px}
+/* 개인정보 안내 띠 (보관함) */
+.privacy{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--accent);background:#F1F4EC;padding:11px 12px;margin-top:12px}
+.privacy .ic{flex:0 0 18px;width:18px;height:18px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.privacy .ic svg{width:11px;height:11px}
+.privacy .tx{font-size:11.5px;line-height:1.7;color:#2c3a2a}
+.privacy .tx b{color:var(--deep)}
+.privacy .tx span{display:block;color:#5b6a58;font-size:10.5px;margin-top:2px}
 
 /* 계산 근거 */
 .basis{border:1px solid var(--silver);background:#F8F1DE;margin-top:14px}
