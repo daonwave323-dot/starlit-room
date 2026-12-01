@@ -1,0 +1,166 @@
+/* =========================================================
+   별빛 서재 · 꿈해몽 (2026-12-02 · 1차 판)
+   - css/main.css의 색 12색과 타이포만 씁니다. 새 색·그라데이션 없음
+     (잠금 흐림에만 선형 그라데이션 1회 — 기존 .fade와 같은 규칙)
+   - 클래스는 모두 d- 로 시작해 다른 화면과 부딪히지 않게 했습니다.
+   ========================================================= */
+
+/* ---------- 찾기 ---------- */
+.d-find{margin-top:4px}
+.d-findrow{display:flex;gap:8px;align-items:stretch}
+.d-findbox{position:relative;flex:1;min-width:0;display:flex}
+.d-findbox input{
+  width:100%;min-height:46px;padding:10px 42px 10px 12px;
+  border:1px solid var(--mid);background:var(--cream);color:var(--ink);
+  font-family:inherit;font-size:13.5px;border-radius:0;appearance:none;-webkit-appearance:none;
+}
+.d-findbox input::placeholder{color:var(--silver2)}
+.d-findbox input:focus{outline:2px solid var(--mid);outline-offset:2px}
+.d-findbox input::-webkit-search-cancel-button{display:none}
+.d-clear{
+  position:absolute;right:0;top:0;bottom:0;width:42px;display:flex;align-items:center;justify-content:center;
+  color:var(--gold-d);font-size:13px;background:none;border:none;cursor:pointer;
+}
+.d-clear[hidden]{display:none}
+.d-rand{
+  flex:0 0 auto;border:1px solid var(--gold);background:var(--cream2);color:var(--deep);
+  font-size:11.5px;padding:0 12px;min-height:46px;white-space:nowrap;
+}
+.d-rand:hover{background:var(--cream)}
+
+.d-count{font-size:11px;color:var(--silver2);margin-top:10px;letter-spacing:0.02em;min-height:1.6em}
+.d-count b{color:var(--deep);font-weight:600}
+
+/* 필터 — 주제 */
+.d-filter{margin-top:10px}
+.d-flabel{font-size:9.5px;letter-spacing:0.18em;color:var(--gold-d);margin-bottom:5px}
+.d-chips{display:flex;flex-wrap:wrap;gap:5px}
+.d-chip{
+  border:1px solid var(--gold);background:var(--cream);color:var(--leaf);
+  font-size:11px;padding:5px 9px;line-height:1.4;min-height:32px;cursor:pointer;
+}
+.d-chip:hover{background:var(--cream2)}
+.d-chip[aria-pressed="true"]{border-color:var(--mid);background:var(--mid);color:var(--cream);font-weight:600}
+.d-chip .n{font-size:9px;color:var(--gold-d);margin-left:4px}
+.d-chip[aria-pressed="true"] .n{color:var(--gold)}
+
+/* 필터 — 가나다 (초성) */
+.d-cho{display:flex;flex-wrap:wrap;gap:2px}
+.d-cho button{
+  flex:1 1 auto;min-width:30px;min-height:34px;border:1px solid var(--silver);
+  background:var(--cream);color:var(--leaf);font-family:var(--serif);font-size:12px;padding:2px 0;
+}
+.d-cho button:hover{background:var(--cream2)}
+.d-cho button[aria-pressed="true"]{border-color:var(--gold-d);color:var(--deep);background:var(--cream2);font-weight:700}
+
+/* ---------- 목록 ---------- */
+.d-group{margin-top:20px;border-top:1px solid var(--gold);padding-top:12px}
+.d-group:first-child{margin-top:14px}
+.d-ghead{display:flex;align-items:flex-start;gap:9px;margin-bottom:4px}
+.d-medal{
+  flex:0 0 26px;width:26px;height:26px;border:1px solid var(--gold);background:var(--cream2);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  font-size:12px;color:var(--gold-d);line-height:1;margin-top:1px;
+}
+.d-ghead .t{flex:1;min-width:0}
+.d-ghead .t b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:400;color:var(--deep);line-height:1.3}
+.d-ghead .t span{display:block;font-size:10.5px;color:var(--silver2);line-height:1.5;margin-top:1px}
+.d-gcount{font-size:9.5px;color:var(--gold-d);border:1px solid var(--gold);padding:1px 5px;white-space:nowrap;margin-top:3px}
+
+.d-row{
+  display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:center;
+  width:100%;text-align:left;padding:10px 2px 10px 0;border-bottom:1px solid var(--silver);
+  min-height:44px;background:none;border-left:none;border-right:none;border-top:none;
+}
+.d-row:hover{background:#F7EFD9}
+.d-row .nm{font-family:var(--serif);font-size:13.5px;color:var(--deep);line-height:1.4;display:flex;align-items:center;gap:5px}
+.d-row .nm .lock{width:11px;height:11px;flex:0 0 11px;margin-top:-1px}
+.d-row .sym{grid-column:1/2;font-size:11px;line-height:1.5;color:var(--leaf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-row .om{grid-column:2/3;grid-row:1/3;font-size:9.5px;letter-spacing:0.06em;padding:2px 6px;border:1px solid;white-space:nowrap;line-height:1.5}
+.d-row .om.good{color:var(--accent);border-color:var(--accent)}
+.d-row .om.warn{color:var(--lock);border-color:var(--lock)}
+.d-row .om.both{color:var(--gold-d);border-color:var(--gold)}
+.d-row.free .nm:after{content:"무료";font-family:var(--sans);font-size:8.5px;color:var(--accent);border:1px solid var(--accent);padding:0 4px;letter-spacing:0.04em;line-height:1.6}
+@media (min-width:560px){
+  .d-row{grid-template-columns:190px 1fr auto;gap:10px}
+  .d-row .nm{grid-column:1/2}
+  .d-row .sym{grid-column:2/3;grid-row:1/2}
+  .d-row .om{grid-column:3/4;grid-row:1/2}
+}
+
+.d-nores{border:1px dashed var(--gold);padding:18px 14px;text-align:center;font-size:12px;line-height:1.8;color:#5f675c;margin-top:16px}
+.d-nores b{color:var(--deep)}
+
+/* ---------- 해설 카드 ---------- */
+.d-card{margin-top:16px;border:1.5px solid var(--mid);background:var(--cream2);padding:0;scroll-margin-top:104px}
+.d-card[hidden]{display:none}
+.d-card-in{padding:15px 14px 14px}
+.d-chead{display:flex;align-items:flex-start;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--gold)}
+.d-chead .d-medal{width:34px;height:34px;flex:0 0 34px;font-size:15px;margin-top:0}
+.d-chead .who{flex:1;min-width:0}
+.d-chead .cat{display:block;font-size:9.5px;letter-spacing:0.16em;color:var(--gold-d);margin-bottom:2px}
+.d-chead h3{font-family:var(--serif);font-size:21px;font-weight:400;line-height:1.25;color:var(--deep);letter-spacing:-0.01em}
+.d-close{
+  flex:0 0 auto;border:1px solid var(--gold);background:var(--cream);color:var(--leaf);
+  font-size:10.5px;padding:5px 8px;min-height:32px;line-height:1.4;
+}
+.d-close:hover{background:var(--cream2)}
+.d-symbol{font-family:var(--serif);font-size:15px;line-height:1.6;color:var(--deep);margin-top:11px;letter-spacing:-0.01em}
+.d-omenrow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.d-omen{font-size:10px;letter-spacing:0.08em;padding:2px 7px;border:1px solid}
+.d-omen.good{color:var(--accent);border-color:var(--accent)}
+.d-omen.warn{color:var(--lock);border-color:var(--lock)}
+.d-omen.both{color:var(--gold-d);border-color:var(--gold)}
+.d-omnote{font-size:10.5px;color:var(--silver2);line-height:1.5}
+.d-read{font-size:13.5px;line-height:1.92;color:#232920;margin-top:11px}
+.d-read b{color:var(--deep)}
+.d-tip{
+  margin-top:13px;border-left:2px solid var(--gold-d);background:var(--cream);padding:9px 11px;
+  font-size:12px;line-height:1.75;color:#3a443a;
+}
+.d-tip b{display:block;font-size:9.5px;letter-spacing:0.16em;color:var(--gold-d);font-weight:600;margin-bottom:3px}
+.d-more{margin-top:13px;padding-top:11px;border-top:1px dotted var(--gold)}
+.d-more .lab{font-size:9.5px;letter-spacing:0.14em;color:var(--gold-d);display:block;margin-bottom:6px}
+.d-more .chips{display:flex;flex-wrap:wrap;gap:5px}
+.d-more button{
+  border:1px solid var(--gold);background:var(--cream);color:var(--mid);
+  font-size:11px;padding:5px 8px;min-height:34px;line-height:1.4;
+}
+.d-more button:hover{background:var(--cream2)}
+
+/* 잠금 카드 */
+.d-locked .d-read{filter:blur(3.2px);opacity:.55;user-select:none;pointer-events:none}
+.d-lockbox{margin-top:12px;border:1px dashed var(--lock);background:var(--cream);padding:12px}
+.d-lockbox .lh{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--lock);font-weight:600;line-height:1.5}
+.d-lockbox .lh svg{width:13px;height:13px;flex:0 0 13px}
+.d-lockbox p{font-size:11.5px;line-height:1.75;color:#5a4a40;margin-top:6px}
+.d-lockbox .freekeys{font-size:11.5px;line-height:1.7;color:var(--deep);margin-top:6px}
+.d-lockbox .freekeys button{font-size:11.5px;color:var(--mid);text-decoration:underline;text-underline-offset:3px;padding:2px 1px}
+.d-lockbox .btn{margin-top:10px;min-height:42px;font-size:12px}
+
+/* ---------- 읽는 법 · 안내 ---------- */
+.d-how{display:grid;gap:0;border-top:1px solid var(--gold);margin-top:4px}
+.d-step{display:flex;gap:11px;padding:11px 0;border-bottom:1px dotted var(--gold)}
+.d-step .n{flex:0 0 20px;font-family:var(--serif);font-size:11px;color:var(--gold-d);padding-top:2px}
+.d-step b{display:block;font-size:11px;letter-spacing:0.1em;color:var(--leaf);font-weight:600;margin-bottom:2px}
+.d-step p{font-size:12.5px;line-height:1.78;color:#232920}
+.d-bound{display:grid;gap:10px;margin-top:4px}
+.d-freebox{border:1px solid var(--accent);background:#F1F4EC;padding:13px}
+.d-freebox .h{font-size:9.5px;letter-spacing:0.14em;color:var(--accent);margin-bottom:7px}
+.d-freebox .keys{display:flex;flex-wrap:wrap;gap:5px}
+.d-freebox .keys button{
+  border:1px solid var(--accent);background:var(--cream);color:var(--mid);
+  font-size:11.5px;padding:5px 9px;min-height:36px;
+}
+.d-freebox .keys button:hover{background:var(--cream2)}
+.d-locknote{border:1px dashed var(--gold);padding:13px;font-size:11.5px;line-height:1.78;color:#4a5348}
+.d-locknote b{color:var(--deep)}
+.d-locknote .btn{margin-top:10px;min-height:42px;font-size:12px}
+
+/* ---------- 표지 보정 ---------- */
+.d-cover-keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.d-cover-keys button{
+  border:1px solid var(--gold);background:var(--cream);color:var(--mid);
+  font-size:11px;padding:4px 8px;min-height:34px;
+}
+.d-cover-keys button:hover{background:var(--cream2)}
