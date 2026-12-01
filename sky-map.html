@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별 지도 — 별빛 서재</title>
+<meta name="description" content="황도 열두 별자리를 실제 별의 위치와 밝기로 그린 별 지도. 별자리 도형을 따라가며 누르면 그 자리의 태양 해설로 갑니다.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="별빛 서재 Starlit Room">
+<meta property="og:title" content="별 지도 — 별과 별을 이은 열두 자리"><meta property="og:description" content="J2000.0 실측 좌표와 겉보기 등급으로 그린 12황도 별자리 지도. 자리를 누르면 태양 해설로.">
+<meta property="og:image" content="assets/share/share-insta-1080x1080.png"><meta property="og:url" content="https://tararin.com/sky-map">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="별 지도 — 별빛 서재">
+<link rel="icon" href="static/luna/avatar-64.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sky-map.css">
+</head>
+<body data-step="별 지도 보기" data-next="내 자리 해설 열기" data-next-href="sign.html?id=aries#sun">
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">별빛 서재<small>STARLIT ROOM</small></a>
+    <div class="topmeta"><b>별 지도</b>12황도 · 실측 성도</div>
+  </div>
+</div>
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html">대문</a>
+    <a href="index.html#signs">별자리</a>
+    <a href="sky-map.html" class="on">별 지도</a>
+    <a href="birth.html">내 차트</a><a href="synastry.html">궁합</a>
+    <a href="sky.html">오늘의 하늘</a>
+    <a href="tarot.html">타로</a>
+    <a href="talisman.html">인장</a>
+    <a href="library.html">보관함</a>
+  </div>
+</nav>
+
+<div class="cover"><div class="cover-in">
+  <div class="eyebrow">별 지도 · 무료 · 실측 성도</div>
+  <h1>별과 별을 이은 자리가<br><em>열둘</em>입니다</h1>
+  <div class="cover-tx">
+    <p class="lede">황도 위 열두 별자리를 실제 별의 위치와 밝기로 그렸습니다. 크기는 겉보기 등급이고, 금선은 별자리 도형입니다. 계절마다 세 자리씩, 네 줄로 펼쳤습니다. 자리를 누르면 그 자리의 태양 해설로 넘어갑니다.</p>
+    <div class="datestamp"><b>J2000.0 좌표</b> · 6등급까지 995개 · IAU 별자리 경계로 소속 판정</div>
+  </div>
+  <p class="altlink"><a href="#how">이 지도를 읽는 법</a> · <a href="#signs">열두 자리 해설 바로 가기</a></p>
+</div></div>
+
+<main>
+<div class="sheet">
+<div class="sheet-in">
+
+  <!-- 네 줄의 하늘 -->
+  <section class="sec" id="map">
+    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">황경 110° 폭 · 계절마다 세 자리</span></div>
+    <h2>네 줄의 하늘</h2>
+    <p class="sub">한 줄에 계절 하나, 그 계절의 세 자리입니다. 별은 이름이 아니라 <b>위치</b>를 기준으로 놓았으니, 줄 안에서 이웃한 자리끼리는 하늘에서도 그만큼 떨어져 있습니다.</p>
+
+    <div class="skyrows" id="skyRows">
+      <noscript>
+        <div class="note-box">별 지도 그림을 그리려면 자바스크립트가 필요합니다. 아래 <a href="#signs">열두 자리 바로 가기</a>에서 해설로 바로 가실 수 있습니다.</div>
+      </noscript>
+    </div>
+    <p class="marginnote">자리(구역)를 누르면 그 별자리의 태양 해설로 갑니다. 별 하나하나를 눌러도 같은 곳으로 갑니다.</p>
+  </section>
+
+  <!-- 읽는 법 -->
+  <section class="sec" id="how">
+    <div class="bandline"><span class="lab">안내</span><span class="ln"></span><span class="hint">무엇을 보고 있는지</span></div>
+    <h2>이 지도를 읽는 법</h2>
+    <p class="sub">점 하나와 선 하나가 무엇인지, 무엇이 실측이고 무엇이 아닌지만 짚습니다.</p>
+
+    <div class="skylegend">
+      <div><span class="mk" aria-hidden="true"><svg class="sv" width="34" height="20" viewBox="0 0 34 20"><circle cx="9" cy="10" r="4" fill="#FBF3DC"/><circle cx="20" cy="9" r="2.6" fill="#FBF3DC"/><circle cx="29" cy="12" r="1.3" fill="#FBF3DC" opacity=".8"/></svg></span>
+        <span><b>점 하나가 별 하나</b>입니다. 크기는 겉보기 등급(밝기)이라, 1등급 차이면 지름이 약 2.5배 차이 납니다. 6등급까지 넣었고, 그건 맨눈이 겨우 닿는 한계 언저리입니다.</span></div>
+      <div><span class="mk" aria-hidden="true"><svg class="sv" width="34" height="20" viewBox="0 0 34 20"><path d="M5 15 L14 7 L23 12 L30 5" fill="none" stroke="#C9B78A" stroke-opacity=".75" stroke-width="1"/><circle cx="5" cy="15" r="2.2" fill="#FBF3DC"/><circle cx="14" cy="7" r="2.2" fill="#FBF3DC"/><circle cx="23" cy="12" r="2.2" fill="#FBF3DC"/><circle cx="30" cy="5" r="2.2" fill="#FBF3DC"/></svg></span>
+        <span><b>금선은 별자리 도형</b>입니다. 별과 별을 이어 사람이 알아보게 만든 선이라, 별의 성질이 아니라 자리를 외우는 틀입니다.</span></div>
+      <div><span class="mk" aria-hidden="true"><svg class="sv" width="34" height="20" viewBox="0 0 34 20"><path d="M2 10 H32" stroke="#C9B78A" stroke-opacity=".45" stroke-width="1" stroke-dasharray="4 4"/></svg></span>
+        <span><b>가로 점선은 황도</b>입니다. 태양이 1년에 걸쳐 지나는 길이고, 12별자리가 이 길을 따라 30°씩 나눠 가집니다. 세로 점선은 누르는 구역의 경계입니다.</span></div>
+      <div><span class="mk txt" aria-hidden="true">J2000</span>
+        <span><b>실측 좌표</b>는 2000년 기준(J2000.0)의 별 위치를 황도 좌표로 바꾼 값입니다. 고유운동은 넣지 않았습니다.</span></div>
+    </div>
+
+    <div class="note-box" style="margin-top:12px">
+      <b>오늘 밤 하늘이 아닙니다.</b> 이 지도는 계절과 시각에 따라 돌아가는 하늘이 아니라, 열두 자리를 한 장에 모아 놓은 <b>그림자판</b>입니다. 오늘 밤 실제로 무엇이 떠 있는지는 <a href="sky.html">오늘의 하늘</a>에서 봅니다.
+    </div>
+    <p class="marginnote">별자리 구역 경계(IAU)는 별이 어느 자리 것인지 가릴 때만 썼고, 화면에는 그리지 않았습니다.</p>
+  </section>
+
+  <!-- 열두 자리 바로 가기 -->
+  <section class="sec" id="signs">
+    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">태양 × 별자리 12조각</span></div>
+    <h2>열두 자리 해설</h2>
+    <p class="sub">지도에서 찾기 어려울 때는 여기서 바로 고르시면 됩니다.</p>
+    <div class="skyindex">
+      <a href="sign.html?id=aries#sun"><span class="gl" aria-hidden="true">♈&#xFE0E;</span><span class="nm">양자리</span><span class="dt">3.21–4.19</span></a>
+      <a href="sign.html?id=taurus#sun"><span class="gl" aria-hidden="true">♉&#xFE0E;</span><span class="nm">황소자리</span><span class="dt">4.20–5.20</span></a>
+      <a href="sign.html?id=gemini#sun"><span class="gl" aria-hidden="true">♊&#xFE0E;</span><span class="nm">쌍둥이자리</span><span class="dt">5.21–6.21</span></a>
+      <a href="sign.html?id=cancer#sun"><span class="gl" aria-hidden="true">♋&#xFE0E;</span><span class="nm">게자리</span><span class="dt">6.22–7.22</span></a>
+      <a href="sign.html?id=leo#sun"><span class="gl" aria-hidden="true">♌&#xFE0E;</span><span class="nm">사자자리</span><span class="dt">7.23–8.22</span></a>
+      <a href="sign.html?id=virgo#sun"><span class="gl" aria-hidden="true">♍&#xFE0E;</span><span class="nm">처녀자리</span><span class="dt">8.23–9.22</span></a>
+      <a href="sign.html?id=libra#sun"><span class="gl" aria-hidden="true">♎&#xFE0E;</span><span class="nm">천칭자리</span><span class="dt">9.23–10.22</span></a>
+      <a href="sign.html?id=scorpio#sun"><span class="gl" aria-hidden="true">♏&#xFE0E;</span><span class="nm">전갈자리</span><span class="dt">10.23–11.22</span></a>
+      <a href="sign.html?id=sagittarius#sun"><span class="gl" aria-hidden="true">♐&#xFE0E;</span><span class="nm">사수자리</span><span class="dt">11.23–12.21</span></a>
+      <a href="sign.html?id=capricorn#sun"><span class="gl" aria-hidden="true">♑&#xFE0E;</span><span class="nm">염소자리</span><span class="dt">12.22–1.19</span></a>
+      <a href="sign.html?id=aquarius#sun"><span class="gl" aria-hidden="true">♒&#xFE0E;</span><span class="nm">물병자리</span><span class="dt">1.20–2.18</span></a>
+      <a href="sign.html?id=pisces#sun"><span class="gl" aria-hidden="true">♓&#xFE0E;</span><span class="nm">물고기자리</span><span class="dt">2.19–3.20</span></a>
+    </div>
+  </section>
+
+  <!-- 출처 -->
+  <section class="sec" id="source">
+    <h2>별을 어디서 가져왔나</h2>
+    <p class="sub">그림이 아니라 자료로 그렸습니다. 출처와 라이선스를 그대로 적어 둡니다.</p>
+    <div class="prose">
+      <p>별의 위치와 밝기는 <b>HYG Database</b>(공개 항성 목록)를 바탕으로 한 d3-celestial의 6등급 성표를 썼습니다. 별자리 도형은 IAU 전통 연결선, 별의 소속 판정은 IAU 별자리 경계입니다. 좌표는 모두 J2000.0이고, 적도 좌표(적경·적위)를 황도 좌표(황경·황도 위도)로 바꿔 그렸습니다.</p>
+    </div>
+    <ul class="skysrc">
+      <li>항성 위치·등급 — <a href="https://github.com/ofrohn/d3-celestial/blob/master/data/stars.6.json" target="_blank" rel="noopener">d3-celestial stars.6.json</a> (HYG Database 기반, CC BY-SA 4.0 · BSD-3-Clause)</li>
+      <li>별자리 연결선 — <a href="https://github.com/ofrohn/d3-celestial/blob/master/data/constellations.lines.json" target="_blank" rel="noopener">constellations.lines.json</a> (BSD-3-Clause)</li>
+      <li>별자리 경계 — <a href="https://github.com/ofrohn/d3-celestial/blob/master/data/constellations.borders.json" target="_blank" rel="noopener">constellations.borders.json</a> (IAU 경계, BSD-3-Clause)</li>
+      <li>가공 — 결과 <code>data/sky/zodiac.json</code>(12자리 995개), 변환식과 원본 목록은 <a href="https://github.com/daonwave323-dot/starlit-room/blob/main/data/sky/README.md" target="_blank" rel="noopener"><code>data/sky/README.md</code></a>. 같은 폴더 <code>data/interpretations/planets.json</code>의 해설 문장을 그대로 읽어 화면에 씁니다.</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">별빛 서재</div>
+    <p class="notice">이 서비스는 오락과 자기 이해를 위한 것이며, 학술적·법적·의학적·재무적 조언이 아닙니다.</p>
+    <p class="notice">별자리와 카드는 미래를 확정하지 않습니다. 결정은 언제나 당신의 몫입니다.</p>
+    <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다. 접속 통계는 개인을 식별하지 않는 집계만 사용합니다.</p>
+    <p class="notice">해설 문장과 카드 이미지에는 AI 생성 도구가 사용되었습니다. 별 지도의 별 위치·밝기는 공개 성표(HYG 기반)를 쓴 실측값입니다.</p>
+    <div class="pgno"><span>별빛 서재 · 별 지도</span><span>2026. 12. 02</span></div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/sky-map.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* ===========================================================
+   별 지도 — sky-map.html
+   밤하늘 판: 딥그린 단색 바탕 + 금선. 그라데이션·글로우 금지(사이트 공통 규칙)
+   =========================================================== */
+
+.skymap-intro{margin-top:14px}
+.skymap-read{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;padding:11px 13px;border:1px solid var(--gold);background:var(--cream2);font-size:11.5px;line-height:1.6;color:var(--leaf)}
+.skymap-read span b{color:var(--deep)}
+
+/* ---- 계절 판 ---- */
+.skyrows{display:grid;gap:20px;margin-top:6px}
+.skyplate{border:1px solid var(--gold);background:var(--page);margin:0}
+.skyplate-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 11px 7px;border-bottom:1px solid var(--gold);background:var(--cream2)}
+.skyplate-cap .k{flex:0 0 auto;font-family:var(--serif);font-size:11px;letter-spacing:0.14em;color:var(--cream);background:var(--mid);padding:2px 7px 1px}
+.skyplate-cap b{font-size:11.5px;font-weight:600;color:var(--deep);letter-spacing:0.01em}
+.skyplate-cap .ln{flex:1 1 12px;height:1px;background:var(--gold);min-width:8px}
+.skyplate-cap .hint{flex:0 0 auto;font-size:9.5px;letter-spacing:0.1em;color:var(--gold-d)}
+
+/* 밤하늘 판 */
+.skyplate-body{background:#16241D;line-height:0}
+.skyplate-body svg{display:block;width:100%;height:auto}
+
+/* 판 안의 요소 */
+.sky-bg{fill:#16241D}
+.sky-frame{fill:none;stroke:#C9B78A;stroke-opacity:.55}
+.sky-ecl{stroke:#C9B78A;stroke-opacity:.34;fill:none}
+.sky-star{fill:#FBF3DC}
+.sky-line{stroke:#C9B78A;stroke-opacity:.62;fill:none;stroke-linecap:round}
+.sky-sep{stroke:#C9B78A;stroke-opacity:.14}
+.sky-name{font-family:var(--serif);fill:#FBF3DC}
+.sky-name tspan.gl{fill:#C9B78A}
+.sky-date{font-family:var(--sans);fill:#93A79B;letter-spacing:.02em}
+.sky-edge{font-family:var(--sans);fill:#93A79B;letter-spacing:.08em}
+
+/* 누를 수 있는 자리 */
+.sky-cell{cursor:pointer;outline:none}
+.sky-hit{fill:#FBF3DC;fill-opacity:0;stroke:none;transition:fill-opacity .12s}
+.sky-cell:hover .sky-hit,.sky-cell:focus-visible .sky-hit{fill-opacity:.07}
+.sky-cell:hover .sky-name,.sky-cell:focus-visible .sky-name{fill:#FFFBF0}
+.sky-cell:hover .sky-date,.sky-cell:focus-visible .sky-date{fill:#C9B78A}
+.sky-cell:focus-visible .sky-frame-cell{stroke:#FBF3DC;stroke-opacity:.7;fill:none}
+.sky-frame-cell{stroke:none;fill:none}
+
+/* ---- 읽는 법 ---- */
+.skylegend{display:grid;gap:9px;margin-top:10px}
+.skylegend div{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.65;color:#333b32}
+.skylegend .mk{flex:0 0 42px;height:22px;border:1px solid var(--gold);background:#16241D;display:flex;align-items:center;justify-content:center;line-height:0}
+.skylegend .mk.txt{background:var(--cream2);font-size:9.5px;letter-spacing:.1em;color:var(--gold-d);line-height:1.2}
+.skylegend b{color:var(--deep)}
+.skylegend .sv{display:block}
+
+/* ---- 열두 자리 바로 가기 ---- */
+.skyindex{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--gold);border-left:1px solid var(--gold);margin-top:10px}
+.skyindex a{display:flex;gap:7px;align-items:baseline;padding:10px 9px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);background:var(--cream);font-size:12px;line-height:1.4;min-height:46px;color:var(--deep)}
+.skyindex a:hover,.skyindex a:focus-visible{background:var(--cream2)}
+.skyindex .gl{font-size:12px;color:var(--gold-d)}
+.skyindex .nm{flex:1 1 auto;font-weight:600}
+.skyindex .dt{flex:0 0 auto;font-size:9.5px;color:var(--silver2)}
+@media (min-width:640px){
+  .skyindex{grid-template-columns:repeat(4,1fr)}
+  .skyindex a{font-size:12.5px}
+}
+
+/* ---- 출처 ---- */
+.skysrc{margin-top:10px;font-size:10.5px;line-height:1.75;color:#4E6E5C}
+.skysrc li{margin:2px 0 0 15px}
+.skysrc a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--gold)}
+
+@media (max-width:379px){
+  .skyplate-cap b{font-size:11px}
+  .skyplate-cap .hint{font-size:9px}
+}
