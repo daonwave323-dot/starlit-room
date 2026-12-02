@@ -18,9 +18,9 @@
 .door-kicker{font-size:10px;line-height:1.4;letter-spacing:0.18em;font-weight:800;color:var(--gold-d)}
 .door-h1{margin-top:7px;font-family:var(--serif);font-size:26px;line-height:1.24;letter-spacing:-0.028em;
   font-weight:700;color:var(--deep);word-break:keep-all}
-.door-h1 em{font-style:normal;color:var(--gold-d)}
+.door-h1 em{font-style:normal;color:var(--gold-d);box-shadow:none}
 .door-lead{margin-top:9px;font-size:12.2px;line-height:1.62;color:var(--leaf);word-break:keep-all}
-.cat-card.art-lg .cat-art{height:252px}
+.cat-card.art-lg .cat-art{height:236px}
 
 /* ── ② 카드 세 장 ─────────────────────────────────────── */
 .cat{display:flex;flex-direction:column;gap:10px;margin-top:14px}
@@ -49,7 +49,7 @@
   letter-spacing:0.01em;color:var(--silver2)}
 .cat-verdict a{color:var(--gold-d);text-decoration:underline;text-underline-offset:2px}
 .cat-verdict a:hover{color:var(--deep)}
-.cat-art{position:relative;display:block;height:228px;margin:4px -15px 0 0;pointer-events:none}
+.cat-art{position:relative;display:block;height:212px;margin:4px -15px 0 0;pointer-events:none}
 .cat-art img{position:absolute;right:2px;bottom:0;height:100%;width:auto;max-width:none}
 
 /* ── ③ 오늘의 한 문장 ─────────────────────────────────── */
