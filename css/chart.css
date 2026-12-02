@@ -170,3 +170,6 @@ body.paylock{overflow:hidden}
 .cmp tbody th{text-align:left;font-weight:600;color:var(--deep);font-size:10.5px}
 .paym{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .paysheet .plist2{margin-top:8px}
+.paid-head{position:relative;padding-right:96px}
+.paid-art{position:absolute;right:0;top:10px;width:92px;border-radius:10px;mix-blend-mode:multiply}
+@media (min-width:600px){.paid-head{padding-right:130px}.paid-art{width:124px}}

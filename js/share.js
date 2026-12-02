@@ -87,7 +87,7 @@
       finish();
     };
     img.onerror = finish;
-    img.src = 'assets/img/luna-crystal-ball.jpg';
+    img.src = 'assets/img/poses/wink.jpg';
   }
 
   function show(blob) {

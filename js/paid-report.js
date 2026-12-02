@@ -52,6 +52,13 @@
   var moon = CH.positions && signById(CH.positions[1].sign);
   var asc = (CH.angles && CH.angles.asc) ? signById(CH.angles.asc.sign) : null;
   if (sum && sun && moon) {
+    var head = document.querySelector('.paid-head');
+    if (head && !head.querySelector('.paid-art')) {
+      var im = document.createElement('img');
+      im.className = 'paid-art'; im.alt = '구슬을 보고 놀란 루나';
+      im.src = 'assets/img/poses/surprise.jpg';
+      head.appendChild(im);
+    }
     sum.innerHTML =
       '<div class="layers" style="margin-top:0">' +
       '<div class="layer"><div class="n">一</div><div class="c"><b>타고난 결</b><p>' + esc(sun.sunOne) + '</p></div></div>' +

@@ -119,3 +119,8 @@
 .fixed-note span{display:block}
 .fixed-note .tiny{font-size:9px;color:var(--silver2)}
 .door-main{padding-bottom:58px}
+
+/* 카드 그림 — 종이 배경을 card 톤에 녹입니다 (경계가 보이지 않게) */
+.cat-art img{mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(115% 100% at 50% 46%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);
+  mask-image:radial-gradient(115% 100% at 50% 46%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%)}
