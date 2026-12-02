@@ -3,138 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛 서재 · 오늘의 하늘</title>
-<meta name="description" content="2026년 12월의 하늘 — 하현달, 신월, 토성 순행, 목성 역행, 동지, 보름달.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="별빛 서재 Starlit Room">
-<meta property="og:title" content="오늘의 하늘 — 별빛 서재"><meta property="og:description" content="출생 정보 없이도 읽을 수 있는, 모두에게 같은 하늘.">
-<meta property="og:image" content="assets/share/share-og-luna-1200x630.jpg"><meta property="og:url" content="https://tararin.com/sky">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="오늘의 하늘 — 별빛 서재">
-<link rel="icon" href="static/luna/avatar-64.png">
+<title>별빛서재 · 오늘의 하늘</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=chart.html#sky">
+<link rel="canonical" href="chart.html#sky">
 <link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/reading-sample.css">
-<link rel="stylesheet" href="css/daily.css">
-<script src="data/daily-lines.js" defer></script>
-<script src="engine/astro.js" defer></script>
-<script src="js/aspects.js" defer></script>
-<script src="js/daily-line.js" defer></script>
-<script src="js/today-head.js" defer></script>
 </head>
-<body data-step="오늘의 하늘" data-next="오늘의 카드 뽑기" data-next-href="tarot.html">
-<div class="top"><div class="wrap"><button class="back" type="button" aria-label="뒤로">←</button>
-  <a class="brand" href="index.html">별빛 서재<small>STARLIT ROOM</small></a>
-  <div class="topmeta">07<br>오늘의 하늘</div>
-</div></div>
-<nav class="nav" aria-label="주 메뉴">
-  <div class="wrap">
-    <a href="index.html" class="on">오늘 <span class="co">01</span></a>
-    <a href="tarot.html">타로 <span class="co">02</span></a>
-    <a href="index.html#signs">별자리 <span class="co">03</span></a>
-    <a class="side" href="library.html" aria-label="보관함"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h6v15H5z"/><path d="M13 4.5h6v15h-6z"/></svg><span>보관함</span></a>
-  </div>
-</nav>
-
-<div class="cover"><div class="cover-in">
-  <div class="eyebrow">07 · 오늘의 하늘 · 무료</div>
-  <h1>2026년 12월, <em>모두에게 같은</em><br>하늘입니다</h1>
-  <p class="lede" style="margin-top:10px">시각은 모두 한국 시간(KST)입니다. 천체력 자료와 대조해 확인한 값만 적었습니다.</p>
-  <div class="datestamp"><b id="skyToday" data-today="short">12월 2일 수요일</b> · <span id="skySky" data-today-sky>하현달 · 처녀자리</span></div>
-  <figure class="bandart"><img src="static/img/sky-band-1600x500.png" alt="금빛 별자리 선을 이은 짙은 초록 하늘 띠 그림" loading="lazy"></figure>
-</div></div>
-
-<main><div class="sheet"><div class="sheet-in">
-  <section class="daily" id="dailyLine" aria-labelledby="dailyLineTitle">
-    <div class="daily-head">
-      <span class="face"><img src="assets/img/luna_pose_06_greet.jpg" alt=""></span>
-      <span class="dl-k" id="dailyLineTitle">루나<span>오늘의 한 문장</span></span>
-      <span class="dl-d" id="dlDate"></span>
-    </div>
-    <p class="dl-tx" id="dlText">오늘의 문장을 계산하고 있어요.</p>
-    <p class="dl-ft">내일 이 시간에 또 다른 문장이 됩니다. 홈 화면에 추가해 두면 매일 열어 보기 좋아요.</p>
-  </section>
-
-  <section class="sec">
-    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">3줄</span></div>
-    <h2>오늘의 하늘</h2>
-    <p class="sub">오늘의 카드와 함께 보시면 좋습니다.</p>
-    <div id="skyList"></div>
-    <div class="btnrow"><a class="btn" href="tarot.html#daily">오늘의 카드 뽑기</a><a class="btn ghost" href="index.html#signs">내 별자리 보기</a></div>
-  </section>
-
-  <section class="sec" id="now">
-    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">지금 이 순간</span></div>
-    <h2>지금 이 순간의 하늘</h2>
-    <p class="sub">이 화면을 연 시각(한국 시간)의 행성 위치로 그린 차트입니다. 열어 두면 30초마다, 새로 고치면 그 시각의 하늘로 다시 계산합니다.</p>
-    <div class="tr-nowbar"><span id="trNow">지금 계산하는 중…</span><button type="button" class="tr-btn" id="trRefresh">지금 다시 계산</button></div>
-    <div class="tr-wrap">
-      <div>
-        <div class="tr-wheel" id="trWheel"></div>
-        <p class="tr-nocap">지금 하늘 · 서울 기준 · 상승궁이 왼쪽 9시 방향</p>
-      </div>
-      <div>
-        <div class="tr-moon" id="trMoon"></div>
-        <div class="tr-tblwrap" id="trTable"></div>
-        <div class="tr-asp-title">지금 가장 좁은 각도 셋</div>
-        <div id="trAsp"></div>
-      </div>
-    </div>
-    <details>
-      <summary>이 값은 어떻게 계산했나요 <span class="plus">＋</span></summary>
-      <div class="dbody">
-        <p class="tr-basis" id="trBasis">—</p>
-        <p class="tr-basis" style="margin-top:6px">행성의 황경은 지구에서 본 값이고, 하우스는 서울의 위도·경도로 나눈 플라시두스입니다. 외부 라이브러리 없이 이 브라우저 안에서만 계산하며, 서버로 보내는 값은 없습니다.</p>
-      </div>
-    </details>
-  </section>
-
-  <section class="sec">
-    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">날짜가 정해진 하늘</span></div>
-    <h2>이번 달 하늘</h2>
-    <p class="sub">"~를 살펴보는 달"까지만 씁니다. 앞일을 단정하지 않습니다.</p>
-    <div class="month" id="monthList"></div>
-    <details>
-      <summary>이 날짜들은 어디서 확인했나요 <span class="plus">＋</span></summary>
-      <div class="dbody">
-        달의 위상과 절기는 천체력 값이며, 행성의 방향 전환(순행·역행)은 공개된 점성술·천문 자료 세 곳을 대조해 확인했습니다. 시각은 UTC를 KST로 옮긴 값입니다.
-        <ul>
-          <li>12. 09 신월 사수자리 17° — 09:52 KST (00:52 UTC)</li>
-          <li>12. 11 토성 순행 — 08:30 KST, 양자리 8°</li>
-          <li>12. 13 해왕성 순행 07:16 · 목성 역행 시작 09:56 (사자자리 27°)</li>
-          <li>12. 22 동지·해 염소자리 — 05:50 KST</li>
-          <li>12. 24 보름달 게자리 2° — 10:28 KST (슈퍼문)</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-
-  <section class="sec">
-    <h2>오늘의 카드와 함께</h2>
-    <div class="prose">
-      <p>하현달은 차오르는 달이 아니라 비워지는 달입니다. 새로 시작하기보다 이미 벌여 둔 것을 정리하고 마무리 짓는 쪽에 어울립니다. 오늘의 카드가 어떤 카드로 나오든, 이 하늘 아래에서는 "덮는 일"이 잘 맞습니다.</p>
-    </div>
-    <div class="btnrow"><a class="btn" href="tarot.html#daily">오늘의 카드 열기</a></div>
-  </section>
-</div></div></main>
-
-<footer><div class="wrap">
-    <div class="footmap">
-  <div class="fm-g"><b>오늘</b><a href="index.html">대문</a><a href="sky.html">오늘의 하늘</a></div>
-  <div class="fm-g"><b>타로</b><a href="tarot.html">78장 카드</a><a href="tarot.html#daily">오늘의 카드</a><a href="tarot.html#three">세 장</a><a href="tarot.html#ten">켈틱 크로스</a></div>
-  <div class="fm-g"><b>별자리</b><a href="index.html#signs">12별자리</a><a href="stars.html">같은 별자리 유명인</a><a href="sky-map.html">별 지도</a><a href="dream.html">꿈해몽</a><a href="glossary.html">용어집</a></div>
-  <div class="fm-g"><b>내 차트</b><a href="birth.html">출생 정보</a><a href="wheel.html">차트 원판</a><a href="summary.html">요약 세 줄</a><a href="report.html">전체 해설</a><a href="unlock.html">해설과 값</a></div>
-  <div class="fm-g"><b>그 밖</b><a href="synastry.html">궁합</a><a href="talisman.html">인장</a><a href="library.html">보관함</a></div>
-</div>
-
-  <div class="fbrand">별빛 서재</div>
-  <p class="notice">이 서비스는 오락 목적이며, 학술적·법적·의학적·재무적 조언이 아닙니다. 앞일을 단정하지 않습니다.</p>
-  <p class="notice">하늘의 값은 천체력 자료와 대조한 값이며, 관측 위치에 따라 1분 안쪽으로 달라질 수 있습니다.</p>
-  <div class="pgno"><span>별빛 서재 · 오늘의 하늘</span><span>2026. 12. 01</span></div>
-</div></footer>
-
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script src="js/aspects.js"></script>
-<script src="engine/astro.js"></script>
-<script src="js/sky.js"></script>
-<script src="js/transit.js"></script>
+<body>
+<p style="padding:24px 18px;font-size:14px;line-height:1.8">‘오늘의 하늘’은(는) <a href="chart.html#sky">내 차트</a> 화면 안으로 옮겼습니다. 잠시 뒤 그리로 이동합니다.</p>
+<script>location.replace('chart.html#sky');</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 별빛 서재 · 해설 데이터 로더 (data/interpretations/*.json)
+/* 별빛서재 · 해설 데이터 로더 (data/interpretations/*.json)
    - 행성 10 + 상승궁 × 별자리 132조각, 하우스 12, 각도 5종 + 행성쌍 45줄을 읽습니다.
    - 화면마다 fetch를 반복하지 않도록 한 번만 받아 두고, 실패하면 조용히 넘깁니다.
      (실패한 화면은 기존 data/planets.js·houses.js·aspects.js 문장으로 그대로 보입니다.) */

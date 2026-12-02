@@ -9,14 +9,14 @@
   var id = got.id;
   var s = T.signs.filter(function (x) { return x.id === id; })[0] || window.TR.signById(id);
 
-  document.title = '별빛 서재 · ' + s.ko;
+  document.title = '별빛서재 · ' + s.ko;
   document.getElementById('topSign').textContent = s.ko;
   document.getElementById('signTitle').textContent = s.ko;
   document.getElementById('signLede').textContent = s.sunOne;
   var meta = s.range + ' · ' + s.el + ' · 지배 행성 ' + s.ruler + '<br>항목 6개 · 관찰→해석→행동';
   if (got.from === 'birth') {
     var b = got.live.birth;
-    meta += '<br><span style="color:var(--leaf)">' + b.y + '. ' + window.TR.pad(b.m) + '. ' + window.TR.pad(b.d) + '. 생년월일로 정해진 태양 자리이고, 아래 문장은 이 자리의 해설입니다 · <a href="birth.html">날짜 고치기</a></span>';
+    meta += '<br><span style="color:var(--leaf)">' + b.y + '. ' + window.TR.pad(b.m) + '. ' + window.TR.pad(b.d) + '. 생년월일로 정해진 태양 자리이고, 아래 문장은 이 자리의 해설입니다 · <a href="chart.html#birth">날짜 고치기</a></span>';
   }
   document.getElementById('signMeta').innerHTML = meta;
 

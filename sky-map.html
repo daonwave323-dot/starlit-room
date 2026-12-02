@@ -3,42 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별 지도 — 별빛 서재</title>
+<title>별 지도 — 별빛서재</title>
 <meta name="description" content="황도 열두 별자리를 실제 별의 위치와 밝기로 그린 별 지도. 별자리 도형을 따라가며 누르면 그 자리의 태양 해설로 갑니다.">
-<meta property="og:type" content="article"><meta property="og:site_name" content="별빛 서재 Starlit Room">
+<meta property="og:type" content="article"><meta property="og:site_name" content="별빛서재 Starlit Room">
 <meta property="og:title" content="별 지도 — 별과 별을 이은 열두 자리"><meta property="og:description" content="J2000.0 실측 좌표와 겉보기 등급으로 그린 12황도 별자리 지도. 자리를 누르면 태양 해설로.">
 <meta property="og:image" content="assets/share/share-insta-1080x1080.png"><meta property="og:url" content="https://tararin.com/sky-map">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="별 지도 — 별빛 서재">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="별 지도 — 별빛서재">
 <link rel="icon" href="static/luna/avatar-64.png">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/hub-header.css">
 <link rel="stylesheet" href="css/sky-map.css">
+<script src="js/hub-header.js" defer></script>
 </head>
 <body data-step="별 지도 보기" data-next="내 자리 해설 열기" data-next-href="sign.html?id=aries#sun">
-
-<div class="top">
-  <div class="wrap"><button class="back" type="button" aria-label="뒤로">←</button>
-    <a class="brand" href="index.html">별빛 서재<small>STARLIT ROOM</small></a>
-    <div class="topmeta"><b>별 지도</b>12황도 · 실측 성도</div>
-  </div>
-</div>
-<nav class="nav" aria-label="주 메뉴">
-  <div class="wrap">
-    <a href="index.html">오늘 <span class="co">01</span></a>
-    <a href="tarot.html">타로 <span class="co">02</span></a>
-    <a href="index.html#signs" class="on">별자리 <span class="co">03</span></a>
-    <a class="side" href="library.html" aria-label="보관함"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h6v15H5z"/><path d="M13 4.5h6v15h-6z"/></svg><span>보관함</span></a>
-  </div>
-</nav>
-
-<div class="cover"><div class="cover-in">
-  <div class="eyebrow">별 지도 · 무료 · 실측 성도</div>
-  <h1>별과 별을 이은 자리가<br><em>열둘</em>입니다</h1>
-  <div class="cover-tx">
-    <p class="lede">황도 위 열두 별자리를 실제 별의 위치와 밝기로 그렸습니다. 크기는 겉보기 등급이고, 금선은 별자리 도형입니다. 계절마다 세 자리씩, 네 줄로 펼쳤습니다. 자리를 누르면 그 자리의 태양 해설로 넘어갑니다.</p>
-    <div class="datestamp"><b>J2000.0 좌표</b> · 6등급까지 995개 · IAU 별자리 경계로 소속 판정</div>
-  </div>
-  <p class="altlink"><a href="#how">이 지도를 읽는 법</a> · <a href="#signs">열두 자리 해설 바로 가기</a></p>
-</div></div>
+<header data-hub-head data-title="별 지도"></header>
 
 <main>
 <div class="sheet">
@@ -76,7 +54,7 @@
     </div>
 
     <div class="note-box" style="margin-top:12px">
-      <b>오늘 밤 하늘이 아닙니다.</b> 이 지도는 계절과 시각에 따라 돌아가는 하늘이 아니라, 열두 자리를 한 장에 모아 놓은 <b>그림자판</b>입니다. 오늘 밤 실제로 무엇이 떠 있는지는 <a href="sky.html">오늘의 하늘</a>에서 봅니다.
+      <b>오늘 밤 하늘이 아닙니다.</b> 이 지도는 계절과 시각에 따라 돌아가는 하늘이 아니라, 열두 자리를 한 장에 모아 놓은 <b>그림자판</b>입니다. 오늘 밤 실제로 무엇이 떠 있는지는 <a href="chart.html#sky">오늘의 하늘</a>에서 봅니다.
     </div>
     <p class="marginnote">별자리 구역 경계(IAU)는 별이 어느 자리 것인지 가릴 때만 썼고, 화면에는 그리지 않았습니다.</p>
   </section>
@@ -123,20 +101,18 @@
 
 <footer>
   <div class="wrap">
-    <div class="footmap">
-  <div class="fm-g"><b>오늘</b><a href="index.html">대문</a><a href="sky.html">오늘의 하늘</a></div>
-  <div class="fm-g"><b>타로</b><a href="tarot.html">78장 카드</a><a href="tarot.html#daily">오늘의 카드</a><a href="tarot.html#three">세 장</a><a href="tarot.html#ten">켈틱 크로스</a></div>
-  <div class="fm-g"><b>별자리</b><a href="index.html#signs">12별자리</a><a href="stars.html">같은 별자리 유명인</a><a href="sky-map.html">별 지도</a><a href="dream.html">꿈해몽</a><a href="glossary.html">용어집</a></div>
-  <div class="fm-g"><b>내 차트</b><a href="birth.html">출생 정보</a><a href="wheel.html">차트 원판</a><a href="summary.html">요약 세 줄</a><a href="report.html">전체 해설</a><a href="unlock.html">해설과 값</a></div>
-  <div class="fm-g"><b>그 밖</b><a href="synastry.html">궁합</a><a href="talisman.html">인장</a><a href="library.html">보관함</a></div>
-</div>
+    <div class="footmap" id="footmap">
+      <div class="fm-g"><b>서재</b><a href="index.html">대문</a><a href="tarot.html">타로</a><a href="chart.html">내 차트</a></div>
+      <div class="fm-g"><b>내 차트</b><a href="chart.html#birth">출생 정보</a><a href="chart.html#chart">원판과 한 줄</a><a href="chart.html#paid">전체 해설과 값</a></div>
+      <div class="fm-g"><b>보관</b><a href="library.html">보관함</a><a href="sample.html">샘플 리포트</a></div>
+    </div>
 
-    <div class="fbrand">별빛 서재</div>
+    <div class="fbrand">별빛서재</div>
     <p class="notice">이 서비스는 오락과 자기 이해를 위한 것이며, 학술적·법적·의학적·재무적 조언이 아닙니다.</p>
     <p class="notice">별자리와 카드는 미래를 확정하지 않습니다. 결정은 언제나 당신의 몫입니다.</p>
     <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다. 접속 통계는 개인을 식별하지 않는 집계만 사용합니다.</p>
     <p class="notice">해설 문장과 카드 이미지에는 AI 생성 도구가 사용되었습니다. 별 지도의 별 위치·밝기는 공개 성표(HYG 기반)를 쓴 실측값입니다.</p>
-    <div class="pgno"><span>별빛 서재 · 별 지도</span><span>2026. 12. 02</span></div>
+    <div class="pgno"><span>별빛서재 · 별 지도</span><span>2026. 12. 02</span></div>
   </div>
 </footer>
 

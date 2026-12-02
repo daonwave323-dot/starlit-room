@@ -1,4 +1,4 @@
-/* 별빛 서재 · 출생 정보 공용 모듈 (profile)
+/* 별빛서재 · 출생 정보 공용 모듈 (profile)
    - 사이트 어디서든 같은 출생 정보를 읽고 씁니다. 저장 키와 형식은 2026-12-01 판 그대로입니다.
        tararin.birth    = { y, m, d, h, mi, unknown, at, city, cityKey, lat, lon, zoneMinutes }
        tararin.partners = [ { id, name, ...같은 형식, at } ]
@@ -316,10 +316,10 @@
     if (b) {
       el.innerHTML = '<span class="k">내 출생 정보</span><span class="v">' + esc(stamp(b)) +
         (b.unknown ? ' <span class="mini">시각 모름</span>' : '') + '</span>' +
-        '<a href="birth.html">고치기</a><a href="synastry.html">궁합 보기</a>';
+        '<a href="chart.html#birth">고치기</a><a href="synastry.html">궁합 보기</a>';
     } else {
       el.innerHTML = '<span class="k">내 출생 정보</span><span class="v">아직 없습니다 — 이 화면은 예시 값으로 보입니다.</span>' +
-        '<a href="birth.html">넣기</a>';
+        '<a href="chart.html#birth">넣기</a>';
     }
     var first = host.querySelector('.sec');
     if (first) host.insertBefore(el, first); else host.appendChild(el);

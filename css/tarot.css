@@ -1,7 +1,7 @@
 /* =========================================================
-   별빛 서재 · 타로 — 오늘의 신점 (2026-12-02)
+   별빛서재 · 타로 — 오늘의 신점 (2026-12-02)
    형식은 『머니팔자』의 오늘의 신점(캐릭터 → 카드 뭉치 → 부채 →
-   한 장 고르기 → 해설)을 따르되, 이름·색·문구는 별빛 서재 것.
+   한 장 고르기 → 해설)을 따르되, 이름·색·문구는 별빛서재 것.
    결제·잠금·투자 안내는 옮기지 않았습니다.
    ========================================================= */
 
@@ -61,3 +61,33 @@
 .sjguide p{display:flex;gap:7px;font-size:11px;line-height:1.6;color:var(--cream2)}
 .sjguide b{flex:0 0 12px;font-family:var(--serif);font-weight:400;color:var(--gold)}
 .sjfine{margin-top:8px;font-size:10.5px;line-height:1.6;color:var(--silver2);text-align:center}
+
+/* ── 결과 읽기 화면 (2026-12-02 · 머니팔자 결과 형식) ── */
+.read-hero{text-align:center}
+.read-fig{max-width:230px;margin:0 auto;border:1px solid var(--gold);background:var(--cream2);padding:6px;box-shadow:0 18px 30px -26px rgba(60,40,20,.6)}
+.read-fig img{width:100%;display:block}
+.read-k{margin-top:14px;font-size:9.8px;letter-spacing:0.16em;font-weight:800;color:var(--gold-d)}
+.read-t{margin-top:6px;font-family:var(--serif);font-size:28px;font-weight:700;color:var(--deep);line-height:1.25}
+.read-intro{margin:10px auto 0;max-width:34em;font-size:13.2px;line-height:1.9;color:#232920}
+.read-sec{margin-top:20px;border-top:1px solid var(--gold);padding-top:14px}
+.read-sec h3{font-family:var(--serif);font-size:16px;color:var(--deep);margin-bottom:7px;font-weight:700}
+.read-sec p{font-size:13.2px;line-height:1.95;color:#232920;max-width:36em}
+.read-mid{margin:20px -18px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);background:var(--cream2)}
+.read-mid img{display:block;width:100%;max-height:280px;object-fit:cover;object-position:50% 18%;opacity:.92}
+.read-next{margin-top:22px;border:1px solid #DCC49A;border-radius:16px;background:linear-gradient(170deg,#FFFDF7,#F6EBCE);padding:16px 15px;text-align:center}
+.read-next .rn-free{font-size:10.5px;letter-spacing:0.08em;color:var(--silver2)}
+.read-next .rn-t{margin-top:6px;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--deep)}
+.read-next .btn{margin-top:10px}
+
+/* 공유 카드 모달 */
+.sharemodal{position:fixed;inset:0;z-index:90}
+.sm-bg{position:absolute;inset:0;background:rgba(24,32,24,.55)}
+.sm-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,420px);max-height:92vh;overflow:auto;
+  background:var(--cream);border:1px solid var(--gold);border-radius:18px;padding:16px}
+.sm-x{position:absolute;right:8px;top:6px;width:40px;height:40px;font-size:20px;color:var(--leaf)}
+.sm-k{font-size:9.5px;letter-spacing:0.16em;font-weight:800;color:var(--gold-d)}
+.sm-img{display:block;width:100%;margin-top:8px;border:1px solid var(--gold)}
+.sm-acts{display:flex;gap:8px;margin-top:10px}
+.sm-acts .btn{flex:1;min-height:46px}
+.sm-fine{margin-top:8px;font-size:10px;color:var(--silver2);text-align:center}
+body.sm-lock{overflow:hidden}

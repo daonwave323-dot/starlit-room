@@ -1,5 +1,5 @@
 /*!
- * astro.js — 출생차트 계산 엔진 (별빛 서재)
+ * astro.js — 출생차트 계산 엔진 (별빛서재)
  * 의존성 없음(외부 CDN·라이브러리 0). 브라우저 <script> 또는 CommonJS/AMD 로 쓸 수 있다.
  *
  * 행성  : VSOP87D 축약판 (Bretagnon & Francou 1988, IMCCE) — 황도·춘분점 of date

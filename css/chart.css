@@ -1,0 +1,172 @@
+/* =========================================================
+   별빛서재 · 내 차트 (2026-12-02)
+   대문과 같은 축(1000px, 18px 여백) 위에 단계 → 무료 → 유료 → 결제 순서로 읽힙니다.
+   색·서체는 main.css 그대로. 머니팔자 카드와 같은 반경·배지 규격을 씁니다.
+   ========================================================= */
+
+.chart-main{background:var(--cream);border-bottom:1px solid var(--gold)}
+.chart-in{max-width:var(--wrap);margin:0 auto;padding:20px 18px 44px;min-width:0}
+
+.chart-h1{margin-top:6px;font-family:var(--serif);font-size:27px;line-height:1.26;letter-spacing:-0.028em;font-weight:700;color:var(--deep)}
+.chart-h1 em{font-style:normal;color:var(--gold-d)}
+.chart-lead{margin-top:8px;font-size:12.8px;line-height:1.65;color:var(--leaf);max-width:52ch}
+.chart-steps{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;font-size:10.5px;letter-spacing:0.02em;color:var(--silver2)}
+.chart-steps b{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;
+  background:var(--cream2);border:1px solid var(--gold);color:var(--gold-d);font-size:9px;font-weight:700}
+.chart-steps span{color:var(--gold-d)}
+.chart-fine{margin-top:8px;font-size:10.8px;line-height:1.7;color:var(--silver2)}
+
+.chart-in .sec{padding:22px 0 20px}
+
+/* 한 줄 요약 — 무료 구간의 끝 */
+.oneline{margin-top:14px;border:1px solid #DCC49A;border-radius:16px;background:#FFFDF7;padding:14px 15px}
+.oneline .ol-k{font-size:9.8px;letter-spacing:0.13em;font-weight:800;color:var(--gold-d);margin-bottom:7px}
+.oneline .ol-ex{display:inline-block;margin-left:6px;font-size:8.5px;letter-spacing:0.04em;color:var(--silver2);border:1px solid var(--silver);padding:0 5px;border-radius:99px;vertical-align:middle}
+.oneline .ol-tx{font-family:var(--serif);font-size:14.5px;line-height:1.85;color:var(--deep)}
+.oneline .ol-sub{margin-top:7px;font-size:10.8px;line-height:1.65;color:var(--silver2)}
+
+/* 유료 잠금 카드 — 제목·설명은 보이고 본문은 없다 */
+.paycard{position:relative;border:1px solid #DCC49A;border-radius:20px;padding:18px 16px 16px;
+  background:linear-gradient(170deg,#FFFDF7,#F8F0DA 70%,#F4E8CC)}
+.paycard-kicker{font-size:9.8px;letter-spacing:0.13em;font-weight:800;color:var(--gold-d)}
+.paycard-t{margin-top:6px;font-family:var(--serif);font-size:24px;line-height:1.24;letter-spacing:-0.03em;font-weight:700;color:var(--deep)}
+.paycard-d{margin-top:7px;font-size:12.2px;line-height:1.6;color:#5C6B58}
+.paycard-acts{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px}
+.cat-tag{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:99px;font-size:10.4px;font-weight:800;letter-spacing:0.02em;color:var(--silver2);background:#F3EBDC}
+.cat-tag.paid{color:#8C6B22;background:#F4E7C6}
+.paycard-meta{font-size:9.6px;color:var(--silver2);letter-spacing:0.01em}
+
+.locked{margin-top:13px;border-top:1px dotted var(--gold);border-bottom:1px dotted var(--gold);padding:6px 0}
+.lockrow{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:11.6px;line-height:1.55;color:#6B7A6C;filter:blur(.45px);user-select:none}
+.lockrow .lk{flex:0 0 auto;font-size:8.5px;letter-spacing:0.06em;color:var(--gold-d);border:1px solid var(--gold);border-radius:99px;padding:1px 6px;filter:none}
+
+.payline{margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--leaf)}
+.payline b{font-family:var(--serif);font-size:15px;color:var(--deep)}
+.payalt{margin-top:10px;font-size:10.8px;line-height:1.7;color:var(--silver2)}
+.payalt button{font-family:inherit;font-size:10.8px;color:var(--mid);text-decoration:underline;text-underline-offset:2px;padding:0 1px;min-height:24px}
+.payalt a{color:var(--mid);text-decoration:underline;text-underline-offset:2px}
+
+.soonpanel{margin-top:13px;border:1px solid var(--lock);background:#FBF1EA;padding:12px 13px}
+.soonpanel b{display:block;font-size:12px;color:var(--lock);margin-bottom:4px}
+.soonpanel p{font-size:11.2px;line-height:1.7;color:#5b463d}
+
+@media (min-width:600px){
+  .chart-in{padding:26px 20px 50px}
+  .chart-h1{font-size:33px}
+  .chart-lead{font-size:13.4px}
+  .paycard{padding:24px 24px 20px;border-radius:24px}
+  .paycard-t{font-size:30px}
+  .paycard-d{font-size:13.4px}
+}
+@media (min-width:1000px){
+  .chart-in{padding:34px 18px 58px}
+  .chart-h1{font-size:44px;line-height:1.2;letter-spacing:-0.03em}
+  .chart-lead{font-size:14px;line-height:1.66;max-width:44em}
+  .paycard{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:28px;padding:30px}
+  .paycard-kicker,.paycard-t,.paycard-d,.paycard-acts,.locked{grid-column:1}
+  .payline,.paycard .btn,.payalt,.soonpanel{grid-column:2}
+  .payline{margin-top:0;align-self:start}
+  .paycard .btn{margin-top:6px;align-self:start}
+  .payalt{align-self:start}
+  .soonpanel{grid-column:1/-1;margin-top:16px}
+  .locked{margin-top:16px}
+}
+
+/* ── 결제창 (모달 한 겹) ─────────────────────────────── */
+.paysheet{position:fixed;inset:0;z-index:80;display:none}
+.paysheet.on{display:block}
+.paysheet-bg{position:absolute;inset:0;background:rgba(24,32,24,.5)}
+.paysheet-in{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:var(--cream);border-top:1px solid var(--gold);border-radius:18px 18px 0 0;padding:18px 18px 22px;
+  box-shadow:0 -20px 50px -30px rgba(0,0,0,.6)}
+.paysheet-in .psx{position:absolute;right:10px;top:8px;width:40px;height:40px;font-size:20px;color:var(--leaf)}
+.paysheet-k{font-size:9.5px;letter-spacing:0.16em;font-weight:800;color:var(--gold-d)}
+.paysheet-t{margin-top:5px;font-family:var(--serif);font-size:21px;font-weight:700;color:var(--deep);line-height:1.3}
+.paysheet-amt{display:flex;align-items:baseline;gap:5px;margin-top:9px}
+.paysheet-amt .n{font-family:var(--serif);font-size:28px;color:var(--deep);line-height:1.05}
+.paysheet-amt .w{font-size:10.5px;color:var(--gold-d)}
+.paysheet-li{margin-top:12px;border-top:1px solid var(--silver);border-bottom:1px solid var(--silver);padding:10px 0}
+.paysheet-li p{display:flex;gap:7px;font-size:11.8px;line-height:1.6;color:var(--leaf);padding:3px 0}
+.paysheet-li p:before{content:"·";color:var(--gold-d)}
+.paysheet-h{margin-top:14px;font-size:10.5px;letter-spacing:0.1em;color:var(--gold-d);font-weight:700}
+.paym{display:flex;gap:6px;margin-top:7px}
+.paym span{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--gold);
+  background:var(--cream2);border-radius:10px;font-size:11px;color:var(--mid)}
+.paym span.soon{color:var(--silver2);background:transparent;border-style:dashed}
+.paysheet-agree{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:11.2px;line-height:1.6;color:var(--leaf)}
+.paysheet-agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--mid)}
+.paysheet .btn{margin-top:12px}
+.paysheet .btn[disabled]{opacity:.45}
+.paysheet-fine{margin-top:9px;font-size:10px;line-height:1.7;color:var(--silver2)}
+.paysheet-fine a{color:var(--mid);text-decoration:underline;text-underline-offset:2px}
+.paysheet-msg{margin-top:10px;font-size:11.2px;line-height:1.7;color:var(--lock);display:none}
+.paysheet-msg.on{display:block}
+
+@media (min-width:600px){
+  .paysheet-in{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:420px;border-radius:18px;border:1px solid var(--gold);max-height:88vh}
+}
+
+body.paylock{overflow:hidden}
+
+/* ── 결제창 내용 (머니팔자 주문서와 같은 순서) ── */
+.demo-note{display:flex;gap:8px;margin-top:10px;border:1px solid var(--gold);background:#F7EFD9;padding:10px 11px}
+.demo-note .ico{flex:0 0 auto;font-size:15px;line-height:1.4}
+.demo-note p{font-size:11px;line-height:1.65;color:#5C6B58}
+.demo-note b{color:var(--deep)}
+.prod{display:flex;align-items:flex-start;gap:10px;margin-top:10px;border:1px solid var(--gold);background:var(--cream2);padding:11px 12px}
+.prod-tx{flex:1;min-width:0}
+.prod-name{font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--deep);line-height:1.4}
+.prod-sub{margin-top:3px;font-size:10.2px;line-height:1.5;color:var(--silver2)}
+.prod-price{flex:0 0 auto;text-align:right}
+.prod-price .p{font-family:var(--serif);font-size:19px;color:var(--deep)}
+.prod-price .u{display:block;font-size:9px;color:var(--gold-d)}
+.plist2{margin-top:6px;border-top:1px solid var(--silver)}
+.plist2 li{position:relative;font-size:11.4px;line-height:1.6;color:var(--leaf);padding:5px 0 5px 11px;border-bottom:1px solid var(--silver);list-style:none}
+.plist2 li:before{content:"·";position:absolute;left:2px;color:var(--gold-d)}
+.method{display:flex;align-items:center;gap:8px;min-height:46px;border:1px solid var(--gold);background:var(--cream2);padding:0 11px;margin-top:6px;border-radius:10px;cursor:pointer}
+.method input{width:17px;height:17px;accent-color:var(--mid)}
+.method span{display:flex;align-items:baseline;gap:6px}
+.method b{font-size:12px;color:var(--deep);font-weight:600}
+.method i{font-style:normal;font-size:9.5px;color:var(--silver2)}
+.paysheet .btn[disabled]{opacity:1}
+
+/* ── 결제 뒤 열리는 해설 ── */
+.paidbody{margin-top:18px}
+.paid-head{border-top:2px solid var(--deep);padding-top:14px}
+.paid-k{font-size:9.5px;letter-spacing:0.16em;font-weight:800;color:var(--gold-d)}
+.paid-t{margin-top:5px;font-family:var(--serif);font-size:26px;font-weight:700;color:var(--deep);line-height:1.25}
+.paid-sub{margin-top:6px;font-size:11px;line-height:1.6;color:var(--silver2)}
+.rsec{margin-top:22px;border-top:1px solid var(--gold);padding-top:14px}
+.rsec>h3{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--deep);margin-bottom:8px}
+.rpiece{border-bottom:1px dotted var(--gold);padding:12px 0}
+.rpiece:last-child{border-bottom:0}
+.rpiece h4{font-size:12.5px;line-height:1.5;color:var(--deep);margin-bottom:6px}
+.rpiece h4 .rg{font-weight:600;color:var(--leaf)}
+.rpiece .sun-hl{font-family:var(--serif);font-size:14px;color:var(--deep);margin-bottom:4px}
+.rpiece p{font-size:12.8px;line-height:1.85;color:#232920;margin-bottom:6px}
+.rpiece .sun-kw,.rpiece .sunpiece{font-size:12.8px}
+.is-paid .paycard{display:none}
+.is-paid #paid>.bandline .hint{color:var(--accent)}
+
+@media print{
+  .hub-head,footer,.paysheet,.chart-steps,#birth,#sky,.chart-lead,.btnrow,.paycard{display:none !important}
+  .chart-main{background:#fff}
+  .paidbody{margin-top:0}
+  .rpiece{page-break-inside:avoid}
+}
+
+/* ── 세 상품 버튼 ── */
+.pricerow{display:grid;gap:7px;margin-top:14px}
+.pricebtn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;
+  border:1px solid var(--gold);border-radius:12px;background:var(--cream2);text-align:left}
+.pricebtn b{font-family:var(--serif);font-size:14.5px;color:var(--deep)}
+.pricebtn span{font-size:10.5px;color:var(--leaf)}
+.pricebtn.main{background:var(--mid);border-color:var(--mid)}
+.pricebtn.main b,.pricebtn.main span{color:var(--cream)}
+.pricebtn:hover,.pricebtn:focus-visible{border-color:var(--mid)}
+.cmp{width:100%;border-collapse:collapse;margin-top:6px;border-top:1px solid var(--gold)}
+.cmp th,.cmp td{padding:5px 4px;border-bottom:1px solid var(--silver);font-size:10.5px;text-align:center;color:var(--leaf)}
+.cmp thead th{font-size:9px;letter-spacing:0.04em;color:var(--gold-d);font-weight:700}
+.cmp tbody th{text-align:left;font-weight:600;color:var(--deep);font-size:10.5px}
+.paym{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.paysheet .plist2{margin-top:8px}

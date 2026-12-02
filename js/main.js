@@ -1,4 +1,4 @@
-/* 별빛 서재 · 공통 스크립트
+/* 별빛서재 · 공통 스크립트
    - 저장은 localStorage만. 서버 전송 없음.
 */
 (function () {
@@ -73,9 +73,9 @@
     if (live) {
       var bs = signById(live.sunId), bb = live.birth;
       head = '<div class="note-box" style="margin-bottom:12px"><b>입력하신 ' + bb.y + '. ' + pad(bb.m) + '. ' + pad(bb.d) + '. 로 보면 태양은 ' + bs.ko + '예요.</b> ' +
-        bs.tag + '입니다. <a href="sign.html">' + bs.ko + ' 해설 열기</a> · <a href="birth.html">생년월일 고치기</a></div>';
+        bs.tag + '입니다. <a href="sign.html">' + bs.ko + ' 해설 열기</a> · <a href="chart.html#birth">생년월일 고치기</a></div>';
     } else if (pick === 'sign') {
-      head = '<div class="note-box" style="margin-bottom:12px">아직 생년월일이 없어서, 어느 별자리의 해설을 볼지 먼저 골라 주셔야 해요. <a href="birth.html">생년월일을 넣으시면</a> 그 날짜의 별자리로 바로 열립니다.</div>';
+      head = '<div class="note-box" style="margin-bottom:12px">아직 생년월일이 없어서, 어느 별자리의 해설을 볼지 먼저 골라 주셔야 해요. <a href="chart.html#birth">생년월일을 넣으시면</a> 그 날짜의 별자리로 바로 열립니다.</div>';
     }
     if (head) grid.insertAdjacentHTML('beforebegin', head);
 
@@ -222,7 +222,7 @@
       }
       err.style.display = 'none';
       write(KEY.birth, data);
-      pushOpened({ type: 'birth', title: yy + '. ' + pad(mm) + '. ' + pad(dd) + ' 출생 정보', sub: (data.unknown ? '시각 모름' : pad(data.h) + ':' + pad(data.mi)) + ' · ' + data.city, href: 'birth.html', at: Date.now() });
+      pushOpened({ type: 'birth', title: yy + '. ' + pad(mm) + '. ' + pad(dd) + ' 출생 정보', sub: (data.unknown ? '시각 모름' : pad(data.h) + ':' + pad(data.mi)) + ' · ' + data.city, href: 'chart.html#birth', at: Date.now() });
       renderBirthResult(data, true);
     });
 
@@ -288,7 +288,7 @@
       ((edgeWarn) ? edgeWarn : ((!sunPos && dateSun.cusp) ? '<div class="warn"><b>경계일입니다</b> — ' + cuspSentence(dateSun.id, birth.m, birth.d) + '</div>' : '')) +
       (birth.unknown ? '<p class="marginnote">태어난 시각을 모른다고 하셔서 <b>상승궁과 하우스는 열지 않았어요.</b> 태양·달·행성은 그날 정오(12:00, 출생지 기준) 자리로 계산합니다. 달은 하루에 12~15도 움직여 하루 안에 별자리가 바뀔 수 있고, 시각을 넣으시면 상승궁과 하우스까지 열립니다.</p>' : '') +
       '<div style="margin-top:16px"><a class="btn wide" href="sign.html" style="min-height:54px;font-size:14px">내 별자리 읽기</a></div>' +
-      '<p class="altlink">차트 원판부터 보고 싶으시면 <a href="wheel.html">차트 원판 보기</a></p>' +
+      '<p class="altlink">차트 원판부터 보고 싶으시면 <a href="chart.html#chart">차트 원판 보기</a></p>' +
       '<p style="font-size:10.5px;line-height:1.7;color:var(--silver2);margin-top:9px">날짜나 시각을 바꾸신 뒤에는 위의 「내 별자리 확인하기」를 다시 눌러 주세요.</p>' +
       '</div>';
 
@@ -359,7 +359,7 @@
       '</div>' +
       (live ? '<div class="prose" style="margin-top:16px"><p>' + sun.blocks[0].s.join(' ') + '</p><p>' + moon.moonOne + '</p>' +
         (noTime ? '' : '<p id="risLine">' + ris.risOne + '</p>') + '</div>'
-        : '<div class="marginnote">아직 출생 정보가 없어 예시로 보여 드립니다. <a href="birth.html">내 출생 정보를 넣으면</a> 태양 자리부터 바뀝니다.</div>');
+        : '<div class="marginnote">아직 출생 정보가 없어 예시로 보여 드립니다. <a href="chart.html#birth">내 출생 정보를 넣으면</a> 태양 자리부터 바뀝니다.</div>');
 
     /* 해설 데이터가 오면 세 줄과 상승궁 문단을 그 차트의 문장으로 바꿉니다. */
     if (live && window.TRINTERP) {
@@ -421,9 +421,9 @@
     if (birth) {
       html += '<div class="librow"><div class="ic">☉</div><div class="tx"><b>' + birth.y + '. ' + pad(birth.m) + '. ' + pad(birth.d) +
         (birth.unknown ? ' · 시각 모름' : ' ' + pad(birth.h) + ':' + pad(birth.mi)) + '</b><span>' + birth.city + ' · 이 브라우저에만 저장됨</span></div>' +
-        '<a class="go" href="birth.html">수정</a></div>';
+        '<a class="go" href="chart.html#birth">수정</a></div>';
     } else {
-      html += '<div class="empty">아직 저장된 출생 정보가 없습니다.<br><a href="birth.html">출생 정보를 넣으면</a> 이 브라우저에만 저장됩니다.</div>';
+      html += '<div class="empty">아직 저장된 출생 정보가 없습니다.<br><a href="chart.html#birth">출생 정보를 넣으면</a> 이 브라우저에만 저장됩니다.</div>';
     }
     html += '</div>';
 
@@ -491,7 +491,7 @@
     [].forEach.call(document.querySelectorAll('#basisNote'), function (n) {
       n.innerHTML = live
         ? '출생 정보로 계산한 값입니다. 아래 표의 수치가 이 화면의 모든 문장에 쓰였습니다. 기준은 <b>' + CH.basis + '</b>입니다.'
-        : '아직 출생 정보가 없어 예시 차트로 보여 드립니다. <a href="birth.html">생년월일을 넣으시면</a> 이 표가 실제 계산값으로 바뀝니다.';
+        : '아직 출생 정보가 없어 예시 차트로 보여 드립니다. <a href="chart.html#birth">생년월일을 넣으시면</a> 이 표가 실제 계산값으로 바뀝니다.';
     });
   }
 

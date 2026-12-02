@@ -1,4 +1,4 @@
-/* 별빛 서재 · 궁합(시너스트리) — 두 차트를 겹쳐 읽습니다.
+/* 별빛서재 · 궁합(시너스트리) — 두 차트를 겹쳐 읽습니다.
    - 계산: engine/astro.js (브라우저 안에서만). 출생 정보는 js/profile.js 가 같은 규격으로 읽고 씁니다.
    - 해설: data/synastry/synastry.js 의 규칙 조합(각도 5 × 갈래 8).
    - 서버 전송 0건. 상대의 생년월일도 이 브라우저에만 저장됩니다.
@@ -489,7 +489,7 @@
     state.me = b;
     if (b) {
       var c = chart(b);
-      host.innerHTML = personCard(b, c, true) + '<p class="altlink" style="margin-top:6px"><a href="birth.html">내 출생 정보 고치기</a> · <a href="wheel.html">내 차트 원판</a></p>';
+      host.innerHTML = personCard(b, c, true) + '<p class="altlink" style="margin-top:6px"><a href="chart.html#birth">내 출생 정보 고치기</a> · <a href="chart.html#chart">내 차트 원판</a></p>';
       return;
     }
     host.innerHTML = '<div class="note-box" style="border-color:var(--gold);margin-bottom:10px"><b>먼저 내 출생 정보가 필요합니다.</b> 여기서 넣으시면 이 화면에서 바로 이어집니다.</div>' +

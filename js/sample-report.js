@@ -1,4 +1,4 @@
-/* 별빛 서재 · 샘플 리포트 — sample.html
+/* 별빛서재 · 샘플 리포트 — sample.html
    - 9,900원 상품과 같은 구성을, 실제 있지 않은 인물의 출생 정보로 계산해 한 장에 담습니다.
    - 값은 engine/astro.js 로 이 브라우저에서 계산합니다. 결과 문장을 붙여 넣지 않았습니다.
        요약·태양·달·상승궁·행성 10 → data/interpretations/planets.json (js/interp.js)

@@ -68,14 +68,22 @@
         return ' ' + s.ko + '인 당신에게는 오늘 ' + s.todo;
       })() : '';
       document.getElementById('readingHost').innerHTML =
-        '<div class="readcard"><div class="thumb"><div class="mini">' + shortArt(card) + '</div></div>' +
-        '<div class="tx"><div class="hd"><b>' + card.ko + '</b><span class="pos free">오늘의 카드</span></div>' +
-        '<p style="font-size:11.5px;color:#4E6E5C">' + card.kw + ' · 정방향</p></div></div>' +
-        '<div class="prose tarot-prose">' +
-        '<p>오늘의 카드는 ' + card.ko + ', 정방향으로 나왔습니다. ' + card.daily[0] + ' ' + card.daily[1] + '</p>' +
-        '<p>' + card.daily[2] + signTail + '</p>' +
+        '<div class="read-hero">' +
+          '<figure class="read-fig">' + (card.art ? '<img src="' + card.art + '" alt="' + card.ko + '">' : '<div class="ph">' + card.ko + '</div>') + '</figure>' +
+          '<p class="read-k">오늘의 카드 · 정방향</p>' +
+          '<h2 class="read-t">' + card.ko + '</h2>' +
+          '<p class="read-intro">오늘의 카드는 ' + card.ko + ', 정방향으로 나왔습니다. ' + card.daily[0] + '</p>' +
         '</div>' +
-        oneLine(card);
+        '<section class="read-sec"><h3>이 카드가 말하는 것</h3><p>' + card.kw + '. ' + card.daily[1] + '</p></section>' +
+        '<section class="read-sec"><h3>오늘 하루에 어떻게 걸리나</h3><p>' + card.daily[2] + signTail + '</p></section>' +
+        '<figure class="read-mid"><img src="assets/img/luna_orb_01_peek.jpg" alt="수정구를 들여다보는 루나" loading="lazy"></figure>' +
+        '<section class="read-sec"><h3>오늘 해볼 한 가지</h3><p>' + card.line + '</p></section>' +
+        '<div class="read-next">' +
+          '<p class="rn-free">여기까지 무료입니다.</p>' +
+          '<button class="btn ghost" type="button" data-share data-share-kind="오늘의 카드" data-share-file="tarot" data-share-title="' + card.ko + '" data-share-line="' + card.line + '" style="margin-top:10px;min-height:44px">공유 카드 만들기</button>' +
+          '<p class="rn-t">해설 전체 9,900원 · PDF 18쪽 포함</p>' +
+          '<a class="btn wide" href="chart.html#paid" style="margin-top:10px">해설 전체 보기 →</a>' +
+        '</div>';
       if (scroll) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
       TR.pushOpened({ type: 'tarot', title: '오늘의 카드 · ' + card.ko, sub: today, href: 'tarot.html#daily', at: Date.now() });
     }
