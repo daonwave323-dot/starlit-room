@@ -27,56 +27,128 @@
     if (sp === 'ten') state.innerHTML = '10장 <b>가격 미정</b>';
   }
   [].forEach.call(tabs, function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-spread')); TR.write('tararin.lastSpread', b.getAttribute('data-spread')); location.hash = b.getAttribute('data-spread'); }); });
-  var initial = (location.hash || '#three').replace('#', '');
-  if (!panes[initial]) initial = 'three';
+  var initial = (location.hash || '#daily').replace('#', '');
+  if (!panes[initial]) initial = 'daily';
   show(initial); TR.write('tararin.lastSpread', initial);
 
-  /* ---------------- 1장 ---------------- */
+  /* ---------------- 1장 · 오늘의 신점 (뭉치 → 부채 → 한 장) ---------------- */
   (function daily() {
-    var btn = document.getElementById('dailyCardBtn'), face = document.getElementById('dailyFace'), hint = document.getElementById('dailyHint');
-    if (!btn) return;
+    var deck = document.getElementById('sjDeck'), fan = document.getElementById('sjFan'), hint = document.getElementById('dailyHint');
+    var picked = document.getElementById('sjPicked'), frame = document.getElementById('sjPickedFrame'), note = document.getElementById('sjPickedNote');
+    var art = document.getElementById('sjHeroArt'), guide = document.getElementById('sjGuide');
+    if (!deck) return;
     var seed = today + '|' + (birth ? birth.y + birth.m + birth.d : 'guest');
     var idx = hash(seed) % CARDS.length;
     var card = CARDS[idx];
     var saved = TR.read(KEY.daily, null);
     if (saved && saved.date === today) card = cardById(saved.id);
 
-    function reveal() {
-      face.src = card.art || 'assets/img/tarot_back.jpg';
-      if (!card.art) face.style.display = 'none';
-      hint.innerHTML = '';
+    function heroArt(name) { if (art) art.src = 'assets/img/' + name + '.jpg'; }
+
+    function showPicked() {
+      frame.innerHTML = card.art
+        ? '<img src="' + card.art + '" alt="' + card.ko + '">'
+        : '<div class="ph"><span>' + card.ko + '</span></div>';
+      note.textContent = '오늘의 카드';
+      picked.hidden = false;
+      fan.hidden = true; deck.hidden = true;
+      heroArt('luna_sinjeom_explain');
+    }
+
+    function reveal(scroll) {
+      showPicked();
+      hint.innerHTML = '오늘 뽑은 카드는 <b>' + card.ko + '</b>. 자정에 새로 열립니다.';
+      if (guide) guide.hidden = true;
       var host = document.getElementById('reading');
       host.style.display = 'block';
-      var signLine = birth ? (function () {
+      /* 해설은 항목 나열이 아니라 한 흐름의 산문으로 씁니다:
+         무엇을 뜻하는 카드인지 → 왜 그렇게 읽히는지 → 오늘 무엇을 해볼 만한지. */
+      var signTail = birth ? (function () {
         var s = TR.signById(TR.sunFromDate(birth.m, birth.d).id);
-        return s.ko + '인 당신에게 오늘은 — ' + s.todo;
-      })() : '출생 정보를 넣으면 이 별자리에게 오늘 할 일이 한 줄 더 붙습니다.';
+        return ' ' + s.ko + '인 당신에게는 오늘 ' + s.todo;
+      })() : '';
       document.getElementById('readingHost').innerHTML =
         '<div class="readcard"><div class="thumb"><div class="mini">' + shortArt(card) + '</div></div>' +
         '<div class="tx"><div class="hd"><b>' + card.ko + '</b><span class="pos free">오늘의 카드</span></div>' +
-        '<p>' + card.daily.join(' ') + '</p></div></div>' +
-        '<div class="layers" style="margin-top:12px">' +
-        '<div class="layer"><div class="n">一</div><div class="c"><b>이 카드가 오늘 가리키는 것</b><p>' + card.daily[0] + '</p></div></div>' +
-        '<div class="layer"><div class="n">二</div><div class="c"><b>왜 그런지</b><p>' + card.daily[1] + '</p></div></div>' +
-        '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 해 볼 한 가지</b><p>' + card.daily[2] + '</p></div></div></div>' +
-        '<div class="marginnote">' + signLine + '</div>' +
-        '<div class="marginnote">카드는 날짜와 생년월일로 정해집니다. 그래서 하루 동안은 새로고침해도 같은 카드가 나옵니다. 다시 뽑기는 내일입니다.</div>';
-      host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        '<p style="font-size:11.5px;color:#4E6E5C">' + card.kw + ' · 정방향</p></div></div>' +
+        '<div class="prose tarot-prose">' +
+        '<p>오늘의 카드는 ' + card.ko + ', 정방향으로 나왔습니다. ' + card.daily[0] + ' ' + card.daily[1] + '</p>' +
+        '<p>' + card.daily[2] + signTail + '</p>' +
+        '</div>' +
+        oneLine(card);
+      if (scroll) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
       TR.pushOpened({ type: 'tarot', title: '오늘의 카드 · ' + card.ko, sub: today, href: 'tarot.html#daily', at: Date.now() });
     }
 
-    if (saved && saved.date === today) { reveal(); btn.disabled = true; hint.innerHTML = '오늘의 카드를 이미 열었습니다. <b>내일 다시</b> 뽑을 수 있어요.'; }
-    btn.addEventListener('click', function () {
-      if (btn.disabled) return;
-      btn.disabled = true;
-      face.style.transition = 'opacity .25s'; face.style.opacity = '0';
+    /* 카드 뭉치 → 부채로 펼치기 */
+    function openFan() {
+      if (!fan.hidden) return;
+      fan.hidden = false; deck.hidden = true;
+      hint.innerHTML = '마음에 드는 <b>한 장</b>을 누르세요.';
+      heroArt('luna_sinjeom_hand');
+      var n = 7, w = fan.clientWidth || 320;
+      var step = Math.max(24, Math.min(44, (w - 76) / (n - 1)));
+      for (var i = 0; i < n; i++) (function (i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sjfan-card';
+        b.setAttribute('aria-label', (i + 1) + '번째 카드 — 이 카드로 뽑기');
+        b.innerHTML = '<img src="assets/img/tarot_back.jpg" alt="">';
+        var t = i - (n - 1) / 2;
+        var x = Math.round(t * step), rot = +(t * 6.2).toFixed(2), y = +(Math.pow(Math.abs(t), 1.55) * 3.4).toFixed(1);
+        b.style.setProperty('--fx', x + 'px'); b.style.setProperty('--fy', y + 'px'); b.style.setProperty('--fr', rot + 'deg');
+        b.style.transform = 'translate(0px,0px) rotate(0deg)';
+        fan.appendChild(b);
+        setTimeout(function () {
+          b.classList.add('is-in');
+          b.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg)';
+        }, 30 + i * 55);
+        b.addEventListener('pointerenter', function () { b.classList.add('is-hot'); });
+        b.addEventListener('pointerleave', function () { b.classList.remove('is-hot'); });
+        b.addEventListener('focus', function () { b.classList.add('is-hot'); });
+        b.addEventListener('blur', function () { b.classList.remove('is-hot'); });
+        b.addEventListener('click', function () { choose(b); });
+      })(i);
+    }
+
+    function choose(el) {
+      if (!fan.hidden) {
+        [].forEach.call(fan.querySelectorAll('.sjfan-card'), function (b) {
+          if (b !== el) b.classList.add('is-out');
+        });
+        el.classList.add('is-chosen');
+        el.style.transform = 'translate(0px,-26px) rotate(0deg) scale(1.32)';
+      }
       setTimeout(function () {
-        face.style.opacity = '1';
         TR.write(KEY.daily, { date: today, id: card.id, at: Date.now() });
-        reveal();
-        hint.innerHTML = '내일 다시 뽑을 수 있습니다.';
-      }, 260);
-    });
+        reveal(true);
+      }, 420);
+    }
+
+    if (saved && saved.date === today) { reveal(false); }
+    else { deck.addEventListener('click', openFan); }
+
+    /* 해설 화면에서 뒤로 = 뽑기 화면으로 (머니팔자식 단계 뒤로) */
+    window.__trStageBack = function () {
+      if (!fan.hidden) {
+        fan.hidden = true; fan.innerHTML = '';
+        deck.hidden = false;
+        hint.innerHTML = '카드 뭉치를 누르면 부채로 펼쳐집니다.';
+        heroArt('luna_sinjeom_fan');
+        return true;
+      }
+      var host = document.getElementById('reading');
+      if (!host || host.style.display !== 'block') return false;
+      host.style.display = 'none';
+      picked.hidden = true;
+      fan.hidden = true; fan.innerHTML = '';
+      deck.hidden = false;
+      if (guide) guide.hidden = false;
+      hint.innerHTML = '카드 뭉치를 누르면 부채로 펼쳐집니다.';
+      heroArt('luna_sinjeom_fan');
+      document.getElementById('table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    };
   })();
 
   /* ---------------- 3장 ---------------- */
@@ -102,27 +174,33 @@
     function renderReading(cards) {
       var pos = ['지나온 것', '지금 자리', '이대로 가면의 결'];
       var frame = [
-        '여기는 지나온 자리예요. 이미 지나간 일이 지금도 남아 있다는 뜻이죠.',
-        '여기가 지금 서 있는 자리예요. 오늘 실제로 손댈 수 있는 곳입니다.',
-        '이 자리는 미래를 정하는 자리가 아니에요. 이대로 가면 이런 결이 된다는 정도로만 봐 주세요.'
+        '여기는 지나온 자리입니다. 이미 지나간 일이 지금도 남아 있다는 뜻이지요.',
+        '여기가 지금 서 있는 자리입니다. 오늘 실제로 손댈 수 있는 곳입니다.',
+        '이 자리는 미래를 정하지 않습니다. 이대로 가면 이런 결이 된다는 정도로 읽습니다.'
       ];
-      var used = TR.read(KEY.free3, false);
       var rows = cards.map(function (c, i) {
         var free = (i === 0);
         return '<div class="readcard"><div class="thumb"><div class="mini">' + shortArt(c) + '</div></div>' +
           '<div class="tx"><div class="hd"><b>' + c.ko + '</b><span class="pos">' + pos[i] + '</span>' + (free ? '<span class="pos free">무료</span>' : '') + '</div>' +
-          '<p style="font-size:11.5px;color:#4E6E5C;margin-bottom:4px">' + frame[i] + '</p>' +
-          '<p class="' + (free ? '' : 'blurtext') + '">' + c.daily.join(' ') + '</p>' +
+          '<p class="' + (free ? 'tarot-p' : 'tarot-p blurtext') + '">' + frame[i] + ' ' + c.daily.join(' ') + '</p>' +
           (free ? '' : '<div class="lockbadge">두 번째 카드부터는 유료입니다 · 가격 미정</div>') +
           '</div></div>';
       }).join('');
       var mid = cards[1];
-      document.getElementById('readingHost').innerHTML =
-        '<div class="layers" style="margin-top:0">' +
-        '<div class="layer"><div class="n">一</div><div class="c"><b>요약</b><p>' + cards[0].kw.split(' · ')[0] + '에서 출발해 ' + mid.kw.split(' · ')[0] + '을 지나 ' + cards[2].kw.split(' · ')[0] + '로 가는 흐름입니다.</p></div></div>' +
-        '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p>가운데 카드가 지금 할 일을 가리키고, 양쪽 카드가 그 앞뒤를 받쳐 줍니다.</p></div></div>' +
-        '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 할 일</b><p>' + mid.daily[2] + '</p></div></div></div>' + rows +
-        '<div class="marginnote">뽑은 세 장은 오늘 안에서 바뀌지 않습니다. 이 브라우저에 저장되고, 다시 뽑기는 내일입니다.</div>';
+      /* 세 장을 따로 풀지 않고 엮습니다 — (a) 과거→현재 (b) 현재→미래 (c) 계열·원소 흐름 */
+      var flow = '지나온 자리의 ' + cards[0].ko + '(' + cards[0].kw + ')에서 지금 자리의 ' + mid.ko + '(' + mid.kw + ')로, 다시 앞의 ' + cards[2].ko + '(' + cards[2].kw + ')로 이어지는 흐름입니다';
+      var suitKo = { wands: '완드 · 불', cups: '컵 · 물', swords: '소드 · 공기', pentacles: '펜타클 · 흙' };
+      var s0 = cards[0].suit ? suitKo[cards[0].suit] : '메이저 아르카나';
+      var s1 = mid.suit ? suitKo[mid.suit] : '메이저 아르카나';
+      var s2 = cards[2].suit ? suitKo[cards[2].suit] : '메이저 아르카나';
+      var elementLine = (s0 === s1 && s1 === s2)
+        ? '세 장 모두 ' + s0 + '라서 같은 힘이 세 번 겹쳤습니다. 같은 물음이 자리만 바꿔 반복되는 구성입니다.'
+        : s0 + '에서 ' + s1 + '로, 다시 ' + s2 + '로 계열이 옮겨 갑니다. 힘의 성질이 자리마다 달라지는 구성입니다.';
+      var intro = '<div class="prose tarot-prose">' +
+        '<p>' + flow + '.</p>' +
+        '<p>지금 자리의 카드가 오늘 실제로 손댈 곳을 가리키고, 앞의 카드는 그 손댐이 어디로 가는지를 봅니다. ' + elementLine + '</p>' +
+        '</div>';
+      document.getElementById('readingHost').innerHTML = intro + rows + oneLineThree(cards);
       document.getElementById('reading').style.display = 'block';
       document.getElementById('reading').scrollIntoView({ behavior: 'smooth', block: 'start' });
       var draws = TR.read(TR.KEY.draws, []);
@@ -238,9 +316,28 @@
     }
   })();
 
+  /* 뽑힌 카드 한 줄 — 카드 데이터에서 조립합니다 (고정 문장 아님) */
+  function jong(w) {
+    var c = String(w).charCodeAt(String(w).length - 1);
+    return (c >= 0xAC00 && c <= 0xD7A3) ? (c - 0xAC00) % 28 : -1;
+  }
+  function copula(ko) {
+    return ko + (jong(ko) > 0 ? '이었어요' : '였어요');
+  }
+  /* 조사 — 카드 이름·키워드 끝소리에 맞춰 이/가, 을/를, 으로/로를 고릅니다 */
+  function josa(w, withJong, noJong) { return w + (jong(w) > 0 ? withJong : noJong); }
+  function euro(w) { var j = jong(w); return w + (j > 0 && j !== 8 ? '으로' : '로'); }
+  function oneLine(card) {
+    return '<div class="tarot-line">오늘 뽑힌 카드는 ' + copula(card.ko) + '. ' + card.line + '.</div>';
+  }
+  function oneLineThree(cards) {
+    var mid = cards[1];
+    return '<div class="tarot-line">오늘 뽑힌 세 장은 ' + cards[0].ko + ', ' + mid.ko + ', ' + cards[2].ko + '. 가운데 ' + josa(mid.ko, '이', '가') + ' ' + mid.line + '.</div>';
+  }
+
   /* 공유 안내 */
   var save = document.getElementById('saveShare');
   if (save) save.addEventListener('click', function () {
-    alert('공유 카드는 이미지로 준비되어 있습니다. 아래 미리보기에서 1080×1080 이미지를 확인하실 수 있어요.');
+    alert('공유 카드는 1080×1080 이미지로 준비되어 있습니다.');
   });
 })();

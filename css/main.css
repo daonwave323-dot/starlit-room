@@ -31,6 +31,10 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 /* ---------- 상단 ---------- */
 .top{border-bottom:1px solid var(--gold);background:var(--page);position:sticky;top:0;z-index:30}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;padding-bottom:9px}
+/* 헤더 맨 왼쪽 뒤로 — 머니팔자 헤더와 같은 형식 (터치 44px) */
+.top .back{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-11px;padding:0;border:0;background:none;color:var(--deep);font-size:17px;line-height:1;cursor:pointer}
+.top .back:hover,.top .back:focus-visible{color:var(--gold-d)}
+.top .brand{margin-right:auto}
 .brand{font-family:var(--serif);font-size:16px;color:var(--deep);letter-spacing:0.16em;line-height:1.1}
 .brand small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:0.34em;color:var(--gold-d);margin-top:4px}
 .topmeta{text-align:right;font-size:9px;line-height:1.5;letter-spacing:0.14em;color:var(--silver2)}
@@ -204,10 +208,14 @@ a.prow:hover{background:#F7EFD9}
 .sharebtn{flex:1 1 45%;border:1px solid var(--mid);background:var(--mid);color:var(--cream);text-align:center;
   padding:11px;font-size:12.5px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
 .sharebtn.ghost{background:transparent;color:var(--mid)}
-.thumbs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:4px}
-.thumbs figure{flex:0 0 96px}
-.thumbs img{border:1px solid var(--gold);width:100%;height:132px;object-fit:contain;background:var(--cream2)}
-.thumbs figcaption{font-size:9px;color:var(--silver2);margin-top:4px;line-height:1.45}
+/* 타로 해설 — 항목이 아니라 문단으로 이어 읽는 글 */
+.tarot-prose{margin-top:12px}
+.tarot-prose p{font-size:13px;line-height:1.88;color:#232920;margin-bottom:10px}
+.tarot-prose p:last-child{margin-bottom:0}
+.tarot-p{font-size:13px;line-height:1.8;color:#232920;margin-top:4px}
+/* 해설 끝의 한 줄 — 오늘 뽑힌 카드를 그대로 건네는 문장 */
+.tarot-line{margin-top:14px;padding:10px 12px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);
+  font-family:var(--serif);font-size:13px;line-height:1.7;color:var(--deep)}
 
 /* 접이식 */
 details{border-top:1px solid var(--gold);margin-top:12px}
@@ -473,6 +481,7 @@ footer .wrap{padding:22px 18px 36px}
 .readcard .hd .pos{font-size:9px;letter-spacing:0.1em;color:var(--gold-d);border:1px solid var(--gold);padding:0 4px}
 .readcard .hd .pos.free{border-color:var(--accent);color:var(--accent)}
 .readcard p{font-size:13px;line-height:1.8;color:#232920;margin-top:4px}
+.readcard p.tarot-p{font-size:13px;line-height:1.8}
 .blurtext{font-size:12.5px;line-height:1.78;color:#57604f;filter:blur(3px);opacity:.6;user-select:none}
 
 /* 보관함 */

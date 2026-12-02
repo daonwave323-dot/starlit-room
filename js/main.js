@@ -512,7 +512,20 @@
     nav.parentNode.insertBefore(el, nav.nextSibling);
   }
 
+  /* 헤더 뒤로 — 한 단계짜리 화면은 이력으로, 단계가 있는 화면(타로 등)은
+     그 화면이 window.__trStageBack 으로 먼저 처리합니다. */
+  function initBack() {
+    var b = document.querySelector('.top .back');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      if (typeof window.__trStageBack === 'function' && window.__trStageBack()) return;
+      if (history.length > 1) history.back();
+      else location.href = 'index.html';
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initBack();
     initNowLine();
     initSignGrid(); initSkyPreview(); initBirthForm(); initSummary(); initUnlock(); initLibrary(); fillBasis();
   });

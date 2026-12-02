@@ -1,0 +1,63 @@
+/* =========================================================
+   별빛 서재 · 타로 — 오늘의 신점 (2026-12-02)
+   형식은 『머니팔자』의 오늘의 신점(캐릭터 → 카드 뭉치 → 부채 →
+   한 장 고르기 → 해설)을 따르되, 이름·색·문구는 별빛 서재 것.
+   결제·잠금·투자 안내는 옮기지 않았습니다.
+   ========================================================= */
+
+/* ① 히어로 — 루나가 카드를 펼치는 그림 + 제목 + CTA */
+.sjhero{background:var(--cream);border-bottom:1px solid var(--gold)}
+.sjhero-in{max-width:var(--wrap);margin:0 auto;padding:10px 18px 14px;display:flex;flex-direction:column;min-width:0}
+.sjhero-art{margin:0;display:flex;justify-content:center;min-width:0}
+.sjhero-art img{display:block;width:auto;height:auto;max-width:100%;max-height:42vh;object-fit:contain}
+.sjhero-tx{padding-top:10px;min-width:0}
+.sjhero h1{font-family:var(--serif);font-size:23px;line-height:1.4;color:var(--deep);font-weight:400;letter-spacing:-0.01em;margin:0}
+.sjhero-lead{font-size:12px;line-height:1.7;color:var(--mid);margin-top:5px}
+.sjhero-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin-top:10px;font-size:12.5px;padding:0 16px}
+.sjhero-cta b{color:var(--gold);font-weight:400}
+
+@media (min-width:720px){
+  .sjhero-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:36px;align-items:center;padding:14px 18px 18px;max-width:880px}
+  .sjhero-art img{max-height:min(52vh,460px)}
+  .sjhero-tx{padding-top:0}
+  .sjhero h1{font-size:30px}
+  .sjhero-lead{font-size:13px}
+}
+
+/* ② 스테이지 — 카드 뭉치 → 부채 → 고른 카드 */
+.sjstage{position:relative;background:var(--cream);border:1px solid var(--gold);overflow:hidden}
+.sjstage-in{position:relative;height:214px}
+@media (min-width:720px){ .sjstage-in{height:250px} }
+
+.sjdeck{position:absolute;left:50%;top:50%;width:78px;height:117px;margin:-58px 0 0 -39px;padding:0;border:0;background:none;cursor:pointer}
+.sjdeck img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:cover;border:1px solid var(--gold);border-radius:3px;box-shadow:0 10px 20px -14px rgba(30,42,34,.6)}
+.sjdeck-c1,.sjdeck-c2{position:absolute;inset:0;background:var(--cream2);border:1px solid var(--gold);border-radius:3px}
+.sjdeck-c1{transform:translate(-4px,-3px) rotate(-6deg)}
+.sjdeck-c2{transform:translate(4px,3px) rotate(5deg)}
+.sjdeck:active{transform:scale(.97)}
+.sjdeck[hidden]{display:none}
+
+.sjfan{position:absolute;inset:0}
+.sjfan[hidden]{display:none}
+.sjfan-card{position:absolute;left:50%;top:44px;width:62px;height:93px;margin-left:-31px;padding:0;border:0;background:none;opacity:0;cursor:pointer;
+  transition:transform .52s cubic-bezier(.2,.8,.22,1),opacity .3s ease}
+.sjfan-card img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid var(--gold);border-radius:3px}
+.sjfan-card.is-in{opacity:1}
+.sjfan-card.is-hot{z-index:7;filter:brightness(1.04)}
+.sjfan-card.is-out{opacity:0;pointer-events:none}
+.sjfan-card.is-chosen{z-index:9;opacity:1;box-shadow:0 16px 24px -14px rgba(0,0,0,.6)}
+@media (min-width:720px){ .sjfan-card{width:72px;height:108px;margin-left:-36px;top:52px} }
+
+.sjpicked{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.sjpicked[hidden]{display:none}
+.sjpicked-note{margin:0;font-size:10.5px;letter-spacing:.08em;color:var(--gold-d)}
+.sjpicked-note:empty{display:none}
+.sjframe{width:96px;padding:3px;background:var(--cream2);border:1px solid var(--gold-d)}
+.sjframe img{display:block;width:100%;height:auto}
+.sjframe .ph{aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--gold-d);font-family:var(--serif);font-size:11px}
+
+/* ③ 안내 3단계 */
+.sjguide{display:grid;gap:3px;margin-top:10px}
+.sjguide p{display:flex;gap:7px;font-size:11px;line-height:1.6;color:var(--cream2)}
+.sjguide b{flex:0 0 12px;font-family:var(--serif);font-weight:400;color:var(--gold)}
+.sjfine{margin-top:8px;font-size:10.5px;line-height:1.6;color:var(--silver2);text-align:center}
