@@ -4,178 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>별빛서재</title>
-<meta name="description" content="정통 서양 점성술과 타로. 오늘의 카드 한 장, 내 하늘 차트 한 줄, 그리고 차트 전체 해설까지. 계산 근거를 함께 보여 주는 서재입니다.">
+<meta name="description" content="정통 서양 점성술과 타로. 오늘의 별자리, 내 별자리 차트, 별 지도, 그리고 오늘의 카드. 계산 근거를 함께 보여 주는 서재입니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="별빛서재 Starlit Room">
-<meta property="og:title" content="오늘, 내 별자리 — 별빛서재">
-<meta property="og:description" content="오늘의 카드 한 장은 무료, 내 차트 한 줄까지 무료. 전체 해설은 9,900원.">
+<meta property="og:title" content="별빛서재 — 오늘의 별자리와 오늘의 카드">
+<meta property="og:description" content="오늘의 별자리는 무료, 오늘의 카드도 무료. 해설은 2,900원부터.">
 <meta property="og:image" content="assets/share/share-og-luna-1200x630.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://tararin.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="오늘, 내 별자리 — 별빛서재">
-<meta name="twitter:description" content="오늘의 카드 한 장은 무료, 내 차트 한 줄까지 무료. 전체 해설은 9,900원.">
+<meta name="twitter:title" content="별빛서재 — 오늘의 별자리와 오늘의 카드">
+<meta name="twitter:description" content="오늘의 별자리는 무료, 오늘의 카드도 무료. 해설은 2,900원부터.">
 <meta name="twitter:image" content="assets/share/share-og-luna-1200x630.jpg">
 <link rel="icon" href="static/luna/avatar-64.png">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/library-bg.css">
-<link rel="stylesheet" href="css/landing.css?v=20261202b">
-<link rel="stylesheet" href="css/daily.css">
 <link rel="stylesheet" href="css/hub-header.css">
+<link rel="stylesheet" href="css/door.css?v=20261202a">
 <script src="js/hub-header.js" defer></script>
-<script src="data/daily-lines.js" defer></script>
-<script src="engine/astro.js" defer></script>
-<script src="js/aspects.js" defer></script>
-<script src="js/daily-line.js" defer></script>
-<script src="js/today-head.js" defer></script>
-<style>
-/* 카드 그림 규격 — CSS 캐시와 무관하게 HTML에 함께 실어 보냅니다 */
-.cat-art{position:relative;display:block;height:212px;margin:4px -15px 0 0;pointer-events:none;overflow:hidden}
-.cat-art img{position:absolute;right:2px;bottom:0;height:100%;width:auto;max-width:none;mix-blend-mode:multiply;
-  -webkit-mask-image:radial-gradient(115% 100% at 50% 46%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);
-  mask-image:radial-gradient(115% 100% at 50% 46%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%)}
-.cat-card.art-lg .cat-art{height:236px}
-.door-h1 em{box-shadow:none}
-@media (min-width:600px){
-  .cat-card.art-lg .cat-art{height:300px}
-  .cat-art{position:absolute;right:14px;bottom:0;width:340px;height:300px;margin:0}
-  .cat-art img{right:0}
-}
-</style>
 </head>
 <body class="bg3">
 
-<header data-hub-head data-hub data-title="오늘"></header>
+<header data-hub-head data-hub data-title="대문"></header>
 
 <main class="door-main"><div class="door-in">
 
-  <!-- ① 히어로 -->
-  <section class="door-hero" aria-labelledby="doorTitle">
-    <div class="door-copy">
-      <p class="door-kicker">내 별자리 × 오늘의 하늘</p>
-      <h1 class="door-h1" id="doorTitle">오늘, 내 별자리<br><em>무엇부터</em> 볼까</h1>
-      <p class="door-lead">아래에서 고르면 바로 열립니다. 생년월일은 이 브라우저 안에서만 계산합니다.</p>
-    </div>
-  </section>
+  <!-- ══════════ 히어로 — 오늘의 별자리 ══════════ -->
+  <div class="cat cat-hero" id="home-cat">
 
-  <!-- ② 카드 세 장 -->
-  <div class="cat">
-
-    <article class="cat-card art-lg">
-      <div class="cat-txt">
-        <p class="cat-kicker">오늘의 하늘 · 하루 1장</p>
-        <h2 class="cat-t">오늘의 별자리</h2>
-        <p class="cat-d">여러 장 중 한 장을 고르면, 오늘 내 별자리에 걸리는 재미와 오늘 지킬 것 한 줄을 드립니다.</p>
-        <div class="cat-acts">
-          <a class="cat-cta" href="tarot.html#daily">오늘의 별자리 뽑기 <b aria-hidden="true">→</b></a>
-          <span class="cat-tag free">무료 · 하루 1장</span>
-        </div>
-        <p class="cat-verdict">오늘의 카드 · 자정까지 <span id="cardLeft">—</span> · 다음은 내일 0시</p>
-      </div>
-      <figure class="cat-art" aria-hidden="true"><img src="assets/img/poses/cards.jpg" alt=""></figure>
-    </article>
-
-    <article class="cat-card">
-      <div class="cat-txt">
-        <p class="cat-kicker">내 하늘 · 무료</p>
-        <h2 class="cat-t">내 별자리 차트</h2>
-        <p class="cat-d">생년월일을 넣으면 차트 원판과 한 줄 요약이 바로 열립니다. 해설은 결제 뒤에 이어집니다.</p>
-        <div class="cat-acts">
-          <a class="cat-cta" href="chart.html">차트 보기 <b aria-hidden="true">→</b></a>
-          <span class="cat-tag free">무료 · 한 줄 해설</span>
-        </div>
-        <p class="cat-verdict">차트 원판과 한 줄까지 무료</p>
-      </div>
-      <figure class="cat-art" aria-hidden="true"><img src="assets/img/poses/orb-peek.jpg" alt=""></figure>
-    </article>
-
-    <article class="cat-card">
-      <div class="cat-txt">
-        <p class="cat-kicker">궁합 · 두 사람</p>
-        <h2 class="cat-t">궁합</h2>
-        <p class="cat-d">생년월일 둘을 넣으면 겹친 각도로 보는 한 줄이 먼저 열립니다. 자세한 궁합은 그다음입니다.</p>
-        <div class="cat-acts">
-          <a class="cat-cta" href="synastry.html">궁합 보기 <b aria-hidden="true">→</b></a>
-          <span class="cat-tag free">무료 · 한 줄</span>
-        </div>
-        <p class="cat-verdict">두 사람 생년월일 · 브라우저 안에서 계산</p>
-      </div>
-      <figure class="cat-art" aria-hidden="true"><img src="assets/img/poses/hand2.jpg" alt=""></figure>
-    </article>
-
-    <article class="cat-card">
-      <div class="cat-txt">
-        <p class="cat-kicker">이번 달 하늘 · 무료</p>
-        <h2 class="cat-t">이번 달 하늘</h2>
-        <p class="cat-d">모두에게 같은 하늘입니다. 이번 달 달의 위상과 행성의 방향 전환을 봅니다.</p>
-        <div class="cat-acts">
-          <a class="cat-cta" href="chart.html#sky">보기 <b aria-hidden="true">→</b></a>
-          <span class="cat-tag free">무료</span>
-        </div>
-        <p class="cat-verdict">출생 정보 없이 · 지금 하늘 차트</p>
-      </div>
-      <figure class="cat-art" aria-hidden="true"><img src="assets/img/poses/moon.jpg" alt=""></figure>
-    </article>
-
-    <article class="cat-card">
-      <div class="cat-txt">
-        <p class="cat-kicker">오늘 밤 · 무료</p>
-        <h2 class="cat-t">별 지도</h2>
-        <p class="cat-d">오늘 밤 하늘에 뜬 별자리를 원판에 그립니다.</p>
-        <div class="cat-acts">
-          <a class="cat-cta" href="sky-map.html">별 지도 보기 <b aria-hidden="true">→</b></a>
-          <span class="cat-tag free">무료</span>
-        </div>
-        <p class="cat-verdict">별을 누르면 그 자리 해설로</p>
-      </div>
-      <figure class="cat-art" aria-hidden="true"><img src="assets/img/poses/skymap.jpg" alt=""></figure>
-    </article>
-
-    <article class="cat-card">
-      <div class="cat-txt">
-        <p class="cat-kicker">전체 해설 · 유료</p>
-        <h2 class="cat-t">여섯 항목 전체 해설</h2>
-        <p class="cat-d">행성 10 · 하우스 12 · 각도와 노드까지 문장으로 풀어 쓴 해설과 PDF 18쪽입니다.</p>
-        <div class="cat-acts">
-          <a class="cat-cta" href="chart.html#paid">결제하고 보기 <b aria-hidden="true">→</b></a>
-          <span class="cat-tag paid">9,900원 · 6항목 + PDF 18쪽</span>
-        </div>
-        <p class="cat-verdict">PDF로 내려받으면 계속 보관</p>
-      </div>
-      <figure class="cat-art" aria-hidden="true"><img src="assets/img/poses/explain.jpg" alt=""></figure>
-    </article>
+    <a class="dcard hero free" href="chart.html#sky">
+      <span class="dcard-tx">
+        <span class="dbrand">별빛서재</span>
+        <span class="dkick">오늘의 하늘 · 하루 한 번</span>
+        <span class="dt">오늘, 내 별자리<br><em>무엇부터</em> 볼까</span>
+        <span class="dd">오늘 태양과 달이 어느 자리에 있는지 바로 열립니다.<br>생년월일 없이도 보실 수 있습니다.</span>
+        <span class="dacts">
+          <span class="dcta">오늘 하늘 보기 <b aria-hidden="true">→</b></span>
+          <span class="dtag free">무료</span>
+        </span>
+        <span class="dverdict">오늘의 별자리 · 자정에 새로 계산</span>
+      </span>
+      <img class="dart" src="assets/img/poses/hero-sit.jpg" alt="" aria-hidden="true">
+    </a>
 
   </div>
 
-  <!-- 값 — 카드 아래 한 번만, 작게 -->
-  <section class="door-sec" id="price" aria-labelledby="priceTitle">
-    <h2 id="priceTitle">값</h2>
-    <p class="sub">무료 · 2,900원 · 9,900원 · 29,900원 네 단입니다.</p>
-    <table class="dtable">
-      <thead><tr><th scope="col">단계</th><th scope="col">무엇이 열리나</th><th scope="col">값</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">무료<span>로그인 없이</span></th><td>오늘의 별자리 카드 1장 · 차트 원판 · 한 줄 요약 · 이번 달 하늘</td><td><span class="amt">0원</span></td></tr>
-        <tr><th scope="row">항목 해설</th><td>태양·달·상승궁 중 고른 항목 · 행성 10 · 노드</td><td><span class="amt">2,900원</span></td></tr>
-        <tr class="main"><th scope="row">6항목 전체<span>대표</span></th><td>행성 10 · 하우스 12 · 각도 · 노드 + PDF 18쪽</td><td><span class="amt">9,900원</span></td></tr>
-        <tr><th scope="row">심화<span>29쪽</span></th><td>2027 트랜짓 12개월 · 심리 분석 + PDF 29쪽</td><td><span class="amt">29,900원</span></td></tr>
-      </tbody>
-    </table>
+  <!-- ══════════ 점성술 ══════════ -->
+  <section class="dsec" aria-labelledby="secAstro">
+    <div class="dsec-h">
+      <h2 id="secAstro">점성술</h2>
+      <span class="dsec-sub">내 하늘 · 별 · 달</span>
+    </div>
+
+    <div class="cat">
+
+      <a class="dcard big" href="chart.html">
+        <span class="dcard-tx">
+          <span class="dkick">내 하늘 · 무료</span>
+          <span class="dt">내 별자리 차트</span>
+          <span class="dd">생년월일을 넣으면 차트 원판과 한 줄 요약이 바로 열립니다.</span>
+          <span class="dacts">
+            <span class="dcta">차트 보기 <b aria-hidden="true">→</b></span>
+            <span class="dtag free">무료 · 한 줄</span>
+          </span>
+        </span>
+        <img class="dart" src="assets/img/poses/orb-peek.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard mid" href="sky-map.html">
+        <span class="dcard-tx">
+          <span class="dt">별 지도</span>
+          <span class="dd">오늘 밤 하늘에 뜬 별자리를 원판에 그립니다.</span>
+          <span class="dtag free">무료</span>
+        </span>
+        <img class="dart" src="assets/img/poses/skymap.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard mid" href="chart.html#month">
+        <span class="dcard-tx">
+          <span class="dt">이번 달 하늘</span>
+          <span class="dd">이번 달 달의 위상과 행성의 방향 전환을 봅니다.</span>
+          <span class="dtag free">무료</span>
+        </span>
+        <img class="dart" src="assets/img/poses/moon.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard bar" href="synastry.html">
+        <span class="dcard-tx">
+          <span class="dkick" style="margin-top:0">두 사람 · 무료</span>
+          <span class="dt">궁합</span>
+          <span class="dd">생년월일 둘을 넣으면 겹친 각도로 먼저 한 줄이 열립니다.</span>
+          <span class="dtag free">무료</span>
+        </span>
+        <img class="dart" src="assets/img/poses/hand2.jpg" alt="" aria-hidden="true">
+      </a>
+
+    </div>
+
+    <p class="dsub"><span>해설 · 유료</span></p>
+
+    <div class="cat">
+      <a class="dcard big" href="chart.html#paid">
+        <span class="dcard-tx">
+          <span class="dkick">전체 해설 · 유료</span>
+          <span class="dt">여섯 항목 전체 해설</span>
+          <span class="dd">행성 10 · 하우스 12 · 각도와 노드까지 문장으로. PDF 18쪽을 함께 드립니다.</span>
+          <span class="dacts">
+            <span class="dcta">결제하고 보기 <b aria-hidden="true">→</b></span>
+            <span class="dtag paid">9,900원</span>
+          </span>
+        </span>
+        <img class="dart" src="assets/img/poses/explain.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard mid" href="chart.html#paid">
+        <span class="dcard-tx">
+          <span class="dt">항목별 해설</span>
+          <span class="dd">태양·달·상승궁 중 고른 항목 한 자리를 길게 풉니다.</span>
+          <span class="dtag paid">2,900원</span>
+        </span>
+        <img class="dart" src="assets/img/poses/hand3.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard mid" href="chart.html#paid">
+        <span class="dcard-tx">
+          <span class="dt">심화</span>
+          <span class="dd">2027 트랜짓 열두 달과 심리 분석, PDF 29쪽입니다.</span>
+          <span class="dtag paid">29,900원</span>
+        </span>
+        <img class="dart" src="assets/img/poses/serious.jpg" alt="" aria-hidden="true">
+      </a>
+    </div>
   </section>
+
+  <!-- ══════════ 타로 ══════════ -->
+  <section class="dsec" aria-labelledby="secTarot">
+    <div class="dsec-h">
+      <h2 id="secTarot">타로</h2>
+      <span class="dsec-sub">78장 · 하루 한 장</span>
+    </div>
+
+    <div class="cat">
+
+      <a class="dcard big" href="tarot.html#daily">
+        <span class="dcard-tx">
+          <span class="dkick">타로 · 하루 1장</span>
+          <span class="dt">오늘의 카드</span>
+          <span class="dd">루나가 카드를 펼치면 그중 한 장을 고릅니다. 뒤집힌 카드의 오늘 풀이가 열립니다.</span>
+          <span class="dacts">
+            <span class="dcta">카드 뽑기 <b aria-hidden="true">→</b></span>
+            <span class="dtag free">무료 · 하루 1장</span>
+          </span>
+        </span>
+        <img class="dart" src="assets/img/poses/throw.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard small" href="tarot.html#three">
+        <span class="dcard-tx">
+          <span class="dt">세 장 뽑기</span>
+          <span class="dd">펼친 카드에서 세 번 골라 지난·지금·앞으로를 봅니다.</span>
+          <span class="dtag free">무료</span>
+        </span>
+        <img class="dart" src="assets/img/poses/cards.jpg" alt="" aria-hidden="true">
+      </a>
+
+      <a class="dcard small" href="library.html">
+        <span class="dcard-tx">
+          <span class="dkick" style="margin-top:0">보관함</span>
+          <span class="dt">지난 카드</span>
+          <span class="dd">이 브라우저에 남은 카드와 차트를 다시 엽니다.</span>
+          <span class="dtag free">무료</span>
+        </span>
+        <img class="dart" src="assets/img/poses/table.jpg" alt="" aria-hidden="true">
+      </a>
+
+    </div>
+  </section>
+
+  <p class="dnote">값은 <b>무료 · 2,900원 · 9,900원 · 29,900원</b> 네 단입니다. 로그인 없이 쓰고, 생년월일은 이 브라우저 안에서만 계산합니다.</p>
 
 </div></main>
 
 <footer>
   <div class="wrap">
     <div class="footmap" id="footmap">
-      <div class="fm-g"><b>서재</b><a href="index.html">대문</a><a href="tarot.html">타로</a><a href="chart.html">내 차트</a></div>
-      <div class="fm-g"><b>내 차트</b><a href="chart.html#chart">차트 원판과 한 줄</a><a href="chart.html#paid">전체 해설과 값</a><a href="chart.html#sky">오늘의 하늘</a></div>
-      <div class="fm-g"><b>보관</b><a href="library.html">보관함</a></div>
+      <div class="fm-g"><b>서재</b><a href="index.html">대문</a><a href="chart.html">내 별자리 차트</a><a href="tarot.html">오늘의 카드</a></div>
+      <div class="fm-g"><b>점성술</b><a href="chart.html#sky">오늘의 별자리</a><a href="sky-map.html">별 지도</a><a href="chart.html#month">이번 달 하늘</a><a href="synastry.html">궁합</a></div>
+      <div class="fm-g"><b>보관</b><a href="library.html">지난 카드 · 보관함</a><a href="sample.html">샘플 리포트</a></div>
+      <div class="fm-g"><b>더 보기</b><a href="glossary.html">점성술 용어집</a><a href="dream.html">꿈해몽</a><a href="talisman.html">행성 인장</a></div>
     </div>
     <div class="fbrand">별빛서재</div>
     <p class="notice">이 서비스는 오락과 자기 이해를 위한 것이며, 학술적·법적·의학적·재무적 조언이 아닙니다.</p>
     <p class="notice">별자리와 카드는 미래를 확정하지 않습니다. 결정은 언제나 당신의 몫입니다.</p>
     <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다. 접속 통계는 개인을 식별하지 않는 집계만 사용합니다.</p>
-    <p class="notice">해설 문장과 카드 이미지에는 AI 생성 도구가 사용되었습니다. 유명인 콘텐츠는 공개된 생년월일만 사용하며 사진·초상은 쓰지 않습니다.</p>
+    <p class="notice">해설 문장과 카드 이미지에는 AI 생성 도구가 사용되었습니다.</p>
     <div class="pgno"><span>별빛서재 · 대문</span><span>2026. 12. 02</span></div>
   </div>
 </footer>
@@ -188,20 +210,5 @@
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 <script src="js/chat.js"></script>
-<script>
-/* 카드 ① 메타 — 자정까지 남은 시간. 브라우저 시각 기준. */
-(function () {
-  var el = document.getElementById('cardLeft');
-  if (!el) return;
-  function tick() {
-    var now = new Date();
-    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-    var m = Math.max(0, Math.floor((end - now) / 60000));
-    el.textContent = Math.floor(m / 60) + '시간 ' + (m % 60) + '분';
-  }
-  tick();
-  setInterval(tick, 30000);
-}());
-</script>
 </body>
 </html>
