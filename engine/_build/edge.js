@@ -1,4 +1,4 @@
-const A = require('/workspace/work/tararin/_engine/astro.js');
+const A = require('/workspace/work/tararin/engine/astro.js');
 function show(label, kw) {
   const c = A.computeChart(kw);
   console.log(label, '|', c.birth.utcText, '| off', c.birth.offsetMinutes, '| dst', c.birth.dst,

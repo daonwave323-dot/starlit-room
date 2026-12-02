@@ -1,5 +1,5 @@
 /* 별빛 서재 · 출생차트 계산 연결
-   - _engine/astro.js (VSOP87D + ELP2000/82 + 플라시두스) 를 화면이 쓰는 모양으로 정리합니다.
+   - engine/astro.js (VSOP87D + ELP2000/82 + 플라시두스) 를 화면이 쓰는 모양으로 정리합니다.
    - 출생 정보가 있으면 실제 계산, 없으면 예시 차트(T.example). 예시일 때만 '예시 값' 꼬리표를 붙입니다.
    - 브라우저 안에서만 계산합니다. 서버로 보내지 않습니다.
 */
@@ -15,7 +15,7 @@
   };
   var BASIS = '플라시두스 · 트로피컬 · VSOP87/ELP2000';
   var DEFS = [[0, 'conjunction'], [60, 'sextile'], [90, 'square'], [120, 'trine'], [180, 'opposition']];
-  /* _engine/astro.js 의 DEFAULT_ORBS 와 같은 값 — [태양·달, 그 외] */
+  /* engine/astro.js 의 DEFAULT_ORBS 와 같은 값 — [태양·달, 그 외] */
   var ORB = { conjunction: [8, 6], sextile: [5, 4], square: [6, 5], trine: [7, 6], opposition: [8, 6] };
   var cache = null;
 

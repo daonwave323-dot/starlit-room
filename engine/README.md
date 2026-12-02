@@ -4,13 +4,13 @@
 지금 사이트는 태양 별자리만 날짜로 계산하고 달·상승궁·행성·하우스는 예시 값인데, 이 엔진이 그 자리를 대신합니다.
 
 - 의존성 **0** (외부 CDN·라이브러리 없음). `astro.js` 한 파일에 계수표까지 들어 있습니다.
-- 브라우저에서는 `<script src="_engine/astro.js"></script>` 뒤 `Astro` 전역 객체로, Node 에서는 `require()` 로 씁니다.
+- 브라우저에서는 `<script src="engine/astro.js"></script>` 뒤 `Astro` 전역 객체로, Node 에서는 `require()` 로 씁니다.
 - 계산 범위: 태양·달·수성·금성·화성·목성·토성·천왕성·해왕성·명왕성(황경·황위·거리·일일이동), 달의 노드(기본 **트루 노드**, 평균 노드 선택 가능),
   상승궁·MC·DSC·IC, 플라시두스 12하우스, 행성 간 각도(0·60·90·120·180°).
 - 출생 시각 미상: **정오(12:00, 출생지 기준) 차트**로 행성·노드를 계산하고 상승궁·MC·하우스는 비웁니다(2026-12-02 지침서 기준).
 
 ```
-_engine/
+engine/
   astro.js            ← 배포용 엔진 (계수표 포함, 309KB / gzip 111KB)
   verify.py           ← 검증 스크립트 (계수표를 astro.js 에서 직접 읽어 파이썬으로 재계산)
   verify-cases.json   ← 검증 케이스 9건 + 기준값(Swiss Ephemeris / 공개 차트)
@@ -31,7 +31,7 @@ _engine/
 ### 1-1. 기본
 
 ```html
-<script src="_engine/astro.js"></script>
+<script src="engine/astro.js"></script>
 <script>
   var chart = Astro.computeChart({
     y: 1988, m: 7, d: 1, h: 14, mi: 30,   // 지역시각(생년월일 + 출생시각)
@@ -517,7 +517,7 @@ Swiss Ephemeris 대신 **JPL DE440(Skyfield)** 을 기준으로 잰 순수 정�
 **다시 만들기(계수표 갱신·재빌드)**
 
 ```bash
-cd work/tararin/_engine
+cd work/tararin/engine
 python3 tools/gen_tables.py > _build/tables.json   # VSOP87D 자동 다운로드 → 절단 → tz·ΔT 표
 python3 tools/build_astro.py                       # src/astro.src.js + tables.json → astro.js
 python3 verify.py --js                             # 검증 (NODE=... 로 node 경로 지정 가능)

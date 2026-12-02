@@ -1,4 +1,4 @@
-const t0=process.hrtime.bigint(); const Astro=require('/workspace/work/tararin/_engine/astro.js');
+const t0=process.hrtime.bigint(); const Astro=require('/workspace/work/tararin/engine/astro.js');
 const t1=process.hrtime.bigint(); const c=Astro.computeChart({y:1988,m:7,d:1,h:14,mi:30,city:'seoul'});
 const t2=process.hrtime.bigint();
 for(let i=0;i<10;i++) Astro.computeChart({y:1988,m:7,d:1,h:14,mi:30,city:'seoul'});

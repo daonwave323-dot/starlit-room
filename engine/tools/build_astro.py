@@ -3,7 +3,7 @@
     python3 tools/gen_tables.py > _build/tables.json
     python3 tools/build_astro.py
 
-The output _engine/astro.js is self-contained (no data files, no network).
+The output engine/astro.js is self-contained (no data files, no network).
 """
 import json, os
 

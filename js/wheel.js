@@ -1,5 +1,5 @@
 /* 차트 원판 · 각도 · 행성 · 하우스 — wheel.html / report.html
-   값은 js/chart.js(TRCHART)에서 옵니다 — 실제 계산(_engine/astro.js) 또는 예시 차트. */
+   값은 js/chart.js(TRCHART)에서 옵니다 — 실제 계산(engine/astro.js) 또는 예시 차트. */
 (function () {
   'use strict';
   var T = window.TARARIN, A = window.ASPECTS;
