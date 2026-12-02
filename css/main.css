@@ -41,6 +41,11 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .nav a{flex:0 0 auto;font-size:11.5px;color:var(--leaf);padding:10px 13px 9px;border-bottom:2px solid transparent;letter-spacing:0.01em;display:flex;align-items:center;min-height:46px}
 .nav a:first-child{padding-left:0}
 .nav a.on{color:var(--deep);border-bottom-color:var(--mid);font-weight:600}
+.nav .co{font-size:9px;color:var(--silver2);letter-spacing:0.1em;margin-left:6px}
+.nav a.on .co{color:var(--gold-d)}
+.nav a.side{margin-left:auto;gap:5px;color:var(--leaf)}
+.nav a.side svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
+.nav a.side.on{color:var(--deep);border-bottom-color:var(--mid);font-weight:600}
 
 /* 그림 띠 — 새로 그린 것 */
 .bandart{margin:14px 0 0;border:1px solid var(--gold);background:var(--cream2);overflow:hidden}
@@ -229,6 +234,14 @@ footer .wrap{padding:22px 18px 36px}
 .fbrand{font-family:var(--serif);font-size:14px;color:var(--deep);letter-spacing:0.12em;margin-bottom:12px}
 .notice{font-size:11px;line-height:1.75;color:#5f675c;margin-bottom:6px;padding-left:16px;position:relative}
 .notice:before{content:"";position:absolute;left:0;top:9px;width:8px;height:1px;background:var(--gold-d)}
+/* 발밑 지도 — 3탭 밖 화면으로 가는 길 (2026-12-02) */
+.footmap{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--silver)}
+.footmap .fm-g{display:flex;flex-direction:column;gap:1px;min-width:0}
+.footmap b{font-size:9.5px;letter-spacing:0.16em;color:var(--gold-d);font-weight:600;margin-bottom:3px}
+.footmap a{font-size:11.5px;line-height:1.85;color:var(--mid);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+.footmap a:hover{color:var(--deep);text-decoration-color:var(--mid)}
+@media (min-width:720px){.footmap{grid-template-columns:repeat(4,1fr)}}
+
 .pgno{display:flex;justify-content:space-between;gap:10px;font-size:9.5px;letter-spacing:0.16em;color:var(--silver2);
   margin-top:16px;padding-top:10px;border-top:1px solid var(--silver)}
 /* ===========================================================
