@@ -10,7 +10,7 @@ shots/
 _research/
 
 # 계산 엔진 검증용 대용량 천체력 (32MB, 다시 받아 쓰는 파일)
-_engine/_build/de440s.bsp
+engine/_build/de440s.bsp
 
 # 파이썬 캐시·OS 파일
 __pycache__/
