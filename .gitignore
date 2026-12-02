@@ -16,3 +16,6 @@ _engine/_build/de440s.bsp
 __pycache__/
 *.pyc
 .DS_Store
+
+# 대문 시안 등 검수용 초안 (배포물 아님)
+_design/
