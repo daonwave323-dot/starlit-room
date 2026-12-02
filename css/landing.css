@@ -8,28 +8,64 @@
    대문(index.html)에서만 부릅니다.
    ========================================================= */
 
-/* ① 앉은 루나 전신 — 모자 끝부터 옷자락·신발까지 프레임 안에 다 들어오게 */
-.heroart{background:var(--cream);border-bottom:1px solid var(--gold)}
-.heroart .hain{max-width:var(--wrap);margin:0 auto;padding:12px 18px 0;display:flex;justify-content:center;align-items:flex-end}
-.heroart img{display:block;height:clamp(320px,44vw,600px);width:auto;max-width:100%}
+/* ① 히어로 — 제목과 그림을 크림 한 판에 합칩니다 (2026-12-02 무아 님 지시)
+   테두리·배경 단차 없이 한 덩어리. 그림은 머리부터 원탁 발까지 잘리지 않게 하고,
+   크기는 높이 기준(max-height)으로만 묶어 비율을 지킵니다. */
+.hero{background:var(--cream);border-bottom:1px solid var(--gold)}
+.hero-in{max-width:var(--wrap);margin:0 auto;padding:6px 18px 8px;display:flex;flex-direction:column;min-width:0}
+/* 390px: 제목 → 그림 → 루나 한 줄 순서. hero-copy는 상자 없이 자식만 흐르게 */
+.hero-copy{display:contents}
+.hero .eyebrow{order:1;margin-bottom:2px}
+.hero h1{order:2}
+.hero-orn{order:3}
+.hero-links{order:4}
+.hero-art{order:5;align-self:center}
+.hero .lunarow{order:6}
+.hero h1{font-family:var(--serif);font-size:23px;line-height:1.4;color:var(--deep);font-weight:400;letter-spacing:-0.01em;margin:0;min-width:0}
+.hero h1 .t1{display:block}
+.hero h1 .t2{display:block;margin-top:2px;font-size:18px;color:var(--gold-d);letter-spacing:0}
+.hero-orn{display:flex;align-items:center;gap:7px;margin-top:6px;color:var(--gold)}
+.hero-orn::before,.hero-orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.hero-orn svg{width:11px;height:11px;stroke:var(--gold-d);fill:none;stroke-width:1.2;stroke-linejoin:round}
+/* 히어로 진입 — 주 하나(오늘의 카드) + 보조 하나(내 별자리) */
+.hero-links{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;width:100%;max-width:320px}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:0 14px;font-size:13px;line-height:1.2;
+  color:var(--cream);background:var(--mid);border:1px solid var(--mid);letter-spacing:0.01em}
+.hero-cta .ar{margin-left:auto;font-size:14px;color:var(--gold)}
+.hero-cta:hover,.hero-cta:focus-visible{background:var(--deep);border-color:var(--deep)}
+.hero-sub{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:12px;color:var(--mid);
+  border-bottom:1px solid var(--gold-d);letter-spacing:0.01em}
+.hero-sub:hover,.hero-sub:focus-visible{color:var(--deep);border-bottom-color:var(--deep)}
+.hero-art{margin:6px auto 0;display:flex;justify-content:center;min-width:0;position:relative}
+.hero-art img{display:block;width:auto;height:auto;max-width:100%;max-height:46vh;object-fit:contain}
+/* 그림의 종이색 가장자리만 크림에 부드럽게 잇습니다 (요소 합성 없음) */
+.hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px 12px var(--cream)}
+.hero .lunarow{display:flex;gap:9px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dotted var(--gold)}
+.hero .face{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--gold);overflow:hidden;background:var(--cream2)}
+.hero .face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero .lunarow p{font-size:11.5px;line-height:1.65;color:var(--mid);min-width:0}
+.hero .lunarow p b{color:var(--deep)}
+.hero .who{display:block;font-size:9px;letter-spacing:0.14em;color:var(--gold-d);margin-bottom:2px}
 
-/* ② 제목 + 루나 한 줄 */
-.hero-tx{background:var(--cream);border-bottom:1px solid var(--gold)}
-.hero-tx .wrap{padding-top:13px;padding-bottom:13px}
-.hero-tx h1{font-family:var(--serif);font-size:23px;line-height:1.4;color:var(--deep);font-weight:400;letter-spacing:-0.01em}
-.hero-tx h1 .t1{display:block}
-.hero-tx h1 .t2{display:block;margin-top:2px;font-size:18px;color:var(--gold-d);letter-spacing:0}
-.hero-tx .lunarow{display:flex;gap:9px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dotted var(--gold)}
-.hero-tx .face{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--gold);overflow:hidden;background:var(--cream2)}
-.hero-tx .face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.hero-tx .lunarow p{font-size:11.5px;line-height:1.65;color:var(--mid);min-width:0}
-.hero-tx .lunarow p b{color:var(--deep)}
-.hero-tx .who{display:block;font-size:9px;letter-spacing:0.14em;color:var(--gold-d);margin-bottom:2px}
-@media (min-width:720px){
-  .hero-tx h1{font-size:30px}
-  .hero-tx h1 .t2{font-size:23px}
-  .hero-tx .lunarow p{font-size:12.5px}
+@media (max-width:719px){
+  .hero h1 .t1,.hero h1 .t2{display:inline}
+  .hero h1 .t2{margin-top:0;margin-left:.26em}
+  .hero-art img{max-height:56vh}
 }
+@media (min-width:720px){
+  .hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:38px;align-items:center;padding:14px 18px 16px}
+  .hero-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .hero h1{font-size:30px;width:100%}
+  .hero h1 .t2{font-size:23px}
+  .hero-orn{width:100%}
+  .hero-art{margin:0}
+  .hero-art img{max-height:min(52vh,520px)}
+  .hero .lunarow{margin-top:14px;width:100%}
+  .hero .lunarow p{font-size:12.5px;max-width:46ch}
+}
+
+/* 히어로 아래 상단 내비 — 한 판과 붙어 보이게 위 테두리만 남깁니다 */
+.hero + .nav{margin-top:-1px;border-top:1px solid var(--gold)}
 
 /* ③ 카드 — 여섯 장 */
 .landing .hint{font-size:10.5px;letter-spacing:0.12em;color:var(--gold-d);text-align:center;margin:14px 0 10px}
@@ -43,18 +79,18 @@
 .landing .big .band.ico svg{width:40px;height:40px;stroke:var(--gold-d);fill:none;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .landing .big .tx{padding:9px 10px 8px;flex:1;display:flex;flex-direction:column}
 .landing .big b{display:block;font-family:var(--serif);font-size:14px;line-height:1.3;color:var(--deep);font-weight:400}
-.landing .big .s{display:block;margin-top:3px;font-size:10px;line-height:1.5;color:var(--leaf)}
+.landing .big .s{display:block;margin-top:3px;font-size:10px;line-height:1.5;color:var(--leaf);overflow-wrap:anywhere}
 .landing .big .go{display:block;margin-top:auto;background:var(--mid);color:var(--cream);text-align:center;font-size:10.5px;letter-spacing:0.06em;padding:7px 4px;min-height:33px}
 
 .landing .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.landing .card{display:flex;align-items:flex-start;gap:9px;padding:11px 10px;border:1px solid var(--gold);background:var(--cream2);min-height:96px;color:var(--ink)}
+.landing .card{display:flex;align-items:stretch;gap:9px;padding:11px 10px;border:1px solid var(--gold);background:var(--cream2);min-height:96px;color:var(--ink)}
 .landing .card:hover,.landing .card:focus-visible{background:#E7D9B8}
-.landing .card .ic{width:40px;height:52px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:var(--cream)}
+.landing .card .ic{width:40px;height:52px;flex:0 0 40px;align-self:flex-start;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:var(--cream)}
 .landing .card .ic svg{width:26px;height:26px;stroke:var(--gold-d);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.landing .card .tx{min-width:0;flex:1}
-.landing .card b{display:block;font-family:var(--serif);font-size:13px;line-height:1.35;color:var(--deep);font-weight:400}
-.landing .card .s{display:block;margin-top:3px;font-size:10px;line-height:1.5;color:var(--leaf)}
-.landing .card .tag{display:inline-block;margin-top:5px;font-size:8.5px;letter-spacing:0.06em;color:var(--gold-d);border:1px solid var(--gold);padding:0 4px;background:var(--cream)}
+.landing .card .tx{min-width:0;flex:1;display:flex;flex-direction:column}
+.landing .card b{display:block;font-family:var(--serif);font-size:13px;line-height:1.35;color:var(--deep);font-weight:400;overflow-wrap:anywhere}
+.landing .card .s{display:block;margin-top:3px;font-size:10px;line-height:1.5;color:var(--leaf);overflow-wrap:anywhere}
+.landing .card .tag{display:inline-block;align-self:flex-start;margin-top:auto;font-size:8.5px;letter-spacing:0.06em;color:var(--gold-d);border:1px solid var(--gold);padding:0 4px;background:var(--cream)}
 .landing .card .tag.free{color:var(--accent);border-color:var(--accent)}
 
 /* 카드 아래 한 줄 — 3탭 밖 화면으로 */
