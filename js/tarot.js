@@ -332,7 +332,7 @@
   }
   function oneLineThree(cards) {
     var mid = cards[1];
-    return '<div class="tarot-line">오늘 뽑힌 세 장은 ' + cards[0].ko + ', ' + mid.ko + ', ' + cards[2].ko + '. 가운데 ' + josa(mid.ko, '이', '가') + ' ' + mid.line + '.</div>';
+    return '<div class="tarot-line">오늘 뽑힌 세 장은 ' + cards[0].ko + ', ' + mid.ko + ', ' + cards[2].ko + '. 가운데 카드는 &lsquo;' + mid.line + '&rsquo;.</div>';
   }
 
   /* 공유 안내 */
