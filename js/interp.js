@@ -92,7 +92,7 @@
 
   function advice(piece, label) {
     if (!piece || !piece.advice) return '';
-    return '<p class="sun-sh"><b>' + esc(label || '오늘') + '</b>' + esc(piece.advice) + '</p>';
+    return '<p class="sun-sh"><b>' + esc(label || '오늘') + '</b> ' + esc(piece.advice) + '</p>';
   }
 
   function keywords(piece) {
