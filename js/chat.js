@@ -124,7 +124,22 @@
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.textContent = '루나에게 묻기';
-  btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:70;background:var(--mid);color:var(--cream);border:1px solid var(--mid);padding:11px 14px;font-size:12.5px;min-height:44px;box-shadow:0 1px 0 rgba(0,0,0,.04)';
+  btn.className = 'luna-ask';
+  btn.setAttribute('aria-label', '루나에게 묻기 — 정해진 질문에 답합니다');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.tabIndex = -1;
+
+  /* 버튼이 글을 덮지 않도록 — 첫 화면에서는 숨기고, 아래로 읽는 동안은
+     지나가게 두었다가 위로 되짚거나 문서 끝에 닿았을 때만 보입니다.
+     문서 끝에는 버튼 높이만큼 여백을 두어 마지막 줄이 가리지 않게 합니다. */
+  var style = document.createElement('style');
+  style.textContent =
+    '.luna-ask{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--mid);color:var(--cream);border:1px solid var(--mid);padding:11px 14px;font-size:12.5px;min-height:44px;box-shadow:0 1px 0 rgba(0,0,0,.04);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease}' +
+    '.luna-ask.is-on{opacity:1;pointer-events:auto;transform:none}' +
+    '@media (prefers-reduced-motion:reduce){.luna-ask{transition:none}}' +
+    'body.luna-ask-pad{padding-bottom:76px}';
+  document.head.appendChild(style);
+  document.body.classList.add('luna-ask-pad');
   document.body.appendChild(btn);
 
   var panel = document.createElement('div');
@@ -143,6 +158,33 @@
     '<button id="chatSend" type="button" style="min-height:40px;border:1px solid var(--mid);background:var(--mid);color:var(--cream);font-size:12px;padding:0 12px">보내기</button>' +
     '</div></div>';
   document.body.appendChild(panel);
+
+  /* ---- 버튼 보임 상태 ---- */
+  var SHOW_AFTER = 120;
+  var lastY = window.pageYOffset || window.scrollY || 0;
+  var readingDown = true;   /* 처음에는 감춰 둡니다 — 첫 화면·해시로 들어온 자리 모두 */
+  function atEnd() {
+    var doc = document.documentElement;
+    return (window.pageYOffset || 0) + window.innerHeight >= (doc.scrollHeight || 0) - 8;
+  }
+  function syncBtn() {
+    var y = window.pageYOffset || window.scrollY || 0;
+    if (y > lastY + 3) readingDown = true;
+    else if (y < lastY - 3) readingDown = false;
+    lastY = y;
+    var on = panel.style.display !== 'block' && y > SHOW_AFTER && (!readingDown || atEnd());
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-hidden', on ? 'false' : 'true');
+    btn.tabIndex = on ? 0 : -1;
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; syncBtn(); });
+  }, { passive: true });
+  window.addEventListener('resize', syncBtn);
+  syncBtn();
 
   var log = panel.querySelector('#chatLog'), qs = panel.querySelector('#chatQs');
 
@@ -188,13 +230,18 @@
 
   btn.addEventListener('click', function () {
     panel.style.display = 'block';
-    btn.style.display = 'none';
+    btn.classList.remove('is-on');
+    btn.setAttribute('aria-expanded', 'true');
     if (!log.children.length) {
       say('luna', '어서 오세요. 아래 버튼에서 골라 주세요. 같은 걸 다시 눌러도 같은 답이 나옵니다.', [{ label: '질문 목록', topic: 'list' }]);
     }
     topicList();
   });
-  panel.querySelector('#chatClose').addEventListener('click', function () { panel.style.display = 'none'; btn.style.display = 'block'; });
+  panel.querySelector('#chatClose').addEventListener('click', function () {
+    panel.style.display = 'none';
+    btn.setAttribute('aria-expanded', 'false');
+    syncBtn();
+  });
 
   panel.querySelector('#chatSend').addEventListener('click', function () {
     var inp = panel.querySelector('#chatIn');

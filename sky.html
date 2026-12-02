@@ -17,6 +17,7 @@
 <script src="engine/astro.js" defer></script>
 <script src="js/aspects.js" defer></script>
 <script src="js/daily-line.js" defer></script>
+<script src="js/today-head.js" defer></script>
 </head>
 <body data-step="오늘의 하늘" data-next="오늘의 카드 뽑기" data-next-href="tarot.html">
 <div class="top"><div class="wrap"><button class="back" type="button" aria-label="뒤로">←</button>
@@ -36,7 +37,7 @@
   <div class="eyebrow">07 · 오늘의 하늘 · 무료</div>
   <h1>2026년 12월, <em>모두에게 같은</em><br>하늘입니다</h1>
   <p class="lede" style="margin-top:10px">시각은 모두 한국 시간(KST)입니다. 천체력 자료와 대조해 확인한 값만 적었습니다.</p>
-  <div class="datestamp"><b>12월 1일 화요일</b> · 하현달 · 처녀자리 15:08</div>
+  <div class="datestamp"><b id="skyToday" data-today="short">12월 2일 수요일</b> · <span id="skySky" data-today-sky>하현달 · 처녀자리</span></div>
   <figure class="bandart"><img src="static/img/sky-band-1600x500.png" alt="금빛 별자리 선을 이은 짙은 초록 하늘 띠 그림" loading="lazy"></figure>
 </div></div>
 
