@@ -360,26 +360,26 @@
       fiveHTML(cA, cB, asp) +
       '</section>';
 
-    /* 잠금 */
+    /* 전체 해설 */
     var veilText = asp.slice(0, 2).map(function (x) {
       return basisLine(x, true) + ' ' + ((SYN.tones[x.key] || {}).line || '') + ' ' + readOf(x) + ' ' + adviceOf(x);
     }).join('  ');
     h += '<section class="synsec" id="synFull">' +
-      '<div class="bandline"><span class="lab paid">잠김</span><span class="ln"></span><span class="hint">궁합 전체 해설</span></div>' +
+      '<div class="bandline"><span class="lab">각도 전문</span><span class="ln"></span><span class="hint">궁합 전체 해설</span></div>' +
       '<h2>각도마다 적어 둔 전문</h2>' +
       '<p class="sub">' + asp.length + '개 각도를 하나씩 풀어 쓴 문단과, 다섯 자리의 조언, 인쇄용 PDF입니다. 문단마다 어떤 배치에서 나온 말인지 함께 적었습니다.</p>' +
       '<div class="locked"><div class="veil">' + esc(veilText || '두 사람 사이의 각도를 하나씩 풀어, 무엇이 겹쳤고 그래서 어떻게 되는지, 어떻게 쓰면 좋은지를 문단으로 적었습니다.') + '</div><div class="fade"></div>' +
-      '<div class="lockmark"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" fill="none" stroke="#8E4A32" stroke-width="1.3"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="#8E4A32" stroke-width="1.3"/></svg>' +
+      '<div class="lockmark">' +
       '<div class="t">여기부터는 「궁합 해설」 단품입니다 — <b>2,900원 · 1회</b></div></div></div>' +
       '<div class="paidfield" style="margin-top:14px">' +
-      '<div class="ph"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" fill="none" stroke="#2F5445" stroke-width="1.3"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="#2F5445" stroke-width="1.3"/></svg>' +
+      '<div class="ph">' +
       '<div><b>궁합 해설 (시너스트리) · 2,900원 1회</b><span>각도 ' + asp.length + '개 전문 · 다섯 자리 조언 · 인쇄용 PDF</span></div></div>' +
       '<ul class="paidlist">' +
       '<li>각도 ' + asp.length + '개 — 배치·각도·오브를 적고, 무엇이 겹쳤고 어떻게 쓰면 좋은지 문단으로</li>' +
       '<li>태양·달·상승궁·금성·화성 다섯 자리의 전문과 조언</li>' +
       '<li>인쇄용 PDF (준비 중)</li></ul>' +
       '<button class="btn wide" type="button" id="synPay" style="min-height:46px;font-size:13px">결제 준비 중</button>' +
-      '<div class="soonpanel" id="synSoon"><b>곧 열립니다</b><p>지금은 값과 잠금 구조만 두었습니다. 결제창은 결제 대행사 연결 뒤에 붙입니다. 그때까지는 무료 범위(관계 유형 · 각도 ' + asp.length + '개 · 잘 맞는 점 · 다섯 자리 요약)를 그대로 보실 수 있습니다.</p></div>' +
+      '<div class="soonpanel" id="synSoon"><b>곧 열립니다</b><p>지금은 값과 구성을 먼저 적어 두었습니다. 결제창은 결제 대행사 연결 뒤에 붙입니다. 그때까지는 무료 범위(관계 유형 · 각도 ' + asp.length + '개 · 잘 맞는 점 · 다섯 자리 요약)를 그대로 보실 수 있습니다.</p></div>' +
       '</div>' +
       '</section>';
 

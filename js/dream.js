@@ -1,7 +1,7 @@
 /* 별빛 서재 · 꿈해몽 1차 판 (2026-12-02)
    - data/dreams/dreams.json 을 읽어 목록·검색·해설 카드를 그립니다.
    - 검색은 브라우저 안에서만 합니다. 서버로 보내지 않습니다.
-   - 잠금 소재는 이름·상징·길조 표시까지 보이고, 해설 전문은 흐림 처리합니다.
+   - 전문을 열지 않은 소재는 이름·상징·길조 표시까지 보이고, 해설 전문은 흐림 처리합니다.
 */
 (function () {
   'use strict';
@@ -91,10 +91,6 @@
     });
   }
 
-  function lockSvg() {
-    return '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" fill="none" stroke="#8E4A32" stroke-width="1.3"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="#8E4A32" stroke-width="1.3"/></svg>';
-  }
-
   function renderList() {
     var shown = filtered();
     var total = items.length;
@@ -113,7 +109,7 @@
         '<span class="d-gcount">' + group.length + '</span></div>';
       group.forEach(function (it) {
         html += '<button type="button" class="d-row' + (freeOf(it) ? ' free' : '') + '" data-open="' + esc(it.id) + '">' +
-          '<span class="nm">' + esc(it.name) + (freeOf(it) ? '' : lockSvg()) + '</span>' +
+          '<span class="nm">' + esc(it.name) + '</span>' +
           '<span class="sym">' + esc(it.symbol) + '</span>' +
           '<span class="om ' + (OME[it.omen] || 'both') + '">' + esc(OMELABEL[it.omen] || '양쪽') + '</span>' +
           '</button>';
@@ -149,7 +145,7 @@
     var free = freeOf(it);
     var h = '<div class="d-card-in' + (free ? '' : ' d-locked') + '">';
     h += '<div class="d-chead"><span class="d-medal" aria-hidden="true">' + cat.medal + '</span>' +
-      '<div class="who"><span class="cat">' + esc(cat.name) + (free ? ' · 무료 공개' : ' · 잠금') + '</span>' +
+      '<div class="who"><span class="cat">' + esc(cat.name) + (free ? ' · 무료 공개' : '') + '</span>' +
       '<h3 id="dCardTitle" tabindex="-1">' + esc(it.name) + '</h3></div>' +
       '<button type="button" class="d-close" data-close="1" aria-label="해설 카드 닫기">닫기 ✕</button></div>';
     h += '<p class="d-symbol">' + esc(it.symbol) + '</p>';
@@ -171,10 +167,9 @@
         h += '</div></div>';
       }
     } else {
-      h += '<div class="d-lockbox"><div class="lh">' + lockSvg().replace('class="lock"', 'class=""') + '이 소재의 해설은 잠겨 있습니다</div>' +
-        '<p>이름과 상징 한 줄까지는 열어 두었습니다. 지금은 다섯 소재만 전문을 공개하고 있고, 꿈해몽 묶음의 가격과 판매 방식은 아직 정하지 않았습니다.</p>' +
-        '<div class="freekeys">지금 바로 읽을 수 있는 소재 — <span data-freek></span></div>' +
-        '<a class="btn ghost" href="unlock.html">잠금 해제 안내 보기</a></div>';
+      h += '<div class="d-lockbox"><div class="lh">이 소재의 전문 해설은 아직 다듬는 중입니다</div>' +
+        '<p>이름과 상징, 길조와 경고까지는 그대로 읽으실 수 있습니다. 전문은 마무리되는 대로 이 자리에서 바로 펼쳐집니다.</p>' +
+        '<div class="freekeys">오늘 전문을 읽을 수 있는 소재 — <span data-freek></span></div></div>';
     }
     h += '</div>';
     return h;

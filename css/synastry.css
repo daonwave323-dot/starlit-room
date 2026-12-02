@@ -1,6 +1,6 @@
 /* ===========================================================
    별빛 서재 · 궁합(시너스트리) — 화면 스타일
-   css/main.css 의 12색 토큰만 씁니다. 그라데이션·글로우 없음(잠금 흐림은 main.css 것).
+   css/main.css 의 12색 토큰만 씁니다. 그라데이션·글로우 없음(흐림 처리는 main.css 것).
    =========================================================== */
 
 /* 출생 정보 없이 들어왔을 때, 그 자리에서 받는 칸 */
@@ -92,7 +92,7 @@
 .savedchip button.del{border:none;border-left:1px solid var(--gold);background:none;color:var(--silver2);font-size:13px;width:30px;cursor:pointer;line-height:1}
 .savedchip button.del:hover{color:var(--lock)}
 
-/* 잠금 띠 바로 아래 안내 */
+/* 전체 해설 띠 바로 아래 안내 */
 #synFull .lockmark .t b{color:var(--lock)}
 
 /* 겹침판 이름표 (SVG 대신 HTML 글자 — 기기 글꼴 차이를 피합니다) */

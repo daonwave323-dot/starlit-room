@@ -1,7 +1,7 @@
 /* ===========================================================
    타라린 Tararin · 공통 스타일
    색: 인계 규격 12색만 사용. 그라데이션·네온·글로우 금지
-   (잠금 흐림 처리에만 선형 그라데이션 1회)
+   (미리보기 흐림 처리에만 선형 그라데이션 1회)
    =========================================================== */
 
 :root{
@@ -138,7 +138,7 @@ h3{font-size:13.5px;font-weight:600;color:var(--deep)}
 .layer .c b{display:block;font-size:11.5px;letter-spacing:0.1em;color:var(--leaf);font-weight:600;margin-bottom:3px}
 .layer .c p{font-size:13px;line-height:1.75;color:#232920}
 
-/* 잠금 */
+/* 미리보기 흐림 */
 .locked{position:relative}
 .locked .veil{font-size:13px;line-height:1.88;color:#57604f;filter:blur(3.2px);opacity:.68;user-select:none;pointer-events:none}
 .fade{position:absolute;left:0;right:0;bottom:0;height:46px;

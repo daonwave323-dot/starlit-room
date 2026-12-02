@@ -216,7 +216,7 @@
     return exampleChart();
   }
 
-  /* ---------- 해설 미리보기 문단 (잠금 화면의 흐린 글) ---------- */
+  /* ---------- 해설 미리보기 문단 (미리보기 화면의 흐린 글) ---------- */
   function previewParagraph(ch) {
     ch = ch || get();
     if (!ch || !ch.live) return '';

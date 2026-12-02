@@ -360,14 +360,14 @@
       (live ? '<div class="prose" style="margin-top:16px"><p>' + sun.blocks[0].s.join(' ') + '</p><p>' + moon.moonOne + '</p></div>'
         : '<div class="marginnote">아직 출생 정보가 없어 예시로 보여 드립니다. <a href="birth.html">내 출생 정보를 넣으면</a> 태양 자리부터 바뀝니다.</div>');
 
-    /* 잠금 화면의 흐린 글 — 실제 차트에서는 그 차트의 값으로 바꿉니다 */
+    /* 미리보기 화면의 흐린 글 — 실제 차트에서는 그 차트의 값으로 바꿉니다 */
     if (live) {
       var veil = document.getElementById('veilText');
       if (veil) veil.textContent = window.TRCHART.preview(CH);
     }
   }
 
-  /* ---------- 05 잠금 해제 ---------- */
+  /* ---------- 05 해설과 값 ---------- */
   function initUnlock() {
     var btns = [].slice.call(document.querySelectorAll('#payBtn, #payBtn2900'));
     if (!btns.length) return;

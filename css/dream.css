@@ -1,7 +1,7 @@
 /* =========================================================
    별빛 서재 · 꿈해몽 (2026-12-02 · 1차 판)
    - css/main.css의 색 12색과 타이포만 씁니다. 새 색·그라데이션 없음
-     (잠금 흐림에만 선형 그라데이션 1회 — 기존 .fade와 같은 규칙)
+     (흐림 처리에만 선형 그라데이션 1회 — 기존 .fade와 같은 규칙)
    - 클래스는 모두 d- 로 시작해 다른 화면과 부딪히지 않게 했습니다.
    ========================================================= */
 
@@ -128,7 +128,7 @@
 }
 .d-more button:hover{background:var(--cream2)}
 
-/* 잠금 카드 */
+/* 흐린 카드 */
 .d-locked .d-read{filter:blur(3.2px);opacity:.55;user-select:none;pointer-events:none}
 .d-lockbox{margin-top:12px;border:1px dashed var(--lock);background:var(--cream);padding:12px}
 .d-lockbox .lh{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--lock);font-weight:600;line-height:1.5}

@@ -49,7 +49,7 @@
   document.getElementById('loveBody').innerHTML =
     '<div class="prose">' + lv.body.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
     '<div class="chips" style="margin-top:10px"><span class="chip">끌리는 상대 <b>' + lv.good[0] + '</b></span>' +
-    '<span class="chip soon">또 한 명은 잠김</span><span class="chip soon">부딪히는 상대 2명 잠김</span></div>';
+    '<span class="chip soon">또 한 명 더</span><span class="chip soon">부딪히는 상대 2명 더</span></div>';
 
   /* 유명인 3명 */
   var ppl = C.filter(function (p) { return p.sign === s.id; }).slice(0, 3);
