@@ -28,6 +28,20 @@
 <script src="js/aspects.js" defer></script>
 <script src="js/daily-line.js" defer></script>
 <script src="js/today-head.js" defer></script>
+<style>
+/* 카드 그림 규격 — CSS 캐시와 무관하게 HTML에 함께 실어 보냅니다 */
+.cat-art{position:relative;display:block;height:212px;margin:4px -15px 0 0;pointer-events:none;overflow:hidden}
+.cat-art img{position:absolute;right:2px;bottom:0;height:100%;width:auto;max-width:none;mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(115% 100% at 50% 46%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);
+  mask-image:radial-gradient(115% 100% at 50% 46%,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%)}
+.cat-card.art-lg .cat-art{height:236px}
+.door-h1 em{box-shadow:none}
+@media (min-width:600px){
+  .cat-card.art-lg .cat-art{height:300px}
+  .cat-art{position:absolute;right:14px;bottom:0;width:340px;height:300px;margin:0}
+  .cat-art img{right:0}
+}
+</style>
 </head>
 <body class="bg3">
 
