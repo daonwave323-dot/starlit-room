@@ -47,6 +47,10 @@
   -webkit-mask-image:radial-gradient(112% 108% at 50% 46%,#000 66%,rgba(0,0,0,.6) 86%,transparent 100%);
   mask-image:radial-gradient(112% 108% at 50% 46%,#000 66%,rgba(0,0,0,.6) 86%,transparent 100%)}
 
+/* 밤 그림 한 장은 액자처럼 — 카드 톤과 배경이 달라 테두리를 줍니다 */
+.dart-plate{mask-image:none !important;-webkit-mask-image:none !important;border-radius:7px;
+  box-shadow:0 0 0 1px rgba(140,107,34,.35),0 8px 16px -12px rgba(60,40,20,.5)}
+
 /* ── 히어로 (그림 182 · 영역 204) ──────────────────────── */
 .dcard.hero{padding:0;border-radius:20px;border-color:#E4CFA6;
   background-image:radial-gradient(120% 150% at 86% 14%,#FFFDF7 0%,#FCF5E3 44%,#FBF3DC 100%);
@@ -169,7 +173,7 @@
   .dcard.bar{min-height:112px;padding:20px 26px}
   .dcard.bar .dt{font-size:22px}
   .dcard.bar .dd{font-size:12.5px;max-width:56%}
-  .dcard.bar .dart{width:min(150px,12%);align-self:center;margin:0 0 0 18px}
+  .dcard.bar .dart{width:min(96px,9%);align-self:center;margin:0 0 0 18px}
 
   .dsec{margin-top:34px}
   .dsec-h h2{font-size:22px}
