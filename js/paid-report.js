@@ -21,7 +21,7 @@
   var product = 'p9900';
   try { product = localStorage.getItem('tararin.paidProduct') || 'p9900'; } catch (e) {}
   if (product === 'full') product = 'p9900';
-  if (product === 'text') product = 'p4900';
+  if (product === 'text') product = 'p9900';
   body.setAttribute('data-product', product);
 
   var CH = window.TRCHART ? window.TRCHART.get() : null;
@@ -119,7 +119,7 @@
         piece('남쪽 노드 · ' + esc(sS ? sS.ko : south), '<p>' + esc((nb.south || {})[south] || '') + '</p>');
     }
 
-    /* 상품마다 열리는 범위가 다릅니다 — 2,900은 항목별, 4,900은 전체, 9,900은 전체+PDF */
+    /* 상품마다 열리는 범위가 다릅니다 — 2,900은 항목별, 9,900은 전체+PDF, 29,900은 심화 */
     if (product === 'p2900') {
       ['prHouses', 'prAspects'].forEach(function (id) {
         var el = document.getElementById(id);
@@ -128,7 +128,7 @@
     }
     var prPrint = document.getElementById('prPrint');
     if (prPrint) {
-      if (product === 'p9900') {
+      if (product === 'p9900' || product === 'p29900') {
         prPrint.addEventListener('click', function () { window.print(); });
       } else {
         prPrint.style.display = 'none';

@@ -128,9 +128,9 @@
       </div>
 
       <div class="pricerow">
-        <button class="pricebtn" type="button" data-product="p2900"><b>2,900원</b><span>항목별 짧은 해설</span></button>
-        <button class="pricebtn" type="button" data-product="p4900"><b>4,900원</b><span>6항목 전체 해설</span></button>
-        <button class="pricebtn main" type="button" data-product="p9900"><b>9,900원</b><span>전체 해설 + PDF 18쪽</span></button>
+        <button class="pricebtn" type="button" data-product="p2900"><b>2,900원</b><span>항목 해설</span></button>
+        <button class="pricebtn main" type="button" data-product="p9900"><b>9,900원</b><span>6항목 + PDF 18쪽</span></button>
+        <button class="pricebtn" type="button" data-product="p29900"><b>29,900원</b><span>심화 · 29쪽</span></button>
       </div>
       <p class="payalt">결제 전에 <a href="sample.html">샘플 리포트</a>에서 같은 구성을 먼저 보실 수 있습니다.</p>
     </div>
@@ -242,11 +242,11 @@
 
     <p class="paysheet-h">어디까지 열리나</p>
     <table class="cmp">
-      <thead><tr><th></th><th>2,900</th><th>4,900</th><th>9,900</th></tr></thead>
+      <thead><tr><th></th><th>2,900</th><th>9,900</th><th>29,900</th></tr></thead>
       <tbody>
         <tr><th>항목별 짧은 해설</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th>6항목 전체 해설</th><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><th>PDF 18쪽</th><td>—</td><td>—</td><td>✓</td></tr>
+        <tr><th>PDF</th><td>—</td><td>18쪽</td><td>29쪽</td></tr>
       </tbody>
     </table>
     <ul class="plist2" id="psList"></ul>
@@ -326,12 +326,12 @@ var PAY_CONFIG = {
   var pushed = false;
 
   var ITEM = {
-    p2900: { name: '항목별 짧은 해설', price: '2,900', sub: '태양·달·상승궁 중 고른 1~2개 · 한 번 결제',
+    p2900: { name: '항목별 짧은 해설', price: '2,900', sub: '태양·달·상승궁 중 고른 항목 · 한 번 결제',
       lines: ['항목별 짧은 해설 (행성 10 · 노드)', '웹에서 바로 읽기', 'PDF 없음'] },
-    p4900: { name: '6항목 전체 해설', price: '4,900', sub: '6항목 전체 · 웹 열람 · 한 번 결제',
-      lines: ['6항목 전체 해설 — 행성 10 · 하우스 12 · 각도 · 노드', '웹에서 바로 읽기', 'PDF 없음'] },
     p9900: { name: '차트 전체 해설 + PDF 18쪽', price: '9,900', sub: '6항목 전체 · PDF 18쪽 · 한 번 결제',
-      lines: ['6항목 전체 해설 — 행성 10 · 하우스 12 · 각도 · 노드', 'PDF 인쇄본 18쪽 내려받기', 'PDF로 내려받으면 계속 보관'] }
+      lines: ['6항목 전체 해설 — 행성 10 · 하우스 12 · 각도 · 노드', 'PDF 인쇄본 18쪽 내려받기', 'PDF로 내려받으면 계속 보관'] },
+    p29900: { name: '심화 리포트 + PDF', price: '29,900', sub: '2027 트랜짓 12개월 · 심리 분석 · 29쪽',
+      lines: ['전체 해설 + 트랜짓 12개월', '심리 분석 18~25쪽', 'PDF 29쪽 내려받기'] }
   };
 
   function render(p) {
@@ -367,7 +367,6 @@ var PAY_CONFIG = {
 
   [].forEach.call(document.querySelectorAll('.pricebtn'), function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-product')); }); });
   if (location.hash === '#pay2900') open('p2900');
-  if (location.hash === '#pay4900') open('p4900');
   if (location.hash === '#pay9900') open('p9900');
   [].forEach.call(sheet.querySelectorAll('[data-close]'), function (el) {
     el.addEventListener('click', function () { close(false); });
