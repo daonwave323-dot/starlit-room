@@ -25,10 +25,22 @@
   if (sumHost) {
     sumHost.innerHTML =
       '<div class="layers" style="margin-top:0">' +
-      '<div class="layer"><div class="n">一</div><div class="c"><b>요약</b><p>' + s.tag + '입니다.</p></div></div>' +
-      '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p>' + s.blocks[0].s[1] + '</p></div></div>' +
-      '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 할 일</b><p>' + s.todo + '</p></div></div>' +
+      '<div class="layer"><div class="n">一</div><div class="c"><b>요약</b><p id="sumLead">' + s.sunOne + '</p></div></div>' +
+      '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p id="sumWhy">' + s.ko + '는 ' + s.el + ' 원소에 ' + s.ruler + '가 지배하는 자리입니다. 그래서 ' + s.tag + '으로 성질이 모입니다.</p></div></div>' +
+      '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 할 일</b><p id="sumToday">' + s.todo + '</p></div></div>' +
       '</div>';
+
+    /* 해설 데이터가 오면 세 줄을 그 자리의 문장으로 바꿉니다(태양 조각의 lead·why·advice). */
+    if (window.TRINTERP) {
+      window.TRINTERP.ready().then(function (data) {
+        var piece = data && data.planets && data.planets.sun && data.planets.sun.signs[s.id];
+        if (!piece) return;
+        [['sumLead', piece.lead], ['sumWhy', piece.why], ['sumToday', piece.advice]].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (el && pair[1]) el.textContent = pair[1];
+        });
+      });
+    }
   }
   document.getElementById('signDisc').innerHTML = s.icon
     ? '<img src="' + s.icon + '" alt="' + s.ko + ' 표식">'

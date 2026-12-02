@@ -353,12 +353,33 @@
       '<p style="font-size:10.5px;color:var(--silver2);margin:8px 0 4px">' + stamp + ' — ' + note + '</p>' +
       (posLine ? '<p style="font-size:10.5px;color:var(--silver2);margin:0 0 12px">' + posLine + '</p>' : '<div style="height:8px"></div>') +
       '<div class="layers" style="margin-top:0">' +
-      '<div class="layer"><div class="n">一</div><div class="c"><b>요약</b><p>' + sun.tag + '. ' + sun.sunOne + ' 달은 ' + moon.ko + ', 상승궁은 ' + (noTime ? '시각이 없어 비워 두었습니다.' : ris.ko + '입니다.') + '</p></div></div>' +
-      '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p>' + line2 + '</p></div></div>' +
-      '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 할 일</b><p>' + sun.todo + '</p></div></div>' +
+      '<div class="layer"><div class="n">一</div><div class="c"><b>요약</b><p id="sumLead">' + sun.sunOne + ' 달은 ' + moon.ko + ', 상승궁은 ' + (noTime ? '시각이 없어 비워 두었습니다.' : ris.ko + '입니다.') + '</p></div></div>' +
+      '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p id="sumWhy">' + line2 + '</p></div></div>' +
+      '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 할 일</b><p id="sumToday">' + sun.todo + '</p></div></div>' +
       '</div>' +
-      (live ? '<div class="prose" style="margin-top:16px"><p>' + sun.blocks[0].s.join(' ') + '</p><p>' + moon.moonOne + '</p></div>'
+      (live ? '<div class="prose" style="margin-top:16px"><p>' + sun.blocks[0].s.join(' ') + '</p><p>' + moon.moonOne + '</p>' +
+        (noTime ? '' : '<p id="risLine">' + ris.risOne + '</p>') + '</div>'
         : '<div class="marginnote">아직 출생 정보가 없어 예시로 보여 드립니다. <a href="birth.html">내 출생 정보를 넣으면</a> 태양 자리부터 바뀝니다.</div>');
+
+    /* 해설 데이터가 오면 세 줄과 상승궁 문단을 그 차트의 문장으로 바꿉니다. */
+    if (live && window.TRINTERP) {
+      window.TRINTERP.ready().then(function (data) {
+        if (!data) return;
+        var sunPiece = data.planets && data.planets.sun && data.planets.sun.signs[sun.id];
+        var setText = function (id, txt) {
+          var el = document.getElementById(id);
+          if (el && txt) el.textContent = txt;
+        };
+        if (sunPiece) {
+          setText('sumLead', sunPiece.lead + ' 달은 ' + moon.ko + (noTime ? '. 상승궁은 시각이 없어 비워 두었어.' : ', 상승궁은 ' + ris.ko + '야.'));
+          setText('sumToday', sunPiece.advice);
+        }
+        if (!noTime) {
+          var risPiece = data.planets && data.planets.ascendant && data.planets.ascendant.signs[ris.id];
+          if (risPiece) setText('risLine', risPiece.lead + ' ' + risPiece.why);
+        }
+      });
+    }
 
     /* 미리보기 화면의 흐린 글 — 실제 차트에서는 그 차트의 값으로 바꿉니다 */
     if (live) {

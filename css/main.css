@@ -308,6 +308,14 @@ footer .wrap{padding:22px 18px 36px}
 .sunpiece .sun-sh b{color:var(--gold-d);font-weight:600;letter-spacing:0.1em;font-size:10px;margin-right:6px}
 .sun-kw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:11px}
 .sun-kw .lab{font-size:9.5px;letter-spacing:0.14em;color:var(--gold-d);margin-right:2px}
+/* 해설 조각 — 요약 한 줄과 좋을 때/흐릴 때 두 칸 */
+.sunpiece .ip-lead{font-family:var(--serif);font-size:14px;line-height:1.8;color:var(--deep);margin-bottom:8px}
+.sunpiece .sun-bd + .sun-bd{margin-top:8px}
+.iptwo{display:grid;gap:7px;margin-top:12px}
+.iptwo .bx{border-left:2px solid var(--accent);background:#F3F6EE;padding:8px 10px}
+.iptwo .bx.alt{border-left-color:var(--lock);background:var(--cream)}
+.iptwo .bx .lab{display:block;font-size:9.5px;letter-spacing:0.14em;color:var(--leaf);margin-bottom:3px}
+.iptwo .bx p{font-size:12.5px;line-height:1.78;color:#232920}
 @media (min-width:640px){.sunpiece{padding:17px 17px 14px}.sunpiece .sun-hl{font-size:19px}}
 
 /* 가격 */

@@ -243,11 +243,19 @@
   function selectAspect(i) {
     var a = ASPECTS_FOUND[i];
     if (!a) return;
+    if (window.TRINTERP && !window.TRINTERP.get()) { var li = i; window.TRINTERP.ready().then(function (d) { if (d) selectAspect(li); }); return; }
     var out = document.getElementById('aspectRead');
     if (out.tagName === 'DIV') { out.style.display = 'block'; }
-    out.innerHTML = '<b>' + a.a.ko + ' · ' + a.b.ko + ' · ' + ASP[a.key].ko + ' ' + ASP[a.key].deg + '°</b>' +
-      '<p>' + aspectSentence(a) + '</p>' +
-      '<p style="font-size:11px;color:#4E6E5C;margin-top:6px">정확한 각 ' + a.exact + '° · 오브 ' + a.orb + '° (허용 오브: 합·대립 8°/6°, 삼분 7°/6°, 사각 6°/5°, 육분 5°/4° — 태양·달/행성)</p>';
+    var foot = '<p style="font-size:11px;color:#4E6E5C;margin-top:8px">정확한 각 ' + a.exact + '° · 오브 ' + a.orb + '° (허용 오브: 합·대립 8°/6°, 삼분 7°/6°, 사각 6°/5°, 육분 5°/4° — 태양·달/행성)</p>';
+    var richAsp = window.TRINTERP ? window.TRINTERP.aspect(a.key) : null;
+    if (richAsp) {
+      var pairLine = window.TRINTERP.pair(a.a.key, a.b.key);
+      out.innerHTML = window.TRINTERP.aspectHTML(richAsp, pairLine,
+        a.a.ko + ' · ' + a.b.ko + ' · ' + ASP[a.key].ko + ' ' + ASP[a.key].deg + '°') + foot;
+    } else {
+      out.innerHTML = '<b>' + a.a.ko + ' · ' + a.b.ko + ' · ' + ASP[a.key].ko + ' ' + ASP[a.key].deg + '°</b>' +
+        '<p>' + aspectSentence(a) + '</p>' + foot;
+    }
     if (document.getElementById('chartSvg') && highlight) highlight(i);
     try { window.TR.write('tararin.lastAspect', { key: a.key, a: a.a.ko, b: a.b.ko }); } catch (e) {}
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -295,16 +303,27 @@
     }).join('');
     plist.addEventListener('click', function (e) {
       var b = e.target.closest('.pitem'); if (!b) return;
+      if (window.TRINTERP && !window.TRINTERP.get()) { window.TRINTERP.ready().then(function (d) { if (d) b.click(); }); return; }
       var p = A.planets[+b.getAttribute('data-i')];
       var pos = P.filter(function (x) { return x.ko === p.ko; })[0];
       var bySign = (window.PLANET_SIGN && pos) ? window.PLANET_SIGN[p.key][pos.sign] : null;
       var meta = (window.PLANET_META || []).filter(function (m) { return m.key === p.key; })[0];
+      var rich = (window.TRINTERP && pos) ? window.TRINTERP.planet(p.key, pos.sign) : null;
       var out = document.getElementById('planetRead');
       out.style.display = 'block';
-      out.innerHTML = '<b>' + p.glyph + ' ' + p.ko + ' · ' + (pos ? pos.text : '') + '</b>' +
-        (pos && pos.house ? '<p style="font-size:11px;color:#4E6E5C;margin:2px 0 6px">' + pos.house + '하우스' + (pos.retrograde ? ' · 역행 중' : '') + '</p>' : '') +
-        '<p>' + (bySign ? bySign.join(' ') : '해설을 불러오지 못했습니다.') + '</p>' +
-        '<p style="font-size:11px;color:#4E6E5C;margin-top:6px">' + (meta ? meta.axis : p.fn) + '</p>';
+      if (rich) {
+        var hp = (pos && pos.house) ? window.TRINTERP.house(pos.house) : null;
+        out.innerHTML = '<p style="font-family:var(--serif);font-size:14px;color:var(--deep);margin-bottom:8px">' + p.glyph + ' ' + p.ko + ' · ' + (pos ? pos.text : '') +
+          (pos && pos.house ? ' · ' + pos.house + '하우스' + (pos.retrograde ? ' · 역행 중' : '') : '') + '</p>' +
+          window.TRINTERP.planetHTML(rich, { hideHeadline: true }) +
+          (hp ? '<p class="marginnote" style="margin-top:10px">이 행성은 ' + pos.house + '하우스(' + hp.ko + ')에 놓여 있어 — ' + window.TRINTERP.esc(hp.lead) + '</p>' : '') +
+          '<p style="font-size:11px;color:#4E6E5C;margin-top:8px">' + (meta ? meta.axis : p.fn) + '</p>';
+      } else {
+        out.innerHTML = '<b>' + p.glyph + ' ' + p.ko + ' · ' + (pos ? pos.text : '') + '</b>' +
+          (pos && pos.house ? '<p style="font-size:11px;color:#4E6E5C;margin:2px 0 6px">' + pos.house + '하우스' + (pos.retrograde ? ' · 역행 중' : '') + '</p>' : '') +
+          '<p>' + (bySign ? bySign.join(' ') : '해설을 불러오지 못했습니다.') + '</p>' +
+          '<p style="font-size:11px;color:#4E6E5C;margin-top:6px">' + (meta ? meta.axis : p.fn) + '</p>';
+      }
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
@@ -322,6 +341,7 @@
     }).join('');
     hlist.addEventListener('click', function (e) {
       var btn = e.target.closest('.pitem'); if (!btn) return;
+      if (window.TRINTERP && !window.TRINTERP.get()) { window.TRINTERP.ready().then(function (d) { if (d) btn.click(); }); return; }
       var h = window.HOUSES.houses[+btn.getAttribute('data-i')];
       var out = document.getElementById('houseRead');
       out.style.display = 'block';
@@ -331,10 +351,17 @@
         var hs = CH.houses[+btn.getAttribute('data-i')];
         var temper = '';
         (window.HOUSES.signTemper || []).forEach(function (t) { if (t.sign === hs.sign) temper = t.text; });
-        out.innerHTML = '<b>' + h.n + '하우스 · ' + h.ko + '</b>' +
-          '<p style="font-size:11px;color:#4E6E5C;margin-bottom:6px">커스프 ' + hs.text + '</p>' +
-          '<p>' + h.body + '</p>' +
-          '<p style="font-size:11px;color:#4E6E5C;margin-top:6px">이 하우스에 ' + hs.signKo + josa(hs.signKo, '이', '가') + ' 와서 — ' + temper + '</p>';
+        var richHouse = window.TRINTERP ? window.TRINTERP.house(h.n) : null;
+        var richTemper = window.TRINTERP ? window.TRINTERP.temper(hs.sign) : '';
+        if (richHouse) {
+          out.innerHTML = window.TRINTERP.houseHTML(richHouse, richTemper || temper, hs.signKo) +
+            '<p style="font-size:11px;color:#4E6E5C;margin-top:8px">커스프 ' + hs.text + '</p>';
+        } else {
+          out.innerHTML = '<b>' + h.n + '하우스 · ' + h.ko + '</b>' +
+            '<p style="font-size:11px;color:#4E6E5C;margin-bottom:6px">커스프 ' + hs.text + '</p>' +
+            '<p>' + h.body + '</p>' +
+            '<p style="font-size:11px;color:#4E6E5C;margin-top:6px">이 하우스에 ' + hs.signKo + josa(hs.signKo, '이', '가') + ' 와서 — ' + temper + '</p>';
+        }
       }
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
