@@ -12,6 +12,11 @@
 <link rel="icon" href="static/luna/avatar-64.png">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/reading-sample.css">
+<link rel="stylesheet" href="css/daily.css">
+<script src="data/daily-lines.js" defer></script>
+<script src="engine/astro.js" defer></script>
+<script src="js/aspects.js" defer></script>
+<script src="js/daily-line.js" defer></script>
 </head>
 <body data-step="오늘의 하늘" data-next="오늘의 카드 뽑기" data-next-href="tarot.html">
 <div class="top"><div class="wrap"><button class="back" type="button" aria-label="뒤로">←</button>
@@ -36,6 +41,16 @@
 </div></div>
 
 <main><div class="sheet"><div class="sheet-in">
+  <section class="daily" id="dailyLine" aria-labelledby="dailyLineTitle">
+    <div class="daily-head">
+      <span class="face"><img src="assets/img/luna_pose_06_greet.jpg" alt=""></span>
+      <span class="dl-k" id="dailyLineTitle">루나<span>오늘의 한 문장</span></span>
+      <span class="dl-d" id="dlDate"></span>
+    </div>
+    <p class="dl-tx" id="dlText">오늘의 문장을 계산하고 있어요.</p>
+    <p class="dl-ft">내일 이 시간에 또 다른 문장이 됩니다. 홈 화면에 추가해 두면 매일 열어 보기 좋아요.</p>
+  </section>
+
   <section class="sec">
     <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">3줄</span></div>
     <h2>오늘의 하늘</h2>
