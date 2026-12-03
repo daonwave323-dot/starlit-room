@@ -1,0 +1,154 @@
+/* =========================================================
+   별빛 서재 · 무료 '원소 균형 진단' (2026-12-04)
+   대문 '무료로 보기' 한 칸 + 진단 화면 + '연금술이란' 설명부.
+   색은 기존 팔레트만 씁니다 — 크림 · 먹 · 짙은 초록 · 금. 그라데이션 없음.
+   ========================================================= */
+
+/* ---------- 대문 : 무료로 보기 줄 ---------- */
+.st-freeline{margin-top:12px;padding:12px 12px 11px;border:1px dashed rgba(140,107,34,.45);
+  border-radius:14px;background:#FCFAF3}
+.st-freeline .fl-k{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.el-entry{display:block;width:100%;margin-top:7px;padding:10px 11px 9px;text-align:left;
+  border:1px solid #E2D3AE;border-radius:12px;background:#FFFDF6}
+.el-entry:active{background:var(--cream2)}
+.ee-top{display:flex;align-items:center;gap:8px}
+.ee-marks{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.el-glyph{display:block}
+.ee-top b{flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:13px;line-height:1.35;
+  color:var(--deep);text-align:left}
+.ee-go{flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:800;color:var(--gold-d);white-space:nowrap}
+.ee-sub{display:block;margin-top:4px;font-size:10.2px;line-height:1.5;color:var(--leaf);word-break:keep-all}
+
+/* ---------- 진단 화면 : 공통 ---------- */
+.el-lead{margin-top:4px;font-size:11.5px;line-height:1.7;color:var(--leaf);word-break:keep-all}
+.el-sec{margin-top:24px;padding-top:18px;border-top:1px solid rgba(201,183,138,.7)}
+.el-k{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.el-h2{margin-top:5px;font-family:var(--serif);font-size:18px;line-height:1.42;font-weight:700;
+  letter-spacing:-.01em;color:var(--deep);word-break:keep-all}
+.el-p{margin-top:9px;font-size:12.8px;line-height:1.95;color:#232920;word-break:keep-all}
+.el-note{margin-top:9px;font-size:10.8px;line-height:1.7;color:var(--silver2);word-break:keep-all}
+.el-side{margin-top:10px;font-size:11.5px;line-height:1.75;color:var(--leaf);word-break:keep-all}
+.el-warn{margin-top:8px;padding:8px 10px;border:1px solid #E3C7A9;border-radius:10px;
+  background:#FBEEDF;font-size:11.5px;line-height:1.6;color:var(--lock)}
+.el-alchemy{margin-top:7px;padding:11px 13px;border-left:2px solid var(--gold);background:#FCF8EC;
+  font-family:var(--serif);font-size:13px;line-height:1.85;color:var(--deep);word-break:keep-all}
+
+/* ---------- 원소 막대 ---------- */
+.el-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+.el-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.el-pct{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1;color:var(--deep)}
+.el-pct i{font-style:normal;font-size:8.5px;color:var(--leaf);margin-left:1px}
+.el-track{position:relative;display:flex;align-items:flex-end;width:100%;height:96px;margin-top:6px;
+  padding:0 3px;border:1px solid #E2D3AE;border-radius:8px;background:#FFFDF6;overflow:hidden}
+.el-fill{display:block;width:100%;border-radius:4px 4px 0 0;background:#4E6E5C}
+.el-col.weak .el-fill{background:#B08A3E}
+.el-g{display:flex;align-items:center;justify-content:center;height:22px;margin-top:5px}
+.el-name{margin-top:2px;font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--deep)}
+.el-col.weak .el-name{color:var(--gold-d)}
+.el-short{margin-top:2px;font-size:8.6px;line-height:1.35;text-align:center;color:var(--leaf);word-break:keep-all}
+.el-w{margin-top:3px;font-size:8.6px;color:var(--silver2)}
+.el-bars-note{margin-top:9px;font-size:10px;line-height:1.65;color:var(--silver2);word-break:keep-all}
+
+/* ---------- 세 문장 ---------- */
+.el-lines{margin:9px 0 0;padding:0;list-style:none}
+.el-lines li{position:relative;padding-left:14px;margin-top:7px;font-size:12.8px;line-height:1.9;
+  color:#232920;word-break:keep-all}
+.el-lines li:first-child{margin-top:0}
+.el-lines li::before{content:'';position:absolute;left:2px;top:.9em;width:5px;height:5px;
+  transform:rotate(45deg);background:var(--gold);border:1px solid var(--gold-d)}
+
+/* ---------- 수트 카드 ---------- */
+.el-card-row{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}
+.el-tcard{max-width:126px;margin:0}
+.el-card-tx{min-width:0}
+.el-card-tx b{display:block;margin-top:5px;font-family:var(--serif);font-size:13.5px;line-height:1.4;
+  color:var(--deep);word-break:keep-all}
+.el-card-tx p:not(.el-k){margin-top:6px;font-size:11.8px;line-height:1.85;color:#333B32;word-break:keep-all}
+.el-card-note{margin-top:11px;padding-top:9px;border-top:1px solid rgba(201,183,138,.55);
+  font-size:10.5px;line-height:1.75;color:var(--silver2);word-break:keep-all}
+
+/* ---------- 연금술이란 : 그림을 배경으로 ---------- */
+.al-sec{position:relative;margin-top:26px;padding:0;overflow:hidden;border:1px solid var(--gold);
+  border-radius:18px;background:#FFFDF6}
+/* 설명부 종이 뒤로 같은 그림을 옅게 깔아, 글 전체가 그림 위에 놓인 느낌을 줍니다. */
+.al-sec::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url(../assets/img/witch-alchemist-tex.webp) 50% 0/100% auto no-repeat;opacity:.16}
+.al-sec>*{position:relative;z-index:1}
+.al-fig{position:relative;margin:0;background:#EFE4C8}
+.al-fig img{display:block;width:100%;height:262px;object-fit:cover;object-position:50% 6%}
+.al-fig-k{position:absolute;left:10px;bottom:9px;padding:3px 9px;border:1px solid rgba(140,107,34,.45);
+  border-radius:99px;background:rgba(255,253,246,.94);font-size:8.6px;font-weight:800;
+  letter-spacing:.14em;color:var(--gold-d)}
+.al-body{padding:15px 14px 17px;background:rgba(255,253,246,.9)}
+.al-body .el-p{margin-top:8px}
+.al-body .el-h2{margin-top:4px}
+.al-table{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed}
+.al-cap{margin-bottom:7px;font-size:9px;font-weight:800;letter-spacing:.16em;text-align:left;
+  color:var(--gold-d)}
+.al-table th{padding:0 0 6px;border-bottom:1px solid var(--gold);font-size:9.4px;font-weight:800;
+  letter-spacing:.04em;text-align:left;color:var(--leaf)}
+.al-table th:first-child{width:34%}
+.al-table td{padding:9px 0;border-bottom:1px solid rgba(201,183,138,.5);vertical-align:top;text-align:left}
+.al-table tr:last-child td{border-bottom:none;padding-bottom:2px}
+.al-table td:first-child{padding-right:8px}
+.al-n{display:block;font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--deep);
+  word-break:keep-all}
+.al-en{display:block;margin-top:2px;font-size:8.4px;letter-spacing:.04em;color:var(--silver2)}
+.al-mean{display:block;font-size:11.4px;line-height:1.7;color:#232920;word-break:keep-all}
+.al-see{display:block;margin-top:3px;font-size:10.2px;line-height:1.65;color:var(--leaf);word-break:keep-all}
+
+/* ---------- 여기까지가 무료 ---------- */
+.el-prem{margin-top:20px;padding:14px 14px 13px;border:1px solid #E2D3AE;border-radius:16px;
+  background:#FBF3DC}
+.el-free-list{margin:9px 0 0;padding:0;list-style:none}
+.el-free-list li{position:relative;padding-left:14px;margin-top:6px;font-size:11.6px;line-height:1.7;
+  color:#2A322A;word-break:keep-all}
+.el-free-list li:first-child{margin-top:0}
+.el-free-list li::before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;
+  transform:rotate(45deg);background:#FFFDF6;border:1px solid var(--gold-d)}
+.el-free-list b{font-weight:700;color:var(--deep)}
+.el-prem .el-p{margin-top:11px;padding-top:10px;border-top:1px solid rgba(201,183,138,.6);
+  font-size:12.2px;line-height:1.85}
+
+/* ---------- 리포트로 잇는 버튼 ---------- */
+.el-bridge{display:flex;align-items:center;gap:10px;width:100%;margin-top:18px;padding:13px 14px;
+  text-align:left;border:1px solid var(--deep);border-radius:14px;background:var(--deep);color:var(--cream)}
+.el-bridge:active{background:var(--mid)}
+.el-bridge>span{min-width:0}
+.el-bridge b{display:block;font-family:var(--serif);font-size:13px;line-height:1.4;color:#FBF3DC}
+.el-bridge span span{display:block;margin-top:3px;font-size:10.4px;line-height:1.5;color:#D9CFB0}
+.el-bridge em{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:800;
+  color:#EBDCA8;white-space:nowrap}
+.el-rebirth{display:block;width:100%;margin-top:12px;padding:9px;font-size:10.6px;color:var(--silver2);
+  text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 종합 리포트 : 선택 항목 ---------- */
+.fo-box{margin:16px 0 2px;padding:13px 13px 12px;border:1px solid #E2D3AE;border-radius:16px;
+  background:#FFFDF6}
+.fo-k{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.fo-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:9px;
+  margin-top:9px;cursor:pointer}
+.fo-row input{width:17px;height:17px;margin-top:2px;accent-color:#2F5445}
+.fo-tx{min-width:0}
+.fo-tx b{display:block;font-size:12.4px;font-weight:700;color:var(--deep);word-break:keep-all}
+.fo-tx span{display:block;margin-top:3px;font-size:10.6px;line-height:1.6;color:var(--leaf);word-break:keep-all}
+.fo-add{font-size:11px;font-weight:800;color:var(--gold-d);white-space:nowrap}
+.fo-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:11px;padding-top:10px;
+  border-top:1px solid rgba(201,183,138,.6)}
+.fo-sum span{font-size:10.2px;color:var(--leaf)}
+.fo-sum b{margin-left:auto;font-family:var(--serif);font-size:14.5px;color:var(--deep)}
+.fo-note{margin-top:7px;font-size:9.8px;line-height:1.6;color:var(--silver2);word-break:keep-all}
+
+/* ---------- 넓은 화면 : 그림 한쪽, 글 한쪽 ---------- */
+@media (min-width:640px){
+  .el-bars{gap:12px}
+  .el-track{height:128px}
+  .el-card-row{grid-template-columns:164px minmax(0,1fr);gap:16px}
+  .el-tcard{max-width:164px}
+  .al-sec{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:stretch}
+  .al-sec::before{background-position:50% 0;background-size:236px auto;opacity:.14}
+  .al-fig{grid-column:1;grid-row:1;height:100%}
+  .al-fig img{height:100%;min-height:520px;object-position:50% 12%}
+  .al-body{grid-column:2;grid-row:1;border-left:1px solid rgba(201,183,138,.55)}
+  .al-table th:first-child{width:30%}
+}

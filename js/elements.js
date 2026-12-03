@@ -1,0 +1,511 @@
+/* 별빛 서재 · 무료 '원소 균형 진단' (2026-12-04 · 라이브판)
+   ─────────────────────────────────────────────────────────────
+   출생차트(engine/astro.js)의 행성 황경 → 12궁 → 네 원소 집계.
+   새 데이터도 외부 라이브러리도 쓰지 않습니다. 이미 계산된 sign에서만 나옵니다.
+
+   이 파일이 맡는 것
+     ① 계산(원소 집계·퍼센트·상태)
+     ② 진단 화면(무료)
+     ③ '연금술이란' 설명부 — 마녀 연금술사 그림을 배경으로 깔아 둔 자리
+     ④ 무료/프리미엄 경계를 밝히는 블록 (premiumNoteHTML)
+     ⑤ 종합 리포트 안의 선택 항목 '연금술 단계 해석 추가 +4,900원' (optionHTML·toggleAddon)
+     ⑥ 대문 '무료로 보기' 줄 한 칸 (entryHTML)
+
+   붙는 곳: js/flow.js 의 builderOf('elements') · home() 의 entryHTML() 호출 ·
+   makeFull() 의 optionHTML() 호출. 화면 배치는 그 세 줄로만 옮깁니다.
+   로그인·결제 잠금과 무관하게 열립니다(PAYWALL_ON을 보지 않음).
+*/
+(function () {
+  'use strict';
+  var S = window.SL;
+  if (!S) return;
+
+  /* ── 1. 가중치 ────────────────────────────────────────────────
+     왜 이렇게 주는가 (2026-12-04 확정):
+      · 태양·달 = 2점. 고전 점성술에서 이 둘만 '광명체(luminaries)'로 따로 부르고
+        차트 해석의 중심 두 축으로 씁니다. 원소 배분에서도 같은 무게를 주는 관행을 따랐습니다.
+      · 상승궁(ASC) = 2점. 시간을 아는 경우에만 넣습니다. '차트의 문'이라 첫인상·몸의 반응처럼
+        늘 드러나는 자리이므로 행성 하나(1점)보다 무겁게 두었습니다.
+      · 나머지 8행성 = 1점. 각 행성이 맡은 기능이 하나씩이라 같은 무게로 셉니다.
+      → 합계 14점(출생시간을 알 때) / 12점(모를 때, 상승궁 없음).
+     버린 대안: ① 행성 10개를 모두 1점 — 태양·달의 '중심'이 사라집니다.
+     ② 별자리 12칸을 3칸씩 세는 방식 — 행성 위치가 아니라 목록만 세게 되어 개인차가 거의 안 납니다.
+  */
+  var WEIGHT = {
+    sun: 2, moon: 2, asc: 2,
+    mercury: 1, venus: 1, mars: 1, jupiter: 1, saturn: 1, uranus: 1, neptune: 1, pluto: 1
+  };
+
+  /* 화면 순서는 고전 원소 순서(불 → 물 → 공기 → 흙)로 고정합니다.
+     비율 순으로 다시 정렬하면 사람마다 칸 위치가 바뀌어 읽기 어렵습니다. */
+  var ELS = ['불', '물', '공기', '흙'];
+
+  var META = {
+    '불': { en: 'Fire', suit: 'wands', suitKo: '완드', domain: '의욕과 일',
+      alchemy: '황(硫黃) · 밀어붙이는 원리 · 확장',
+      alchemyLine: '불은 연금술에서 황(硫黃)에 대응합니다. 태워서 형태를 바꾸고, 밖으로 밀어붙여 넓히는 원리예요.',
+      short: '밀어붙이는 힘' },
+    '물': { en: 'Water', suit: 'cups', suitKo: '컵', domain: '감정과 관계',
+      alchemy: '수은 · 감정 · 용해',
+      alchemyLine: '물은 연금술에서 수은에 대응합니다. 굳은 것을 풀고, 감정 쪽으로 스며들어 녹이는 원리예요.',
+      short: '스며드는 감정' },
+    '공기': { en: 'Air', suit: 'swords', suitKo: '소드', domain: '생각과 말',
+      alchemy: '호흡 · 정신 · 분리',
+      alchemyLine: '공기는 연금술에서 호흡과 정신에 대응합니다. 사이를 벌려 보고, 말과 생각으로 옮기는 원리예요.',
+      short: '헤아리는 생각' },
+    '흙': { en: 'Earth', suit: 'pentacles', suitKo: '펜타클', domain: '생활과 돈',
+      alchemy: '소금 · 고정 · 형태',
+      alchemyLine: '흙은 연금술에서 소금에 대응합니다. 흩어진 것을 붙잡아 형태로 남기는 원리예요.',
+      short: '붙잡아 두는 형태' }
+  };
+
+  /* ── 2. 진단 문장 씨앗 4원소 × 3상태 × 3문장 = 36개 ────────────
+     화면에는 '가장 덜 쓰는 원소'의 상태에 맞는 3문장만 나옵니다.
+     '부족=결핍'으로 단정하지 않고 '덜 꺼내 쓰는 중'으로 적습니다. */
+  var LINES = {
+    '불': {
+      low: [
+        '불이 적게 잡혔습니다. 시작을 미루고 조건을 더 따지는 쪽으로 기울어 있기 쉬워요.',
+        '"준비가 되면 하자"며 미뤄 둔 일이 여기서 나옵니다. 준비는 끝나지 않으니까요.',
+        '오늘은 잘 고르는 대신 하나를 먼저 시작해 보세요. 크게 아니어도 괜찮습니다.'
+      ],
+      mid: [
+        '불은 고르게 쓰고 있습니다. 밀어붙일 때와 멈출 때가 나뉘어 있어요.',
+        '결정이 늦지도 빠르지도 않아서, 함께 일하는 사람이 속도를 가늠하기 쉽습니다.',
+        '다만 몸이 지칠 때 이 균형이 먼저 무너집니다. 잠을 줄이는 날이 신호예요.'
+      ],
+      high: [
+        '불이 많습니다. 시작이 빠르고 말이 앞서는 자리예요.',
+        '끝까지 끌고 가는 힘은 다른 원소가 받쳐 줍니다. 지금은 그쪽이 얇습니다.',
+        '오늘은 하나를 끝내는 데까지 시간을 붙여 보세요. 새로 벌이는 일은 내일도 됩니다.'
+      ]
+    },
+    '물': {
+      low: [
+        '물이 적게 잡혔습니다. 감정을 정리하기 전에 결론부터 내는 쪽이에요.',
+        '"괜찮아"라고 말해 놓고 나중에 혼자 지치는 일이 여기서 생깁니다.',
+        '오늘은 누군가에게 한 문장만 더 물어보세요. "그때 어땠어?" 한마디면 충분합니다.'
+      ],
+      mid: [
+        '물은 고르게 있습니다. 감정을 느끼되 오래 머물지는 않는 편이에요.',
+        '속마음을 말로 옮기는 데 큰 저항이 없어서, 가까운 사람이 곁에 오래 남습니다.',
+        '대신 남의 감정까지 함께 떠안는 순간이 있습니다. 그건 물이 아니라 습관이에요.'
+      ],
+      high: [
+        '물이 많습니다. 분위기를 먼저 읽고, 사람의 기분이 오래 남는 자리예요.',
+        '공감이 깊은 만큼 결정이 늦어지고, 같은 장면을 오래 되짚습니다.',
+        '오늘은 느낀 것을 한 줄로 적어 두고 닫아 보세요. 머리 안에서 세 번 돌리는 것보다 낫습니다.'
+      ]
+    },
+    '공기': {
+      low: [
+        '공기가 적게 잡혔습니다. 설명보다 몸으로 먼저 움직이는 쪽이에요.',
+        '생각을 말로 꺼내기 전에 결론이 나 버려서, 상대가 따라오지 못하는 일이 있습니다.',
+        '오늘은 이유를 한 줄만 붙여서 말해 보세요. 그 한 줄이 오해를 줄입니다.'
+      ],
+      mid: [
+        '공기는 고르게 있습니다. 생각을 말로 옮기는 데 무리가 없어요.',
+        '거리를 두고 보는 힘이 있어서, 감정이 올라온 자리에서도 한 걸음 물러설 수 있습니다.',
+        '다만 설명이 길어지면 결론이 흐려집니다. 세 문장 안에서 끊어 보세요.'
+      ],
+      high: [
+        '공기가 많습니다. 생각이 말보다 빨라서, 아직 정하지 않은 것도 정리된 것처럼 말하게 됩니다.',
+        '머리로는 다 이해했는데 몸이 따라오지 않는 날이 여기서 옵니다.',
+        '오늘은 생각을 하나만 고르고, 그 하나만 실제로 해 보세요.'
+      ]
+    },
+    '흙': {
+      low: [
+        '흙이 적게 잡혔습니다. 계획은 세우지만 손에 잡히는 형태로 남기는 일이 적어요.',
+        '돈·시간·몸의 관리가 뒤로 밀리는 자리입니다. 급하지 않아서 계속 미루게 됩니다.',
+        '오늘은 눈에 보이는 하나를 남겨 보세요. 정리한 서랍, 적어 둔 지출 한 줄이면 됩니다.'
+      ],
+      mid: [
+        '흙은 고르게 있습니다. 해야 할 일을 순서대로 처리하는 힘이 있어요.',
+        '약속을 지키는 쪽이라 사람이 이 사람에게 일을 맡깁니다.',
+        '대신 익숙한 방식에서 벗어나는 데 시간이 걸립니다. 새 방법은 작게 시험해 보세요.'
+      ],
+      high: [
+        '흙이 많습니다. 안전한 쪽을 먼저 고르고, 확인되지 않은 일은 시작하지 않는 편이에요.',
+        '그래서 크게 잃지 않지만, 기회가 왔을 때 손이 늦게 나갑니다.',
+        '오늘은 잘못돼도 작게 끝나는 시도 하나를 정해 두세요.'
+      ]
+    }
+  };
+
+  var STATE_KO = { low: '덜 쓰는 중', mid: '고르게 쓰는 중', high: '많이 쓰는 중' };
+
+  /* ── 3. 계산 ─────────────────────────────────────────────── */
+  function tally(ch) {
+    var w = { '불': 0, '물': 0, '공기': 0, '흙': 0 };
+    var rows = [], total = 0, i, el;
+    var list = (ch && ch.planets) || [];
+    for (i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!WEIGHT[p.key]) continue;
+      el = S.ELEM && S.ELEM[p.sign];
+      if (!el) continue;
+      w[el] += WEIGHT[p.key];
+      total += WEIGHT[p.key];
+      rows.push({ key: p.key, ko: p.ko, signKo: p.signKo, el: el, weight: WEIGHT[p.key] });
+    }
+    var asc = (ch && ch.timeKnown && ch.angles && ch.angles.asc) ? ch.angles.asc : null;
+    if (asc) {
+      el = S.ELEM && S.ELEM[asc.sign];
+      if (el) {
+        w[el] += WEIGHT.asc;
+        total += WEIGHT.asc;
+        rows.push({ key: 'asc', ko: '상승궁', signKo: asc.signKo, el: el, weight: WEIGHT.asc });
+      }
+    }
+    if (!total) return null;
+
+    /* 퍼센트 — 소수 한 자리로 보여 줍니다. 정수로 반올림하면 같은 3점짜리 원소가
+       21%·22%로 갈려 '가장 덜 쓰는 원소'가 더 큰 숫자로 보이는 일이 생깁니다.
+       한 자리 반올림 뒤 남는 오차는 가장 큰 칸에서 맞춰 합이 정확히 100.0이 되게 합니다. */
+    var raw = ELS.map(function (k) { return w[k] * 100 / total; });
+    var pct = raw.map(function (v) { return Math.round(v * 10) / 10; });
+    var sum = pct.reduce(function (a, x) { return a + x; }, 0);
+    var big = 0;
+    raw.forEach(function (v, idx) { if (v > raw[big]) big = idx; });
+    pct[big] = Math.round((pct[big] + (100 - sum)) * 10) / 10;
+    var maxRaw = Math.max.apply(null, raw);
+    var minRaw = Math.min.apply(null, raw);
+    /* 상태 판정 — 원소 하나의 '기대 몫'(total/4)과 견줍니다.
+       기대의 0.6배 미만 = 덜 쓰는 중, 1.5배 초과 = 많이 쓰는 중, 사이 = 고르게. */
+    var share = total / 4;
+    var state = {};
+    ELS.forEach(function (k) {
+      var r = w[k] / share;
+      state[k] = r < 0.6 ? 'low' : (r > 1.5 ? 'high' : 'mid');
+    });
+
+    var weakest = ELS[0], strongest = ELS[0];
+    ELS.forEach(function (k) {
+      if (w[k] < w[weakest]) weakest = k;
+      if (w[k] > w[strongest]) strongest = k;
+    });
+
+    return {
+      weights: w, total: total, pct: pct, state: state,
+      weakest: weakest, strongest: strongest, maxRaw: maxRaw, minRaw: minRaw,
+      ascUsed: !!asc, rows: rows
+    };
+  }
+
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return Math.abs(h);
+  }
+  function birthKey(b) {
+    return [b.y, b.m, b.d, b.h == null ? 'x' : b.h, b.mi == null ? 'x' : b.mi, b.cityKey || b.city || ''].join('-');
+  }
+  function suitCard(suit, key) {
+    var deck = window.TAROT78 || [];
+    var list = deck.filter(function (c) { return c.suit === suit; });
+    if (!list.length) return null;
+    return list[hash(key + '|' + suit) % list.length];
+  }
+
+  /* ── 4. 그림(판화풍 원소 기호) ─────────────────────────────
+     고전 연금술 기호를 얇은 선으로만 그립니다. 채움·그라데이션 없음. */
+  function glyphSVG(el, size) {
+    var sz = size || 22, INK = '#2A2723';
+    var o = '<svg class="el-glyph" viewBox="0 0 24 24" width="' + sz + '" height="' + sz +
+      '" aria-hidden="true" focusable="false" fill="none" stroke="' + INK + '" stroke-width="1.1" stroke-linejoin="round">';
+    if (el === '불') {
+      o += '<path d="M12 3 L21 19 H3 Z"/><path d="M12 8.5 L12 14" stroke-width=".8" opacity=".8"/>';
+    } else if (el === '물') {
+      o += '<path d="M12 21 L3 5 H21 Z"/><path d="M7 12 q2.5 -1.6 5 0 t5 0" stroke-width=".9"/>';
+    } else if (el === '공기') {
+      o += '<path d="M12 3 L21 19 H3 Z"/><path d="M5.5 11 H18.5" stroke-width=".9"/>';
+    } else {
+      o += '<path d="M12 21 L3 5 H21 Z"/><path d="M5.5 11 H18.5" stroke-width=".9"/>' +
+        '<path d="M9 15.5 H15" stroke-width=".6" opacity=".75"/>';
+    }
+    return o + '</svg>';
+  }
+
+  /* ── 5. 화면 조각 ────────────────────────────────────────── */
+  function barHTML(t) {
+    /* 막대 높이는 가장 큰 칸을 기준으로 키워 그립니다(숫자는 위에 그대로 적습니다).
+       퍼센트 그대로(최대 36%) 그리면 칸 차이가 눈에 안 들어와서요. */
+    var maxP = Math.max.apply(null, t.pct);
+    var cols = ELS.map(function (el, i) {
+      var m = META[el], p = t.pct[i], w = t.weights[el];
+      var h = Math.max(Math.round(p / maxP * 96), 8);
+      return '<div class="el-col' + (el === t.weakest ? ' weak' : '') + '">' +
+        '<span class="el-pct">' + p + '<i>%</i></span>' +
+        '<span class="el-track"><span class="el-fill" style="height:' + h + '%"></span></span>' +
+        '<span class="el-g">' + glyphSVG(el) + '</span>' +
+        '<span class="el-name">' + el + '</span>' +
+        '<span class="el-short">' + m.short + '</span>' +
+        '<span class="el-w">' + w + '점</span>' +
+        '</div>';
+    }).join('');
+    var label = ELS.map(function (el, i) { return el + ' ' + t.pct[i] + '%'; }).join(', ');
+    return '<div class="el-bars" role="img" aria-label="네 원소 비율 — ' + label + '">' + cols + '</div>' +
+      '<p class="el-bars-note">점수는 태양·달·상승궁을 각 2점, 나머지 행성을 1점으로 센 값입니다' +
+      (t.ascUsed ? ' (합계 ' + t.total + '점).' : '. 출생시간을 몰라 상승궁은 빼고 10행성으로 셌습니다(합계 ' + t.total + '점).') +
+      '</p>';
+  }
+
+  function cardHTML(card, el) {
+    if (!card) return '';
+    var m = META[el];
+    var num = (card.rank === 'a' ? 'A' : card.rank === 'p' ? 'P' : card.rank === 'n' ? 'N' : card.rank === 'q' ? 'Q' : card.rank === 'k' ? 'K' : card.num);
+    var line = (card.read && card.read[0]) || card.line || card.kw || '';
+    return '<div class="el-card-row">' +
+      '<figure class="tcard md el-tcard">' +
+        '<span class="tc-num">' + S.esc(String(num)) + '</span>' +
+        '<span class="tc-art"><img src="' + S.esc(card.art) + '" alt="' + S.esc(card.ko) + ' 카드 그림" loading="lazy" decoding="async"></span>' +
+        '<span class="tc-kw">' + S.esc(card.kw || '') + '</span>' +
+        '<span class="tc-name">' + S.esc(card.ko) + '</span>' +
+        '<span class="tc-rule"></span>' +
+        '<span class="tc-suit">' + S.esc('마이너 아르카나 · ' + m.suitKo) + '</span>' +
+      '</figure>' +
+      '<div class="el-card-tx">' +
+        '<p class="el-k">수트 연결 · ' + S.esc(m.suitKo) + ' · ' + S.esc(card.ko) + '</p>' +
+        '<b>' + S.esc(card.kw || card.ko) + '</b>' +
+        '<p>' + S.esc(line) + '</p>' +
+      '</div>' +
+      '</div>' +
+      '<p class="el-card-note">' + S.esc(m.suitKo) + '는 ' + S.esc(m.domain) + '의 수트입니다. ' +
+        S.esc(el) + '이 적게 잡힌 차트라 이 수트에서 한 장만 골랐습니다. ' +
+        '점을 치는 카드가 아니라, 덜 꺼내 쓰는 재료를 어떻게 쓰면 좋을지 보여 주는 한 장이에요.</p>';
+  }
+
+  /* 연금술 일곱 단계 — 하소(소전)부터 응고까지.
+     용어 고정: Calcination = 하소(소전). Nigredo(흑화)와 다른 단계로 적습니다. */
+  var STEPS7 = [
+    { ko: '하소(소전)', en: 'Calcinatio', mean: '단단하게 굳은 것을 태워 부스러뜨리는 단계입니다.', see: '버티느라 굳어 버린 습관 하나 — 흙과 토성의 자리에서 봅니다.' },
+    { ko: '용해', en: 'Solutio', mean: '부스러진 것이 물에 풀리듯 감정으로 흘러나오는 단계예요.', see: '말로 하지 못한 감정 — 달과 물의 자리에서 봅니다.' },
+    { ko: '분리', en: 'Separatio', mean: '섞여 있던 것에서 내 것과 아닌 것을 갈라내는 단계입니다.', see: '사람과 일에서 어디까지가 내 몫인지 — 수성과 공기의 자리에서 봅니다.' },
+    { ko: '결합', en: 'Coniunctio', mean: '갈라졌던 둘이 다시 짝을 찾는 단계예요.', see: '관계에서 다시 맞춰 보는 지점 — 금성의 자리에서 봅니다.' },
+    { ko: '발효', en: 'Fermentatio', mean: '익으면서 냄새가 나고, 숨어 있던 것이 드러나는 단계입니다.', see: '오래 미뤄 둔 것이 표면으로 올라오는 자리 — 목성의 자리에서 봅니다.' },
+    { ko: '증류', en: 'Distillatio', mean: '여러 것 중에서 순수한 것만 따라 올려 남기는 단계예요.', see: '벌여 둔 일 가운데 실제로 남길 하나 — 태양의 자리에서 봅니다.' },
+    { ko: '응고', en: 'Coagulatio', mean: '다시 단단해져 손에 잡히는 형태가 되는 단계입니다.', see: '말이 아니라 결과로 남았는지 — 상승궁의 자리에서 봅니다.' }
+  ];
+
+  /* ③ '연금술이란' — 마녀 연금술사 그림(assets/img/witch-alchemist.webp)을 배경으로 깐 설명부.
+     그림은 figure로 한 번 크게 보여 주고, 설명부 종이에는 같은 그림을 옅게(텍스처) 깔아
+     글 뒤로 이어지게 했습니다. 글자는 크림 종이 위에 있어 375px에서도 대비가 유지됩니다. */
+  function alchemyIntroHTML() {
+    var rows = STEPS7.map(function (s, i) {
+      return '<tr><td class="n"><span class="al-n">' + (i + 1) + ' · ' + S.esc(s.ko) + '</span>' +
+        '<span class="al-en">' + S.esc(s.en) + '</span></td>' +
+        '<td><span class="al-mean">' + S.esc(s.mean) + '</span>' +
+        '<span class="al-see">우리가 보는 것 — ' + S.esc(s.see) + '</span></td></tr>';
+    }).join('');
+    return '<div class="el-sec al-sec" id="alchemy">' +
+      '<figure class="al-fig">' +
+        '<img src="assets/img/witch-alchemist.webp" width="1103" height="1426" ' +
+          'alt="은회색 긴 머리의 마녀 연금술사가 짙은 초록 로브를 입고 작업대 앞에 서 있다. 왼손으로 빛나는 플라스크를 들어 살피고 오른손은 펼친 책 위에 얹었다. 뒤로 아치 창의 초승달과 구리 증류기, 유리병이 놓여 있다." ' +
+          'loading="lazy" decoding="async">' +
+        '<figcaption class="al-fig-k">연금술의 재료와 과정</figcaption>' +
+      '</figure>' +
+      '<div class="al-body">' +
+      '<p class="el-k">연금술이란</p>' +
+      '<h2 class="el-h2">납을 금으로 바꾸는 이야기가 아닙니다</h2>' +
+      '<p class="el-p">연금술이라고 하면 납을 금으로 바꾸는 이야기가 먼저 떠오르실 거예요. 그런데 제가 차트를 읽을 때 쓰는 연금술은 그쪽이 아닙니다. 오래된 연금술 문헌은 실제로는 "무언가가 다른 무언가로 바뀌는 과정"을 적어 둔 기록이었고, 그 과정을 적은 말들이 사람이 변하는 모습과 꽤 닮아 있었어요.</p>' +
+      '<p class="el-p">제가 보는 방식은 이래요. 사람에게도 재료가 있고, 그 재료가 한 번에 바뀌지는 않습니다. 굳어 있던 것이 부스러지고(하소), 굳은 것이 풀리고(용해), 섞여 있던 것이 갈라지고(분리), 다시 짝을 찾고(결합), 익어서 드러나고(발효), 남길 것만 올라가고(증류), 마지막에 다시 단단해집니다(응고). 이 일곱 단계가 한꺼번에 오지 않고, 사람마다 머무는 자리가 다릅니다.</p>' +
+      '<p class="el-p">그래서 저는 "우울하다", "의욕이 없다" 같은 말을 먼저 쓰지 않아요. 그건 제가 판단할 일이 아니고, 연금술의 비유도 진단이나 진료를 대신하지 않습니다. 대신 "무엇이 아직 굳어 있는지, 무엇이 막 풀리기 시작했는지"를 차트의 원소와 행성으로 짚어 봅니다.</p>' +
+      '<p class="el-p">원소는 그 재료의 성질입니다. 불은 밀어붙이는 힘, 물은 스며드는 감정, 공기는 헤아리는 생각, 흙은 붙잡아 두는 형태예요. 어느 하나가 적다고 모자란 사람이 아닙니다. 지금 그 재료를 덜 꺼내 쓰고 있다는 뜻이고, 바뀌는 과정에서는 그 자리가 먼저 손을 뻗는 경우가 많습니다.</p>' +
+      '<p class="el-p">용어는 하나로 맞춰 두었어요. 첫 단계는 <b>하소(Calcination, 소전)</b>이고, <b>흑화(Nigredo)</b>와는 다른 단계입니다. 국내 글에서 이 둘을 섞어 적은 경우가 있는데, 제 글에서는 구분해서 씁니다.</p>' +
+      '<table class="al-table"><caption class="al-cap">일곱 단계 — 하소에서 응고까지</caption>' +
+      '<thead><tr><th scope="col">단계</th><th scope="col">뜻 · 우리가 보는 것</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="el-note">이 글에서는 일곱 단계의 이름과 뜻까지만 적습니다. 여기까지가 무료입니다.</p>' +
+      '</div></div>';
+  }
+
+  /* ④ 무료/유료 경계 — 무료를 깎아 보이게 쓰지 않습니다. */
+  function premiumNoteHTML() {
+    return '<div class="el-prem">' +
+      '<p class="el-k">여기까지가 무료</p>' +
+      '<ul class="el-free-list">' +
+        '<li><b>네 원소의 비율</b> — 불·물·공기·흙 퍼센트와 점수</li>' +
+        '<li><b>가장 덜 쓰는 원소</b> — 그 상태에 맞춘 세 문장</li>' +
+        '<li><b>타로 수트 한 장</b> — 그 원소의 수트에서 한 장</li>' +
+        '<li><b>연금술 일곱 단계</b> — 위 표의 이름과 뜻</li>' +
+      '</ul>' +
+      '<p class="el-p">프리미엄(종합 리포트)에서는 일곱 단계 가운데 지금 어디에 머물러 있는지를 원소 구성과 겹쳐 읽습니다. 같은 재료를 더 길게 놓고 보는 쪽이지, 위의 무료 부분을 줄여 놓은 것이 아닙니다.</p>' +
+      '<p class="el-note">무료 부분만으로도 오늘 쓸 수 있게 썼습니다. 더 읽을 것이 필요할 때만 이어 가세요.</p>' +
+      '</div>';
+  }
+
+  /* ⑤ 종합 리포트 안의 선택 항목 — 결제는 연결하지 않았습니다(PAYWALL_READY=false). */
+  var ADDON_KEY = 'starlit.addon.alchemy';
+  var ADDON_PRICE = 4900;
+
+  function won(n) { return S.won(n); }
+  function addonOn() {
+    try { return localStorage.getItem(ADDON_KEY) === '1'; } catch (e) { return false; }
+  }
+  function basePrice(f) { return (f && f.price) || 19900; }
+
+  function optionHTML(f) {
+    var base = basePrice(f), on = addonOn();
+    var sum = base + (on ? ADDON_PRICE : 0);
+    return '<div class="fo-box" data-addon-box>' +
+      '<p class="fo-k">선택 항목</p>' +
+      '<label class="fo-row">' +
+        '<input type="checkbox" data-addon="alchemy"' + (on ? ' checked' : '') + '>' +
+        '<span class="fo-tx"><b>연금술 단계 해석 추가</b>' +
+        '<span>원소 구성과 겹쳐, 일곱 단계 가운데 지금 머문 자리를 한 장 더 읽습니다.</span></span>' +
+        '<span class="fo-add">+' + won(ADDON_PRICE) + '원</span>' +
+      '</label>' +
+      '<div class="fo-sum">' +
+        '<span>종합 리포트 ' + won(base) + '원</span>' +
+        '<span data-addon-part>' + (on ? '연금술 단계 해석 ' + won(ADDON_PRICE) + '원' : '추가 없음') + '</span>' +
+        '<b data-addon-sum>합계 ' + won(sum) + '원</b>' +
+      '</div>' +
+      '<p class="fo-note">체크 상태는 이 브라우저에만 저장됩니다. 결제 연결 준비 중이라 지금은 선택만 기록됩니다. ' +
+        '결제가 연결되면 위 버튼의 기본 금액에 이 항목이 더해집니다.</p>' +
+      '</div>';
+  }
+
+  function paintAddon(box, on) {
+    var f = { price: 19900 };
+    var baseEl = box.querySelector('[data-addon-part]');
+    var sumEl = box.querySelector('[data-addon-sum]');
+    var base = 0, m = (box.querySelector('.fo-sum span') || {}).textContent || '';
+    m = m.replace(/[^0-9]/g, '');
+    base = +m || 19900;
+    if (baseEl) baseEl.textContent = on ? '연금술 단계 해석 ' + won(ADDON_PRICE) + '원' : '추가 없음';
+    if (sumEl) sumEl.textContent = '합계 ' + won(base + (on ? ADDON_PRICE : 0)) + '원';
+  }
+
+  function toggleAddon(box, on) {
+    try { localStorage.setItem(ADDON_KEY, on ? '1' : '0'); } catch (e) {}
+    paintAddon(box, on);
+  }
+
+  /* ⑥ 대문 '무료로 보기' 줄 — 이 함수만 옮기면 배치가 바뀝니다. */
+  function entryHTML() {
+    return '<div class="st-freeline">' +
+      '<p class="fl-k">무료로 보기</p>' +
+      '<button class="el-entry" type="button" data-axis="elements">' +
+        '<span class="ee-top">' +
+          '<span class="ee-marks">' + ELS.map(function (e) { return glyphSVG(e, 15); }).join('') + '</span>' +
+          '<b>원소 균형 진단</b>' +
+          '<em class="ee-go">열기 ›</em>' +
+        '</span>' +
+        '<span class="ee-sub">불·물·공기·흙 비율, 덜 쓰는 원소 한 줄, 타로 수트 한 장</span>' +
+      '</button></div>';
+  }
+
+  /* ── 6. 진단 화면 ────────────────────────────────────────── */
+  function noticeHTML() {
+    return '<div class="st-notice" style="margin-top:22px">' +
+      '<span>오락과 자기 이해를 위한 참고이며, 의학적·법적·재무적 조언이 아닙니다.</span>' +
+      '<span>원소 해석은 사람을 규정하지 않습니다. 결정은 당신의 몫입니다.</span>' +
+      '<span>생년월일·출생시간은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</span></div>';
+  }
+
+  function formHTML(msg) {
+    return '<div class="op-page">' +
+      '<p class="el-p">원소 비율은 출생차트에서 나옵니다. 생년월일만 넣으면 바로 계산하고, 시간을 넣으면 상승궁까지 함께 셉니다.</p>' +
+      '<div class="op-form" style="margin-top:14px"><p class="op-form-k">생년월일 한 번만</p>' +
+      (msg ? '<p class="el-warn">' + S.esc(msg) + '</p>' : '') +
+      '<p class="lead">시간과 도시는 모르면 그대로 두세요 — 그때는 낮 12시·서울로 계산하고 상승궁은 뺍니다. 한 번 넣으면 이 브라우저에만 저장됩니다.</p>' +
+      S.birthFormHTML({ value: S.birth() || {}, submit: '원소 비율 보기' }) + '</div>' +
+      alchemyIntroHTML() +
+      '</div>' + noticeHTML();
+  }
+
+  function resultHTML(b, t) {
+    var el = t.weakest, m = META[el], st = t.state[el];
+    var lines = LINES[el][st];
+    var card = suitCard(m.suit, birthKey(b));
+    var pW = t.pct[ELS.indexOf(el)];
+    var strongM = META[t.strongest];
+    return '<p class="el-lead">' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
+      (b.unknown ? ' · 시각 모름' : ' · ' + S.pad(b.h) + ':' + S.pad(b.mi)) +
+      (b.city ? ' · ' + b.city : '')) +
+      ' 출생차트의 행성과 상승궁을 네 원소로 나눈 비율입니다.</p>' +
+      barHTML(t) +
+      '<div class="el-sec">' +
+        '<p class="el-k">가장 덜 쓰는 원소 — ' + el + ' ' + pW + '%</p>' +
+        '<h2 class="el-h2">' + el + '은 지금 ' + STATE_KO[st] + '</h2>' +
+        '<ol class="el-lines">' + lines.map(function (s) { return '<li>' + S.esc(s) + '</li>'; }).join('') + '</ol>' +
+        '<p class="el-side">가장 많이 쓰는 쪽은 ' + t.strongest + ' ' + t.pct[ELS.indexOf(t.strongest)] +
+          '%입니다. ' + strongM.short + ' 쪽으로 기울어 있고, 그 반대편인 ' + m.short + '이 얇습니다.</p>' +
+      '</div>' +
+      '<div class="el-sec">' +
+        '<p class="el-k">타로 수트 연결</p>' +
+        '<h2 class="el-h2">' + el + '의 수트에서 한 장</h2>' +
+        cardHTML(card, el) +
+      '</div>' +
+      '<div class="el-sec">' +
+        '<p class="el-k">연금술 연결 · 한 줄</p>' +
+        '<p class="el-alchemy">' + S.esc(m.alchemyLine) + '</p>' +
+      '</div>' +
+      alchemyIntroHTML() +
+      premiumNoteHTML() +
+      '<button class="el-bridge" type="button" data-axis="full">' +
+        '<span><b>이 원소 구성이 지금 어떤 주기인지</b>' +
+        '<span>종합 리포트에서 연금술 단계로 더 읽기</span></span>' +
+        '<em>종합 리포트 ›</em></button>' +
+      '<button class="el-rebirth" type="button" data-el-rebirth>생년월일 바꿔서 다시 보기</button>';
+  }
+
+  /* ── 7. flow.js 연결 ─────────────────────────────────────── */
+  var rebuildFn = null, forceForm = false;
+
+  function make() {
+    var b = S.birth();
+    if (!b || forceForm) {
+      return [{
+        id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
+        html: formHTML(''),
+        wire: function (host) {
+          S.wireBirthForm(host, function () { forceForm = false; if (rebuildFn) rebuildFn(); });
+        }
+      }];
+    }
+    var ch = S.chartOf(b);
+    var t = ch ? tally(ch) : null;
+    if (!t) {
+      return [{
+        id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
+        html: formHTML('출생 정보로 차트를 계산하지 못했습니다. 생년월일을 다시 확인해 주세요.'),
+        wire: function (host) {
+          S.wireBirthForm(host, function () { if (rebuildFn) rebuildFn(); });
+        }
+      }];
+    }
+    return [{
+      id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
+      html: '<div class="op-page">' + resultHTML(b, t) + '</div>' + noticeHTML(),
+      wire: function (host) {
+        var rb = host.querySelector('[data-el-rebirth]');
+        if (rb) rb.addEventListener('click', function () { forceForm = true; if (rebuildFn) rebuildFn(); });
+      }
+    }];
+  }
+
+  /* 선택 항목 체크 — 문서 한 곳에서 받습니다(종합 리포트 안 어디에 놓여도 동작). */
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp || !inp.matches || !inp.matches('[data-addon="alchemy"]')) return;
+    var box = inp.closest('[data-addon-box]');
+    if (box) toggleAddon(box, !!inp.checked);
+  });
+
+  window.ELEMENTS = {
+    entryHTML: entryHTML,
+    steps: function (rebuild) { rebuildFn = rebuild || rebuildFn; return make; },
+    premiumNoteHTML: premiumNoteHTML,
+    alchemyIntroHTML: alchemyIntroHTML,
+    optionHTML: optionHTML,
+    toggleAddon: toggleAddon,
+    /* 검증용 — 콘솔에서 계산값만 확인할 때 씁니다. 화면은 이 값을 쓰지 않습니다. */
+    tally: function (birth) {
+      var bb = birth || S.birth();
+      var ch = bb ? S.chartOf(bb) : null;
+      return ch ? tally(ch) : null;
+    },
+    STEPS7: STEPS7, LINES: LINES, META: META, WEIGHT: WEIGHT
+  };
+}());

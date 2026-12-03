@@ -93,6 +93,7 @@
   }
   function lockFromItems(p, items, opts) {
     opts = opts || {};
+    opts.beforePay = opts.beforePay || '';
     var cards = items.slice(0, 6).map(function (it, i) {
       var body = (it.paras || []).join(' ');
       return '<div class="op-lcard"><p class="h"><i>' + (i + 1) + '</i>' + S.esc(it.title) + '</p>' +
@@ -103,6 +104,7 @@
       '<p class="op-lock-k">본편 미리보기</p>' +
       '<p class="op-lock-t">' + S.esc(opts.note || '아래 ' + items.length + '개 항목이 이어집니다. 결제 전에는 흐리게만 보입니다.') + '</p>' +
       cards + (items.length > 6 ? '<p class="op-lock-more">' + (items.length - 6) + '개 항목이 더 있습니다.</p>' : '') +
+      opts.beforePay +
       payRow(p, opts.payNote) + '</div>';
   }
   function paidBlock(cfg) {
@@ -313,6 +315,7 @@
           '<span class="fc-body"><b>' + a.ko + '</b><span class="fc-sub">' + a.sub + '</span>' +
           '<span class="fc-foot"><span class="fc-badge">' + a.badge + '</span></span></span></button>';
       }).join('') + '</div>' +
+      (window.ELEMENTS ? window.ELEMENTS.entryHTML() : '') +
       dailyCardHTML() +
       '<div class="topic-wrap"><p class="topic-k">30초 질문 고르기</p><div class="topic-row">' +
       (P ? P.TOPICS.map(function (t) {
@@ -794,7 +797,8 @@
         (paid ? paidBlock({ html: catHTML(items) + extra })
           : lockFromItems(f, items, {
             note: '아래 ' + items.length + '개 항목과 세 자리 교차, PDF 소장본이 이어집니다.',
-            payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.'
+            payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.',
+            beforePay: (window.ELEMENTS ? window.ELEMENTS.optionHTML(f) : '')
           }));
       return [pageStep({
         k: '', body: body,
@@ -1397,6 +1401,7 @@
     if (axis === 'love') return makeLove();
     if (axis === 'sky') return makeSky();
     if (axis === 'celebs') return makeCelebs();
+    if (axis === 'elements') return (window.ELEMENTS ? window.ELEMENTS.steps(rebuild) : makeToday());
     return makeToday();
   }
   function titleOf(axis, sub) {
@@ -1408,6 +1413,7 @@
     if (axis === 'love') return '궁합';
     if (axis === 'sky') return '이번 주 하늘';
     if (axis === 'celebs') return '유명인 차트';
+    if (axis === 'elements') return '원소 균형 진단';
     return '별빛 서재';
   }
   function route(axis, sub) {
@@ -1551,7 +1557,7 @@
     if (!h) return false;
     var parts = h.split('/');
     if (parts[0] === 'library') { renderLibrary(); return true; }
-    if (['today', 'tarot', 'sign', 'chart', 'full', 'love', 'sky', 'celebs'].indexOf(parts[0]) < 0) return false;
+    if (['today', 'tarot', 'sign', 'chart', 'full', 'love', 'sky', 'celebs', 'elements'].indexOf(parts[0]) < 0) return false;
     openAxis(parts[0], parts[1] || null);
     return true;
   }
