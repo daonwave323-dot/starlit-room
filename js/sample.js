@@ -128,7 +128,7 @@
     var got = chartNow();
     if (!got) {
       host.innerHTML = '<div class="note-box">맛보기 해석을 계산하지 못했습니다. ' +
-        '브라우저를 한 번 새로 고치시고, 계속 이러면 <a href="chart.html#birth">출생 정보</a>를 다시 넣어 주세요.</div>';
+        '브라우저를 한 번 새로 고치시고, 계속 이러면 <a href="chart.html">출생 정보</a>를 다시 넣어 주세요.</div>';
       return;
     }
     var ch = got.chart, pos = ch.positions || [];
@@ -154,7 +154,7 @@
       '<div class="smp-body" id="smpBody"></div>' +
       (got.live ? '' :
         '<p class="notesmp">아직 내 생년월일이 없어서 맛보기 기본값으로 계산했어요. ' +
-        '<a href="chart.html#birth">내 생년월일 넣기</a> — 넣고 오시면 이 자리가 내 값으로 바뀝니다.</p>') +
+        '<a href="chart.html">내 생년월일 넣기</a> — 넣고 오시면 이 자리가 내 값으로 바뀝니다.</p>') +
       '<p class="smp-edge"><b>여기까지는 무료입니다.</b> 차트 계산과 이 문장들까지가 무료이고, ' +
       '이어지는 행성 10 · 하우스 12 · 각도 · 노드의 전체 해설은 「차트 + PDF 인쇄본」 9,900원 한 편에 들어 있습니다.</p>' +
       '</div>';
@@ -193,7 +193,7 @@
         out += '<article class="smp-piece"><div class="smp-hd"><span class="smp-n">三</span><b>상승궁</b>' +
           '<span class="smp-role">첫인상의 문</span></div>' +
           '<p class="sun-bd">태어난 시각을 몰라 상승궁과 하우스는 비워 두었어요. 태양·달·행성은 그날 정오(12:00, 출생지 기준) 자리로 계산했습니다. ' +
-          '<a href="chart.html#birth">태어난 시각을 넣으면</a> 이 자리까지 열립니다.</p></article>';
+          '<a href="chart.html">태어난 시각을 넣으면</a> 이 자리까지 열립니다.</p></article>';
       }
 
       /* 각도 — 가장 좁은 것 하나 (2~3개 중 첫 번째) */

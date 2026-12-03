@@ -1,0 +1,57 @@
+/* =========================================================
+   별빛서재 · 화면 흐름 공통 (2026-12-03)
+   한 화면 한 가지 · 다음 한 가지 · 무료/유료 경계
+   색·서체는 main.css 그대로. 새 그림 없음.
+   ========================================================= */
+
+/* 화면 아래 다음 한 가지 */
+.nextbar{margin-top:26px;border-top:1px solid var(--gold);padding-top:16px}
+.nextbar .lab{display:block;font-size:9.5px;letter-spacing:0.16em;font-weight:800;color:var(--gold-d);margin-bottom:8px}
+.nextbar .btn{min-height:52px;font-size:13.5px}
+.nextbar .why{margin-top:9px;font-size:10.8px;line-height:1.7;color:var(--silver2);text-align:center}
+
+/* 결과 카드 — 한 사람 요약 */
+.idcard{border:1px solid #DCC49A;border-radius:16px;background:#FFFDF7;padding:15px}
+.idcard .row{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--gold)}
+.idcard .row .disc{width:56px;height:56px;flex:0 0 56px;border-radius:50%;overflow:hidden;border:1px solid var(--gold);background:var(--cream);display:flex;align-items:center;justify-content:center}
+.idcard .row .disc img{width:100%;height:100%;object-fit:cover}
+.idcard .row .disc .gl{font-size:26px;color:var(--gold-d)}
+.idcard .row h3{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--deep);line-height:1.2}
+.idcard .row .meta{font-size:10.5px;color:var(--leaf);margin-top:3px;line-height:1.5}
+.idcard .pos{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.idcard .pos span{font-size:10.5px;border:1px solid var(--gold);background:var(--cream);padding:2px 8px;border-radius:99px;color:var(--deep)}
+.idcard .stamp{font-size:10.8px;line-height:1.7;color:var(--silver2);margin-top:10px}
+
+/* 무료/유료 한 줄 */
+.calcnote{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--gold);border-radius:12px;background:#F8F1DE;padding:10px 12px;margin:0 0 14px;font-size:11.5px;line-height:1.7;color:#3a443a}
+.calcnote b{color:var(--deep);font-weight:700}
+.calcnote .k{flex:0 0 auto;font-size:9px;letter-spacing:0.14em;color:var(--gold-d);border:1px solid var(--gold);padding:1px 5px;border-radius:99px;background:var(--cream);margin-top:1px}
+
+/* 계산 근거 표 */
+table.basistable{width:100%;border-collapse:collapse;font-size:12px}
+table.basistable th{text-align:left;border-bottom:1px solid var(--gold);padding:6px 4px;font-weight:700;color:var(--leaf);font-size:10.5px;letter-spacing:0.06em}
+table.basistable td{border-bottom:1px dotted var(--gold);padding:6px 4px;color:#232920}
+table.basistable td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* 별자리 표 */
+.elmap{margin:12px 0 0;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.elmap-row{display:grid;grid-template-columns:46px repeat(3,1fr)}
+.elmap-row>*{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 3px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);font-size:11px;line-height:1.35;letter-spacing:-0.02em;text-align:center}
+.elmap-head>*{min-height:32px;background:var(--cream2);color:var(--gold-d);font-size:10px;letter-spacing:0.1em;font-weight:700}
+.elmap .el{justify-content:flex-start;padding-left:9px;background:var(--cream2);color:var(--leaf);font-family:var(--serif);letter-spacing:0.06em}
+.elmap a{flex-direction:column;gap:2px;background:var(--cream);color:var(--deep);text-decoration:none}
+.elmap a:hover,.elmap a:focus-visible{background:var(--cream2);box-shadow:inset 0 0 0 1px var(--mid)}
+.elmap a .gl{font-size:12px;line-height:1;color:var(--gold-d)}
+.elmap a .nm{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.elmap-note{margin-top:8px;font-size:10.5px;line-height:1.7;color:var(--leaf)}
+@media (min-width:640px){.elmap-row{grid-template-columns:70px repeat(3,1fr)}.elmap-row>*{min-height:46px;font-size:12.5px}.elmap a{flex-direction:row;gap:6px}}
+
+/* 무료 범위 목록 */
+.freelist{border:1px solid var(--accent);background:#F1F4EC;border-radius:12px;padding:13px}
+.freelist .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--accent);padding-bottom:7px;margin-bottom:8px}
+.freelist .hd b{font-size:10px;letter-spacing:0.14em;color:var(--accent)}
+.freelist .hd span{font-size:10px;color:#4E6E5C}
+.freelist ul{list-style:none}
+.freelist li{font-size:12px;line-height:1.7;color:#2c3a2a;padding:6px 0 6px 15px;position:relative;border-top:1px dotted #B9CBB2}
+.freelist li:first-child{border-top:none}
+.freelist li:before{content:"";position:absolute;left:2px;top:14px;width:4px;height:4px;border:1px solid var(--accent);border-radius:50%}

@@ -26,7 +26,7 @@
       '<a class="hh-brand" href="index.html">별빛서재<small>STARLIT ROOM</small></a>' +
       '<div class="hh-meta">' +
         '<a class="hh-lib" href="library.html">보관함</a>' +
-        '<a class="hh-lib" href="chart.html#sky">이번 달 하늘</a>' +
+        '<a class="hh-lib" href="month.html">이번 달 하늘</a>' +
         '<span class="sr"><b id="topToday" data-today></b><span id="topSky" data-today-sky></span></span>' +
       '</div></div>';
   } else {

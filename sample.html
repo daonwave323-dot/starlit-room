@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/reading-sample.css">
 <script src="js/hub-header.js" defer></script>
 </head>
-<body data-step="샘플 리포트" data-next="해설과 값 보기" data-next-href="chart.html#paid">
+<body data-step="샘플 리포트" data-next="해설과 값 보기" data-next-href="chart-paid.html">
 <header data-hub-head data-title="샘플 리포트"></header>
 <div class="cover"><div class="cover-in">
   <div class="eyebrow">샘플 리포트 · 유료 상품과 같은 구성</div>
@@ -96,34 +96,39 @@
     <div class="bandline"><span class="lab">분량</span><span class="ln"></span><span class="hint">실제로 센 값</span></div>
     <div class="sr-volume" id="srVolume">—</div>
     <p class="smp-edge" style="margin-top:14px"><b>이 페이지가 유료 상품의 본문 분량입니다.</b> 차트 계산과 원판, 세 줄 요약까지는 무료이고, 해설 문장은 유료 상품에 들어 있습니다.</p>
-    <div class="btnrow"><a class="btn" href="chart.html#paid">해설과 값 보기</a><a class="btn ghost" href="chart.html#paid">내 차트로 맛보기</a></div>
+    <div class="btnrow"><a class="btn" href="chart-paid.html">해설과 값 보기</a><a class="btn ghost" href="chart-paid.html">내 차트로 맛보기</a></div>
   </section>
 
   <section class="sec">
-    <div class="basis" style="margin-top:0">
-      <details>
-        <summary>이 샘플은 이렇게 계산했어요 <span class="plus">＋</span></summary>
-        <div class="bbody">
-          <p class="tr-basis">출생 정보 1990. 07. 04. 09:30 · 부산(35.18N, 129.08E) · 플라시두스 · 황도 트로피컬 · 천체력 VSOP87D / ELP-2000/82 · 노드 트루</p>
-          <p class="tr-basis" style="margin-top:6px">모든 값은 이 브라우저 안에서 계산합니다. 서버로 보내는 값은 없고, 외부 라이브러리도 쓰지 않습니다. 해설 문장은 data/interpretations 의 조각을 계산 결과에 맞춰 조립한 것입니다.</p>
-        </div>
-      </details>
-    </div>
+    <div class="bandline"><span class="lab">근거</span><span class="ln"></span><span class="hint">계산</span></div>
+    <h2>이 샘플은 이렇게 계산했어요</h2>
+    <p class="tr-basis">출생 정보 1990. 07. 04. 09:30 · 부산(35.18N, 129.08E) · 플라시두스 · 황도 트로피컬 · 천체력 VSOP87D / ELP-2000/82 · 노드 트루</p>
+    <p class="tr-basis" style="margin-top:6px">모든 값은 이 브라우저 안에서 계산합니다. 서버로 보내는 값은 없고, 외부 라이브러리도 쓰지 않습니다. 해설 문장은 data/interpretations 의 조각을 계산 결과에 맞춰 조립한 것입니다.</p>
   </section>
-</div></div></main>
 
-<footer><div class="wrap">
+</div></div>  <div class="nextbar">
+    <span class="lab">다음</span>
+    <a class="btn wide" href="chart-paid.html">내 차트 전체 해설과 값 보기 →</a>
+    <p class="why">샘플과 같은 형식으로, 적어 주신 출생 정보로 계산합니다.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
     <div class="footmap" id="footmap">
       <div class="fm-g"><b>서재</b><a href="index.html">대문</a><a href="tarot.html">오늘의 카드</a><a href="chart.html">내 별자리 차트</a></div>
-      <div class="fm-g"><b>내 차트</b><a href="chart.html#birth">출생 정보</a><a href="chart.html#chart">원판과 한 줄</a><a href="chart.html#paid">전체 해설과 값</a></div>
-      <div class="fm-g"><b>보관</b><a href="library.html">보관함</a><a href="sample.html">샘플 리포트</a></div>
+      <div class="fm-g"><b>점성술</b><a href="chart.html?next=today">오늘의 별자리</a><a href="sky.html">오늘의 하늘</a><a href="month.html">이번 달 하늘</a><a href="sky-map.html">별 지도</a><a href="synastry.html">궁합</a></div>
+      <div class="fm-g"><b>내 차트</b><a href="chart.html">출생 정보</a><a href="chart-view.html">차트 원판</a><a href="chart-read.html">세 줄과 첫 문단</a><a href="chart-paid.html">전체 해설과 값</a></div>
+      <div class="fm-g"><b>더 보기</b><a href="signs.html">12별자리 표</a><a href="stars.html">같은 별자리 유명인</a><a href="glossary.html">용어집</a><a href="dream.html">꿈해몽</a><a href="talisman.html">행성 인장</a><a href="sample.html">샘플 리포트</a><a href="price.html">값 안내</a></div>
     </div>
-
-  <div class="fbrand">별빛서재</div>
-  <p class="notice">이 서비스는 오락 목적이며, 학술적·법적·의학적·재무적 조언이 아닙니다. 미래를 단정하지 않습니다.</p>
-  <p class="notice">이 샘플은 실제로 있지 않은 인물의 출생 정보로 계산한 예시입니다. 입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
-  <div class="pgno"><span>별빛서재 · 샘플 리포트</span><span>2026. 12. 02</span></div>
-</div></footer>
+    <div class="fbrand">별빛서재</div>
+    <p class="notice">이 서비스는 오락과 자기 이해를 위한 것이며, 학술적·법적·의학적·재무적 조언이 아닙니다.</p>
+    <p class="notice">별자리와 카드는 미래를 확정하지 않습니다. 결정은 언제나 당신의 몫입니다.</p>
+    <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+    <p class="notice">해설 문장과 카드 이미지에는 AI 생성 도구가 사용되었습니다.</p>
+    <div class="pgno"><span>별빛서재 · 샘플 리포트</span><span>2026. 12. 03</span></div>
+  </div>
+</footer>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>

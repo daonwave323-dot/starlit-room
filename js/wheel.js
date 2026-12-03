@@ -346,7 +346,7 @@
       var out = document.getElementById('houseRead');
       out.style.display = 'block';
       if (!hasTime || !CH.houses) {
-        out.innerHTML = '<b>' + h.n + '하우스 · ' + h.ko + '</b><p>출생 시간이 없으면 하우스는 열지 않습니다. 상승궁이 정해져야 하우스가 정해지기 때문입니다. <a href="chart.html#birth">출생시간을 넣으면 열립니다.</a></p>';
+        out.innerHTML = '<b>' + h.n + '하우스 · ' + h.ko + '</b><p>출생 시간이 없으면 하우스는 열지 않습니다. 상승궁이 정해져야 하우스가 정해지기 때문입니다. <a href="chart.html">출생시간을 넣으면 열립니다.</a></p>';
       } else {
         var hs = CH.houses[+btn.getAttribute('data-i')];
         var temper = '';

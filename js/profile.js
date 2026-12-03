@@ -316,10 +316,10 @@
     if (b) {
       el.innerHTML = '<span class="k">내 출생 정보</span><span class="v">' + esc(stamp(b)) +
         (b.unknown ? ' <span class="mini">시각 모름</span>' : '') + '</span>' +
-        '<a href="chart.html#birth">고치기</a><a href="synastry.html">궁합 보기</a>';
+        '<a href="chart.html">고치기</a><a href="synastry.html">궁합 보기</a>';
     } else {
       el.innerHTML = '<span class="k">내 출생 정보</span><span class="v">아직 없습니다 — 이 화면은 예시 값으로 보입니다.</span>' +
-        '<a href="chart.html#birth">넣기</a>';
+        '<a href="chart.html">넣기</a>';
     }
     var first = host.querySelector('.sec');
     if (first) host.insertBefore(el, first); else host.appendChild(el);

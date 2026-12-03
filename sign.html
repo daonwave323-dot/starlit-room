@@ -3,94 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>별빛서재 · 별자리</title>
-<meta name="description" content="12별자리 해설 — 성격·관계·일·조심할 점, 연애와 관계, 같은 별자리 유명인까지.">
+<title>별자리 해설 — 별빛서재</title>
+<meta name="description" content="12별자리 해설 — 이 자리의 세 줄 요약과 여섯 항목, 연애와 관계까지.">
 <meta property="og:type" content="article"><meta property="og:site_name" content="별빛서재 Starlit Room">
-<meta property="og:title" content="12별자리 해설 — 별빛서재"><meta property="og:description" content="항목 6개 × 관찰·해석·행동 3문장. 연애와 관계, 같은 별자리 유명인까지.">
-<meta property="og:image" content="assets/share/share-insta-1080x1080.png"><meta property="og:url" content="https://tararin.com/sign">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12별자리 해설 — 별빛서재">
+<meta property="og:title" content="별자리 해설 — 별빛서재"><meta property="og:description" content="12별자리 해설 — 이 자리의 세 줄 요약과 여섯 항목, 연애와 관계까지.">
+<meta property="og:image" content="assets/share/share-og-luna-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="별자리 해설 — 별빛서재">
 <link rel="icon" href="static/luna/avatar-64.png">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/hub-header.css">
+<link rel="stylesheet" href="css/flow.css">
 <script src="js/hub-header.js" defer></script>
 </head>
-<body data-step="내 별자리 읽기" data-next="세 줄 요약 보기" data-next-href="chart.html#chart">
+<body class="bg3">
 <header data-hub-head data-title="별자리 해설"></header>
-<main><div class="sheet"><div class="sheet-in">
+<div class="cover"><div class="cover-in">
+  <div class="eyebrow">별자리 · 무료 · 세 줄</div>
+  <h1 id="signTitle">별자리</h1>
+  <p class="lede" id="signLede" style="margin-top:10px"></p>
+  <div class="datestamp" id="signMeta"></div>
+  <div class="chips" id="signNav" style="margin-top:12px"></div>
+</div></div>
 
+<main><div class="sheet"><div class="sheet-in">
   <section class="sec">
+    <div class="calcnote"><span class="k">무료</span><span><b>계산은 무료, 해설은 유료입니다.</b> 태양 별자리 12궁 해설과 세 줄은 무료이고, 달·상승궁·하우스까지 읽는 차트 전체 해설은 유료입니다.</span></div>
     <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">세 줄 먼저</span></div>
     <h2>이 자리를 <em>세 줄</em>로</h2>
     <p class="sub">길게 읽기 전에 세 줄만 보세요. 요약 · 이유 · 오늘 할 일입니다.</p>
     <div id="signSummary"></div>
-    <details class="more">
-      <summary>여섯 항목 자세히 보기 <span class="pl">성격 · 관계 · 일 · 조심할 점</span></summary>
-      <p class="sub" style="margin-top:10px">문장은 <b>관찰 → 해석 → 행동</b> 순서입니다. 읽고 나서 오늘 하나만 골라 해 보시면 됩니다.</p>
-      <div id="blocks"></div>
-    </details>
-    <p class="marginnote">별자리가 다르게 나오나요? 경계일(예: 3월 20~21일)에 태어나셨다면 하루 차이로 달라질 수 있어요. <a href="chart.html#birth">생년월일 고치기</a></p>
+    <p class="marginnote">별자리가 다르게 나오나요? 경계일(예: 3월 20~21일)에 태어나셨다면 하루 차이로 달라질 수 있어요. <a href="chart.html">생년월일 고치기</a></p>
   </section>
 
-  <section class="sec" id="sun">
-    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">태양 × 이 자리</span></div>
-    <h2>태양이 <em>이 자리</em>에 있을 때</h2>
-    <p class="sub" id="sunRole">해설 조각 — 태양 · 정체성과 의지의 중심</p>
-    <div id="sunInterp"><p class="marginnote">해설 조각을 불러오는 중입니다.</p></div>
-  </section>
-
-  <section class="sec" id="love">
-    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">4문장 + 상대 별자리 1개</span></div>
-    <h2>연애와 관계</h2>
-    <p class="sub">미래를 예측하지 않습니다. 지금 좋아하는 방식과 다가가는 방식을 읽습니다.</p>
-    <details class="more">
-      <summary>연애 이야기 펼쳐 보기 <span class="pl">4문장</span></summary>
-      <div id="loveBody"></div>
-    </details>
-
-    <div class="paidfield" style="margin-top:14px">
-      <div class="ph">
-        <div><b>관계 전체 해설</b><span>금성·화성·7하우스 전체와 끌리는·부딪히는 상대 전부</span></div>
-      </div>
-      <ul class="paidlist">
-        <li>금성 — 끌리는 방식 3문장</li>
-        <li>화성 — 다가가는 방식 3문장</li>
-        <li>7하우스 — 오래 가는 관계</li>
-        <li>끌리는 상대 · 부딪히기 쉬운 상대 전부</li>
-      </ul>
-      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:10px"><span style="font-family:var(--serif);font-size:22px;color:var(--deep)">2,900</span><span style="font-size:10.5px;color:var(--gold-d)">원 · 1회</span></div>
-      <a class="btn" href="chart.html#paid">차트 전체 해설에 포함 — 열기</a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">3명 먼저</span></div>
-    <h2>같은 별자리 유명인</h2>
-    <p class="sub">공개된 생년월일만 근거로 합니다. 출생시간·상승궁·달 별자리는 쓰지 않고, 사진도 쓰지 않습니다.</p>
-    <div id="celebPeek"></div>
-    <div class="btnrow"><a class="btn ghost" id="celebAll" href="stars.html">유명인 10인 전체 보기</a></div>
-  </section>
-
-  <section class="sec">
-    <h2>다른 별자리</h2>
-    <div class="signs" id="signsAll"></div>
-  </section>
-
+  <div class="nextbar">
+    <span class="lab">다음</span>
+    <a class="btn wide" href="sign-detail.html" id="nextDetail">여섯 항목 자세히 보기 →</a>
+    <p class="why">성격 · 관계 · 일 · 조심할 점 — 항목 6개를 관찰→해석→행동 순서로 읽습니다.</p>
+  </div>
 </div></div></main>
-
-<footer><div class="wrap">
+<footer>
+  <div class="wrap">
     <div class="footmap" id="footmap">
       <div class="fm-g"><b>서재</b><a href="index.html">대문</a><a href="tarot.html">오늘의 카드</a><a href="chart.html">내 별자리 차트</a></div>
-      <div class="fm-g"><b>내 차트</b><a href="chart.html#birth">출생 정보</a><a href="chart.html#chart">원판과 한 줄</a><a href="chart.html#paid">전체 해설과 값</a></div>
-      <div class="fm-g"><b>보관</b><a href="library.html">보관함</a><a href="sample.html">샘플 리포트</a></div>
+      <div class="fm-g"><b>점성술</b><a href="chart.html?next=today">오늘의 별자리</a><a href="sky.html">오늘의 하늘</a><a href="month.html">이번 달 하늘</a><a href="sky-map.html">별 지도</a><a href="synastry.html">궁합</a></div>
+      <div class="fm-g"><b>내 차트</b><a href="chart.html">출생 정보</a><a href="chart-view.html">차트 원판</a><a href="chart-read.html">세 줄과 첫 문단</a><a href="chart-paid.html">전체 해설과 값</a></div>
+      <div class="fm-g"><b>더 보기</b><a href="signs.html">12별자리 표</a><a href="stars.html">같은 별자리 유명인</a><a href="glossary.html">용어집</a><a href="dream.html">꿈해몽</a><a href="talisman.html">행성 인장</a><a href="sample.html">샘플 리포트</a><a href="price.html">값 안내</a></div>
     </div>
-
-  <div class="fbrand">별빛서재</div>
-  <p class="notice">이 서비스는 오락과 자기 이해를 위한 것이며, 학술적·법적·의학적·재무적 조언이 아닙니다.</p>
-  <p class="notice">연애 해설은 미래를 예측하지 않습니다. 결혼·임신·이별의 시기를 단정하지 않으며, 지금 이 관계에서 살펴볼 점까지만 씁니다.</p>
-  <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
-  <p class="notice">해설 문장에는 AI 생성 도구가 사용되었습니다.</p>
-  <div class="pgno"><span>별빛서재 · 별자리</span><span>2026. 12. 01</span></div>
-</div></footer>
+    <div class="fbrand">별빛서재</div>
+    <p class="notice">이 서비스는 오락과 자기 이해를 위한 것이며, 학술적·법적·의학적·재무적 조언이 아닙니다.</p>
+    <p class="notice">별자리와 카드는 미래를 확정하지 않습니다. 결정은 언제나 당신의 몫입니다.</p>
+    <p class="notice">입력한 생년월일·출생지는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+    <p class="notice">해설 문장과 카드 이미지에는 AI 생성 도구가 사용되었습니다.</p>
+    <div class="pgno"><span>별빛서재 · 별자리</span><span>2026. 12. 03</span></div>
+  </div>
+</footer>
 
 <script src="js/data.js"></script>
 <script src="js/celebs.js"></script>
@@ -98,7 +64,6 @@
 <script src="js/main.js"></script>
 <script src="js/interp.js"></script>
 <script src="js/sign.js"></script>
-<script src="js/sun-interp.js"></script>
 <script src="js/chat.js"></script>
 </body>
 </html>

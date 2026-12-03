@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 별자리 사람들의 공통점 — 별빛서재</title>
+<meta name="description" content="같은 별자리 유명인 10인의 공개 기록에서 공통으로 보이는 점만 관찰·해석·행동 세 문장으로.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="별빛서재 Starlit Room">
+<meta property="og:title" content="같은 별자리 사람들의 공통점 — 별빛서재">
+<meta property="og:image" content="assets/share/share-insta-zodiac-1080x1080.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="static/luna/avatar-64.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/hub-header.css">
+<link rel="stylesheet" href="css/flow.css">
+<script src="js/hub-header.js" defer></script>
+</head>
+<body class="bg3">
+<header data-hub-head data-title="같은 별자리 · 공통점"></header>
+
+<div class="cover"><div class="cover-in">
+  <div class="eyebrow">같은 별자리 · 공통점 · 무료</div>
+  <h1 id="commonTitle">사람들의 <em>공통점</em></h1>
+  <p class="lede" style="margin-top:10px">관찰 → 해석 → 행동 순서 세 문장입니다. 공개된 생년월일만 근거로 하고, 출생시간이 공개되지 않은 경우가 많아 상승궁·달 별자리·하우스는 언급하지 않습니다.</p>
+</div></div>
+
+<main><div class="sheet"><div class="sheet-in">
+  <section class="sec">
+    <div class="calcnote"><span class="k">무료</span><span>이 문장은 같은 별자리 유명인 10인의 공개된 생년월일과 활동 기록에서 공통으로 보이는 점만 옮긴 것입니다. 개인의 성격을 단정하지 않습니다.</span></div>
+    <div class="bandline"><span class="lab">무료</span><span class="ln"></span><span class="hint">관찰 → 해석 → 행동</span></div>
+    <div id="bySignBody"><p class="chart-fine">불러오는 중입니다.</p></div>
+    <div class="note-box" style="margin-top:14px;font-size:11.5px">
+      생년월일은 Wikidata와 위키백과에 공개된 값만 사용했습니다. 날짜는 그날 12:00 KST의 태양 황경으로 다시 계산해 별자리를 판정했고, 경계일(±1.2도)에 걸린 인물은 넣지 않았습니다. 인물 수 120명(12별자리 × 10명). 사진·초상은 쓰지 않습니다.
+    </div>
+  </section>
+
+  <div class="nextbar">
+    <span class="lab">다음</span>
+    <a class="btn wide" href="stars.html" id="starsNext">같은 별자리 유명인 3인 보기 →</a>
+    <p class="why">공개된 생년월일과 활동 기록만으로 읽은 세 사람입니다.</p>
+  </div>
+</div></div></main>
+
+<footer>
+  <div class="wrap">
+    <div class="footmap" id="footmap">
+      <div class="fm-g"><b>서재</b><a href="index.html">대문</a><a href="tarot.html">오늘의 카드</a><a href="chart.html">내 별자리 차트</a></div>
+      <div class="fm-g"><b>점성술</b><a href="chart.html?next=today">오늘의 별자리</a><a href="sky.html">오늘의 하늘</a><a href="month.html">이번 달 하늘</a><a href="sky-map.html">별 지도</a><a href="synastry.html">궁합</a></div>
+      <div class="fm-g"><b>내 차트</b><a href="chart.html">출생 정보</a><a href="chart-view.html">차트 원판</a><a href="chart-read.html">세 줄과 첫 문단</a><a href="chart-paid.html">전체 해설과 값</a></div>
+      <div class="fm-g"><b>더 보기</b><a href="signs.html">12별자리 표</a><a href="stars.html">같은 별자리 유명인</a><a href="glossary.html">용어집</a><a href="dream.html">꿈해몽</a><a href="talisman.html">행성 인장</a><a href="sample.html">샘플 리포트</a><a href="price.html">값 안내</a></div>
+    </div>
+    <div class="fbrand">별빛서재</div>
+    <p class="notice">공개된 생년월일을 바탕으로 한 오락 목적의 해석입니다. 실제 인물의 성격이나 앞일을 단정하지 않습니다.</p>
+    <p class="notice">태어난 시각이 공개되지 않아 상승궁과 하우스는 보지 않습니다.</p>
+    <div class="pgno"><span>별빛서재 · 같은 별자리 · 공통점</span><span>2026. 12. 03</span></div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/bysign.js"></script>
+<script src="js/starscommon.js"></script>
+<script src="js/chat.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var got = window.TR && window.TR.resolveSign(q.get('sign'));
+  var a = document.getElementById('starsNext');
+  if (a && got && got.id) a.setAttribute('href', 'stars.html?sign=' + got.id);
+}());
+</script>
+</body>
+</html>

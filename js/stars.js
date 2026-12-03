@@ -4,16 +4,17 @@
   var T = window.TARARIN, C = window.CELEBS || [];
   /* sign이 없으면 저장된 생년월일의 태양 자리 유명인으로 엽니다. 둘 다 없으면 12별자리 선택으로 보냅니다. */
   var got = window.TR.resolveSign(new URLSearchParams(location.search).get('sign'));
-  if (!got.id) { location.replace('index.html?pick=sign#signs'); return; }
+  if (!got.id) { location.replace('signs.html'); return; }
   var id = got.id;
   var s = T.signs.filter(function (x) { return x.id === id; })[0] || window.TR.signById(id);
 
-  document.getElementById('topSign').textContent = s.ko;
-  document.getElementById('starTitle').innerHTML = s.ko + ' <em>유명인</em> 10인';
-  document.getElementById('freeTitle').textContent = '먼저 ' + s.ko + ' 세 사람';
-  document.getElementById('signNav').innerHTML = T.signs.map(function (x) {
+  function $(x) { return document.getElementById(x); }
+  if ($('starTitle')) $('starTitle').innerHTML = s.ko + ' <em>유명인</em>';
+  if ($('freeTitle')) $('freeTitle').textContent = '먼저 ' + s.ko + ' 세 사람';
+  if ($('signNav')) $('signNav').innerHTML = T.signs.map(function (x) {
     return '<a class="chip" href="stars.html?sign=' + x.id + '" style="' + (x.id === id ? 'border-color:var(--mid);background:var(--cream2)' : '') + '">' + x.ko + '</a>';
   }).join('');
+  if ($('commonNext')) $('commonNext').setAttribute('href', 'stars-common.html?sign=' + s.id);
 
   var mine = C.filter(function (p) { return p.sign === id; });
   var free = mine.slice(0, 3), rest = mine.slice(3);
@@ -27,12 +28,10 @@
       '<a class="go" href="#" onclick="return false">↗</a></div>';
   }
 
-  document.getElementById('freeList').innerHTML = free.map(function (p) { return row(p, false); }).join('') +
+  if ($('freeList')) $('freeList').innerHTML = free.map(function (p) { return row(p, false); }).join('') +
     '<p style="font-size:10.5px;line-height:1.7;color:#4E6E5C;margin-top:10px">출처: ' + free.map(function (p) { return p.source.replace('https://', ''); })[0] + ' 외 위키백과. 생년월일은 공개된 값만 씁니다.</p>';
 
-  document.getElementById('lockRows').innerHTML = rest.map(function (p) { return row(p, true); }).join('');
-
-  document.getElementById('bySignBody').innerHTML = '<div class="prose"><p>' + window.BY_SIGN[id].join(' ') + '</p></div>';
+  if ($('lockRows')) $('lockRows').innerHTML = rest.map(function (p) { return row(p, true); }).join('');
 
   window.TR.pushOpened({ type: 'stars', title: s.ko + ' 유명인 10인', sub: '무료 3인 · 유료 10인', href: 'stars.html?sign=' + id, at: Date.now() });
 })();

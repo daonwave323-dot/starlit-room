@@ -378,7 +378,7 @@
       '<li>각도 ' + asp.length + '개 — 배치·각도·오브를 적고, 무엇이 겹쳤고 어떻게 쓰면 좋은지 문단으로</li>' +
       '<li>태양·달·상승궁·금성·화성 다섯 자리의 전문과 조언</li>' +
       '<li>인쇄용 PDF (준비 중)</li></ul>' +
-      '<button class="btn wide" type="button" id="synPay" style="min-height:46px;font-size:13px">결제 준비 중</button>' +
+      '<a class="btn wide" href="chart-paid.html" style="min-height:46px;font-size:13px">해설과 값에서 열기 →</a>' +
       '<div class="soonpanel" id="synSoon"><b>곧 열립니다</b><p>지금은 값과 구성을 먼저 적어 두었습니다. 결제창은 결제 대행사 연결 뒤에 붙입니다. 그때까지는 무료 범위(관계 유형 · 각도 ' + asp.length + '개 · 잘 맞는 점 · 다섯 자리 요약)를 그대로 보실 수 있습니다.</p></div>' +
       '</div>' +
       '</section>';
@@ -489,7 +489,7 @@
     state.me = b;
     if (b) {
       var c = chart(b);
-      host.innerHTML = personCard(b, c, true) + '<p class="altlink" style="margin-top:6px"><a href="chart.html#birth">내 출생 정보 고치기</a> · <a href="chart.html#chart">내 차트 원판</a></p>';
+      host.innerHTML = personCard(b, c, true) + '<p class="altlink" style="margin-top:6px"><a href="chart.html">내 출생 정보 고치기</a> · <a href="chart-view.html">내 차트 원판</a></p>';
       return;
     }
     host.innerHTML = '<div class="note-box" style="border-color:var(--gold);margin-bottom:10px"><b>먼저 내 출생 정보가 필요합니다.</b> 여기서 넣으시면 이 화면에서 바로 이어집니다.</div>' +

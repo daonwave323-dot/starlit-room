@@ -16,7 +16,7 @@
       slots = $('tpSlots'), hint = $('tpHint'), guide = $('tpGuide'),
       reading = $('reading'), host = $('readingHost');
 
-  var MODE = (location.hash === '#three') ? 'three' : 'daily';
+  var MODE = window.__TAROT_MODE || ((location.hash === '#three') ? 'three' : 'daily');
   var picks = [];
   var phase = 'deck';
   var picked = null;
@@ -270,7 +270,7 @@
         '<p class="rn-free">여기까지 무료</p>' +
         '<p class="rn-t">내 차트 전체 해설 9,900원</p>' +
         '<p class="rn-d">행성 10 · 하우스 12 · 각도와 노드까지, PDF 18쪽.</p>' +
-        '<a class="btn wide" href="chart.html#paid">해설 전체 보기 →</a>' +
+        '<a class="btn wide" href="chart-paid.html">해설 전체 보기 →</a>' +
       '</div>' +
       '<p class="read-alt">같은 오늘을 점성술로도 보시겠어요? <a href="chart.html">내 별자리 차트 보기</a></p>';
     TR.write(KEY.daily, { date: today, id: card.id, at: Date.now() });
@@ -299,14 +299,14 @@
         '<p class="rn-free">여기까지 무료</p>' +
         '<p class="rn-t">내 차트 전체 해설 9,900원</p>' +
         '<p class="rn-d">세 장이 가리킨 오늘을 내 하늘 차트로 한 번 더 확인해 보세요.</p>' +
-        '<a class="btn wide" href="chart.html#paid">해설 전체 보기 →</a>' +
+        '<a class="btn wide" href="chart-paid.html">해설 전체 보기 →</a>' +
       '</div>' +
       '<p class="read-alt">같은 오늘을 점성술로도 보시겠어요? <a href="chart.html">내 별자리 차트 보기</a></p>';
     TR.write(KEY.three, { date: today, ids: cards.map(function (c) { return c.id; }), at: Date.now() });
     var draws = TR.read(TR.KEY.draws, []);
     draws.unshift({ cards: cards.map(function (c) { return c.ko; }), label: today + ' · 3장', at: Date.now() });
     TR.write(TR.KEY.draws, draws.slice(0, 10));
-    saveOpened('세 장 · ' + cards.map(function (c) { return c.ko; }).join(' · '), 'tarot.html');
+    saveOpened('세 장 · ' + cards.map(function (c) { return c.ko; }).join(' · '), 'tarot-three.html');
     scrollToReading();
   }
 
