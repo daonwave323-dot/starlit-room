@@ -353,7 +353,7 @@
 
   /* ---------- 오늘의 운세 ---------- */
   function tarotDeck() { return window.TAROT78 || []; }
-  function cardArt(c) { return (c && c.art) || 'assets/img/tarot-art/back.jpg'; }
+  function cardArt(c) { return (c && c.art) || 'assets/img/tarot-cards/back.jpg'; }
   /* 카드에 적히는 글자 — 번호·이름·영문명·키워드·아르카나/수트 */
   var SUIT_KO = { wands: '완드', cups: '컵', swords: '소드', pentacles: '펜타클' };
   function cardNum(c) {
