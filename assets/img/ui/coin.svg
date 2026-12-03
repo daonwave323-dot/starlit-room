@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <title>별빛 서재 은화 앞면</title>
+  <defs>
+    <mask id="crescent">
+      <rect width="24" height="24" fill="#000"/>
+      <circle cx="10.55" cy="12.35" r="5.05" fill="#fff"/>
+      <circle cx="13.15" cy="11.05" r="4.55" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="12.0" cy="12.0" r="11.024999999999999" fill="#DFE5E9"/>
+  <circle cx="12.0" cy="12.0" r="10.45" fill="#DFE5E9" stroke="#85919A" stroke-width="1.15"/>
+  <circle cx="12.0" cy="12.0" r="8.3" stroke="#B7C1C8" stroke-width="0.7"/>
+  <path d="M 3.33 8.50 A 9.35 9.35 0 0 1 8.50 3.33" stroke="#F8FAFB" stroke-width="0.85" stroke-linecap="round"/>
+  <rect width="24" height="24" fill="#8D99A1" mask="url(#crescent)"/>
+  <polygon points="15.35,7.95 15.99,9.31 17.35,9.95 15.99,10.59 15.35,11.95 14.71,10.59 13.35,9.95 14.71,9.31" fill="#8D99A1"/>
+</svg>

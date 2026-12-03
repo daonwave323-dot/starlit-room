@@ -236,8 +236,9 @@
   var AXES = [
     { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '오늘 한 장은 무료', art: 'assets/img/poses/card-fan.jpg', lead: true },
     { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약은 무료 · 전체는 유료', art: 'assets/img/poses/staff.jpg' },
-    { id: 'today', ko: '오늘의 운세', sub: '수정구로 여는 오늘', badge: '점수는 무료 · 상세는 유료', art: 'assets/img/poses/orb-peek.jpg' },
-    { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수는 무료 · 해설은 유료', art: 'assets/img/poses/thread.jpg' }
+    { id: 'today', ko: '오늘의 운세', sub: '열두 별자리, 매일 새로', badge: '매일 새로 · 전부 무료', art: 'assets/img/poses/orb-peek.jpg' },
+    { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수는 무료 · 해설은 유료', art: 'assets/img/poses/thread.jpg' },
+    { id: 'dream', ko: '꿈해몽', sub: '간밤의 꿈을 적으면 가까운 셋', badge: '148가지 전부 무료', art: 'assets/img/poses/scroll.jpg' }
   ];
 
   function homeGauge() {
@@ -354,8 +355,9 @@
     history.replaceState(null, '', location.pathname + location.search);
     var main = document.getElementById('main');
     main.__opUnlock = null;
-    document.getElementById('top').innerHTML = '<div class="st-top-in" style="grid-template-columns:1fr">' +
-      '<span class="st-name" style="text-align:left;padding-left:8px">별빛 서재 · STARLIT ROOM</span></div>';
+    document.getElementById('top').innerHTML = '<div class="st-top-in" style="grid-template-columns:1fr auto">' +
+      '<span class="st-name" style="text-align:left;padding-left:8px">별빛 서재 · STARLIT ROOM</span>' +
+      (window.SHELL ? window.SHELL.menuBtn() : '') + '</div>';
     main.innerHTML = '<div class="st-scr"><div class="st-home">' +
       '<h1 class="st-title">오늘은 <em>어디를</em> 볼까요</h1>' +
       '<p class="st-lead">하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 두세 줄을 먼저 읽고, 더 깊은 풀이만 열어 보세요.</p>' +
@@ -387,6 +389,7 @@
     bar.innerHTML = '';
     bar.hidden = true;
     window.scrollTo(0, 0);
+    if (window.SHELL) window.SHELL.sync();
   }
 
   /* ---------- 카드 그리기 ---------- */
@@ -1407,9 +1410,9 @@
     };
   }
 
-  /* ---------- 보관함 ---------- */
+  /* ---------- 보관함 — 산 것마다 표지로 쌓기 · 다시 보기 · PDF ---------- */
   function renderLibrary() {
-    flow.axis = 'library'; flow.make = null; flow.steps = []; flow.parent = null;
+    flow.axis = 'library'; flow.sub = null; flow.make = null; flow.steps = []; flow.parent = null;
     document.body.classList.remove('onepage');
     history.replaceState(null, '', location.pathname + location.search + '#/library');
     var list = orders().filter(function (o) { return o && o.status === 'paid'; })
@@ -1420,61 +1423,63 @@
 
     document.getElementById('top').innerHTML = '<div class="st-top-in">' +
       '<button class="st-back" type="button" data-back aria-label="뒤로">←</button>' +
-      '<span class="st-name">보관함</span><span class="st-cnt">' + (list.length + recs.length) + '건</span></div>' +
+      '<span class="st-name">보관함</span><span class="st-cnt">' + (list.length + recs.length) + '건</span>' +
+      (window.SHELL ? window.SHELL.menuBtn() : '') + '</div>' +
       '<div class="st-prog"><i style="width:100%"></i></div>';
 
     var body = '<div class="st-scr"><p class="st-kick">보관함</p><h1 class="st-title">읽은 것을 다시 엽니다</h1>' +
-      '<p class="st-lead">결제 기록과 지난 타로는 이 브라우저에 남아 있습니다.</p>';
-    body += '<p class="lib-k">지난 리딩</p>';
-    if (!recs.length) {
-      body += '<div class="st-empty">아직 저장된 리딩이 없습니다.<br>타로에서 카드를 뽑으면 여기에 남습니다.</div>';
-    } else {
-      body += '<div class="st-lib">' + recs.map(function (r) {
+      '<p class="st-lead">산 풀이는 표지로 꽂히고, 필요하면 A4 PDF로 내려받습니다. 결제 기록과 지난 타로는 이 브라우저에만 남습니다.</p>';
+
+    if (!list.length && !recs.length) {
+      body += '<div class="sh-libempty"><p>아직 보관한 풀이가 없어요.<br>오늘의 운세는 매일 무료로 새로 열립니다.</p>' +
+        '<button type="button" data-axis="today">오늘의 운세 열기</button></div>';
+    }
+
+    if (list.length) {
+      body += '<p class="lib-k">산 것</p><div class="sh-lib">' + list.map(function (o) {
+        var p = prod(o.product);
+        var d = new Date(o.at);
+        var art = (p && p.art) || 'assets/img/poses/two-stars.jpg';
+        var title = o.name || (p && p.ko) || '별빛 서재 풀이';
+        return '<div class="sh-libcard">' +
+          '<span class="cv"><img src="' + S.esc(art) + '" alt="" loading="lazy"></span>' +
+          '<div class="tx"><b>' + S.esc(title) + '</b>' +
+            '<em>' + won(o.price) + '원 · ' + S.esc(o.methodName || '카드') + '</em>' +
+            '<u>' + d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.</u>' +
+            '<div class="btns"><button class="go" type="button" data-open-product="' + S.esc(o.product) + '">다시 보기 ›</button>' +
+            '<button class="pdf" type="button" data-pdf-order="' + S.esc(o.id) + '">⤓ PDF</button></div>' +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+
+    if (recs.length) {
+      body += '<p class="lib-k" style="margin-top:22px">지난 타로</p><div class="sh-lib">' + recs.map(function (r) {
         var d = new Date(r.at);
         var tk = '타로';
         if (P) P.TOPICS.forEach(function (t) { if (t.id === r.topic) tk = t.ko; });
         var first = (r.cards && r.cards[0]) ? cardById(r.cards[0].id) : null;
-        var share = {
-          kind: '타로 · ' + tk, title: (r.mode === 'three' ? '세 장' : '한 장'),
-          line: r.line || '', art: (first && first.art) || 'assets/img/witch-alchemist.webp',
-          fileTag: '타로-' + tk,
-          link: (window.PROMO ? window.PROMO.link('s/tarot.html') : '')
-        };
-        return '<div class="st-lib-item">' +
-          '<button class="st-lib-row" type="button" data-open-reading="' + r.id + '">' +
-          '<span class="ic">✦</span><span class="tx"><b>' + S.esc(tk + ' · ' + (r.mode === 'three' ? '세 장' : '한 장')) + '</b>' +
-          '<span>' + S.esc(r.line || '') + '</span>' +
-          '<span>' + d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.</span></span>' +
-          '<span class="go">다시 보기 ›</span></button>' +
-          promoBtn(share, '공유') + '</div>';
+        return '<div class="sh-libcard">' +
+          '<span class="cv"><img src="' + S.esc((first && cardArt(first)) || 'assets/img/tarot-cards/back.jpg') + '" alt="" loading="lazy"></span>' +
+          '<div class="tx"><b>' + S.esc(tk + ' · ' + (r.mode === 'three' ? '세 장' : '한 장')) + '</b>' +
+            '<em>' + S.esc(r.line || '') + '</em>' +
+            '<u>' + d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.</u>' +
+            '<div class="btns"><button class="go" type="button" data-open-reading="' + S.esc(r.id) + '">다시 보기 ›</button>' +
+            '<button class="pdf" type="button" data-pdf-reading="' + S.esc(r.id) + '">⤓ PDF</button></div>' +
+          '</div></div>';
       }).join('') + '</div>';
     }
-    if (list.length) {
-      body += '<p class="lib-k" style="margin-top:24px">결제한 결과</p><div class="st-lib">' + list.map(function (o) {
-        var p = prod(o.product);
-        var d = new Date(o.at);
-        var share = {
-          kind: (p && p.ko) || o.product, title: o.name || (p && p.ko) || '별빛 서재',
-          sub: (p && p.sub) || '', art: 'assets/img/witch-alchemist.webp', fileTag: '보관함',
-          link: (window.PROMO ? window.PROMO.link('s/full.html') : '')
-        };
-        return '<div class="st-lib-item">' +
-          '<button class="st-lib-row" type="button" data-open-product="' + o.product + '">' +
-          '<span class="ic">✧</span><span class="tx"><b>' + S.esc(o.name || (p && p.ko) || o.product) + '</b>' +
-          '<span>' + won(o.price) + '원 · ' + S.esc(o.methodName || '카드') + ' · ' +
-          d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.</span></span>' +
-          '<span class="go">다시 보기 ›</span></button>' +
-          promoBtn(share, '공유') + '</div>';
-      }).join('') + '</div>';
-    }
-    body += '</div>';
+
+    if (window.SHELL && window.SHELL.shelfHTML) body += window.SHELL.shelfHTML(list.length + recs.length);
+    body += '<p class="sh-libfoot">PDF는 A4로 인쇄되는 사본입니다. 풀이는 한 벌이고, 보는 방법만 둘입니다.</p></div>';
+
     var main = document.getElementById('main');
     main.__opUnlock = null;
     main.innerHTML = body;
     var bar = document.getElementById('bar');
-    bar.hidden = false;
-    bar.innerHTML = '<div class="st-bar-in single"><button class="st-prev" type="button" data-prev>처음으로</button></div>';
+    bar.hidden = true;
+    bar.innerHTML = '';
     window.scrollTo(0, 0);
+    if (window.SHELL) window.SHELL.sync();
   }
 
   /* ---------- 이동 ---------- */
@@ -1483,7 +1488,13 @@
   var pendingSel = null;
 
   function builderOf(axis, sub) {
-    if (axis === 'today') return makeToday();
+    if (axis === 'today') {
+      if (sub === 'me') return makeToday();
+      var dsub = (sub && S.SIGNS.indexOf(sub) >= 0) ? sub : null;
+      return function () {
+        return (window.DAILY ? window.DAILY.make(rebuild, dsub) : makeToday()());
+      };
+    }
     if (axis === 'tarot') return makeTarot();
     if (axis === 'sign') return sub ? makeSub(sub) : makeSign();
     if (axis === 'chart') return sub ? makeSub(sub) : makeChart();
@@ -1492,6 +1503,7 @@
     if (axis === 'sky') return makeSky();
     if (axis === 'celebs') return makeCelebs();
     if (axis === 'elements') return (window.ELEMENTS ? window.ELEMENTS.steps(rebuild) : makeToday());
+    if (axis === 'dream') return function () { return window.DREAM ? window.DREAM.steps() : makeToday()(); };
     return makeToday();
   }
   function titleOf(axis, sub) {
@@ -1504,6 +1516,7 @@
     if (axis === 'sky') return '이번 주 하늘';
     if (axis === 'celebs') return '유명인 차트';
     if (axis === 'elements') return '원소 균형 진단';
+    if (axis === 'dream') return '꿈해몽';
     return '별빛 서재';
   }
   function route(axis, sub) {
@@ -1545,6 +1558,7 @@
         '<button class="st-back" type="button" data-back aria-label="뒤로">←</button>' +
         '<span class="st-name">' + S.esc(flow.title) + '</span>' +
         '<span class="st-cnt">' + (single ? '' : (flow.i + 1) + ' / ' + n) + '</span>' +
+        (window.SHELL ? window.SHELL.menuBtn() : '') +
       '</div>' +
       (single ? '' : '<div class="st-prog"><i style="width:' + Math.round(((flow.i + 1) / n) * 100) + '%"></i></div>');
     var main = document.getElementById('main');
@@ -1558,6 +1572,7 @@
     bar.innerHTML = '';
     try { if (st.wire) st.wire(main); } catch (e) { if (window.console) console.warn('[wire]', e); }
     window.scrollTo(0, 0);
+    if (window.SHELL) window.SHELL.sync();
     if (pendingSel) {
       var sel = pendingSel;
       pendingSel = null;
@@ -1598,7 +1613,7 @@
     if (t.closest('[data-back]')) { prev(); return; }
     if (t.closest('[data-prev]')) { prev(); return; }
     var ax = t.closest('[data-axis]');
-    if (ax) { openAxis(ax.getAttribute('data-axis')); return; }
+    if (ax) { openAxis(ax.getAttribute('data-axis'), ax.getAttribute('data-sub') || null); return; }
     var cn = t.closest('[data-cnav]');
     if (cn) {
       var target = document.querySelector('[data-op-taste]') || document.querySelector('[data-op-lock]');
@@ -1657,7 +1672,7 @@
     if (!h) return false;
     var parts = h.split('/');
     if (parts[0] === 'library') { renderLibrary(); return true; }
-    if (['today', 'tarot', 'sign', 'chart', 'full', 'love', 'sky', 'celebs', 'elements'].indexOf(parts[0]) < 0) return false;
+    if (['today', 'tarot', 'sign', 'chart', 'full', 'love', 'sky', 'celebs', 'elements', 'dream'].indexOf(parts[0]) < 0) return false;
     openAxis(parts[0], parts[1] || null);
     return true;
   }
@@ -1668,6 +1683,12 @@
   });
 
   if (!fromHash()) home();
+
+  /* 화면 껍데기(탭·드로어)가 부르는 손잡이 — 한 곳에만 둡니다 */
+  window.STARLIT_FLOW = {
+    home: home, openAxis: openAxis, library: renderLibrary, rebuild: rebuild,
+    openBirth: function () { askBirth = true; openAxis('chart'); }
+  };
 
   if (q.get('debug') === '1') window.__ST = { S: S, C: C, P: P, F: F };
 }());

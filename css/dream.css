@@ -1,0 +1,97 @@
+/* 별빛 서재 · 꿈해몽 (2026-12-04)
+   플랫 단색만 씁니다 — 그라데이션·글로우·그림자 없음. 375px 기준. */
+
+.dm{--dm-line:#DCCFA8;--dm-paper:#FFFDF7;--dm-paper2:#FBF4E2;--dm-soft:#F3ECDA;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.dm-lead{font-size:13px;line-height:1.8;color:var(--leaf)}
+.dm-lead b{color:var(--deep)}
+.dm-note{font-size:10.5px;line-height:1.7;color:var(--silver2)}
+
+/* ── 적는 칸 ─────────────────────────────────────────── */
+.dm-form{margin-top:16px;background:var(--dm-paper);border:1px solid var(--dm-line);border-radius:14px;padding:14px}
+.dm-k{display:block;font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--deep);letter-spacing:-.01em}
+.dm-text{display:block;width:100%;margin-top:8px;padding:12px 12px;border:1px solid var(--dm-line);
+  border-radius:11px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75;
+  resize:vertical;min-height:96px}
+.dm-text::placeholder{color:#A9A693;font-size:13px;line-height:1.7}
+.dm-text:focus{outline:none;border-color:var(--mid)}
+.dm-hint{margin-top:7px;font-size:11px;line-height:1.65;color:var(--silver2)}
+.dm-btns{display:flex;gap:8px;margin-top:12px}
+.dm-go{flex:1;min-height:46px;border-radius:11px;background:var(--deep);color:var(--cream);
+  font-size:14px;font-weight:700;letter-spacing:-.01em}
+.dm-go:active{background:var(--mid)}
+.dm-reset{min-height:46px;padding:0 16px;border-radius:11px;border:1px solid var(--dm-line);
+  background:var(--dm-soft);color:var(--mid);font-size:13px}
+
+/* ── 결과 ────────────────────────────────────────────── */
+.dm-out{margin-top:18px}
+.dm-res-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.dm-res-head b{font-family:var(--serif);font-size:16px;color:var(--deep)}
+.dm-res-head span{font-size:10.5px;color:var(--silver2)}
+.dm-rank{margin-top:14px;font-size:10px;letter-spacing:.2em;color:var(--gold-d);font-weight:800}
+.dm-card{background:var(--dm-paper);border:1px solid var(--dm-line);border-radius:14px;padding:14px;margin-top:4px}
+.dm-card-k{font-size:10px;letter-spacing:.14em;color:var(--gold-d);font-weight:800}
+.dm-card-t{margin-top:5px;font-family:var(--serif);font-size:18px;line-height:1.4;color:var(--deep);letter-spacing:-.02em}
+.dm-body{margin-top:9px}
+.dm-sym{font-size:13.5px;line-height:1.85;color:var(--ink)}
+.dm-ow{margin-top:10px;font-size:13px;line-height:1.8;color:var(--ink)}
+.dm-om{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:800;
+  letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
+.dm-om.good{background:#EDF1E6;color:#3D6B33;border:1px solid #C7D3B7}
+.dm-om.care{background:#F7EDE1;color:#8A4A2A;border:1px solid #DEC2A6}
+.dm-adv{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--dm-paper2);
+  font-size:13px;line-height:1.8;color:var(--ink)}
+.dm-adv b{display:block;font-size:10px;letter-spacing:.14em;color:var(--gold-d);margin-bottom:3px}
+.dm-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.dm-tags span{padding:2px 8px;border-radius:99px;border:1px solid var(--dm-line);background:#fff;
+  font-size:10.5px;color:var(--leaf)}
+.dm-why{margin-top:9px;font-size:10.5px;line-height:1.7;color:var(--silver2)}
+.dm-why b{color:var(--mid)}
+.dm-empty{padding:16px;border:1px dashed var(--dm-line);border-radius:12px;background:var(--dm-paper)}
+.dm-empty b{font-size:13px;color:var(--deep)}
+.dm-empty p{margin-top:6px;font-size:12px;line-height:1.75;color:var(--leaf)}
+
+/* ── 목록 ────────────────────────────────────────────── */
+.dm-index{margin-top:26px}
+.dm-bar{position:sticky;top:44px;z-index:5;background:var(--page);padding:6px 0 8px}
+.dm-search input{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--dm-line);border-radius:11px;
+  background:#fff;font-family:var(--sans);font-size:13.5px;color:var(--ink)}
+.dm-search input::placeholder{color:#A9A693;font-size:12.5px}
+.dm-search input:focus{outline:none;border-color:var(--mid)}
+.dm-chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.dm-chips::-webkit-scrollbar{display:none}
+.dm-chip{flex:0 0 auto;min-height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--dm-line);
+  background:var(--dm-paper);font-size:12px;color:var(--mid);white-space:nowrap}
+.dm-chip i{font-style:normal;font-size:10px;color:var(--silver2);margin-left:2px}
+.dm-chip.on{background:var(--mid);border-color:var(--mid);color:var(--cream);font-weight:700}
+.dm-chip.on i{color:#CFE0D6}
+.dm-count{margin:10px 0 2px;font-size:11px;color:var(--silver2)}
+.dm-count b{color:var(--mid)}
+.dm-pick{margin:10px 0 6px;position:relative}
+.dm-close{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:99px;
+  background:var(--dm-soft);color:var(--mid);font-size:12px;line-height:1}
+.dm-group{margin-top:14px}
+.dm-ghead{display:flex;align-items:baseline;gap:7px;padding:0 2px 6px;border-bottom:1px solid var(--dm-line)}
+.dm-ghead b{font-family:var(--serif);font-size:14.5px;color:var(--deep)}
+.dm-ghead span{font-size:10.5px;color:var(--silver2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-ghead i{font-style:normal;font-size:10.5px;color:var(--gold-d)}
+.dm-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n om" "t om";
+  gap:1px 8px;width:100%;text-align:left;padding:9px 4px;border-bottom:1px solid #EDE5CF}
+.dm-row-n{grid-area:n;font-size:13.5px;font-weight:700;color:var(--deep)}
+.dm-row-t{grid-area:t;font-size:11.5px;color:var(--leaf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-row .dm-om{grid-area:om;align-self:center}
+.dm-row.on{background:var(--dm-soft)}
+.dm-qlist{margin-top:6px}
+.dm-none{margin-top:14px;padding:16px;border:1px dashed var(--dm-line);border-radius:12px;
+  font-size:12px;line-height:1.8;color:var(--leaf);background:var(--dm-paper)}
+
+/* ── 읽는 법 ─────────────────────────────────────────── */
+.dm-how{margin-top:28px;padding-top:16px;border-top:1px solid var(--dm-line)}
+.dm-how-k{font-size:9.5px;letter-spacing:.22em;color:var(--gold-d);font-weight:800;margin-bottom:6px}
+.dm-how p{font-size:12px;line-height:1.85;color:var(--leaf)}
+.dm-how .dm-note{margin-top:8px}
+
+@media (min-width:560px){
+  .dm-text{min-height:84px}
+  .dm-row{grid-template-columns:180px minmax(0,1fr) auto;grid-template-areas:"n t om"}
+}

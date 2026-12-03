@@ -64,6 +64,7 @@
           '<div class="sheet-hd"><div><p class="k">결제</p><h2 id="pwName"></h2><p class="sub" id="pwSub"></p></div>' +
           '<button class="sheet-x" type="button" data-close aria-label="닫기">×</button></div>' +
           '<div class="money"><b id="pwAmt">0</b><span>원</span><span class="r">1회 결제 · 구독 아님</span></div>' +
+          '<p class="pw-coinline" id="pwCoin"></p>' +
           '<p class="pay-addon" id="pwAddon" hidden></p>' +
           '<p class="pay-note" id="pwNote" hidden></p>' +
           '<div class="methods" id="pwMethods" role="radiogroup" aria-label="결제수단"></div>' +
@@ -151,6 +152,12 @@
     }
     modal.querySelector('#pwAgree').checked = false;
     modal.querySelector('#pwMsg').classList.remove('on');
+    var coin = modal.querySelector('#pwCoin');
+    if (coin) {
+      if (window.SHELL && window.SHELL.coinBalance) {
+        coin.innerHTML = '<span class="k">가지고 있는 은화</span><b>' + window.SHELL.coinText() + '</b>';
+      } else { coin.innerHTML = ''; }
+    }
     pane('form');
     modal.classList.add('on');
     document.body.classList.add('lock');
