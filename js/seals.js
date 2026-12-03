@@ -200,7 +200,8 @@
     var lead = names[pick] || names[0] || '카드';
     var lines = ['뽑은 ' + lead + (names.length > 1 ? ' — 세 장 가운데 ' + el + '이 ' + cnt[el] + '장으로 가장 많은 자리입니다.' : '는 ' + el + '의 자리입니다.')];
     if (names.length > 1) lines[0] = '뽑은 ' + names.join(' · ') + ' 가운데 ' + el + '이 ' + cnt[el] + '장으로 가장 많습니다.';
-    lines.push(el + '은 ' + (window.ELEMENTS && window.ELEMENTS.META && window.ELEMENTS.META[el] ? window.ELEMENTS.META[el].domain : '') + ' 쪽 이야기를 하는 수트입니다.');
+    var isMajor = !(cards[pick] && cards[pick].suit);
+    lines.push(el + '은 ' + (window.ELEMENTS && window.ELEMENTS.META && window.ELEMENTS.META[el] ? window.ELEMENTS.META[el].domain : '') + ' 쪽 이야기를 하는 ' + (isMajor ? '자리' : '수트') + '입니다.');
     lines.push('그래서 ' + sealtime(sd) + ' — ' + sd.when + ' 쓰는 자리입니다.');
     return { id: id, axis: 'tarot', axisKo: '뽑은 카드', head: el + ' · ' + lead, lines: lines, el: el, cards: names };
   }
@@ -493,7 +494,27 @@
   }
 
   /* 페이지가 다시 그려지면(화면 이동·결제 후) 블록의 합계와 결제 줄 금액을 맞춥니다. */
-  function syncAll() { $$('[data-seal-box]').forEach(refresh); }
+  /* 종합 리포트 화면에는 '연금술 단계 해석' 선택 항목 상자가 바로 위에 있습니다.
+     두 상자가 서로 다른 합계를 보이면 안 되므로, 인장까지 더한 금액으로 함께 맞춥니다.
+     (상자 모양·문구는 elements.js 것이고, 여기서는 합계 숫자와 '추가' 줄만 맞춥니다.) */
+  function syncAlchemySum() {
+    var box = document.querySelector('[data-seal-box][data-seal-screen="full"]');
+    if (!box) return;
+    var sum = document.querySelector('[data-addon-box] [data-addon-sum]');
+    if (!sum) return;
+    var base = +(box.getAttribute('data-seal-price') || 19900);
+    var alch = alchemyOn() ? 4900 : 0;
+    var seal = isOn('full') ? (isSet() ? SET_PRICE : PRICE) : 0;
+    var t = '합계 ' + won(base + alch + seal) + '원';
+    if (sum.textContent !== t) sum.textContent = t;
+    var part = document.querySelector('[data-addon-box] [data-addon-part]');
+    if (part && seal) {
+      var want = (alch ? '연금술 단계 해석 ' + won(alch) + '원' : '') + (alch ? ' + ' : '') + '인장 ' + (isSet() ? '3종 세트 ' : '1장 ') + won(seal) + '원';
+      if (part.textContent !== want) part.textContent = want;
+    }
+  }
+
+  function syncAll() { $$('[data-seal-box]').forEach(refresh); syncAlchemySum(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAll);
   else setTimeout(syncAll, 0);
   var moT = null;
