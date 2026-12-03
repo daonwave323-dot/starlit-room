@@ -366,18 +366,18 @@
      장 묶음 — 사이트의 30개 항목을 12장으로
      ========================================================= */
   var BOOK = [
-    { key: 'c1', title: '세 축 — 태양 · 달 · 상승', ids: ['total', 'c0'], art: 'assets/img/poses/two-stars.jpg', refs: '①②③④' },
-    { key: 'c2', title: '애정 — 마음을 보여 주는 방식', ids: ['love'], art: 'assets/img/poses/thread.jpg', refs: '②⑥' },
-    { key: 'c3', title: '돈 — 새는 곳을 아는 법', ids: ['money'], art: 'assets/img/poses/pouch.jpg', refs: '④' },
-    { key: 'c4', title: '일 — 쓰는 힘과 서는 자리', ids: ['work', 'c4'], art: 'assets/img/poses/staff.jpg', refs: '⑤' },
-    { key: 'c5', title: '관계 — 사람과의 거리', ids: ['relation', 'c3', 'c19'], art: 'assets/img/poses/card-fan.jpg', refs: '②⑥' },
-    { key: 'c6', title: '주의 — 무너지는 순서', ids: ['care', 'c5', 'c15'], art: 'assets/img/poses/serious.jpg', refs: '④' },
-    { key: 'c7', title: '오늘 · 이번 주 · 이번 달', ids: ['week', 'c2', 'c8'], art: 'assets/img/poses/table.jpg', refs: '①②' },
-    { key: 'c8', title: '개운법 — 매일 같은 순서', ids: ['action', 'c6'], art: 'assets/img/poses/quill.jpg', refs: '④' },
-    { key: 'c9', title: '행운 3종', ids: ['luck'], art: 'assets/img/poses/lantern.jpg', refs: '④' },
-    { key: 'c10', title: '몸과 리듬 · 올해의 문', ids: ['c13', 'c1', 'c9'], art: 'assets/img/poses/mirror.jpg', refs: '②' },
-    { key: 'c11', title: '다음 한 걸음 — 석 달 계획', ids: ['c12', 'c14', 'c17', 'c11'], art: 'assets/img/poses/skymap.jpg', refs: '④' },
-    { key: 'c12', title: '마지막 말 — 그리고 남기는 법', ids: ['voice', 'c18', 'c10', 'c16'], art: 'assets/img/poses/explain.jpg', refs: '—' }
+    { key: 'c1', title: '세 축 — 태양 · 달 · 상승', ids: ['total', 'c0'], art: 'assets/img/luna-cut/two-stars.webp', refs: '①②③④' },
+    { key: 'c2', title: '애정 — 마음을 보여 주는 방식', ids: ['love'], art: 'assets/img/luna-cut/thread.webp', refs: '②⑥' },
+    { key: 'c3', title: '돈 — 새는 곳을 아는 법', ids: ['money'], art: 'assets/img/luna-cut/pouch.webp', refs: '④' },
+    { key: 'c4', title: '일 — 쓰는 힘과 서는 자리', ids: ['work', 'c4'], art: 'assets/img/luna-cut/staff.webp', refs: '⑤' },
+    { key: 'c5', title: '관계 — 사람과의 거리', ids: ['relation', 'c3', 'c19'], art: 'assets/img/luna-cut/card-fan.webp', refs: '②⑥' },
+    { key: 'c6', title: '주의 — 무너지는 순서', ids: ['care', 'c5', 'c15'], art: 'assets/img/luna-cut/serious.webp', refs: '④' },
+    { key: 'c7', title: '오늘 · 이번 주 · 이번 달', ids: ['week', 'c2', 'c8'], art: 'assets/img/luna-cut/table.webp', refs: '①②' },
+    { key: 'c8', title: '개운법 — 매일 같은 순서', ids: ['action', 'c6'], art: 'assets/img/luna-cut/quill.webp', refs: '④' },
+    { key: 'c9', title: '행운 3종', ids: ['luck'], art: 'assets/img/luna-cut/lantern.webp', refs: '④' },
+    { key: 'c10', title: '몸과 리듬 · 올해의 문', ids: ['c13', 'c1', 'c9'], art: 'assets/img/luna-cut/mirror.webp', refs: '②' },
+    { key: 'c11', title: '다음 한 걸음 — 석 달 계획', ids: ['c12', 'c14', 'c17', 'c11'], art: 'assets/img/luna-cut/skymap.webp', refs: '④' },
+    { key: 'c12', title: '마지막 말 — 그리고 남기는 법', ids: ['voice', 'c18', 'c10', 'c16'], art: 'assets/img/luna-cut/explain.webp', refs: '—' }
   ];
 
   /* =========================================================
