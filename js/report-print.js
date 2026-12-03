@@ -906,13 +906,18 @@
     _voice: toVoice, _intro: function (key, C) { return INTRO[key] ? INTRO[key](C || chartCtx()) : ''; },
     _ctx: chartCtx,
     check: function () {
+      var root = document.getElementById('rp');
+      if (!root) return [];
       var limit = mmToPx(PAGE_H - FOOT_H);
+      var had = root.classList.contains('rp-check');
+      root.classList.add('rp-check');
       var out = [];
-      [].forEach.call(document.querySelectorAll('#rp .rp-sheet-page'), function (p, i) {
+      [].forEach.call(root.querySelectorAll('.rp-sheet-page'), function (p, i) {
         var b = p.querySelector('.rp-body');
         var r = b.getBoundingClientRect();
         out.push({ page: i + 3, height: Math.round(r.height), limit: Math.round(limit), over: r.height > limit });
       });
+      if (!had) root.classList.remove('rp-check');
       return out;
     }
   };

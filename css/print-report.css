@@ -14,8 +14,11 @@
 
 #rp { display: none; }
 
-/* 조판용 자 — 화면 밖에서 같은 폭으로 잽니다 */
+/* 조판용 자 — 화면 밖에서 같은 폭·같은 활자로 잽니다(#rp 와 같은 서체 규칙) */
 .rp-measure { position: absolute; left: -10000px; top: 0; width: 174mm; }
+
+/* 쪽 높이를 재기 위한 임시 표시 */
+#rp.rp-check { display: block; position: absolute; left: -10000px; top: 0; width: 174mm; }
 
 /* ── 쪽 ───────────────────────────────────────────── */
 .rp-page {
@@ -37,11 +40,12 @@
 .rp-running { font-size: 7.6pt; letter-spacing: .1em; color: #8A7748; text-indent: 0; margin-bottom: 2.6mm; }
 .rp-running span { color: #B08D57; margin-left: 1.6mm; }
 
-#rp {
+#rp, .rp-measure {
   color: #2A2318;
   font-family: 'Starlit Serif', "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Batang", "바탕", serif;
   font-size: 10.2pt;
   line-height: 1.76;
+  letter-spacing: 0;
 }
 
 /* ── 괘선 ── */
