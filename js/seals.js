@@ -182,22 +182,27 @@
       cnt[el]++;
     });
     if (!order.length) return null;
-    var el = order[0], last = null;
+    var el = order[0], pick = 0, lastIdx = -1;
     order.forEach(function (k) { if (cnt[k] > cnt[el]) el = k; });
     /* 동률이면 마지막에 놓인 카드(세 장이면 '앞으로 자리')의 원소를 씁니다. */
     var tie = order.filter(function (k) { return cnt[k] === cnt[el]; });
     if (tie.length > 1) {
       for (var i = cards.length - 1; i >= 0; i--) {
-        if (tie.indexOf(cardEl(cards[i])) >= 0) { el = cardEl(cards[i]); last = cards[i]; break; }
+        if (tie.indexOf(cardEl(cards[i])) >= 0) { el = cardEl(cards[i]); lastIdx = i; break; }
       }
+    }
+    /* 문장에 대표로 세울 카드 — 고른 원소를 가진 카드 중 마지막에 놓인 장 */
+    for (var j = cards.length - 1; j >= 0; j--) {
+      if (cardEl(cards[j]) === el) { pick = j; break; }
     }
     var id = EL_PICK[el], sd = SEALS[id];
     var names = cards.map(function (c) { return c.ko || (c.card && c.card.ko) || ''; }).filter(Boolean);
-    var lines = ['뽑은 ' + (names.length ? names.join(' · ') : '카드') + '는 ' + el + '의 자리입니다.' +
-      (names.length === 1 ? '' : ' 세 장 가운데 ' + el + '이 ' + cnt[el] + '장으로 가장 많습니다.')];
+    var lead = names[pick] || names[0] || '카드';
+    var lines = ['뽑은 ' + lead + (names.length > 1 ? ' — 세 장 가운데 ' + el + '이 ' + cnt[el] + '장으로 가장 많은 자리입니다.' : '는 ' + el + '의 자리입니다.')];
+    if (names.length > 1) lines[0] = '뽑은 ' + names.join(' · ') + ' 가운데 ' + el + '이 ' + cnt[el] + '장으로 가장 많습니다.';
     lines.push(el + '은 ' + (window.ELEMENTS && window.ELEMENTS.META && window.ELEMENTS.META[el] ? window.ELEMENTS.META[el].domain : '') + ' 쪽 이야기를 하는 수트입니다.');
     lines.push('그래서 ' + sealtime(sd) + ' — ' + sd.when + ' 쓰는 자리입니다.');
-    return { id: id, axis: 'tarot', axisKo: '뽑은 카드', head: el + ' · ' + (names[0] || '카드'), lines: lines, el: el, cards: names };
+    return { id: id, axis: 'tarot', axisKo: '뽑은 카드', head: el + ' · ' + lead, lines: lines, el: el, cards: names };
   }
   function sealtime(sd) { return josa(sd.ko, '을', '를') + ' 골랐습니다'; }
 
@@ -266,14 +271,19 @@
   function judge(p) {
     if (!p || !p.primary) return [];
     var o = p.primary, sd = o.seal, lines = [];
-    o.axes.forEach(function (a) { a.lines.forEach(function (s) { lines.push(s); }); });
+    o.axes[0].lines.forEach(function (s) { lines.push(s); });
     if (o.mergedNote) lines.push(o.mergedNote);
-    var st = read();
-    if (st.intent) {
-      lines.push('적어 주신 의도 "' + st.intent.slice(0, 40) + (st.intent.length > 40 ? '…' : '') + '"는 해설 1장에 그대로 새깁니다.');
+    else if (p.list.length > 1) {
+      lines.push('나머지 축에서는 ' + p.list.slice(1).map(function (x) {
+        return x.seal.ko + '(' + x.primary.head + ')';
+      }).join(', ') + '을 골랐습니다 — 세트로 고르면 함께 들어갑니다.');
     }
-    lines.push('이 인장은 결과를 약속하는 물건이 아니라, ' + sd.line + '을 오늘 어디에 두겠다는 표식으로 씁니다.');
-    return lines.slice(0, 5);
+    var st = read();
+    var closing = '이 인장은 결과를 약속하는 물건이 아니라, ' + sd.line + '을 오늘 어디에 두겠다는 표식으로 씁니다';
+    if (st.intent) lines.push('적어 주신 의도 "' + st.intent.slice(0, 30) + (st.intent.length > 30 ? '…' : '') + '"는 해설 1장에 그대로 새깁니다.');
+    lines.push(closing + '.');
+    while (lines.length > 5) lines.splice(lines.length - 2, 1);
+    return lines;
   }
 
   /* ── 7. 화면 조각 ─────────────────────────────────────── */
