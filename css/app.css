@@ -162,7 +162,16 @@ details.basis .b{padding:0 0 10px;font-size:11px;line-height:1.7;color:#4a5348}
 .cal-b[disabled]{opacity:.55;color:var(--silver2);background:transparent;border-style:dashed}
 .cal-b i{font-style:normal;font-size:9px;letter-spacing:0.02em;margin-left:3px}
 .leap{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--silver2);min-height:38px}
+.leap[hidden]{display:none}
+.leap:not([hidden]){color:var(--leaf)}
 .leap input{width:16px;height:16px;accent-color:var(--mid)}
+/* 양력·음력 변환 결과 한 줄 (2026-12-04) */
+.cal-note{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--leaf)}
+.cal-note[hidden]{display:none}
+.cal-note:focus{outline:none}
+.cal-note:focus-visible{outline:2px solid var(--mid);outline-offset:3px}
+.cal-note.err{color:#A2402E}
+.cal-note.err::before{content:"\26A0\FE0F  ";}
 .form .lbl em{font-style:normal;color:var(--silver2)}
 .edit-birth{display:inline-flex;align-items:center;min-height:30px;margin-top:4px;font-size:10.5px;color:var(--mid);
   text-decoration:underline;text-underline-offset:3px}

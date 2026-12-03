@@ -217,6 +217,7 @@
       cap = (b.name ? esc(b.name) + ' \u00B7 ' : '') +
         b.y + '. ' + pad(b.m) + '. ' + pad(b.d) + '. \u00B7 ' +
         (b.unknown ? '\uC2DC\uAC01 \uBAA8\uB984 \u00B7 \uC815\uC624 \uAE30\uC900' : pad(b.h) + ':' + pad(b.mi)) +
+        (b.calendar === 'lunar' && b.lunar ? ' \u00B7 \uC74C\uB825 ' + b.lunar.y + '. ' + pad(b.lunar.m) + '. ' + pad(b.lunar.d) + '.' + (b.lunar.leap ? '(\uC724)' : '') : '') +
         (b.city ? ' \u00B7 ' + esc(b.city) : '');
     }
     return '<div class="card astro-card">' +
@@ -320,16 +321,68 @@
   var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
   function zodiacOf(y) { return ZODIAC[((y - 4) % 12 + 12) % 12]; }
 
+  /* ---------- 양력·음력 (2026-12-04) ----------
+     양력/음력 단추와 윤달. 음력은 engine/saju.js(KASI 음양력 표)로 양력으로 바꿔 넘깁니다.
+     저장되는 y·m·d 는 언제나 양력입니다 — 기존 화면·엔진이 그대로 쓰도록.
+     음력으로 넣은 경우에만 calendar:'lunar', leap, lunar:{y,m,d,leap} 를 함께 남겨
+     다시 열 때 음력 값을 그대로 되살립니다. */
+  var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  function solarDays(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function weekOf(y, m, d) { return WEEK_KO[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; }
+  function ymdText(y, m, d) { return y + '. ' + pad(m) + '. ' + pad(d) + '.'; }
+  function lunarLeapMonth(y) {
+    var S = window.SaJu;
+    if (!S || !S.leapMonthOf) return 0;
+    try { return +S.leapMonthOf(y) || 0; } catch (e) { return 0; }
+  }
+  /* 그 음력 해의 달 목록. 표 범위 밖이면 null */
+  function lunarMonths(y) {
+    var S = window.SaJu;
+    if (!S || !S.lunarMonths) return null;
+    try { return S.lunarMonths(y) || null; } catch (e) { return null; }
+  }
+  /* 그 음력 달의 일수(29/30). 없는 달·범위 밖이면 0 */
+  function lunarMonthLen(y, m, leap) {
+    var ms = lunarMonths(y);
+    if (!ms) return 0;
+    for (var i = 0; i < ms.length; i++) if (ms[i].m === m && !!ms[i].leap === !!leap) return ms[i].len;
+    return 0;
+  }
+  /* 음력 → 양력. 실패하면 사람이 읽을 수 있는 이유를 돌려줍니다 */
+  function lunarToSolarSafe(y, m, d, leap) {
+    var S = window.SaJu;
+    if (!S || !S.lunarToSolar) return { ok: false, msg: '음력 변환을 불러오지 못했습니다. 양력으로 넣어 주세요.' };
+    var ms = lunarMonths(y);
+    if (!ms) return { ok: false, msg: '음력 ' + y + '년은 지원 범위 밖입니다. 양력으로 넣어 주세요.' };
+    var len = lunarMonthLen(y, m, leap);
+    if (!len) return { ok: false, msg: '음력 ' + y + '년 ' + (leap ? '윤' : '') + m + '월은 없는 달입니다. 달을 다시 골라 주세요.' };
+    if (d < 1 || d > len) return { ok: false, msg: '음력 ' + (leap ? '윤' : '') + m + '월은 ' + len + '일까지입니다. 날짜를 다시 골라 주세요.' };
+    var sol = null;
+    try { sol = S.lunarToSolar(y, m, d, !!leap); } catch (e) { sol = null; }
+    if (!sol) return { ok: false, msg: '음력 ' + ymdText(y, m, d) + ' 을(를) 양력으로 바꾸지 못했습니다. 양력으로 넣어 주세요.' };
+    return { ok: true, y: sol.y, m: sol.m, d: sol.d };
+  }
+  function lunarLine(y, m, d, leap, sol) {
+    return '음력 ' + ymdText(y, m, d) + (leap ? ' (윤달)' : '') + ' → 양력 ' + ymdText(sol.y, sol.m, sol.d) +
+      ' (' + weekOf(sol.y, sol.m, sol.d) + ')';
+  }
+
   /* ---------- 출생 정보 폼 (한 화면, 한 번) ---------- */
   function birthFormHTML(opts) {
     opts = opts || {};
     var b = opts.value || {};
-    var years = '', selY = +b.y || 1990;
+    var isLunar = !!(b.calendar === 'lunar' && b.lunar && b.lunar.y);
+    var src = isLunar ? b.lunar : b;
+    var years = '', selY = +src.y || 1990, selM = +src.m || 0, selD = +src.d || 0;
+    if (selY < 1930 || selY > 2012) years += '<option value="' + selY + '" selected>' + selY + '년</option>';
     for (var y = 2012; y >= 1930; y--) years += '<option value="' + y + '"' + (selY === y ? ' selected' : '') + '>' + y + '년</option>';
     var months = '';
-    for (var m = 1; m <= 12; m++) months += '<option value="' + m + '"' + (+b.m === m ? ' selected' : '') + '>' + m + '월</option>';
+    for (var m = 1; m <= 12; m++) months += '<option value="' + m + '"' + (selM === m ? ' selected' : '') + '>' + m + '월</option>';
     var days = '';
-    for (var d = 1; d <= 31; d++) days += '<option value="' + d + '"' + (+b.d === d ? ' selected' : '') + '>' + d + '일</option>';
+    for (var d = 1; d <= 31; d++) days += '<option value="' + d + '"' + (selD === d ? ' selected' : '') + '>' + d + '일</option>';
+    var lmNum = isLunar ? lunarLeapMonth(selY) : 0;
+    var showLeap = !!(isLunar && lmNum && selM === lmNum);
+    var leapOn = !!(showLeap && b.lunar && b.lunar.leap);
     var hours = '<option value="">모름</option>';
     for (var h = 0; h <= 23; h++) hours += '<option value="' + h + '"' + (b.h === h ? ' selected' : '') + '>' + pad(h) + '시</option>';
     var mins = '';
@@ -352,11 +405,15 @@
         '<select name="m" aria-label="태어난 달">' + months + '</select>' +
         '<select name="d" aria-label="태어난 날">' + days + '</select>' +
       '</div>' +
-      '<div class="cal" role="group" aria-label="달력">' +
-        '<button type="button" class="cal-b on" data-cal="solar">양력</button>' +
-        '<button type="button" class="cal-b" data-cal="lunar" disabled title="준비 중">음력 <i>준비 중</i></button>' +
-        '<label class="leap"><input type="checkbox" name="leap" disabled> 윤달</label>' +
-      '</div></div>' +
+      '<div class="cal" role="group" aria-label="달력 종류">' +
+        '<button type="button" class="cal-b' + (isLunar ? '' : ' on') + '" data-cal="solar" aria-pressed="' + (isLunar ? 'false' : 'true') + '">양력</button>' +
+        '<button type="button" class="cal-b' + (isLunar ? ' on' : '') + '" data-cal="lunar" aria-pressed="' + (isLunar ? 'true' : 'false') + '">음력</button>' +
+        '<label class="leap" data-leap-wrap' + (showLeap ? '' : ' hidden') + '>' +
+          '<input type="checkbox" name="leap"' + (leapOn ? ' checked' : '') + ' aria-label="윤달로 보기">' +
+          ' <span data-leap-txt>윤' + (lmNum || '') + '월</span></label>' +
+      '</div>' +
+      '<p class="cal-note" data-cal-note aria-live="polite" tabindex="-1" hidden></p>' +
+      '</div>' +
       '<div class="frow"><span class="lbl">태어난 시간</span><div class="fr">' +
         '<select name="h" aria-label="태어난 시">' + hours + '</select>' +
         '<select name="mi" aria-label="태어난 분">' + mins + '</select>' +
@@ -385,6 +442,80 @@
         [].forEach.call(f.querySelectorAll('[data-g]'), function (x) { x.classList.toggle('on', x === b); });
       });
     });
+
+    /* ---- 양력 / 음력 ---- */
+    var ySel = f.querySelector('[name=y]'), mSel2 = f.querySelector('[name=m]'), dSel = f.querySelector('[name=d]');
+    var calBtns = [].slice.call(f.querySelectorAll('[data-cal]'));
+    var leapWrap = f.querySelector('[data-leap-wrap]'), leapIn = f.querySelector('[name=leap]');
+    var leapTxt = f.querySelector('[data-leap-txt]');
+    var note = f.querySelector('[data-cal-note]');
+    var mode = 'solar';
+    calBtns.forEach(function (btn) { if (btn.classList.contains('on')) mode = btn.getAttribute('data-cal'); });
+
+    function leapChecked() { return !!(leapIn.checked && leapWrap && !leapWrap.hidden); }
+    function maxDay() {
+      var y = +ySel.value, m = +mSel2.value;
+      if (mode === 'solar') return solarDays(y, m);
+      return lunarMonthLen(y, m, leapChecked()) || 30;
+    }
+    /* 그 달에 없는 날짜는 목록에서 빼되, 고른 날이 남아 있으면 그대로 둔다 */
+    function rebuildDays() {
+      var max = maxDay(), cur = +dSel.value || 1;
+      var want = Math.min(Math.max(cur, 1), max);
+      if (dSel.options.length !== max) {
+        var html = '';
+        for (var i = 1; i <= max; i++) html += '<option value="' + i + '"' + (i === want ? ' selected' : '') + '>' + i + '일</option>';
+        dSel.innerHTML = html;
+      }
+      if (+dSel.value !== want) dSel.value = String(want);
+    }
+    /* 지금 화면의 입력으로 음력→양력 확인 */
+    function lunarCheck() {
+      var y = +ySel.value, m = +mSel2.value, d = +dSel.value;
+      var leap = leapChecked();
+      var r = lunarToSolarSafe(y, m, d, leap);
+      if (!r.ok) return r;
+      return { ok: true, y: y, m: m, d: d, leap: leap, sol: { y: r.y, m: r.m, d: r.d } };
+    }
+    function refresh() {
+      var y = +ySel.value, m = +mSel2.value;
+      var lm = mode === 'lunar' ? lunarLeapMonth(y) : 0;
+      var show = !!(mode === 'lunar' && lm > 0 && m === lm);
+      if (!show) leapIn.checked = false;
+      leapWrap.hidden = !show;
+      if (leapTxt) leapTxt.textContent = '윤' + (lm || '') + '월';
+      rebuildDays();
+      if (mode !== 'lunar') {
+        note.hidden = true; note.className = 'cal-note'; note.textContent = '';
+        return;
+      }
+      var r = lunarCheck();
+      note.hidden = false;
+      if (r.ok) {
+        note.className = 'cal-note';
+        note.textContent = lunarLine(r.y, r.m, r.d, r.leap, r.sol);
+      } else {
+        note.className = 'cal-note err';
+        note.textContent = r.msg;
+      }
+    }
+    calBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-cal') === 'lunar' ? 'lunar' : 'solar';
+        calBtns.forEach(function (x) {
+          var on = x === btn;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        refresh();
+      });
+    });
+    ySel.addEventListener('change', refresh);
+    mSel2.addEventListener('change', refresh);
+    dSel.addEventListener('change', refresh);
+    leapIn.addEventListener('change', refresh);
+    refresh();
+
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var cityText = (f.cityText.value || '').trim();
@@ -398,7 +529,7 @@
       var unknown = f.h.value === '';
       var b = {
         name: (f.name.value || '').trim(),
-        y: +f.y.value, m: +f.m.value, d: +f.d.value,
+        y: +ySel.value, m: +mSel2.value, d: +dSel.value,
         calendar: 'solar', leap: false,
         unknown: unknown,
         h: unknown ? null : +f.h.value,
@@ -406,6 +537,21 @@
         cityKey: c.key || c.ko, city: c.ko, lat: c.lat, lon: c.lon,
         gender: gIn.value || ''
       };
+      if (mode === 'lunar') {
+        var r = lunarCheck();
+        if (!r.ok) {
+          note.hidden = false;
+          note.className = 'cal-note err';
+          note.textContent = r.msg;
+          try { note.focus(); } catch (e2) {}
+          return;
+        }
+        b.y = r.sol.y; b.m = r.sol.m; b.d = r.sol.d;
+        b.calendar = 'lunar';
+        b.leap = r.leap;
+        b.lunar = { y: r.y, m: r.m, d: r.d, leap: r.leap };
+        b.solarText = ymdText(r.sol.y, r.sol.m, r.sol.d);
+      }
       saveBirth(b);
       if (onSave) onSave(b);
     });
