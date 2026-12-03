@@ -463,14 +463,6 @@
         '<h2 class="el-h2">' + who + josa + tail + ' — ' + pW + '%</h2>' +
         '<p class="el-side">' + el + ' 하나만 더 꺼내 쓰면 균형이 조금 가까워져요.</p>' +
       '</div>' +
-      '<div class="el-sec el-more">' +
-        '<p class="el-k">여기서 더 보려면</p>' +
-        '<p class="el-p">원소가 지금 어디에 머물러 있는지, 어울리는 원소와 강점, 쉬어가는 법, 연금술 일곱 단계와 인장을 종합 리포트에 한 권으로 담았어요.</p>' +
-        '<button class="el-bridge" type="button" data-axis="full">' +
-          '<span><b>종합 리포트에서 이어 읽기</b>' +
-          '<span>원소 해석 · 연금술 단계 · 인장</span></span>' +
-          '<em>종합 리포트 ›</em></button>' +
-      '</div>' +
       '<button class="el-rebirth" type="button" data-el-rebirth>생년월일 바꿔서 다시 보기</button>';
   }
 
