@@ -576,7 +576,7 @@
         (doneBefore ? '' : '<button class="orb-hit" type="button" data-orb-hit aria-label="수정구를 문질러 주세요"></button>') +
         '</div>' +
         '</div>' +
-        '<p class="orb-hint" data-orb-hint>' + (doneBefore ? '루나가 오늘의 말을 꺼내 두었습니다' : '하루에 한 번, 수정구를 문질러 보세요') + '</p>';
+        '<p class="orb-hint" data-orb-hint>' + (doneBefore ? '루나가 전하는 말을 준비했습니다' : '하루에 한 번, 수정구를 문질러 보세요') + '</p>';
 
       var body = scene +
         '<div class="op-read' + (doneBefore ? ' on' : '') + '" data-op-read>' +
@@ -619,7 +619,7 @@
       setTimeout(function () {
         orbMark(dayKeyStr());
         if (read) { read.classList.add('on'); }
-        if (hint) hint.textContent = '루나가 오늘의 말을 꺼냅니다';
+        if (hint) hint.textContent = '루나가 전하는 말';
         var t = host.querySelector('[data-op-taste]');
         if (t) {
           var y = t.getBoundingClientRect().top + (window.pageYOffset || 0) - 52;
