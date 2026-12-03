@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>375px 검수용</title>
+<style>
+  html,body{margin:0;padding:0;background:#fff}
+  iframe{width:375px;height:2400px;border:0;display:block;margin:0}
+</style>
+</head>
+<body>
+<iframe id="f" src="../index.html#/today" title="375px 미리보기"></iframe>
+<script>
+  var h = (location.hash || '').replace(/^#/, '') || 'today';
+  document.getElementById('f').src = '../index.html#' + decodeURIComponent(h);
+</script>
+</body>
+</html>
