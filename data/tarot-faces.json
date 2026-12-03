@@ -1,0 +1,470 @@
+[
+ {
+  "id": "major_0",
+  "ko": "바보",
+  "file": "assets/img/tarot-art/00-maj_0.jpg",
+  "real": true
+ },
+ {
+  "id": "major_I",
+  "ko": "마법사",
+  "file": "assets/img/tarot-art/01-maj_I.jpg",
+  "real": true
+ },
+ {
+  "id": "major_II",
+  "ko": "여사제",
+  "file": "assets/img/tarot-art/02-maj_II.jpg",
+  "real": true
+ },
+ {
+  "id": "major_III",
+  "ko": "여황제",
+  "file": "assets/img/tarot-art/03-maj_III.jpg",
+  "real": true
+ },
+ {
+  "id": "major_IV",
+  "ko": "황제",
+  "file": "assets/img/tarot-art/04-maj_IV.jpg",
+  "real": true
+ },
+ {
+  "id": "major_V",
+  "ko": "교황",
+  "file": "assets/img/tarot-art/05-maj_V.jpg",
+  "real": true
+ },
+ {
+  "id": "major_VI",
+  "ko": "연인",
+  "file": "assets/img/tarot-art/06-maj_VI.jpg",
+  "real": true
+ },
+ {
+  "id": "major_VII",
+  "ko": "전차",
+  "file": "assets/img/tarot-art/07-maj_VII.jpg",
+  "real": false
+ },
+ {
+  "id": "major_VIII",
+  "ko": "힘",
+  "file": "assets/img/tarot-art/08-maj_VIII.jpg",
+  "real": false
+ },
+ {
+  "id": "major_IX",
+  "ko": "은둔자",
+  "file": "assets/img/tarot-art/09-maj_IX.jpg",
+  "real": false
+ },
+ {
+  "id": "major_X",
+  "ko": "운명의 수레바퀴",
+  "file": "assets/img/tarot-art/10-maj_X.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XI",
+  "ko": "정의",
+  "file": "assets/img/tarot-art/11-maj_XI.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XII",
+  "ko": "매달린 사람",
+  "file": "assets/img/tarot-art/12-maj_XII.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XIII",
+  "ko": "죽음",
+  "file": "assets/img/tarot-art/13-maj_XIII.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XIV",
+  "ko": "절제",
+  "file": "assets/img/tarot-art/14-maj_XIV.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XV",
+  "ko": "악마",
+  "file": "assets/img/tarot-art/15-maj_XV.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XVI",
+  "ko": "탑",
+  "file": "assets/img/tarot-art/16-maj_XVI.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XVII",
+  "ko": "별",
+  "file": "assets/img/tarot-art/17-maj_XVII.jpg",
+  "real": true
+ },
+ {
+  "id": "major_XVIII",
+  "ko": "달",
+  "file": "assets/img/tarot-art/18-maj_XVIII.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XIX",
+  "ko": "해",
+  "file": "assets/img/tarot-art/19-maj_XIX.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XX",
+  "ko": "심판",
+  "file": "assets/img/tarot-art/20-maj_XX.jpg",
+  "real": false
+ },
+ {
+  "id": "major_XXI",
+  "ko": "세계",
+  "file": "assets/img/tarot-art/21-maj_XXI.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_a",
+  "ko": "완드 에이스",
+  "file": "assets/img/tarot-art/22-wands_a.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_2",
+  "ko": "완드 2",
+  "file": "assets/img/tarot-art/23-wands_2.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_3",
+  "ko": "완드 3",
+  "file": "assets/img/tarot-art/24-wands_3.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_4",
+  "ko": "완드 4",
+  "file": "assets/img/tarot-art/25-wands_4.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_5",
+  "ko": "완드 5",
+  "file": "assets/img/tarot-art/26-wands_5.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_6",
+  "ko": "완드 6",
+  "file": "assets/img/tarot-art/27-wands_6.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_7",
+  "ko": "완드 7",
+  "file": "assets/img/tarot-art/28-wands_7.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_8",
+  "ko": "완드 8",
+  "file": "assets/img/tarot-art/29-wands_8.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_9",
+  "ko": "완드 9",
+  "file": "assets/img/tarot-art/30-wands_9.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_10",
+  "ko": "완드 10",
+  "file": "assets/img/tarot-art/31-wands_10.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_p",
+  "ko": "완드 시종",
+  "file": "assets/img/tarot-art/32-wands_p.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_n",
+  "ko": "완드 기사",
+  "file": "assets/img/tarot-art/33-wands_n.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_q",
+  "ko": "완드 여왕",
+  "file": "assets/img/tarot-art/34-wands_q.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_wands_k",
+  "ko": "완드 왕",
+  "file": "assets/img/tarot-art/35-wands_k.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_a",
+  "ko": "컵 에이스",
+  "file": "assets/img/tarot-art/36-cups_a.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_2",
+  "ko": "컵 2",
+  "file": "assets/img/tarot-art/37-cups_2.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_3",
+  "ko": "컵 3",
+  "file": "assets/img/tarot-art/38-cups_3.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_4",
+  "ko": "컵 4",
+  "file": "assets/img/tarot-art/39-cups_4.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_5",
+  "ko": "컵 5",
+  "file": "assets/img/tarot-art/40-cups_5.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_6",
+  "ko": "컵 6",
+  "file": "assets/img/tarot-art/41-cups_6.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_7",
+  "ko": "컵 7",
+  "file": "assets/img/tarot-art/42-cups_7.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_8",
+  "ko": "컵 8",
+  "file": "assets/img/tarot-art/43-cups_8.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_9",
+  "ko": "컵 9",
+  "file": "assets/img/tarot-art/44-cups_9.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_10",
+  "ko": "컵 10",
+  "file": "assets/img/tarot-art/45-cups_10.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_p",
+  "ko": "컵 시종",
+  "file": "assets/img/tarot-art/46-cups_p.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_n",
+  "ko": "컵 기사",
+  "file": "assets/img/tarot-art/47-cups_n.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_q",
+  "ko": "컵 여왕",
+  "file": "assets/img/tarot-art/48-cups_q.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_cups_k",
+  "ko": "컵 왕",
+  "file": "assets/img/tarot-art/49-cups_k.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_a",
+  "ko": "소드 에이스",
+  "file": "assets/img/tarot-art/50-swords_a.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_2",
+  "ko": "소드 2",
+  "file": "assets/img/tarot-art/51-swords_2.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_3",
+  "ko": "소드 3",
+  "file": "assets/img/tarot-art/52-swords_3.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_4",
+  "ko": "소드 4",
+  "file": "assets/img/tarot-art/53-swords_4.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_5",
+  "ko": "소드 5",
+  "file": "assets/img/tarot-art/54-swords_5.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_6",
+  "ko": "소드 6",
+  "file": "assets/img/tarot-art/55-swords_6.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_7",
+  "ko": "소드 7",
+  "file": "assets/img/tarot-art/56-swords_7.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_8",
+  "ko": "소드 8",
+  "file": "assets/img/tarot-art/57-swords_8.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_9",
+  "ko": "소드 9",
+  "file": "assets/img/tarot-art/58-swords_9.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_10",
+  "ko": "소드 10",
+  "file": "assets/img/tarot-art/59-swords_10.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_p",
+  "ko": "소드 시종",
+  "file": "assets/img/tarot-art/60-swords_p.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_n",
+  "ko": "소드 기사",
+  "file": "assets/img/tarot-art/61-swords_n.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_q",
+  "ko": "소드 여왕",
+  "file": "assets/img/tarot-art/62-swords_q.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_swords_k",
+  "ko": "소드 왕",
+  "file": "assets/img/tarot-art/63-swords_k.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_a",
+  "ko": "펜타클 에이스",
+  "file": "assets/img/tarot-art/64-pentacles_a.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_2",
+  "ko": "펜타클 2",
+  "file": "assets/img/tarot-art/65-pentacles_2.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_3",
+  "ko": "펜타클 3",
+  "file": "assets/img/tarot-art/66-pentacles_3.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_4",
+  "ko": "펜타클 4",
+  "file": "assets/img/tarot-art/67-pentacles_4.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_5",
+  "ko": "펜타클 5",
+  "file": "assets/img/tarot-art/68-pentacles_5.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_6",
+  "ko": "펜타클 6",
+  "file": "assets/img/tarot-art/69-pentacles_6.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_7",
+  "ko": "펜타클 7",
+  "file": "assets/img/tarot-art/70-pentacles_7.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_8",
+  "ko": "펜타클 8",
+  "file": "assets/img/tarot-art/71-pentacles_8.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_9",
+  "ko": "펜타클 9",
+  "file": "assets/img/tarot-art/72-pentacles_9.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_10",
+  "ko": "펜타클 10",
+  "file": "assets/img/tarot-art/73-pentacles_10.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_p",
+  "ko": "펜타클 시종",
+  "file": "assets/img/tarot-art/74-pentacles_p.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_n",
+  "ko": "펜타클 기사",
+  "file": "assets/img/tarot-art/75-pentacles_n.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_q",
+  "ko": "펜타클 여왕",
+  "file": "assets/img/tarot-art/76-pentacles_q.jpg",
+  "real": false
+ },
+ {
+  "id": "minor_pentacles_k",
+  "ko": "펜타클 왕",
+  "file": "assets/img/tarot-art/77-pentacles_k.jpg",
+  "real": false
+ }
+]

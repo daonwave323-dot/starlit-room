@@ -1,0 +1,500 @@
+{
+ "meta": {
+  "title": "별빛 서재 · 콘텐츠 카탈로그 (세 층)",
+  "file": "categories.json",
+  "generated": "2026-12-02",
+  "version": 3,
+  "language": "ko",
+  "purpose": "대문·목록에 상품 카드로 뿌릴 정보(제목·한 줄·배지·가격대)와, 무료/잠금 경계, 세 층 구분을 한 파일로 모았습니다.",
+  "tiers": {
+   "bait": {
+    "name": "미끼",
+    "price": "0원",
+    "role": "가입·결제 없이 바로 결과. 한 장 카드로 캡처해 공유하게 만드는 층.",
+    "rule": "문장 두 개 이내, 전문용어 없음, 결과가 즉시 나옴",
+    "share": true
+   },
+   "core": {
+    "name": "본품",
+    "price": "2,900~9,900원",
+    "role": "개인 입력값이 들어가는 층. 무료 2문단 + 잠금 3줄 구조.",
+    "rule": "한 사람의 성향·시기를 푸는 개인화 원고",
+    "share": false
+   },
+   "premium": {
+    "name": "프리미엄",
+    "price": "19,900~29,900원",
+    "role": "간판. 두 사람·긴 기간·큰 원고량. 다른 곳이 잘 안 주는 구조.",
+    "rule": "①기간 표 ②분기 해석 ③주의 시기와 대응 ④질문 3개 맞춤 답변 — 넷을 모두 갖춤",
+    "share": false
+   }
+  },
+  "tier_summary": {
+   "미끼": "오늘의 별자리·띠, 오늘의 카드, 별자리 한 장 해설 — 전부 무료, 공유용",
+   "본품": "타로 3장 4,900 · 오늘의 심화 2,900 · 주제별 4,900 · 사주 9,900 · 궁합 4,900/9,900 · 신년 9,900",
+   "프리미엄": "궁합 프리미엄 29,900(완성) · 신년 1년 29,900(보강 필요) · 자미두수 29,900(2차) · 종합 대운 19,900(2차)"
+  },
+  "order_note": "order는 사용자 빈도순(사주 → 궁합 → 오늘의 운세 → 신년 → 주제별 → 자미두수)이고, 이미 있던 타로·출생차트를 뒤에 붙였습니다.",
+  "status_legend": {
+   "ready": "원고 완성",
+   "partial": "목차·일부만 (2차 또는 보강 필요)"
+  },
+  "price_ladder": [
+   0,
+   2900,
+   4900,
+   9900,
+   19900,
+   29900
+  ],
+  "disclaimer": "모든 콘텐츠는 재미와 자기 이해를 위한 것이며, 의학적·법적·재무적 조언이 아닙니다."
+ },
+ "categories": [
+  {
+   "id": "saju",
+   "order": 1,
+   "name": "사주",
+   "template_id": "ilgan-ohaeng",
+   "status": "ready",
+   "template_note": "일간 10종 × 오행 많고 적음으로 채웁니다. 12별자리 원고를 돌려 쓰지 않습니다.",
+   "list_card": {
+    "title": "내 사주 총운",
+    "one_line": "타고난 결, 오행의 균형, 대운의 흐름까지",
+    "badge": "9,900원",
+    "price_from": 9900,
+    "price_to": 19900
+   },
+   "products": [
+    {
+     "id": "saju-9900",
+     "tier": "core",
+     "title": "사주 총운 리포트",
+     "price": 9900,
+     "unit": "8개 섹션 · PDF",
+     "status": "ready"
+    },
+    {
+     "id": "saju-daewoon-19900",
+     "tier": "premium",
+     "title": "종합 대운 흐름",
+     "price": 19900,
+     "unit": "대운 4구간 + 올해 흐름 표 + 질문 3",
+     "status": "ready",
+     "note": "대운 4구간 + 12개월 표 + 주의 10 + 질문 3개 답변 30. 만세력 엔진은 연결 대기."
+    }
+   ],
+   "free": "일간 한 줄 + 총운 2문단 + 오늘의 조언 한 줄",
+   "locked_sections": [
+    "오행의 균형",
+    "성격의 두 얼굴",
+    "일과 돈",
+    "관계와 애정",
+    "대운의 흐름",
+    "올해의 자리",
+    "조언 세 가지"
+   ],
+   "data_file": "saju.json",
+   "input": "이름 · 양력/음력 · 생년월일 · 태어난 시 · 성별",
+   "note": "만세력 계산 엔진은 다른 작업에서 붙입니다. 이 팩은 엔진이 넘길 값(일간·오행·대운)을 받는 필드만 맞췄어요. engine_input을 보세요.",
+   "format": {
+    "visual": "bars5",
+    "visual_ref": "saju.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   },
+   "status_note": "원고 완성 · 엔진 연결 대기"
+  },
+  {
+   "id": "compatibility",
+   "order": 2,
+   "name": "궁합",
+   "template_id": "synastry-radar",
+   "status": "ready",
+   "template_note": "6축 레이더 + 12개월 표 + 분기 + 주의 시기 + 질문 답변. 모든 카테고리가 이 형식을 따라갑니다(간판).",
+   "list_card": {
+    "title": "두 사람의 궁합",
+    "one_line": "6축 레이더와 12개월 흐름으로 두 사람의 1년을 봅니다",
+    "badge": "간판 29,900원",
+    "price_from": 4900,
+    "price_to": 29900
+   },
+   "products": [
+    {
+     "id": "gunghap-4900",
+     "tier": "core",
+     "title": "궁합 · 관계의 결",
+     "price": 4900,
+     "unit": "관계 유형 + 원소 조합",
+     "status": "ready"
+    },
+    {
+     "id": "gunghap-9900",
+     "tier": "core",
+     "title": "궁합 정밀",
+     "price": 9900,
+     "unit": "다섯 자리 + 각도 전문",
+     "status": "ready"
+    },
+    {
+     "id": "gunghap-29900",
+     "tier": "premium",
+     "title": "궁합 프리미엄 — 6축 레이더 + 1년",
+     "price": 29900,
+     "unit": "레이더 · 오늘의 각도 · 12개월 표 · 분기 · 주의 시기 · 질문 3",
+     "status": "ready"
+    }
+   ],
+   "free": "레이더 6축 점수와 한 줄 · 오늘 두 사람의 각도 (공유 카드로 저장)",
+   "locked_sections": [
+    "축별 점수 근거",
+    "12개월 흐름 표",
+    "분기 해석 4",
+    "부딪히는 각도와 대응법",
+    "질문 3개 맞춤 답변"
+   ],
+   "data_file": "premium-gunghap.json · compatibility.json · data/synastry/synastry.js",
+   "input": "두 사람의 생년월일 (시각을 알면 정밀)",
+   "format": {
+    "visual": "radar6",
+    "visual_ref": "premium-gunghap.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말·살짝 새침"
+   }
+  },
+  {
+   "id": "daily",
+   "order": 3,
+   "name": "오늘의 운세",
+   "template_id": "daily-rotation",
+   "status": "ready",
+   "template_note": "날짜 회전(3일치 별자리·2일치 띠) + 요일·달 위상 조합. 매일 같은 문장이 나오지 않습니다.",
+   "list_card": {
+    "title": "오늘의 운세",
+    "one_line": "12별자리와 12띠, 오늘 하루의 점수와 결",
+    "badge": "무료",
+    "price_from": 0,
+    "price_to": 2900
+   },
+   "products": [
+    {
+     "id": "daily-bait",
+     "tier": "bait",
+     "title": "오늘의 별자리·띠",
+     "price": 0,
+     "unit": "12별자리 × 3일치 · 12띠 × 2일치 · 공유 카드",
+     "status": "ready"
+    },
+    {
+     "id": "daily-2900",
+     "tier": "core",
+     "title": "오늘의 심화 풀이",
+     "price": 2900,
+     "unit": "무료 2문단 + 잠금 3문단",
+     "status": "ready"
+    }
+   ],
+   "free": "점수 · 한 줄 · 총운/애정/일·금전 · 행운 3종 (전문 무료)",
+   "locked_sections": [
+    "하루 세 박자 — 오전·오후·저녁",
+    "오늘 뽑은 카드가 짚는 초점",
+    "요일과 달의 결",
+    "오늘 해볼 한 가지"
+   ],
+   "data_file": "daily-zodiac.json · daily-branch.json · readings-daily.json",
+   "input": "없음 (별자리 선택 / 태어난 해 선택)",
+   "format": {
+    "visual": "gauge100",
+    "visual_ref": "daily-zodiac.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   }
+  },
+  {
+   "id": "newyear",
+   "order": 4,
+   "name": "신년운세 2027",
+   "template_id": "year-quarters",
+   "status": "ready",
+   "template_note": "한 해 → 분기 4 → 열두 달 표. 데일리와 달리 시간축이 긴 상품입니다.",
+   "list_card": {
+    "title": "2027년 신년운세",
+    "one_line": "한 해의 큰 흐름과 분기 넷, 열두 달의 결",
+    "badge": "9,900원",
+    "price_from": 9900,
+    "price_to": 29900
+   },
+   "products": [
+    {
+     "id": "newyear-sign-9900",
+     "tier": "core",
+     "title": "2027 신년운세 · 내 별자리",
+     "price": 9900,
+     "unit": "별자리 1개 · 분기 4",
+     "status": "ready"
+    },
+    {
+     "id": "newyear-full-29900",
+     "tier": "premium",
+     "title": "2027 신년운세 · 1년 리포트",
+     "price": 29900,
+     "unit": "열두 달 표 · 주제 넷 · 결정 달력",
+     "status": "ready",
+     "note": "12개월 표 · 분기 4 · 주의 4 · 질문 3개 답변 12개를 채웠습니다."
+    }
+   ],
+   "free": "한 줄 테마 + 큰 흐름 1문장",
+   "locked_sections": [
+    "큰 흐름 전체",
+    "분기 넷",
+    "열두 달 흐름 표",
+    "주제 넷 — 일·관계·돈·배움",
+    "결정 달력"
+   ],
+   "data_file": "newyear-2027.json · readings-premium.json#year-29900",
+   "input": "별자리 선택 또는 생년월일 / 띠 선택",
+   "format": {
+    "visual": "monthtable12",
+    "visual_ref": "newyear-2027.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   }
+  },
+  {
+   "id": "topics",
+   "order": 5,
+   "name": "연애운·직장운·재물운",
+   "template_id": "topic-triplet",
+   "status": "ready",
+   "template_note": "세 주제가 각각 다른 칸(마음/일/돈)을 봅니다. 같은 문장을 주제만 바꿔 쓰지 않습니다.",
+   "list_card": {
+    "title": "주제별 운세",
+    "one_line": "연애·직장·재물, 지금 궁금한 한 가지만 깊게",
+    "badge": "4,900원",
+    "price_from": 4900,
+    "price_to": 4900
+   },
+   "products": [
+    {
+     "id": "love-4900",
+     "tier": "core",
+     "title": "연애운 · 내 마음의 방식",
+     "price": 4900,
+     "unit": "한 줄 + 3섹션",
+     "status": "ready"
+    },
+    {
+     "id": "work-4900",
+     "tier": "core",
+     "title": "직장운 · 일하는 방식",
+     "price": 4900,
+     "unit": "한 줄 + 3섹션",
+     "status": "ready"
+    },
+    {
+     "id": "money-4900",
+     "tier": "core",
+     "title": "재물운 · 쓰고 모으는 방식",
+     "price": 4900,
+     "unit": "한 줄 + 3섹션",
+     "status": "ready"
+    }
+   ],
+   "free": "한 줄 테마 + 무료 2문장",
+   "locked_sections": [
+    "마음이 열리는 방식 / 강점이 되는 자리 / 돈이 새는 지점",
+    "부딪히는 지점",
+    "오늘 해볼 한 가지"
+   ],
+   "data_file": "topics.json",
+   "input": "별자리 선택",
+   "format": {
+    "visual": "bars3",
+    "visual_ref": "topics.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   }
+  },
+  {
+   "id": "ziwei",
+   "order": 6,
+   "name": "자미두수",
+   "template_id": "ziwei-palaces",
+   "status": "partial",
+   "template_note": "12궁 × 14주성. 계산 엔진이 없어 목차와 샘플만 있습니다.",
+   "list_card": {
+    "title": "자미두수 명반",
+    "one_line": "열두 궁에 앉은 별로 타고난 자리를 읽습니다 (2차)",
+    "badge": "준비 중",
+    "price_from": 29900,
+    "price_to": 29900
+   },
+   "products": [
+    {
+     "id": "ziwei-29900",
+     "tier": "premium",
+     "title": "자미두수 명반 리포트",
+     "price": 29900,
+     "unit": "12궁 · 14주성 · 2차",
+     "status": "partial"
+    }
+   ],
+   "free": "명궁 샘플 1개만 공개",
+   "locked_sections": [
+    "12궁 전체",
+    "주성 배치",
+    "궁별 조언",
+    "올해의 자리"
+   ],
+   "data_file": "ziwei.json",
+   "input": "음력 생년월일 · 태어난 시각 · 성별",
+   "note": "2차 유지 — 명반 계산 엔진이 필요합니다. 목차·샘플·원판 규칙·질문 3답변 샘플까지 준비했습니다.",
+   "format": {
+    "visual": "wheel12",
+    "visual_ref": "ziwei.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   }
+  },
+  {
+   "id": "tarot",
+   "order": 7,
+   "name": "타로",
+   "template_id": "card-draw",
+   "status": "ready",
+   "template_note": "78장 카드 뽑기(1장·3장). 카드 조합으로 문장이 달라집니다.",
+   "list_card": {
+    "title": "오늘의 카드 · 타로",
+    "one_line": "78장 가운데 한 장, 세 장으로 이번 주까지",
+    "badge": "무료~",
+    "price_from": 0,
+    "price_to": 4900
+   },
+   "products": [
+    {
+     "id": "tarot-bait",
+     "tier": "bait",
+     "title": "오늘의 카드 한 장",
+     "price": 0,
+     "unit": "카드 그림 + 한 줄 + 공유 카드",
+     "status": "ready"
+    },
+    {
+     "id": "tarot-4900",
+     "tier": "core",
+     "title": "타로 상세 리딩",
+     "price": 4900,
+     "unit": "세 장 풀이 · 이번 주 흐름 · PDF 6쪽",
+     "status": "ready"
+    }
+   ],
+   "free": "카드 뽑기까지 + 카드 한 줄",
+   "locked_sections": [
+    "지난 자리",
+    "지금 자리",
+    "앞으로 자리",
+    "세 장이 만나는 곳",
+    "이번 주 이레",
+    "오늘 해볼 한 걸음"
+   ],
+   "data_file": "tarot-78.json · readings-premium.json#tarot-4900",
+   "input": "없음",
+   "format": {
+    "visual": "cards3",
+    "visual_ref": "tarot-78.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   }
+  },
+  {
+   "id": "chart",
+   "order": 8,
+   "name": "출생차트",
+   "template_id": "natal-chart",
+   "status": "ready",
+   "template_note": "행성 10 × 하우스 12 × 각도 5. 이미 있는 해설 조각 132개를 잇습니다.",
+   "list_card": {
+    "title": "내 별자리 차트",
+    "one_line": "행성 10 · 하우스 12 · 각도까지 끝까지",
+    "badge": "무료~",
+    "price_from": 0,
+    "price_to": 9900
+   },
+   "products": [
+    {
+     "id": "chart-bait",
+     "tier": "bait",
+     "title": "차트 원판 + 한 줄",
+     "price": 0,
+     "unit": "태양·달·상승",
+     "status": "ready"
+    },
+    {
+     "id": "chart-9900",
+     "tier": "core",
+     "title": "출생차트 정밀 리포트",
+     "price": 9900,
+     "unit": "18쪽 PDF",
+     "status": "ready"
+    }
+   ],
+   "free": "차트 원판과 한 줄 요약",
+   "locked_sections": [
+    "태양·달·상승",
+    "행성 열 개",
+    "하우스 열두 개",
+    "각도 다섯 종",
+    "노드",
+    "올해의 자리"
+   ],
+   "data_file": "readings-premium.json#chart-9900 · data/interpretations/*",
+   "input": "생년월일 · 태어난 시각 · 출생지",
+   "format": {
+    "visual": "bars5",
+    "visual_ref": "readings-premium.json#visual",
+    "locked4": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "tone": "존댓말"
+   }
+  }
+ ],
+ "format_summary": "카테고리 8 · 상품 17 모두 '무료 시각 장치 + 잠금 4단(점수·근거 / 기간 표 / 주의와 대응 / 질문 3답변)'을 가집니다. 자미두수만 2차입니다."
+}
