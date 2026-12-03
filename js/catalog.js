@@ -28,9 +28,9 @@ window.CATALOG = {
     { id: 'celebs', cat: 'sign', ko: '유명인 차트', sub: '같은 별자리 120명의 태양·달·오행',
       price: 2900, art: 'assets/img/poses/two-stars.jpg', needs: 'none', kind: 'celebs' },
 
-    /* 타로 — 한 장 2,900 / 세 장 4,900(풀이가 더 많습니다) */
+    /* 타로 — 한 장 2,900 / 세 장 4,900(풀이가 더 많습니다). 인장 애드온은 세 장부터 붙습니다. */
     { id: 'tarot-one', cat: 'tarot', ko: '한 장 타로', sub: '한 장으로 오늘을 읽기',
-      price: 2900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one', addons: ['seal'] },
+      price: 2900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one' },   /* 인장은 붙이지 않습니다 — 2,900+1,900=4,800 이 세 장(4,900)보다 싸 보이던 문제(2026-12-04 원강 님 확정) */
     { id: 'tarot-three', cat: 'tarot', ko: '세 장 타로', sub: '지나온 것 · 지금 자리 · 앞으로',
       price: 4900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three', addons: ['seal'] },
 
