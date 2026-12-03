@@ -1,0 +1,17 @@
+{
+  "name": "별빛 서재",
+  "short_name": "별빛 서재",
+  "description": "점성술과 타로. 내 차트와 오늘의 하늘을 한 페이지에서 읽습니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF3DC",
+  "theme_color": "#FBF3DC",
+  "icons": [
+    { "src": "static/luna/avatar-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "static/luna/avatar-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "static/luna/avatar-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

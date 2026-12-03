@@ -4,10 +4,10 @@
    - 행성 10 / 하우스 12: 이번 판은 핵심 4개만 실제 문장, 나머지는 '준비 중'
    - 타로: 메이저 22장 (그림 8장 · 나머지는 자리 표시 프레임)
    =========================================================== */
-window.TARARIN = {};
+window.STARLIT_DATA = {};
 
 /* ---------------- 별자리 ---------------- */
-TARARIN.signs = [
+STARLIT_DATA.signs = [
 {
   id:'aries', ko:'양자리', glyph:'♈', range:'3.21 – 4.19', el:'불', ruler:'화성',
   icon:'assets/img/old-style/zodiac_01_aries.jpg', tag:'먼저 나서는 쪽',
@@ -419,7 +419,7 @@ TARARIN.signs = [
 ];
 
 /* ---------------- 행성 ---------------- */
-TARARIN.planets = [
+STARLIT_DATA.planets = [
   {g:'☉', ko:'태양', real:true, s:[
     '태양은 지금 이 사람이 무엇을 중심에 두고 사는지를 봅니다.',
     '그래서 태양의 자리는 성격의 표면보다 동기의 층에 가깝습니다.',
@@ -457,7 +457,7 @@ TARARIN.planets = [
 ];
 
 /* ---------------- 하우스 ---------------- */
-TARARIN.houses = [
+STARLIT_DATA.houses = [
   {n:'1', ko:'나와 첫인상', real:true, s:[
     '1하우스는 태어난 순간 동쪽 지평선에 있던 자리로, 사람들이 이 사람을 처음 만나는 창입니다.',
     '상승궁과 같은 자리라, 말보다 먼저 도착하는 인상이 여기에 담깁니다.',
@@ -497,7 +497,7 @@ TARARIN.houses = [
 ];
 
 /* ---------------- 타로 (메이저 22) ---------------- */
-TARARIN.tarot = [
+STARLIT_DATA.tarot = [
   {n:'0', ko:'바보', art:'assets/img/tarot_00_fool.jpg', kw:'첫걸음 · 가벼운 짐',
    r:['바보는 아무것도 정해지지 않은 자리에서 한 발을 내딛는 카드입니다.',
       '짐을 적게 든 사람이 오히려 멀리 갑니다. 준비가 끝나기를 기다리지 않기 때문이에요.',
@@ -633,7 +633,7 @@ TARARIN.tarot = [
 ];
 
 /* ---------------- 예시 차트 (실제 계산 아님 · 화면 예시) ---------------- */
-TARARIN.example = {
+STARLIT_DATA.example = {
   label:'예시 차트 · 1995. 11. 01. 02:45 · 서울',
   sun:{sign:'scorpio', deg:8},
   moon:{sign:'aquarius', deg:19},
@@ -653,7 +653,7 @@ TARARIN.example = {
 };
 
 /* ---------------- 오늘의 하늘 · 12월 (확인된 값) ---------------- */
-TARARIN.sky = {
+STARLIT_DATA.sky = {
   date:'2026년 12월 1일 화요일',
   items:[
     {when:'12. 01', time:'15:08', title:'하현달 · 처녀자리',

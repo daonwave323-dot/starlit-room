@@ -84,7 +84,7 @@
   }
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function signOf(id) {
-    var list = (window.TARARIN && window.TARARIN.signs) || [];
+    var list = (window.STARLIT_DATA && window.STARLIT_DATA.signs) || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return list[0];
   }

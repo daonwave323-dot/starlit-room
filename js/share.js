@@ -1,4 +1,4 @@
-/* 별빛서재 · 공유 카드 (2026-12-02)
+/* 별빛 서재 · 공유 카드 (2026-12-02)
    SNS에 계속 올릴 수 있는 카드 한 벌을 캔버스로 그립니다.
    - 규격 셋: 피드 4:5(1080×1350) · 스토리 9:16(1080×1920) · 정사각 1:1(1080×1080)
    - 종류 넷: 오늘의 운세 · 궁합 · 별자리 · 타로 (data.type 으로 자동)
@@ -276,7 +276,7 @@
 
   /* ---------- 문구 ---------- */
   function hashtags(data) {
-    var base = ['#별빛서재', '#루나의서재'];
+    var base = ['#별빛 서재', '#루나의서재'];
     if (data.type === 'love') return base.concat(['#궁합', '#우리사이', '#별자리궁합']).slice(0, 5);
     if (data.type === 'sign') return base.concat(['#별자리', '#오늘의운세', '#성격']).slice(0, 5);
     if (data.type === 'tarot') return base.concat(['#타로', '#오늘의카드', '#카드리딩']).slice(0, 5);
@@ -410,7 +410,7 @@
   function nameOf(fmt) {
     var d = state.data || {};
     var tag = d.type || 'card';
-    return '별빛서재-' + tag + '-' + fmt + '-' + new Date().toISOString().slice(0, 10) + '.png';
+    return '별빛 서재-' + tag + '-' + fmt + '-' + new Date().toISOString().slice(0, 10) + '.png';
   }
   function dl(blob, name) {
     var url = URL.createObjectURL(blob);
@@ -451,7 +451,7 @@
       var f = null;
       try { f = new File([blob], nameOf(state.fmt), { type: 'image/png' }); } catch (e) { f = null; }
       if (f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share) {
-        navigator.share({ files: [f], title: '별빛서재', text: caption(state.data) }).catch(function () {
+        navigator.share({ files: [f], title: '별빛 서재', text: caption(state.data) }).catch(function () {
           dl(blob, nameOf(state.fmt)); msg('공유 창이 닫혀 이미지로 저장했습니다.');
         });
       } else {

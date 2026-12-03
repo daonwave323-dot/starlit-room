@@ -1,4 +1,4 @@
-/* 별빛서재 · 결제 시트 (2026-12-02)
+/* 별빛 서재 · 결제 시트 (2026-12-02)
    한 장으로 끝냅니다 — 상품·금액·결제수단·동의·결제. 다른 링크 없음.
    시험판: 실제 PG 아님. 결제 기록은 이 브라우저에만 ('starlit.orders').
    실제 PG를 붙일 자리는 pay() 안의 TODO 에 적어 두었습니다. */
@@ -114,7 +114,7 @@
     modal.querySelector('#pwName').textContent = p.ko;
     modal.querySelector('#pwSub').textContent = p.sub;
     modal.querySelector('#pwAmt').textContent = won(p.price);
-    modal.querySelector('#pwPay').textContent = won(p.price) + '원 결제하기';
+    modal.querySelector('#pwPay').textContent = window.PAYWALL_READY ? (won(p.price) + '원 결제하기') : '결제 준비 중';
     modal.querySelector('#pwMethods').innerHTML = METHODS.map(function (m, i) {
       return '<label class="m"><input type="radio" name="pwMethod" value="' + m.key + '"' + (i === 0 ? ' checked' : '') + '>' +
         '<span class="ic">' + m.ic + '</span><span class="tx">' + m.name + '<i>' + m.note + '</i></span>' +
@@ -137,6 +137,11 @@
   function pay() {
     var p = product(state.id);
     if (!p) return;
+    if (window.PAYWALL_READY === false) {
+      var m = modal.querySelector('#pwMsg');
+      if (m) { m.textContent = '결제 연결 전입니다. 지금은 결제가 진행되지 않습니다.'; m.classList.add('on'); }
+      return;
+    }
     var agree = modal.querySelector('#pwAgree');
     var msg = modal.querySelector('#pwMsg');
     if (!agree.checked) { msg.textContent = '환불 규정 확인에 체크해야 결제할 수 있습니다.'; msg.classList.add('on'); return; }

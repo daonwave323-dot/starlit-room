@@ -28,9 +28,15 @@ window.CATALOG = {
 
     /* 타로 — 한 장 2,900 / 세 장 4,900(풀이가 더 많습니다) */
     { id: 'tarot-one', cat: 'tarot', ko: '한 장 타로', sub: '한 장으로 오늘을 읽기',
-      price: 2900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one' },
+      price: 900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one' },
     { id: 'tarot-three', cat: 'tarot', ko: '세 장 타로', sub: '지나온 것 · 지금 자리 · 앞으로',
-      price: 4900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three' },
+      price: 1900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three' },
+
+    /* 항목별 잠금 (2026-12-03) */
+    { id: 'calendar', cat: 'today', ko: '날짜별 상세', sub: '이번 달 날짜를 눌러 보는 상세 풀이',
+      price: 900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'calendar' },
+    { id: 'chart-deep', cat: 'saju', ko: '타고난 성향 심화', sub: '재능·적성과 과하게 쓸 때의 약점',
+      price: 29900, art: 'assets/img/poses/staff.jpg', needs: 'birth', kind: 'chart' },
 
     /* 19,900 — 교차 풀이 + PDF 소장본 (궁합은 넣지 않습니다) */
     { id: 'full', cat: 'all', ko: '종합 리포트', sub: '오늘 · 별자리 · 차트를 겹쳐 읽은 한 권 + PDF',

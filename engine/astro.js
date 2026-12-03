@@ -656,7 +656,7 @@
       houses: houses,
       aspects: aspects,
       meta: {
-        engine: 'tararin-astro 1.0', method: 'VSOP87D+ELP82+IAU1980',
+        engine: 'starlit-astro 1.0', method: 'VSOP87D+ELP82+IAU1980',
         nutation: nut, obliquity: { mean: epsMean, true: epsTrue },
         warnings: warnings
       },
