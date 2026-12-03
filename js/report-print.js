@@ -869,6 +869,26 @@
     return Promise.race([Promise.all(waits), timeout]);
   }
 
+  /* 도판이 다 받아지기 전에 인쇄 창을 열면 그림이 빈 채로 찍힙니다.
+     #rp 안의 <img>가 모두 로드(또는 실패)할 때까지 기다립니다. */
+  function platesReady() {
+    var root = document.getElementById('rp') || document;
+    var imgs = [].slice.call(root.querySelectorAll('img'));
+    if (!imgs.length) return Promise.resolve();
+    var all = imgs.map(function (im) {
+      if (im.complete && im.naturalWidth) return Promise.resolve();
+      return new Promise(function (res) {
+        var done = false;
+        function fin() { if (!done) { done = true; res(); } }
+        im.addEventListener('load', fin);
+        im.addEventListener('error', fin);
+        setTimeout(fin, 4000);
+      });
+    });
+    var timeout = new Promise(function (r) { setTimeout(r, 5000); });
+    return Promise.race([Promise.all(all), timeout]);
+  }
+
   /* =========================================================
      누르는 즉시 표시
      ========================================================= */
@@ -969,7 +989,7 @@
       showRetry('인쇄본을 만들지 못했어요.');
       return;
     }
-    fontsReady().then(function () {
+    fontsReady().then(platesReady).then(function () {
       var dt = (window.performance && performance.now) ? Math.round(performance.now() - t0) : 0;
       window.__RP_LAST = { buildAndFonts: dt, at: Date.now() };
       requestAnimationFrame(function () {
