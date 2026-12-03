@@ -367,6 +367,8 @@
     var set = screen === 'full' && !!st.set.full;
     var price = opts.price || (screen === 'tarot' ? 2900 : BASE[screen]);
     var one = sealOne(screen), setP = sealSet(screen);
+    /* 접힌 줄의 값은 지금 담긴 모습을 따릅니다 — 세트를 담았으면 세트 값, 아니면 1장 값 */
+    var headPrice = (on && set && setP) ? setP : one;
     var head = p.primary.seal.ko;
     return '<details class="seal-box" data-seal-box data-seal-screen="' + screen + '" data-seal-price="' + price + '"' + (on ? ' data-seal-on="1"' : '') + '>' +
       '<summary class="sb-head">' +
@@ -375,7 +377,7 @@
           '<b>행성 인장</b>' +
           '<span class="sb-head-sub">추천 · ' + esc(head) + ' 인장' + (on ? ' · <em>담았습니다</em>' : '') + '</span>' +
         '</span>' +
-        '<span class="sb-head-price"><b>+' + won(one) + '원</b><i class="sb-chev" aria-hidden="true"></i></span>' +
+        '<span class="sb-head-price"><b>+' + won(headPrice) + '원</b><i class="sb-chev" aria-hidden="true"></i></span>' +
       '</summary>' +
       '<div class="sb-body">' +
         '<p class="sb-lead">지금 읽은 ' + (screen === 'tarot' ? '카드' : screen === 'chart' ? '차트' : '차트와 원소') +
@@ -465,6 +467,11 @@
     if (pEl) {
       var pt = won(set && on && sealSet(screen) ? sealSet(screen) : sealOne(screen)) + '원';
       if (pEl.textContent !== pt) pEl.textContent = pt;
+    }
+    var hpEl = $('.sb-head-price b', box);
+    if (hpEl) {
+      var hpt = '+' + won(set && on && sealSet(screen) ? sealSet(screen) : sealOne(screen)) + '원';
+      if (hpEl.textContent !== hpt) hpEl.textContent = hpt;
     }
     box.setAttribute('data-seal-price', price);
     syncPayRow(box, price, on);
