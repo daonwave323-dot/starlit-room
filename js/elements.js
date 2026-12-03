@@ -413,7 +413,7 @@
       strongKo: t.strongest, strongPct: t.pct[si],
       art: 'assets/img/witch-alchemist.webp',
       fileTag: '원소-균형-진단',
-      link: (window.PROMO ? window.PROMO.link('#/elements') : '')
+      link: (window.PROMO ? window.PROMO.link('s/elements.html') : '')
     };
   }
   function shareBtnHTML() {

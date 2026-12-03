@@ -85,7 +85,7 @@
     var d = { kind: '종합 리포트', title: '한 권으로 읽은 나',
       sub: '오늘 · 별자리 · 차트를 겹쳐 읽었습니다',
       art: 'assets/img/witch-alchemist.webp', fileTag: '종합-리포트',
-      link: (window.PROMO ? window.PROMO.link('#/full') : '') };
+      link: (window.PROMO ? window.PROMO.link('s/full.html') : '') };
     if (t) {
       var ELS = ['불', '물', '공기', '흙'];
       d.ratios = ELS.map(function (el, i) { return { ko: el, pct: t.pct[i] }; });
@@ -1390,7 +1390,7 @@
           kind: '타로 · ' + tk, title: (r.mode === 'three' ? '세 장' : '한 장'),
           line: r.line || '', art: (first && first.art) || 'assets/img/witch-alchemist.webp',
           fileTag: '타로-' + tk,
-          link: (window.PROMO ? window.PROMO.link('#/tarot') : '')
+          link: (window.PROMO ? window.PROMO.link('s/tarot.html') : '')
         };
         return '<div class="st-lib-item">' +
           '<button class="st-lib-row" type="button" data-open-reading="' + r.id + '">' +
@@ -1408,7 +1408,7 @@
         var share = {
           kind: (p && p.ko) || o.product, title: o.name || (p && p.ko) || '별빛 서재',
           sub: (p && p.sub) || '', art: 'assets/img/witch-alchemist.webp', fileTag: '보관함',
-          link: (window.PROMO ? window.PROMO.link('#/library') : '')
+          link: (window.PROMO ? window.PROMO.link('s/full.html') : '')
         };
         return '<div class="st-lib-item">' +
           '<button class="st-lib-row" type="button" data-open-product="' + o.product + '">' +

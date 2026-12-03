@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daonwave323-dot.github.io/starlit-room/sitemap.xml
