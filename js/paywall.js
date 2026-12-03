@@ -63,7 +63,8 @@
         '<section data-pane="form">' +
           '<div class="sheet-hd"><div><p class="k">결제</p><h2 id="pwName"></h2><p class="sub" id="pwSub"></p></div>' +
           '<button class="sheet-x" type="button" data-close aria-label="닫기">×</button></div>' +
-          '<div class="money"><b id="pwAmt">0</b><span>원</span><span class="r">1회 결제</span></div>' +
+          '<div class="money"><b id="pwAmt">0</b><span>원</span><span class="r">1회 결제 · 구독 아님</span></div>' +
+          '<p class="pay-note" id="pwNote" hidden></p>' +
           '<div class="methods" id="pwMethods" role="radiogroup" aria-label="결제수단"></div>' +
           '<label class="agree"><input type="checkbox" id="pwAgree"><span><a href="terms.html" target="_blank" rel="noopener">환불 규정</a>과 주문 내용을 확인했습니다 <b>(필수)</b></span></label>' +
           '<p class="msg" id="pwMsg"></p>' +
@@ -120,6 +121,11 @@
         '<span class="ic">' + m.ic + '</span><span class="tx">' + m.name + '<i>' + m.note + '</i></span>' +
         '<span class="dot"></span></label>';
     }).join('');
+    var note = modal.querySelector('#pwNote');
+    if (note) {
+      if (id === 'full') { note.hidden = false; note.textContent = '궁합은 포함되지 않습니다. 궁합은 별도 2,900원입니다.'; }
+      else { note.hidden = true; note.textContent = ''; }
+    }
     modal.querySelector('#pwAgree').checked = false;
     modal.querySelector('#pwMsg').classList.remove('on');
     pane('form');

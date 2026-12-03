@@ -246,3 +246,66 @@ body.staged{min-height:100dvh;display:flex;flex-direction:column;background:var(
   .st-signhero-ov{padding:24px 22px 20px}
   .st-signhero-ov .ko{font-size:38px}
 }
+
+/* =========================================================
+   가격 한눈에 (2026-12-03) — 탭·아코디언·더 보기 없이 한 블록
+   플랫 단색, 종이 톤. 숫자만 강조합니다.
+   ========================================================= */
+.st-top-in.home{grid-template-columns:minmax(0,1fr) auto}
+.st-top-in.home .st-name{text-align:left;padding-left:8px;letter-spacing:.06em}
+.st-pricelink{display:inline-flex;align-items:center;min-height:34px;margin-right:2px;padding:0 10px;
+  border:1px solid var(--gold);border-radius:99px;background:var(--cream);
+  font-size:11.5px;font-weight:800;color:var(--gold-d);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.st-pricelink:active{background:var(--cream2)}
+
+.pr{margin-top:26px;padding:18px 14px 16px;border:1px solid var(--gold);border-radius:18px;
+  background:#FFFDF8;scroll-margin-top:62px}
+.pr-k{font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--gold-d)}
+.pr-t{margin-top:6px;font-family:var(--serif);font-size:19px;line-height:1.34;font-weight:700;
+  color:var(--deep);letter-spacing:-.03em}
+.pr-lead{margin-top:7px;font-size:12px;line-height:1.65;color:var(--leaf);word-break:keep-all}
+
+/* 4단 띠 — 한 줄 요약 */
+.pr-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:14px;
+  padding:10px 6px;border:1px solid rgba(201,183,138,.75);border-radius:12px;background:var(--cream)}
+.pr-step{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}
+.pr-step b{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--deep);letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-step i{font-style:normal;font-size:9px;line-height:1.3;color:var(--silver2);letter-spacing:-.02em}
+.pr-step.is-free b{color:var(--accent)}
+.pr-step.is-free i{color:var(--accent);font-weight:800;letter-spacing:0}
+
+/* 섹션 */
+.pr-sec{margin-top:14px;padding-top:13px;border-top:1px solid rgba(201,183,138,.55)}
+.pr-sh{display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:14.5px;font-weight:700;
+  color:var(--deep);letter-spacing:-.02em}
+.pr-sh b{flex:0 0 auto;font-family:var(--sans);font-size:9px;font-weight:800;color:var(--cream);
+  background:var(--mid);border-radius:99px;padding:1px 6px;line-height:1.5;letter-spacing:0}
+.pr-sh i{margin-left:auto;font-style:normal;font-family:var(--sans);font-size:9.5px;font-weight:700;
+  color:var(--silver2);letter-spacing:-.02em;text-align:right}
+.pr-rows{list-style:none;margin-top:8px}
+.pr-row{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px dotted rgba(201,183,138,.6)}
+.pr-row:last-child{border-bottom:0}
+.pr-nm{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.5;color:#333B32;word-break:keep-all}
+.pr-nm b{font-weight:700;color:#28332B}
+.pr-nm em{display:block;margin-top:1px;font-style:normal;font-size:10.5px;line-height:1.45;
+  color:var(--silver2);letter-spacing:-.02em}
+.pr-price{flex:0 0 auto;font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.2;
+  color:var(--deep);letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-price i{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:800;margin-left:2px;
+  letter-spacing:0;color:var(--leaf)}
+.pr-free{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.02em;
+  padding:1px 7px;border:1px solid rgba(110,140,94,.5);border-radius:99px;background:rgba(110,140,94,.07)}
+.pr-row.is-free .pr-nm b{color:#3C5344}
+.pr-sec-end{margin-top:16px}
+.pr-note{margin-top:14px;padding-top:11px;border-top:1px solid rgba(201,183,138,.55);
+  font-size:10.5px;line-height:1.6;color:var(--silver2);word-break:keep-all}
+
+@media (min-width:600px){
+  .pr{padding:22px 20px 18px}
+  .pr-t{font-size:22px}
+  .pr-step b{font-size:16px}
+  .pr-step i{font-size:9.5px}
+  .pr-nm{font-size:13.5px}
+  .pr-price{font-size:19px}
+}
