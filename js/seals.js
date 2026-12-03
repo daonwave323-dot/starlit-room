@@ -131,7 +131,11 @@
     var lines = ['네 원소 가운데 ' + josa(el, '이', '가') + ' ' + pctText(t.pct[idx]) + '%로 가장 적게 잡혔습니다.'];
     var L = window.ELEMENTS && window.ELEMENTS.LINES;
     var s = L && L[el] && L[el][(t.state && t.state[el]) || 'low'];
-    if (s && s[0]) lines.push(s[0]);
+    if (s && s[0]) {
+      /* 원소 진단 문장이 '불이 적게 잡혔습니다'로 시작하면 바로 위 줄과 겹치므로 그 앞문장만 떼어 냅니다. */
+      var tail = s[0].indexOf(el) === 0 ? s[0].replace(/^[^.]+\.[\s]*/, '') : s[0];
+      if (tail) lines.push(tail);
+    }
     lines.push('그래서 ' + el + '의 성격을 가진 ' + SEALS[id].ko + ' 인장을 골랐습니다 — ' + SEALS[id].when + '.');
     return { id: id, axis: 'element', axisKo: '부족한 원소', head: el + ' ' + pctText(t.pct[idx]) + '%', lines: lines, el: el, pct: t.pct[idx] };
   }
