@@ -245,13 +245,13 @@
     if (!F) return '';
     var sid = (meChart() && meChart().planets[0]) ? meChart().planets[0].sign : 'aquarius';
     var d = F.dayScore(new Date(), sid);
-    return '<div class="home-orb">' +
+    return '<button class="home-orb" type="button" data-axis="today" data-sub="me" aria-label="수정구 열기">' +
       '<div class="ho-img"><img src="assets/img/poses/orb-peek.jpg" alt="수정구에 손을 얹은 루나"></div>' +
       '<div class="ho-say"><p class="k">루나</p>' +
       '<p class="t">' + S.esc(d.line) + '</p>' +
       '<div class="ho-score"><b>' + d.score + '</b><i>°</i><span>' + S.esc(d.band) + '</span></div>' +
       '<p class="s">오늘 온도는 무료입니다. 눌러서 수정구를 열어 보세요.</p></div>' +
-      '</div>';
+      '</button>';
   }
 
   function dailyCardHTML() {

@@ -80,7 +80,7 @@
     if (!p) return 'home';
     if (p === 'today') return 'today';
     if (p === 'tarot') return 'tarot';
-    if (p === 'dream') return 'tarot';
+    if (p === 'dream') return '';   /* 꿈해몽은 탭 없는 네 번째 갈래 — 타로 탭을 켜 두지 않습니다 */
     if (p === 'library') return 'library';
     return '';
   }
