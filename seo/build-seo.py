@@ -3,6 +3,8 @@
    주소는 js/site-config.js 한 곳에서 읽습니다. 도메인을 사면 그 파일의 url·host만 고치고
    이 스크립트를 한 번 돌리면 canonical · og:url · og:image · sitemap.xml · robots.txt ·
    공유 안내 페이지(s/*.html)가 함께 맞춰집니다.
+   dream/ 폴더의 꿈해몽 정적 페이지는 폴더를 훑어 sitemap 에 자동으로 넣습니다
+   (페이지 자체의 canonical 은 seo/build-dream-static.py 가 같은 설정으로 다시 씁니다).
 
    실행: python3 seo/build-seo.py
 """
@@ -177,6 +179,15 @@ def sitemap():
         for f in sorted(os.listdir(freed)):
             if f.endswith('.html'):
                 urls.append((BASE + 'free/' + f, '0.5'))
+    # 꿈해몽 정적 페이지(seo/build-dream-static.py 가 만든 dream/*.html) — 폴더를 그대로 훑습니다.
+    dreamd = os.path.join(ROOT, 'dream')
+    if os.path.isdir(dreamd):
+        files = sorted(f for f in os.listdir(dreamd) if f.endswith('.html'))
+        if 'index.html' in files:
+            urls.append((BASE + 'dream/', '0.8'))
+            files.remove('index.html')
+        for f in files:
+            urls.append((BASE + 'dream/' + f, '0.6'))
     rows = []
     for u, pri in urls:
         rows.append(f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n'
