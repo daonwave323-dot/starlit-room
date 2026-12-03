@@ -1225,8 +1225,7 @@
         '<div class="cl-sum"><span>국내 <b>' + data.meta.korean + '</b>명</span><span>해외 <b>' + data.meta.global + '</b>명</span></div>' +
         '<p class="cl-note">출생시간이 공개되지 않아 <b>낮 12시 기준</b>으로 계산했습니다. 달은 하루에 약 13도를 움직여, 실제 태어난 시각에 따라 이웃 별자리일 수 있습니다.</p>' +
         rows +
-        '<p class="cl-note">이름은 직업과 이니셜로만 적었습니다. 생년월일은 위키백과 문서와 위키데이터로 확인했습니다.</p>' +
-        noticeHTML();
+        '<p class="cl-note">이름은 직업과 이니셜로만 적었습니다. 생년월일은 위키백과 문서와 위키데이터로 확인했습니다.</p>';
       return [pageStep({ k: '', body: body })];
     };
   }
