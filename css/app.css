@@ -332,3 +332,14 @@ body.lock{overflow:hidden}
 .todaycard .tc-k{font-size:9.5px;letter-spacing:0.14em;font-weight:800;color:var(--gold-d)}
 .todaycard .tc-l{display:block;margin-top:7px;font-family:var(--serif);font-size:15.5px;line-height:1.75;color:var(--deep)}
 .todaycard .tc-go{display:inline-block;margin-top:10px;font-size:11px;color:var(--mid);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 로그인 시트 (2026-12-04) ---------- */
+.login-sheet .lg-list{display:grid;gap:8px;margin-top:14px}
+.lg-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 12px;
+  border:1px solid var(--gold);border-radius:12px;background:var(--lgc,#F6F1E3);text-align:left}
+.lg-btn:active{transform:translateY(1px)}
+.lg-btn .lg-m{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:13px;font-weight:700;color:var(--lgi,#2A2723);background:#FFFDF7;border:1px solid rgba(42,39,35,.12)}
+.lg-btn .lg-t{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;color:#2A2723;letter-spacing:-.01em}
+.lg-btn .lg-s{flex:0 0 auto;font-size:9px;font-weight:700;letter-spacing:.02em;color:#8A7F6A}
+.lg-note{margin-top:12px;font-size:10.5px;line-height:1.7;color:var(--silver2);word-break:keep-all}

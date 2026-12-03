@@ -263,8 +263,7 @@
       '<p class="p">달은 ' + sMoon.ko + '. ' + S.esc(sMoon.moonOne) + ' ' + S.esc((PLANET_SIGN('moon', moon.sign))[1] || '') + '</p>' +
       (ascSign ? '<p class="p">상승궁은 ' + ascSign.ko + '. ' + S.esc(ascSign.risOne) + ' 처음 만나는 사람에게는 이 자리가 먼저 보입니다.</p>' : '');
 
-    var free = card(S.wheelSVG(ch) + '<p class="small" style="text-align:center;margin-top:6px">' +
-      (ch.timeKnown ? '플라시두스 · 트로피컬' : '시각 미상 · 정오 기준, 하우스는 열지 않음') + '</p>') +
+    var free = (S.chartCard ? S.chartCard(ch, b) : card(S.wheelSVG(ch))) +
       head + card(three) +
       '<details class="basis"><summary>계산 근거 보기 ＋</summary><div class="b">VSOP87D · ELP2000 · IAU1980 — 이 브라우저에서 계산했습니다. ' +
       (ch.timeKnown ? '출생지 ' + (b.city || '서울') + '의 표준시로 계산했습니다.' : '출생 시각을 몰라 정오 12시로 계산하고 상승궁·하우스를 열지 않았습니다.') + '</div></details>';

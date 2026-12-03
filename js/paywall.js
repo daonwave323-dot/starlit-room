@@ -109,6 +109,8 @@
   function open(id) {
     var p = product(id);
     if (!p) return;
+    /* 결제 직전 한 번 로그인 — PAYWALL_ON 일 때만 (js/login.js) */
+    if (window.LOGIN && window.LOGIN.needed()) { window.LOGIN.open(function () { open(id); }); return; }
     build();
     state.id = id;
     state.method = 'kakao';

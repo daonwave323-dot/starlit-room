@@ -7,7 +7,7 @@
    - 별자리·차트·종합·궁합 : 들어가면 바로 결과 */
 (function () {
   'use strict';
-  var S = window.SL, C = window.CONTENT, P = window.PLUS, F = window.FORTUNE;
+  var S = window.SL, C = window.CONTENT, P = window.PLUS, F = window.FORTUNE, L = window.LONG;
   if (!S || !C) return;
 
   var q = new URLSearchParams(location.search);
@@ -135,6 +135,19 @@
       '<h1 class="t">' + S.esc(o.t || '') + '</h1>' +
       (o.s ? '<p class="s">' + S.esc(o.s) + '</p>' : '') + '</div></div>';
   }
+  function planBox(o) {
+    if (!o) return '';
+    var chk = (o.checks || []).filter(Boolean);
+    var ins = (o.inside || []).filter(Boolean);
+    if (!o.hook && !chk.length && !ins.length) return '';
+    return '<div class="op-plan" data-op-plan>' +
+      (o.hook ? '<p class="pp-hook">' + S.esc(o.hook) + '</p>' : '') +
+      (chk.length ? '<p class="pp-k">이런 분께</p><ul class="pp-checks">' +
+        chk.map(function (t) { return '<li>' + S.esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+      (ins.length ? '<p class="pp-k">이 안에서 보는 것</p><ul class="pp-inside">' +
+        ins.map(function (t) { return '<li>' + S.esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>';
+  }
   function tasteBox(title, lines, note) {
     if (!lines || !lines.length) return '';
     return '<div class="op-taste" data-op-taste><div class="th"><b>' + S.esc(title || '지금 읽히는 것') + '</b>' +
@@ -183,10 +196,10 @@
 
   /* ---------- 대문 ---------- */
   var AXES = [
-    { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '한 장 2,900 · 세 장 4,900원', art: 'assets/img/poses/card-fan.jpg', lead: true },
-    { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약 무료 · 전체 2,900원', art: 'assets/img/poses/staff.jpg' },
-    { id: 'today', ko: '오늘의 운세', sub: '수정구로 여는 오늘', badge: '점수 무료 · 상세 2,900원', art: 'assets/img/poses/orb-peek.jpg' },
-    { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수 무료 · 해설 2,900원', art: 'assets/img/poses/thread.jpg' }
+    { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '오늘 한 장은 무료', art: 'assets/img/poses/card-fan.jpg', lead: true },
+    { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약은 무료 · 전체는 유료', art: 'assets/img/poses/staff.jpg' },
+    { id: 'today', ko: '오늘의 운세', sub: '수정구로 여는 오늘', badge: '점수는 무료 · 상세는 유료', art: 'assets/img/poses/orb-peek.jpg' },
+    { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수는 무료 · 해설은 유료', art: 'assets/img/poses/thread.jpg' }
   ];
 
   function homeGauge() {
@@ -270,75 +283,6 @@
       '<span class="hs-go">유명인 차트 열기 ›</span></button>';
   }
 
-  /* ---------- 가격 한눈에 (탭 없이 한 블록에 전부) ---------- */
-  function wonOf(id, fallback) {
-    var p = prod(id);
-    var n = p ? p.price : fallback;
-    return S.won(n);
-  }
-  function prRow(kind, name, sub, price) {
-    var right = kind === 'free'
-      ? '<span class="pr-free">무료</span>'
-      : '<span class="pr-price">' + price + '<i>원</i></span>';
-    return '<li class="pr-row' + (kind === 'free' ? ' is-free' : '') + '">' +
-      '<span class="pr-nm"><b>' + S.esc(name) + '</b>' + (sub ? '<em>' + S.esc(sub) + '</em>' : '') + '</span>' +
-      right + '</li>';
-  }
-  function priceHTML() {
-    var secs = [
-      { no: '1', ko: '오늘의 운세', sub: '오늘 하늘을 내 자리로', rows: [
-        prRow('free', '오늘의 온도 · 이번 주 하늘 · 이달의 길일 달력', '점수와 한 줄, 이번 주 하늘과 길일 표시'),
-        prRow('free', '날짜를 눌러 보는 그날의 한 줄', '이번 달 달력'),
-        prRow('paid', '오늘의 운세 상세', '총운 · 애정 · 금전 · 일 · 관계 · 주의 · 개운법', wonOf('today', 2900)),
-        prRow('paid', '날짜별 상세', '다음 달 길일과 앞으로 30일 흐름', wonOf('calendar', 2900))
-      ] },
-      { no: '2', ko: '타로', sub: '78장에서 뽑는 오늘의 카드', rows: [
-        prRow('free', '오늘의 한 장 · 30초 질문 고르기', '하루 한 번, 자정에 새로 뽑힘'),
-        prRow('paid', '한 장 타로', '카드가 말하는 것 · 지금 내 자리 · 조심할 것 · 할 한 가지', wonOf('tarot-one', 2900)),
-        prRow('paid', '세 장 타로', '지나온 것 · 지금 자리 · 앞으로 + 종합 해설', wonOf('tarot-three', 4900))
-      ] },
-      { no: '3', ko: '별자리', sub: '12별자리 해설과 올해', rows: [
-        prRow('free', '유명인 차트 맛보기', '같은 별자리 3명'),
-        prRow('paid', '내 별자리', '성격 · 관계 · 일 · 돈과 올해 남은 달', wonOf('sign', 2900)),
-        prRow('paid', '유명인 차트 전체', '같은 별자리 120명의 달 자리와 오행', wonOf('celebs', 2900))
-      ] },
-      { no: '4', ko: '내 차트', sub: '사주 네 기둥과 출생차트', rows: [
-        prRow('free', '빅3와 행성 요약', '차트 그림과 한 줄 요약'),
-        prRow('paid', '내 차트 정밀', '사주 네 기둥 · 출생차트 · 오행 · 대운', wonOf('chart', 2900)),
-        prRow('paid', '타고난 성향 심화', '재능 · 적성과 과하게 쓸 때의 약점', wonOf('chart-deep', 9900)),
-        prRow('paid', '연애운 · 직장운 · 재물운', '각각 단품', wonOf('chart-romance', 2900))
-      ] },
-      { no: '5', ko: '궁합', sub: '두 사람의 별을 겹쳐', rows: [
-        prRow('free', '궁합 점수', '태양·달의 원소와 금성·화성 각도'),
-        prRow('paid', '궁합 해설', '두 사람의 여섯 축과 앞으로 열두 달', wonOf('love', 2900))
-      ] },
-      { no: '6', ko: '종합 리포트', sub: '오늘 · 별자리 · 차트를 한 권으로', rows: [
-        prRow('paid', '종합 리포트', '교차 풀이 한 권 + PDF 소장본 · 궁합은 포함되지 않습니다', wonOf('full', 19900))
-      ] }
-    ];
-    var ladder = '<div class="pr-ladder">' +
-      '<span class="pr-step is-free"><b>무료</b><i>7칸</i></span>' +
-      '<span class="pr-step"><b>2,900</b><i>1단 · 기본</i></span>' +
-      '<span class="pr-step"><b>4,900</b><i>2단 · 세 장</i></span>' +
-      '<span class="pr-step"><b>9,900</b><i>3단 · 심화</i></span>' +
-      '<span class="pr-step"><b>19,900</b><i>4단 · 종합</i></span>' +
-      '</div>';
-    return '<section class="pr" id="price" aria-labelledby="prTitle">' +
-      '<p class="pr-k">가격 한눈에</p>' +
-      '<h2 class="pr-t" id="prTitle">무료로 보는 칸과 값이 붙는 칸</h2>' +
-      '<p class="pr-lead">값이 붙은 칸은 한 번 결제하면 그 자리에서 끝까지 열립니다. 매달 내는 구독은 없습니다.</p>' +
-      ladder +
-      secs.map(function (s) {
-        return '<div class="pr-sec"><p class="pr-sh"><b>' + s.no + '</b>' + S.esc(s.ko) +
-          '<i>' + S.esc(s.sub) + '</i></p><ul class="pr-rows">' + s.rows.join('') + '</ul></div>';
-      }).join('') +
-      '<div class="pr-sec pr-sec-end"><p class="pr-sh"><b>+</b>그 밖에 무료<i>보관함</i></p><ul class="pr-rows">' +
-        prRow('free', '지난 점 다시 보기', '뽑은 카드와 읽은 풀이를 보관함에서 다시') +
-      '</ul></div>' +
-      '<p class="pr-note">궁합은 종합 리포트에 묶이지 않고 따로 삽니다. 무료 칸은 회원가입 없이 열립니다.</p>' +
-      '</section>';
-  }
-
   function homeReadingsHTML() {
     var recs = readings().slice(0, 2);
     if (!recs.length) return '';
@@ -356,9 +300,8 @@
     history.replaceState(null, '', location.pathname + location.search);
     var main = document.getElementById('main');
     main.__opUnlock = null;
-    document.getElementById('top').innerHTML = '<div class="st-top-in home">' +
-      '<span class="st-name">별빛 서재 · STARLIT ROOM</span>' +
-      '<a class="st-pricelink" href="#price" data-price-jump>가격 한눈에</a></div>';
+    document.getElementById('top').innerHTML = '<div class="st-top-in" style="grid-template-columns:1fr">' +
+      '<span class="st-name" style="text-align:left;padding-left:8px">별빛 서재 · STARLIT ROOM</span></div>';
     main.innerHTML = '<div class="st-scr"><div class="st-home">' +
       '<h1 class="st-title">오늘은 <em>어디를</em> 볼까요</h1>' +
       '<p class="st-lead">하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 두세 줄을 먼저 읽고, 더 깊은 풀이만 열어 보세요.</p>' +
@@ -371,7 +314,6 @@
           '<span class="fc-foot"><span class="fc-badge">' + a.badge + '</span></span></span></button>';
       }).join('') + '</div>' +
       dailyCardHTML() +
-      priceHTML() +
       '<div class="topic-wrap"><p class="topic-k">30초 질문 고르기</p><div class="topic-row">' +
       (P ? P.TOPICS.map(function (t) {
         return '<button class="topic-chip" type="button" data-topic="' + t.id + '">' + t.ko + '<em>' + t.hint + '</em></button>';
@@ -380,7 +322,7 @@
       homeCelebsHTML() +
       homeReadingsHTML() +
       '<button class="st-fullline" type="button" data-axis="full">' +
-      '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>19,900원</em></button>' +
+      '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>한 권으로 보기 ›</em></button>' +
       '<div class="st-homelinks"><button type="button" data-lib>보관함</button><button type="button" data-install>홈 화면에 추가</button><a href="terms.html">이용 규칙</a></div>' +
       '<p class="st-note">지금은 결제 없이 모든 풀이를 열어 볼 수 있습니다. 결제를 연결하면 표시된 값으로 열립니다.</p>' +
       noticeHTML() + '</div></div>';
@@ -544,6 +486,7 @@
       var sid = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].sign : 'aquarius';
       var d = F.dayScore(new Date(), sid);
       var items = P ? P.today(ctx, { score: d.score, band: d.band }) : [];
+      if (L && L.today) items = L.merge(items, L.today(ctx, { score: d.score, band: d.band }));
       var lines = previewLines(items, 3);
       var doneBefore = orbDone(dayKeyStr());
       var paid = paywallOn() && bought(p.id);
@@ -695,17 +638,26 @@
       var p = prod('sign');
       var ctx = ctxOf();
       var items = P ? P.sign(ctx, sid) : [];
+      if (L && L.sign) items = L.merge(items, L.sign(ctx, sid));
       var lines = previewLines(items, 3);
       var paid = paywallOn() && bought(p.id);
+      var myDeg = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].deg : 0;
+      var grid = S.SIGNS.map(function (x) {
+        return S.signCard(x, { className: x === sid ? 'mine' : '', k: x === sid ? '내 별자리' : '' , line: false });
+      }).join('');
       var body = heroHTML({
         art: zodiacArt(sid), k: '내 별자리', t: s.ko,
         s: s.range + ' · ' + s.el + ' · 지배 행성 ' + s.ruler, tall: true
-      }) + tasteBox('이 별의 두세 줄', lines, '무료') +
+      }) +
+        S.signCard(sid, { k: '내 별자리 · ' + s.ko, line: s.tag, deg: myDeg + '°' }) +
+        tasteBox('이 별의 두세 줄', lines, '무료') +
         (paid ? paidBlock({ html: catHTML(items) })
           : lockFromItems(p, items, {
             note: '아래 ' + items.length + '개 항목이 이어집니다.',
             payNote: '내 별자리 해설 — 한 번 결제로 끝까지 읽습니다.'
           })) +
+        '<div class="zc-head"><b>열두 별자리 한눈에</b><span>기호 · 기간 · 원소 · 지배 행성을 카드 한 장에 담았습니다. 내 별자리 카드는 크림 바탕으로 표시했습니다.</span></div>' +
+        '<div class="zgrid">' + grid + '</div>' +
         '<div class="op-foot">' + shareBtn({ kind: '별자리', name: s.ko, line: s.sunOne, sub: s.el + ' · ' + s.ruler, axes: ch ? S.axesOf(ch) : null }) + '</div>';
       return [pageStep({
         k: '', body: body,
@@ -777,10 +729,15 @@
         (function () {
           var dp = prod('chart-deep');
           if (!dp) return '';
-          var deep = chartDeepItems(ctx);
+          var deep = (L && L.chartDeep) ? L.chartDeep(ctx) : chartDeepItems(ctx);
           var opened = !paywallOn() || bought(dp.id);
           return '<div class="deep-wrap"><p class="op-lock-k">타고난 성향 심화</p>' +
             '<p class="op-lock-t">재능·적성과 과하게 쓸 때의 약점 — 별도 항목입니다.</p>' +
+            planBox({
+              hook: '지금 잘하고 있는데도 자꾸 지친다면, 재능이 아니라 쓰는 자리가 어긋나 있어서입니다.',
+              checks: ['타고난 재능이 무엇인지 한 번 정리하고 싶다면', '왜 같은 자리에서 반복해서 지치는지 알고 싶다면', '적성과 약점을 함께 보고 싶은 사람이라면'],
+              inside: ['재능 — 두 개의 축', '적성 — 일의 조건과 조직의 자리', '약점 — 무너지는 순서', '일하는 방식', '관계·돈·몸의 습관', '총평']
+            }) +
             (opened ? '<div class="op-paid" data-op-paid><p class="op-opened">열려 있습니다</p>' + catHTML(deep) + '</div>'
               : lockFromItems(dp, deep, { note: '재능·적성 세 항목이 이어집니다.', payNote: '타고난 성향 심화 — 결제하면 바로 열립니다.' })) +
             '</div>';
@@ -825,6 +782,7 @@
       var ch = ctx.chart;
       var sid = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].sign : 'aquarius';
       var items = P ? P.full(ctx) : [];
+      if (L && L.full) items = L.merge(items, L.full(ctx));
       var lines = previewLines(items, 3);
       var pages = crossPages();
       var extra = pages.map(function (pg) { return '<section class="plus-sec"><h2>' + S.esc(pg.title) + '</h2>' + pg.html + '</section>'; }).join('');
@@ -848,6 +806,17 @@
   /* =========================================================
      타로 — 주제 → 섞기 → 펼치기 → 탭 → 결과 (저장)
      ========================================================= */
+  var TAROT_CHECKS = {
+    love: ['지금 마음에 있는 사람이 있다면', '내 마음이 어느 쪽인지 정리하고 싶다면', '먼저 말을 걸지 망설이고 있다면'],
+    reunion: ['끊긴 연락을 다시 이어 볼지 고민 중이라면', '상대가 지금 무엇을 생각하는지 궁금하다면', '기다릴지 먼저 할지 정하고 싶다면'],
+    work: ['이직과 잔류 사이에서 망설이고 있다면', '지금 자리에서 언제까지 버틸지 궁금하다면', '평가를 앞두고 마음이 무거운 편이라면'],
+    money: ['이번 달 지출이 예상보다 큰 편이라면', '큰 결정을 앞두고 미루고 있다면', '새는 돈의 자리를 찾고 싶다면'],
+    relation: ['설명하지 않아 서운한 사람이 있다면', '오해를 풀고 싶은데 말이 안 나온다면', '거리를 둘지 가까이 갈지 고민 중이라면'],
+    self: ['요즘 내가 어떤 상태인지 알고 싶다면', '올해 남은 시간을 어떻게 쓸지 정하고 싶다면', '남의 기준으로 나를 재고 있다면'],
+    decision: ['두 갈래 앞에서 며칠째 멈춰 있다면', '지금 움직여도 되는지 알고 싶다면', '기다리는 쪽이 나은지 확인하고 싶다면'],
+    today: ['오늘 하루가 유난히 무거웠다면', '오늘 조심할 것을 미리 알고 싶다면', '하루를 정리하고 잠들고 싶다면']
+  };
+
   var TAROT_N = 9;
   var pendingTopic = null;
   var restoreTarot = null;
@@ -958,9 +927,11 @@
       var items;
       if (one) {
         items = P ? P.tarotOne(cards[0], revs[0], st.topic) : [];
+        if (L && L.tarotOne) items = L.merge(items, L.tarotOne(cards[0], revs[0], st.topic));
       } else {
         var combo = (window.TarotCombo && window.TarotCombo.read(cards, revs, tarotDeck())) || null;
         items = P ? P.tarotThree(cards, revs, combo, st.topic) : [];
+        if (L && L.tarotThree) items = L.merge(items, L.tarotThree(cards, revs, combo, st.topic));
       }
       if (st.question && items.length) {
         var qEnd = st.question.slice(-1), qJong = (qEnd.charCodeAt(0) - 0xAC00) % 28 !== 0;
@@ -1000,9 +971,12 @@
       var paid = paywallOn() && bought(p.id);
       var basic = '';
       if (!isDaily()) {
-        var b = [{ title: st.out.items[0].title, paras: st.out.items[0].paras.slice(0, 1) }];
-        if (st.out.items[1]) b.push({ title: st.out.items[1].title, paras: st.out.items[1].paras.slice(0, 1) });
-        basic = '<div class="tp-basic"><p class="tb-k">기본 해설</p>' + catHTML(b) + '</div>';
+        basic = tasteBox('루나가 먼저 하는 말', lines, '무료 세 줄') +
+          planBox({
+            checks: TAROT_CHECKS[st.topic] || TAROT_CHECKS.today,
+            inside: one ? ['총운', '이 카드가 말하는 것', '지금 내 자리', '조심할 것', '이번 주에 할 한 가지', '이번 달 흐름']
+                        : ['지나온 자리', '지금 자리', '앞으로 자리', '세 장 종합', '이번 달 흐름', '개운법']
+          });
       }
       /* 기본 해설에서 이미 보여 준 두 항목은 잠금 미리보기에서 빼고 나머지만 보여 줍니다 */
       var restItems = st.out.items.slice(Math.min(2, st.out.items.length));
@@ -1278,18 +1252,17 @@
       var n = 0, rows = '';
       order.forEach(function (sid) {
         var list = groups[sid];
-        rows += '<section class="cl-sec"><h2>' + S.esc(list[0].sun.ko) + '<i>' + list.length + '명</i></h2>';
+        rows += '<div class="zc-head" style="margin-top:20px"><b>' + S.esc(list[0].sun.ko) + '</b><span>' + list.length + '명</span></div><div class="cgrid">';
         list.forEach(function (x) {
           var isLocked = locked && n >= 3;
-          rows += '<div class="cl-row' + (isLocked ? ' lk' : '') + '">' +
-            '<span class="cl-mask">' + S.esc(x.mask) + '</span>' +
-            '<span class="cl-job">' + S.esc(x.job) + '</span>' +
-            '<span class="cl-moon">달 ' + S.esc(x.moon.ko) + '</span>' +
-            '<span class="cl-el">' + S.esc(x.el.dayEl) + '</span></div>';
+          rows += '<div class="ccard' + (isLocked ? ' lk' : '') + '">' +
+            '<p class="cm">' + S.esc(x.mask) + '</p>' +
+            '<p class="cj">' + S.esc(x.job) + '</p>' +
+            '<p class="cs"><b>해 ' + S.esc(x.sun.ko) + '</b> · 달 ' + S.esc(x.moon.ko) + '<br>' + S.esc(x.el.dayEl) + '</p></div>';
           n++;
-          if (n === 3 && lockBox) rows += lockBox;
+          if (n === 3 && lockBox) rows += '</div>' + '<div class="cgrid">';
         });
-        rows += '</section>';
+        rows += '</div>';
       });
 
       var body = heroHTML({
@@ -1347,6 +1320,7 @@
       var paid = paywallOn() && bought(p.id);
       var body = heroHTML({ art: p.art, k: p.ko, t: p.ko, s: p.sub }) +
         tasteBox('먼저 두세 줄', lines, '무료') +
+        planBox({ hook: o.hook, checks: o.checks, inside: o.inside }) +
         (paid ? paidBlock({ html: o.full })
           : lockFromItems(p, [{ title: '이 주제의 나머지 풀이', paras: [o.blur || '이 주제의 풀이가 이어집니다.'] }],
             { note: '이 주제의 나머지 풀이가 이어집니다.', payNote: p.ko + ' — 한 번 결제로 끝까지 읽습니다.' })) +
@@ -1541,15 +1515,6 @@
     var tp = t.closest('[data-topic]');
     if (tp) { pendingTopic = tp.getAttribute('data-topic'); openAxis('tarot'); return; }
     if (t.closest('[data-lib]')) { renderLibrary(); return; }
-    if (t.closest('[data-price-jump]')) {
-      e.preventDefault();
-      var pb = document.getElementById('price');
-      if (pb) {
-        var py = pb.getBoundingClientRect().top + (window.pageYOffset || 0) - 62;
-        try { window.scrollTo({ top: py, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, py); }
-      }
-      return;
-    }
     if (t.closest('[data-home]')) { home(); return; }
     var eb = t.closest('[data-act="birth"]');
     if (eb) { askBirth = true; if (flow.axis) openAxis(flow.axis, flow.sub); return; }

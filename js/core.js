@@ -114,43 +114,151 @@
     return best;
   }
 
-  /* ---------- 원판 ---------- */
+  /* ---------- 원판 (출생차트) ----------
+     2026-12-04 — 카드 한 장의 격으로 다시 그림.
+     12궁 칸·기호·이름, 하우스 컵스(1·4·7·10 굵게), 행성 글리프+도수, 중심 한 줄.
+     그라데이션 없이 얇은 선과 글자만 씁니다. */
   function wheelSVG(ch) {
     if (!ch || !ch.planets) return '';
-    var S = 340, c = S / 2, R = 154, r = 112, r2 = 78;
+    var VB = 340, c = VB / 2;
+    var R1 = 150, R2 = 147.5, RZ = 141, RZin = 111, RHin = 93, RC = 46;
+    var INK = '#2A2723', GOLD = '#B08A3E', GOLDD = '#8C6B22', LEAF = '#3E5A4C', DIM = '#9C8B62';
     var asc = (ch.angles && ch.timeKnown) ? ch.angles.asc.lon : 0;
     function ang(lon) { return (180 - (lon - asc)) * Math.PI / 180; }
     function pt(lon, rad) { return [c + rad * Math.cos(ang(lon)), c - rad * Math.sin(ang(lon))]; }
-    var o = '<svg class="wheel" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="출생차트 원판">';
-    o += '<circle cx="' + c + '" cy="' + c + '" r="' + R + '" fill="#FFFDF7" stroke="#C9B78A"/>';
-    o += '<circle cx="' + c + '" cy="' + c + '" r="' + (r + 18) + '" fill="none" stroke="#E3E2DC"/>';
-    o += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="#C9B78A" stroke-width=".8"/>';
-    for (var i = 0; i < 12; i++) {
-      var a0 = i * 30, p1 = pt(a0, R), p2 = pt(a0, r);
-      o += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#C9B78A" stroke-width=".7"/>';
-      var mid = pt(a0 + 15, (R + r) / 2 + 6);
-      o += '<text x="' + mid[0].toFixed(1) + '" y="' + (mid[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#8C6B22">' + SIGN_KO[SIGNS[i]].replace('자리', '') + '</text>';
+    function fx(n) { return Number(n).toFixed(1); }
+    function tx(x, y, size, fill, str, weight) {
+      return '<text x="' + fx(x) + '" y="' + fx(y) + '" text-anchor="middle" font-size="' + size +
+        '" fill="' + fill + '"' + (weight ? ' font-weight="' + weight + '"' : '') + '>' + str + '</text>';
     }
+    var o = '<svg class="wheel" viewBox="0 0 ' + VB + ' ' + VB + '" role="img" aria-label="출생차트 원판">';
+    /* 판화의 종이 질감 — 옅은 사선 해칭 (그라데이션 아님) */
+    o += '<defs><pattern id="slhatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<line x1="0" y1="0" x2="0" y2="4" stroke="#2A2723" stroke-width=".3" opacity=".06"/></pattern></defs>';
+    o += '<circle cx="' + c + '" cy="' + c + '" r="' + R1 + '" fill="#FFFCF3" stroke="' + GOLD + '" stroke-width="1"/>';
+    o += '<circle cx="' + c + '" cy="' + c + '" r="' + R1 + '" fill="url(#slhatch)"/>';
+
+    /* 눈금 — 1도 · 5도 · 30도(궁 경계) */
+    for (var d = 0; d < 360; d++) {
+      var isThirty = (d % 30 === 0), isFive = (d % 5 === 0);
+      var len = isThirty ? 8 : (isFive ? 3.6 : 1.8);
+      var a1 = pt(d, R2), a2 = pt(d, R2 - len);
+      o += '<line x1="' + fx(a1[0]) + '" y1="' + fx(a1[1]) + '" x2="' + fx(a2[0]) + '" y2="' + fx(a2[1]) +
+        '" stroke="' + GOLD + '" stroke-width="' + (isThirty ? '.8' : isFive ? '.5' : '.28') + '" opacity="' + (isFive ? '.95' : '.6') + '"/>';
+    }
+    [R2, RZ, RZin, RHin, RC].forEach(function (r, i) {
+      o += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="' + GOLD + '" stroke-width="' + (i === 0 ? 1 : .8) + '"/>';
+      if (i === 0 || i === 2) o += '<circle cx="' + c + '" cy="' + c + '" r="' + (r - 1.7) + '" fill="none" stroke="' + GOLD + '" stroke-width=".4"/>';
+    });
+
+    /* 황도 12궁 — 띠 안에는 기호만, 이름은 띠 밖에 */
+    for (var i = 0; i < 12; i++) {
+      var b0 = i * 30, q1 = pt(b0, RZ), q2 = pt(b0, RZin);
+      o += '<line x1="' + fx(q1[0]) + '" y1="' + fx(q1[1]) + '" x2="' + fx(q2[0]) + '" y2="' + fx(q2[1]) + '" stroke="' + GOLD + '" stroke-width=".5"/>';
+      var gl = pt(b0 + 15, RZ - 9);
+      o += tx(gl[0], gl[1] + 4.6, 13, GOLDD, SIGN_GLYPH[SIGNS[i]] || '');
+      var nm = pt(b0 + 15, RZin + 9);
+      o += tx(nm[0], nm[1] + 3.2, 9.2, GOLDD, SIGN_KO[SIGNS[i]].replace('자리', ''));
+    }
+
+    /* 하우스 — 1·4·7·10 굵게 + 컵스 도수 */
     if (ch.houses && ch.houses.length) {
       ch.houses.forEach(function (h) {
-        var q = pt(h.cusp, r), q2 = pt(h.cusp, r - 16);
-        o += '<line x1="' + q[0].toFixed(1) + '" y1="' + q[1].toFixed(1) + '" x2="' + q2[0].toFixed(1) + '" y2="' + q2[1].toFixed(1) + '" stroke="#8C9A93" stroke-width=".8"/>';
-        var t = pt(h.cusp + 15, r - 8);
-        o += '<text x="' + t[0].toFixed(1) + '" y="' + (t[1] + 3).toFixed(1) + '" text-anchor="middle" font-size="7.5" fill="#8C9A93">' + h.n + '</text>';
+        var major = (h.n === 1 || h.n === 4 || h.n === 7 || h.n === 10);
+        var p1 = pt(h.cusp, RZin), p2 = pt(h.cusp, major ? RC : RHin);
+        o += '<line x1="' + fx(p1[0]) + '" y1="' + fx(p1[1]) + '" x2="' + fx(p2[0]) + '" y2="' + fx(p2[1]) +
+          '" stroke="' + (major ? LEAF : GOLD) + '" stroke-width="' + (major ? 1.15 : .5) + '"/>';
+        var t = pt(h.cusp + (major ? 7 : 15), 102);
+        if (major) o += tx(t[0], t[1] + 3.2, 9.6, LEAF, (h.deg != null ? h.deg : Math.round(((h.cusp % 30) + 30) % 30)) + '\u00B0', 600);
+        else o += tx(t[0], t[1] + 3.2, 9.2, DIM, String(h.n));
       });
     }
-    (ch.planets || []).forEach(function (p, idx) {
-      var rad = r - 30 - (idx % 2) * 13;
-      var q = pt(p.lon, rad);
-      o += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="1.6" fill="#2F5445"/>';
-      o += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] - 5).toFixed(1) + '" text-anchor="middle" font-size="13" fill="#1E3A31">' + (PGLYPH[p.key] || '·') + '</text>';
+
+    /* 행성 — 겹치면 안쪽 고리로, 도수·역행(℞) 표기 */
+    var list = (ch.planets || []).slice().sort(function (a, b) { return a.lon - b.lon; });
+    var used = [];
+    list.forEach(function (p) {
+      function taken(rad) {
+        return used.some(function (u) {
+          var dd = Math.abs(((u.lon - p.lon) % 360 + 540) % 360 - 180);
+          return u.rad === rad && dd < 9;
+        });
+      }
+      var rad = taken(84) ? (taken(66) ? 84 : 66) : 84;
+      var lon = p.lon;
+      if (rad === 84 && taken(84)) lon = p.lon + 5;
+      used.push({ lon: lon, rad: rad });
+      var q = pt(lon, rad);
+      var dq = pt(lon, rad === 84 ? 74 : 56);
+      o += '<line x1="' + fx(q[0]) + '" y1="' + fx(q[1]) + '" x2="' + fx(dq[0]) + '" y2="' + fx(dq[1]) +
+        '" stroke="' + LEAF + '" stroke-width=".4"/>';
+      o += '<circle cx="' + fx(q[0]) + '" cy="' + fx(q[1]) + '" r=".9" fill="' + LEAF + '"/>';
+      o += tx(q[0], q[1] + 4.8, 13.2, INK, PGLYPH[p.key] || '\u00B7');
+      o += tx(dq[0], dq[1] + 2.8, 9.2, LEAF, p.deg + '\u00B0' + (p.retrograde ? '\u211E' : ''));
     });
-    if (ch.angles && ch.timeKnown) {
-      var ap = pt(ch.angles.asc.lon, R + 12);
-      o += '<text x="' + ap[0].toFixed(1) + '" y="' + (ap[1] + 3).toFixed(1) + '" text-anchor="middle" font-size="8" fill="#8E4A32">ASC</text>';
-    }
+
+    /* 중심 — 태양 · 달 · 상승 한 줄씩 */
+    var sun = ch.planets[0], moon = ch.planets[1];
+    var ascS = (ch.angles && ch.timeKnown) ? ch.angles.asc : null;
+    o += tx(c, c - 8, 9.4, GOLDD, sun ? '\u2609 ' + sun.signKo.replace('자리', '') + ' ' + sun.deg + '\u00B0' : '');
+    o += tx(c, c + 5, 9.4, GOLDD, moon ? '\u263D ' + moon.signKo.replace('자리', '') + ' ' + moon.deg + '\u00B0' : '');
+    o += tx(c, c + 18, 9.4, GOLDD, ascS ? 'ASC ' + ascS.signKo.replace('자리', '') + ' ' + ascS.deg + '\u00B0' : 'ASC \u2014');
     o += '</svg>';
     return o;
+  }
+
+  /* 카드 한 장으로 감싼 출생차트 — 제목·캡션·범례 */
+  function chartCard(ch, b) {
+    if (!ch || !ch.planets) return '';
+    var sun = ch.planets[0], moon = ch.planets[1];
+    var asc = (ch.angles && ch.timeKnown) ? ch.angles.asc : null;
+    var cap = '';
+    if (b) {
+      cap = (b.name ? esc(b.name) + ' \u00B7 ' : '') +
+        b.y + '. ' + pad(b.m) + '. ' + pad(b.d) + '. \u00B7 ' +
+        (b.unknown ? '\uC2DC\uAC01 \uBAA8\uB984 \u00B7 \uC815\uC624 \uAE30\uC900' : pad(b.h) + ':' + pad(b.mi)) +
+        (b.city ? ' \u00B7 ' + esc(b.city) : '');
+    }
+    return '<div class="card astro-card">' +
+      '<p class="ac-k">\uCD9C\uC0DD\uCC28\uD2B8</p>' +
+      wheelSVG(ch) +
+      '<p class="ac-sum">\uD0DC\uC591 ' + sun.signKo + ' \u00B7 \uB2EC ' + moon.signKo + (asc ? ' \u00B7 \uC0C1\uC2B9 ' + asc.signKo : '') + '</p>' +
+      '<p class="ac-cap">' + cap + '</p>' +
+      '<p class="ac-legend"><span>\uAE30\uD638 = \uD589\uC131</span><span>\uC22B\uC790 = \uD558\uC6B0\uC2A4</span><span>\uAC00\uC6B4 \uC120 = 1\u00B74\u00B77\u00B710\uAD81</span></p>' +
+      '</div>';
+  }
+
+  /* 별자리 카드 — 12궁 그리드와 상세에 같이 씁니다 */
+  var SIGN_SEASON = { aries: '봄', taurus: '봄', gemini: '봄', cancer: '여름', leo: '여름', virgo: '여름',
+    libra: '가을', scorpio: '가을', sagittarius: '가을', capricorn: '겨울', aquarius: '겨울', pisces: '겨울' };
+  var SIGN_SYM = { aries: '숫양', taurus: '황소', gemini: '쌍둥이', cancer: '게', leo: '사자', virgo: '처녀',
+    libra: '저울', scorpio: '전갈', sagittarius: '궁수', capricorn: '뿔염소', aquarius: '물동이', pisces: '두 물고기' };
+
+  function signCard(sid, o) {
+    o = o || {};
+    var s = signOf(sid);
+    if (!s) return '';
+    var glyph = SIGN_GLYPH[sid] || '';
+    var cn = o.className || '';
+    var idx = SIGNS.indexOf(sid);
+    var from = idx * 30, to = from + 30;
+    var fallback = (window.STARMAP && STARMAP.draw) ? STARMAP.draw(sid) : '<b class="zc-ph">' + glyph + '</b>';
+    var hasArt = !window.ZODIAC_ART || window.ZODIAC_ART.indexOf(sid) >= 0;
+    var art = o.art === false ? '' :
+      '<span class="zc-art' + (hasArt ? ' has' : '') + '">' + fallback +
+      (hasArt ? '<img src="assets/img/zodiac/' + sid + '.webp" alt="' + esc(s.ko) + ' \uC0C1\uC9D5 \uADF8\uB9BC" loading="lazy" decoding="async" ' +
+        'onload="this.parentNode.classList.add(\'has\')" onerror="this.parentNode.classList.remove(\'has\');this.remove()">' : '') +
+      '</span>';
+    return '<div class="zcard ' + cn + '">' +
+      (o.k ? '<p class="zc-k">' + esc(o.k) + '</p>' : '') +
+      (o.art === false ? '<p class="zc-glyph">' + glyph + '</p>' : art) +
+      '<p class="zc-name">' + esc(s.ko) + '</p>' +
+      '<p class="zc-range">' + esc(s.range || '') + '</p>' +
+      '<p class="zc-meta">' + esc(s.el || '') + ' \u00B7 ' + esc(s.ruler || '') + '</p>' +
+      '<p class="zc-sub"><i>' + esc(SIGN_SEASON[sid] || '') + '</i><i>' + from + '\u00B0\u2013' + to + '\u00B0</i><i>' + esc(SIGN_SYM[sid] || '') + '</i></p>' +
+      (o.line !== false ? '<p class="zc-line">' + esc(o.line || s.tag || '') + '</p>' : '') +
+      (o.deg ? '<p class="zc-deg">\uD0DC\uC591 ' + esc(o.deg) + '</p>' : '') +
+      '</div>';
   }
 
   /* ---------- 6축 (공유 카드) — 각을 맺은 수로 셉니다 ---------- */
@@ -309,7 +417,7 @@
     birth: birth, saveBirth: saveBirth, partner: partner, savePartner: savePartner, cityOf: cityOf,
     inputOf: inputOf, chartOf: chartOf, signOf: signOf,
     norm: norm, pad: pad, esc: esc, won: won, dateKey: dateKey, kstNow: kstNow,
-    jdAt: jdAt, posAt: posAt, aspectBetween: aspectBetween, wheelSVG: wheelSVG, zodiacOf: zodiacOf, axesOf: axesOf, radarSVG: radarSVG,
+    jdAt: jdAt, posAt: posAt, aspectBetween: aspectBetween, wheelSVG: wheelSVG, chartCard: chartCard, signCard: signCard, signGlyph: function (id) { return SIGN_GLYPH[id] || ''; }, zodiacOf: zodiacOf, axesOf: axesOf, radarSVG: radarSVG,
     birthFormHTML: birthFormHTML, wireBirthForm: wireBirthForm
   };
 }());

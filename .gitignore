@@ -23,3 +23,6 @@ _design/
 # 유명인 명단 조사 캐시·검증 원본 (이름이 들어 있어 배포하지 않는다 — tools/ 스크립트도 함께 제외)
 .celeb/
 tools/
+
+# 생성 중인 원본 그림(대용량) — 웹용 webp만 저장소에 넣는다
+assets/img/zodiac/_*.png
