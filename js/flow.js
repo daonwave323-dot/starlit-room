@@ -631,7 +631,9 @@
       cal.addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-cal-day]');
         if (!b) return;
-        var line = host.querySelector('[data-cal-line]');
+        /* 출력 자리는 'p.cal-line' 하나입니다. 날짜 단추도 data-cal-line 을 달고 있어서
+           속성 이름만으로 찾으면 문서 순서상 첫 날짜 단추가 잡혀, 단추 안에 긴 문장이 들어가 격자를 넘칩니다. */
+        var line = host.querySelector('p.cal-line[data-cal-line]');
         var cp = prod('calendar');
         var locked = paywallOn() && cp && !bought(cp.id);
         if (line) {
