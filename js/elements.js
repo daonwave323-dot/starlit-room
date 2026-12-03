@@ -452,10 +452,10 @@
     var tail = (tie.length ? ' 함께' : '') + ' 가장 얇아요';
     return '<img class="el-art" src="' + ALCHEMY_ART + '" width="319" height="480" ' +
       'alt="' + S.esc(ALCHEMY_ALT) + '" decoding="async">' +
-      '<p class="el-lead">' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
+      '<p class="el-lead">루나가 전하는 말이에요. ' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
       (b.unknown ? ' · 시각 모름' : ' · ' + S.pad(b.h) + ':' + S.pad(b.mi)) +
       (b.city ? ' · ' + b.city : '')) +
-      ' — 출생차트의 행성과 상승궁을 네 원소로 나눈 비율이에요.</p>' +
+      ' — 네 출생차트를 네 원소로 나눠 본 비율이에요.</p>' +
       barHTML(t) +
       shareBtnHTML() +
       '<div class="el-sec el-oneline">' +
