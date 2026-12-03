@@ -507,7 +507,8 @@
       body.appendChild(probe);
       if (!room()) {
         body.removeChild(probe);
-        flush(true);
+        /* 장 머리로 시작하는 덩이라면 '이어서' 표시를 달지 않습니다 */
+        flush(!/data-ch=/.test(html));
         var again = document.createElement('div');
         again.className = 'rp-atom';
         again.innerHTML = html;
@@ -637,14 +638,15 @@
         '<div class="rp-ch-t"><h2>네 원소의 구성 — 이 차트의 재료</h2>' +
         '<p class="rp-ch-sub">' + NAME + ' · 도판</p></div><p class="rp-ev">근거 ④</p></div>' },
       { html: ratioHTML(t) },
-      { html: '<p class="rp-p">' + esc(toVoice('태양·달·상승궁을 각 2점, 나머지 행성을 1점으로 세었습니다(합계 ' + (t ? t.total : 0) + '점' +
-        (t && t.ascUsed ? '' : ' · 출생시간을 몰라 상승궁 제외') + '). 가장 많이 쓰는 쪽은 ' + (t ? t.strongest : '') +
-        ', 가장 덜 쓰는 쪽은 ' + (t ? t.weakest : '') + '입니다.')) + '</p>' },
       { html: (C ? '<p class="rp-voice">색이 진한 쪽이 지금 많이 꺼내 쓰는 재료예요. ' +
         (t ? '이 차트는 ' + t.strongest + '이 ' + elPct(C, t.strongest) + '%④로 가장 두껍고, ' + t.weakest + '이 ' + elPct(C, t.weakest) + '%④로 가장 얇아요. ' : '') +
         '얇은 쪽이 모자란 사람이라는 뜻은 아니고, 그 자리에서는 다른 사람의 도움이 더 빨리 통한다는 뜻이에요.</p>' : '') },
       { html: seatsHTML(C) },
-      { html: '<p class="rp-note">점수와 원소는 사람을 규정하지 않습니다. 지금 무엇을 더 꺼내쓰는지 보는 참고로만 적습니다.</p>' }
+      { html: '<p class="rp-note">점수와 원소는 사람을 규정하지 않습니다. 지금 무엇을 더 꺼내쓰는지 보는 참고로만 적습니다. 상승궁은 출생 시각을 넣어야 열리며, 시각이 없으면 태양·달과 행성만으로 읽습니다.</p>' },
+      { html: '<div class="rp-howto"><p class="h">이 리포트를 읽는 법</p>' +
+        '<p><b>①</b> 장 첫머리의 <b>근거</b> 줄이 그 장에서 쓴 출생차트 값입니다. 본문의 ①~⑥ 표시는 쪽 아래 각주와 같은 번호예요.</p>' +
+        '<p><b>②</b> 숫자는 판단의 근거일 뿐 결론이 아닙니다. 장마다 <b>오늘 할 한 가지</b>를 하나씩만 두었습니다.</p>' +
+        '<p><b>③</b> 처음부터 읽지 않아도 됩니다. 목차에서 마음이 가는 장부터 펼치세요. 쪽 번호는 오른쪽 아래에 있습니다.</p></div>' }
     ] });
 
     var chapterNo = 0;
