@@ -159,7 +159,7 @@
         row('변형', '별자리 3일 주기', '기본 ' + sc.base + '점'),
         row('달', phaseKo(), (sc.moonAdd >= 0 ? '+' : '') + sc.moonAdd + '점'),
         row('요일', weekdayKey(), (sc.dayAdd >= 0 ? '+' : '') + sc.dayAdd + '점')
-      ]) + '<p class="p" style="margin-top:10px">세 값을 더해 <b>' + sc.score + '°</b>, ' + esc(sc.band.label) + '입니다. ' +
+      ]) + '<p class="p" style="margin-top:10px">세 값을 더해 <b>' + sc.score + '°</b>, ' + esc(sc.band.label) + '이에요. ' +
       esc(sc.band.line) + '</p>', '①');
 
     var hours = ((R.zodiac.hours_by_element || {})[el] || []).map(function (h) {
@@ -170,7 +170,7 @@
       return row(w.day, w.focus, tone);
     });
     var d2 = sec('하루 세 박자 · 이레 표',
-      '<p class="small">' + esc(el) + '의 별에게 오는 세 구간입니다.</p>' + rows(hours) +
+      '<p class="small">' + esc(el) + '의 별에게 오는 세 구간이에요.</p>' + rows(hours) +
       '<p class="small" style="margin-top:14px">이번 주 — 요일마다 할 하나</p>' + rows(week), '②');
 
     var cautions = ((R.zodiac.cautions || []).slice(0, 3)).map(function (c) {
@@ -398,25 +398,25 @@
     var hi = axes.slice().sort(function (a, b) { return b.score - a.score; })[0];
     var lo = axes.slice().sort(function (a, b) { return a.score - b.score; })[0];
     var s0 = sec('총운 — 두 사람의 결',
-      '<p class="p">두 사람을 겹쳐 계산한 여섯 축의 평균은 ' + avg + '점이고, ' + esc(totalBand.label) + ' 쪽입니다. ' +
+      '<p class="p">두 사람을 겹쳐 계산한 여섯 축의 평균은 ' + avg + '점이고, ' + esc(totalBand.label) + ' 쪽이에요. ' +
       esc(totalBand.line) + ' 이 숫자는 관계의 성적표가 아니라, 어느 자리에서 힘이 붙고 어느 자리에서 힘이 빠지는지를 보여 주는 눈금이에요.</p>' +
       '<p class="p">가장 힘이 붙는 자리는 ' + esc(hi.ax.ko) + '(' + hi.score + '점, ' + esc(hi.band.label) + ')이고, ' +
-      '가장 설명이 필요한 자리는 ' + esc(lo.ax.ko) + '(' + lo.score + '점, ' + esc(lo.band.label) + ')입니다. ' +
+      '가장 설명이 필요한 자리는 ' + esc(lo.ax.ko) + '(' + lo.score + '점, ' + esc(lo.band.label) + ')예요. ' +
       '좋은 자리는 그냥 두어도 굴러가지만, 낮은 자리는 말로 확인하지 않으면 같은 곳에서 계속 부딪힙니다.</p>' +
-      '<p class="p">두 사람의 태양 원소는 ' + esc(nmA) + ' 쪽이 ' + elA + ', ' + esc(nmB) + ' 쪽이 ' + elB + '입니다. ' +
+      '<p class="p">두 사람의 태양 원소는 ' + esc(nmA) + ' 쪽이 ' + elA + ', ' + esc(nmB) + ' 쪽이 ' + elB + '예요. ' +
       (elA === elB ? '같은 원소라 설명을 덜 해도 통하는 대신, 둘 다 같은 곳에서 막히면 함께 막힙니다.'
                    : '다른 원소라 서로에게 없는 것을 채워 주지만, 같은 말도 다르게 들립니다. 그래서 확인하는 문장이 이 관계에서는 특히 중요합니다.') +
       '</p>' +
-      '<p class="p">오늘 두 사람의 온도는 ' + today.score + '도입니다. ' + esc(today.band.line || '') + ' ' +
+      '<p class="p">오늘 두 사람의 온도는 ' + today.score + '도예요. ' + esc(today.band.line || '') + ' ' +
       '오늘 하루의 숫자로 관계를 판단하지는 마세요. 다만 오늘 말을 꺼낼지 미룰지 정하는 기준으로는 쓸 수 있습니다.</p>', '·');
 
     var s5 = sec('총평 — 이 관계를 오래 쓰는 법',
       '<p class="p">이 관계의 답은 점수가 아니라 순서에 있습니다. 감정이 올라올 때 사실을 먼저 말하고, 감정은 그다음에 붙이세요. ' +
       '순서가 바뀌면 같은 내용도 싸움이 됩니다.</p>' +
-      '<p class="p">' + esc(lo.ax.ko) + ' 자리는 두 사람이 다른 언어를 쓰는 곳입니다. 여기서는 맞히려 하지 말고 물어보세요. ' +
+      '<p class="p">' + esc(lo.ax.ko) + ' 자리는 두 사람이 다른 언어를 쓰는 곳이에요. 여기서는 맞히려 하지 말고 물어보세요. ' +
       '물어보는 횟수가 늘어날수록 이 자리의 점수는 올라갑니다. 점수는 운명이 아니라 습관으로 바뀌는 값이에요.</p>' +
       '<p class="p">마지막으로, 이 리포트를 두 사람이 함께 읽어 보세요. 한 사람만 읽으면 해석이 한쪽으로 기웁니다. ' +
-      '같이 읽고 "이건 나 같은데" 하는 문장을 하나씩 고르면, 그게 두 사람에게 맞는 풀이입니다.</p>', '·');
+      '같이 읽고 "이건 나 같은데" 하는 문장을 하나씩 고르면, 그게 두 사람에게 맞는 풀이예요.</p>', '·');
 
     out.full = s0 + s1 + s2 + s3 + s4 + s5;
     out.share = {
@@ -460,7 +460,7 @@
       row('해', '2027 정미년', '화(火)의 해'),
       row('내 별', z.ko + ' · ' + el, bonus > 0 ? '+' + bonus : String(bonus)),
       row('띠', br ? br.ko : '—', br ? br.theme : '생일을 넣으면 함께 읽습니다')
-    ]) + '<p class="p" style="margin-top:10px">실제 트랜짓 계산이 아니라 원소 관계로 낸 값입니다. 시기를 단정하지 않습니다.</p>', '①');
+    ]) + '<p class="p" style="margin-top:10px">실제 트랜짓 계산이 아니라 원소 관계로 낸 값이에요. 시기를 단정하지 않아요.</p>', '①');
 
     var months = (R.newyear.months || []).map(function (m) {
       return row(m.label, m.theme, m.temp + ' · ' + m.do + ' / 피할 것 ' + m.avoid);
@@ -476,29 +476,22 @@
       return '<div class="qa"><p class="q">' + esc(q) + '</p><p class="a">' + esc(qa[i] || '') + '</p></div>';
     }).join(''), '④');
 
-    /* 총운 — 두 사람의 결 (포스텔러 순서의 첫 자리) */
-    var hi = axes.slice().sort(function (a, b) { return b.score - a.score; })[0];
-    var lo = axes.slice().sort(function (a, b) { return a.score - b.score; })[0];
-    var s0 = sec('총운 — 두 사람의 결',
-      '<p class="p">두 사람을 겹쳐 계산한 여섯 축의 평균은 ' + avg + '점이고, ' + esc(totalBand.label) + ' 쪽입니다. ' +
-      esc(totalBand.line) + ' 이 숫자는 관계의 성적표가 아니라, 어느 자리에서 힘이 붙고 어느 자리에서 힘이 빠지는지를 보여 주는 눈금이에요.</p>' +
-      '<p class="p">가장 힘이 붙는 자리는 ' + esc(hi.ax.ko) + '(' + hi.score + '점, ' + esc(hi.band.label) + ')이고, ' +
-      '가장 설명이 필요한 자리는 ' + esc(lo.ax.ko) + '(' + lo.score + '점, ' + esc(lo.band.label) + ')입니다. ' +
-      '좋은 자리는 그냥 두어도 굴러가지만, 낮은 자리는 말로 확인하지 않으면 같은 곳에서 계속 부딪힙니다.</p>' +
-      '<p class="p">두 사람의 태양 원소는 ' + esc(nmA) + ' 쪽이 ' + elA + ', ' + esc(nmB) + ' 쪽이 ' + elB + '입니다. ' +
-      (elA === elB ? '같은 원소라 설명을 덜 해도 통하는 대신, 둘 다 같은 곳에서 막히면 함께 막힙니다.'
-                   : '다른 원소라 서로에게 없는 것을 채워 주지만, 같은 말도 다르게 들립니다. 그래서 확인하는 문장이 이 관계에서는 특히 중요합니다.') +
-      '</p>' +
-      '<p class="p">오늘 두 사람의 온도는 ' + today.score + '도입니다. ' + esc(today.band.line || '') + ' ' +
-      '오늘 하루의 숫자로 관계를 판단하지는 마세요. 다만 오늘 말을 꺼낼지 미룰지 정하는 기준으로는 쓸 수 있습니다.</p>', '·');
+    /* 총운 — 이 해의 결 (앞 함수의 변수를 쓰던 자리. 자기 값으로 다시 씀) */
+    var s0 = sec('총운 — 이 해를 한 줄로',
+      '<p class="p">2027년은 ' + esc(z.ko) + '에게 "' + esc(z.theme) + '" 쪽으로 읽히는 해예요. ' +
+      '해 온도는 ' + score + '도로 잡혔고, 이 값은 해의 원소(화)와 내 별의 원소(' + el + ')가 만나는 방식으로 낸 눈금이에요. ' +
+      '실제 트랜짓을 계산한 값이 아니라 원소 관계로 낸 값이라, 시기를 단정하지 않아요.</p>' +
+      '<p class="p">이 해에 힘이 붙는 달은 ' + esc(z.good_month || '') + ', 한 박자 늦추는 게 좋은 달은 ' + esc(z.watch_month || '') + '예요. ' +
+      '같은 한 해라도 어느 달에 무엇을 두느냐로 체감이 달라져요.</p>' +
+      '<p class="p">' + esc(br ? br.theme : '생일을 넣으면 띠까지 함께 읽어요.') + ' ' +
+      '띠와 별을 겹쳐 보면, 같은 해라도 밀 때와 쉴 때가 갈려요.</p>', '·');
 
-    var s5 = sec('총평 — 이 관계를 오래 쓰는 법',
-      '<p class="p">이 관계의 답은 점수가 아니라 순서에 있습니다. 감정이 올라올 때 사실을 먼저 말하고, 감정은 그다음에 붙이세요. ' +
-      '순서가 바뀌면 같은 내용도 싸움이 됩니다.</p>' +
-      '<p class="p">' + esc(lo.ax.ko) + ' 자리는 두 사람이 다른 언어를 쓰는 곳입니다. 여기서는 맞히려 하지 말고 물어보세요. ' +
-      '물어보는 횟수가 늘어날수록 이 자리의 점수는 올라갑니다. 점수는 운명이 아니라 습관으로 바뀌는 값이에요.</p>' +
-      '<p class="p">마지막으로, 이 리포트를 두 사람이 함께 읽어 보세요. 한 사람만 읽으면 해석이 한쪽으로 기웁니다. ' +
-      '같이 읽고 "이건 나 같은데" 하는 문장을 하나씩 고르면, 그게 두 사람에게 맞는 풀이입니다.</p>', '·');
+    var s5 = sec('총평 — 이 해를 오래 쓰는 법',
+      '<p class="p">한 해를 쓰는 방식은 크게 두 가지예요. 벌리는 해로 쓰거나, 끝내는 해로 쓰거나. ' +
+      '이 해는 ' + (score >= 75 ? '벌리기보다 끝내는 쪽에 힘이 붙어요.' : '새로 벌이기보다 지키는 쪽에 힘이 붙어요.') + '</p>' +
+      '<p class="p">' + esc(z.ko) + '의 해에는 특히 ' + esc(z.watch_month || '조심할 달') + '을 표시해 두세요. ' +
+      '그 달에 결정을 몰아넣지 않으면, 나머지 열한 달이 훨씬 편해져요.</p>' +
+      '<p class="p">연말에 이 리포트를 다시 펼쳐 보세요. 같은 문장이 다르게 읽히면, 그게 이 해의 값이에요.</p>', '·');
 
     out.full = s0 + s1 + s2 + s3 + s4 + s5;
   }
