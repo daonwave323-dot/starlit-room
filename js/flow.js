@@ -576,7 +576,7 @@
         (doneBefore ? '' : '<button class="orb-hit" type="button" data-orb-hit aria-label="수정구를 문질러 주세요"></button>') +
         '</div>' +
         '</div>' +
-        '<p class="orb-hint" data-orb-hint>' + (doneBefore ? '루나가 오늘의 말을 꺼내 두었습니다' : '수정구를 손가락으로 문질러 보세요') + '</p>';
+        '<p class="orb-hint" data-orb-hint>' + (doneBefore ? '루나가 오늘의 말을 꺼내 두었습니다' : '하루에 한 번, 수정구를 문질러 보세요') + '</p>';
 
       var body = scene +
         '<div class="op-read' + (doneBefore ? ' on' : '') + '" data-op-read>' +
