@@ -12,7 +12,8 @@
     story: { w: 1080, h: 1920, ko: '스토리 9:16', tag: 'story' },
     square: { w: 1080, h: 1080, ko: '정사각 1:1', tag: 'square' }
   };
-  var SITE = 'thestarlitroom.com';
+  /* 사이트 주소는 js/site-config.js 한 곳에서만 읽습니다(2026-12-04). */
+  var SITE = (window.SITE && window.SITE.host) || 'daonwave323-dot.github.io/starlit-room';
   var SERIF = '"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",serif';
   var SANS = '"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
   var AX = ['중심', '감정', '사고', '관계', '추진', '성장'];

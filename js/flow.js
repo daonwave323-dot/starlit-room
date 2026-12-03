@@ -71,6 +71,30 @@
   }
 
   var SHARE_DATA = {}, shareSeq = 0;
+  /* 홍보용 공유 카드(정사각·세로·가로) — js/promo-share.js */
+  var PROMO_DATA = {}, promoSeq = 0;
+  function promoBtn(data, label) {
+    var key = 'pr' + (++promoSeq);
+    PROMO_DATA[key] = data;
+    return '<button class="el-share" type="button" data-promo="' + key + '"><i>↗</i>' +
+      S.esc(label || '결과 카드 공유') + '</button>';
+  }
+  function promoFullData() {
+    var b = S.birth();
+    var t = (window.ELEMENTS && b) ? window.ELEMENTS.tally(b) : null;
+    var d = { kind: '종합 리포트', title: '한 권으로 읽은 나',
+      sub: '오늘 · 별자리 · 차트를 겹쳐 읽었습니다',
+      art: 'assets/img/witch-alchemist.webp', fileTag: '종합-리포트',
+      link: (window.PROMO ? window.PROMO.link('#/full') : '') };
+    if (t) {
+      var ELS = ['불', '물', '공기', '흙'];
+      d.ratios = ELS.map(function (el, i) { return { ko: el, pct: t.pct[i] }; });
+      d.weak = { ko: t.weakest, pct: t.pct[ELS.indexOf(t.weakest)] };
+      d.strongKo = t.strongest;
+      d.strongPct = t.pct[ELS.indexOf(t.strongest)];
+    }
+    return d;
+  }
   function shareBtn(out) {
     if (!out || !window.SHARE) return '';
     var key = 's' + (shareSeq++);
@@ -403,6 +427,7 @@
   function partnerForm(p, isMine) {
     return '<div class="op-form"><p class="op-form-k">' + (isMine ? '내 출생 정보' : '상대의 생년월일') + '</p>' +
       '<p class="lead">' + (isMine ? '내 정보가 먼저 필요합니다. 이 브라우저에만 저장됩니다.' : '상대 정보도 이 브라우저에만 저장됩니다.') + '</p>' +
+      (isMine ? '' : '<p class="op-consent">상대방에게 알리고 동의를 받은 뒤 입력해 주세요.</p>') +
       (isMine ? '' : '<div class="frow"><span class="lbl">상대를 부르는 이름</span>' +
         '<input type="text" data-pname placeholder="예: 미선" style="width:100%;margin-top:6px;padding:10px 12px;' +
         'border:1px solid var(--gold);border-radius:11px;background:#FFFDF8"></div><div style="margin-top:12px"></div>') +
@@ -799,7 +824,8 @@
             note: '아래 ' + items.length + '개 항목과 세 자리 교차, PDF 소장본이 이어집니다.',
             payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.',
             beforePay: (window.ELEMENTS ? window.ELEMENTS.optionHTML(f) : '')
-          }));
+          })) +
+        '<div class="op-foot">' + promoBtn(promoFullData(), '결과 카드 공유') + '</div>';
       return [pageStep({
         k: '', body: body,
         getCfg: function () { return { product: f, html: catHTML(items) + extra }; }
@@ -1359,22 +1385,38 @@
         var d = new Date(r.at);
         var tk = '타로';
         if (P) P.TOPICS.forEach(function (t) { if (t.id === r.topic) tk = t.ko; });
-        return '<button class="st-lib-row" type="button" data-open-reading="' + r.id + '">' +
+        var first = (r.cards && r.cards[0]) ? cardById(r.cards[0].id) : null;
+        var share = {
+          kind: '타로 · ' + tk, title: (r.mode === 'three' ? '세 장' : '한 장'),
+          line: r.line || '', art: (first && first.art) || 'assets/img/witch-alchemist.webp',
+          fileTag: '타로-' + tk,
+          link: (window.PROMO ? window.PROMO.link('#/tarot') : '')
+        };
+        return '<div class="st-lib-item">' +
+          '<button class="st-lib-row" type="button" data-open-reading="' + r.id + '">' +
           '<span class="ic">✦</span><span class="tx"><b>' + S.esc(tk + ' · ' + (r.mode === 'three' ? '세 장' : '한 장')) + '</b>' +
           '<span>' + S.esc(r.line || '') + '</span>' +
           '<span>' + d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.</span></span>' +
-          '<span class="go">다시 보기 ›</span></button>';
+          '<span class="go">다시 보기 ›</span></button>' +
+          promoBtn(share, '공유') + '</div>';
       }).join('') + '</div>';
     }
     if (list.length) {
       body += '<p class="lib-k" style="margin-top:24px">결제한 결과</p><div class="st-lib">' + list.map(function (o) {
         var p = prod(o.product);
         var d = new Date(o.at);
-        return '<button class="st-lib-row" type="button" data-open-product="' + o.product + '">' +
+        var share = {
+          kind: (p && p.ko) || o.product, title: o.name || (p && p.ko) || '별빛 서재',
+          sub: (p && p.sub) || '', art: 'assets/img/witch-alchemist.webp', fileTag: '보관함',
+          link: (window.PROMO ? window.PROMO.link('#/library') : '')
+        };
+        return '<div class="st-lib-item">' +
+          '<button class="st-lib-row" type="button" data-open-product="' + o.product + '">' +
           '<span class="ic">✧</span><span class="tx"><b>' + S.esc(o.name || (p && p.ko) || o.product) + '</b>' +
           '<span>' + won(o.price) + '원 · ' + S.esc(o.methodName || '카드') + ' · ' +
           d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.</span></span>' +
-          '<span class="go">다시 보기 ›</span></button>';
+          '<span class="go">다시 보기 ›</span></button>' +
+          promoBtn(share, '공유') + '</div>';
       }).join('') + '</div>';
     }
     body += '</div>';
@@ -1530,6 +1572,11 @@
     if (sh && window.SHARE) {
       var d = SHARE_DATA[sh.getAttribute('data-share')];
       if (d) { window.SHARE.open(d); return; }
+    }
+    var pm = t.closest('[data-promo]');
+    if (pm && window.PROMO) {
+      var pd = PROMO_DATA[pm.getAttribute('data-promo')];
+      if (pd) { window.PROMO.open(pd); return; }
     }
     var pr = t.closest('[data-print]');
     if (pr) { try { window.print(); } catch (err) {} return; }

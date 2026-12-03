@@ -395,6 +395,32 @@
       '</button></div>';
   }
 
+  /* ⑦ 공유 카드 데이터 — 생년월일·시각은 넣지 않습니다. 사이트 주소만. */
+  function pctText(v) {
+    var n = Math.round(v * 10) / 10;
+    return (n % 1 === 0) ? String(n) : n.toFixed(1);
+  }
+  function shareData(t) {
+    var el = t.weakest, idx = ELS.indexOf(el);
+    var si = ELS.indexOf(t.strongest);
+    return {
+      kind: '원소 균형 진단',
+      title: '나의 네 원소',
+      sub: '가장 많이 쓰는 쪽은 ' + t.strongest + ' ' + pctText(t.pct[si]) +
+        '% · 가장 덜 쓰는 쪽은 ' + el + ' ' + pctText(t.pct[idx]) + '%',
+      ratios: ELS.map(function (e, i) { return { ko: e, pct: t.pct[i] }; }),
+      weak: { ko: el, pct: t.pct[idx], line: LINES[el][t.state[el]][0] },
+      strongKo: t.strongest, strongPct: t.pct[si],
+      art: 'assets/img/witch-alchemist.webp',
+      fileTag: '원소-균형-진단',
+      link: (window.PROMO ? window.PROMO.link('#/elements') : '')
+    };
+  }
+  function shareBtnHTML() {
+    if (!window.PROMO) return '';
+    return '<button class="el-share" type="button" data-elements-share><i>↗</i>이 결과 공유 카드로 남기기</button>';
+  }
+
   /* ── 6. 진단 화면 ────────────────────────────────────────── */
   function noticeHTML() {
     return '<div class="st-notice" style="margin-top:22px">' +
@@ -425,6 +451,7 @@
       (b.city ? ' · ' + b.city : '')) +
       ' 출생차트의 행성과 상승궁을 네 원소로 나눈 비율입니다.</p>' +
       barHTML(t) +
+      shareBtnHTML() +
       '<div class="el-sec">' +
         '<p class="el-k">가장 덜 쓰는 원소 — ' + el + ' ' + pW + '%</p>' +
         '<h2 class="el-h2">' + el + '은 지금 ' + STATE_KO[st] + '</h2>' +
@@ -481,6 +508,8 @@
       wire: function (host) {
         var rb = host.querySelector('[data-el-rebirth]');
         if (rb) rb.addEventListener('click', function () { forceForm = true; if (rebuildFn) rebuildFn(); });
+        var sb = host.querySelector('[data-elements-share]');
+        if (sb) sb.addEventListener('click', function () { if (window.PROMO) window.PROMO.open(shareData(t)); });
       }
     }];
   }
