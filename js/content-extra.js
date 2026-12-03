@@ -409,7 +409,7 @@
       (pure ? ' 여덟 괘 가운데 ' + pure + '예요.' : '') +
       ' 아래는 ' + lower.line + ', 위는 ' + upper.line + '예요.';
     var p2 = '아래가 ' + lower.nat + '의 성질을 띠고 위가 ' + upper.nat + '의 성질을 띠니, 오늘의 일은 ' + lower.line + '는 쪽에서 시작해 ' +
-      upper.line + '는 쪽으로 흘러갑니다.';
+      upper.line + '는 쪽으로 흘러가요.';
     var p3 = moving.length
       ? '움직이는 효가 ' + moving.join(' · ') + '번째에 있어요. 그 자리에서 결정이 한 번 바뀌어요.'
       : '움직이는 효가 없어요. 오늘은 세운 그대로 두는 편이 나아요.';

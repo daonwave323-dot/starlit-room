@@ -130,7 +130,7 @@
         '<p class="real-meta">' + esc(label) + ' · ' + esc(dateText()) + ' · 달 ' + esc(sc.sign.element) + '</p>') +
       card(p(sc.day.general[0]) +
         '<p class="small" style="margin-top:8px">' + esc(sc.band.line) +
-        (ctx && ctx.birth ? '' : ' 생일을 넣으면 내 별자리·띠로 다시 읽습니다.') + '</p>') + guardHTML(ctx);
+        (ctx && ctx.birth ? '' : ' 생일을 넣으면 내 별자리·띠로 다시 읽어요.') + '</p>') + guardHTML(ctx);
     out.share = {
       type: 'today', kind: '오늘의 한 문장', line: sc.day.line,
       sub: sc.band.label + ' · ' + sc.score + '°', signLabel: label,
@@ -351,7 +351,7 @@
 
     out.free =
       '<div class="card" style="padding:10px 8px 4px">' + S.radarSVG(axes.map(function (x) { return x.score / 100; }), (nmA.slice(0, 1) + nmB.slice(0, 1)), axes.map(function (x) { return x.ax.ko; })) +
-      '<p class="small" style="text-align:center;margin-top:2px">두 사람을 겹친 여섯 축 — 원고의 채점표로 계산했습니다</p></div>' +
+      '<p class="small" style="text-align:center;margin-top:2px">두 사람을 겹친 여섯 축 — 원고의 채점표로 계산했어요</p></div>' +
       card('<p class="small" style="color:var(--gold-d);font-weight:700">' + esc(nmA) + ' ♥ ' + esc(nmB) + '</p>' +
         '<div class="axlist">' + axisRows + '</div>' +
         '<p class="p" style="margin-top:10px"><b>' + esc(totalBand.label) + '</b> — ' + esc(totalBand.line) + '</p>') +
@@ -392,7 +392,7 @@
     var qa = elementQaKey(elA, elB);
     var s4 = sec('질문 세 개', qa ? qa.map(function (x) {
       return '<div class="qa"><p class="q">' + esc(x.q) + '</p><p class="a">' + esc(x.a) + '</p></div>';
-    }).join('') : '<p class="p">이 원소 조합의 답변 자리가 비어 있습니다.</p>', '④');
+    }).join('') : '<p class="p">이 원소 조합의 답변 자리가 비어 있어요.</p>', '④');
 
     /* 총운 — 두 사람의 결 (포스텔러 순서의 첫 자리) */
     var hi = axes.slice().sort(function (a, b) { return b.score - a.score; })[0];
@@ -402,20 +402,20 @@
       esc(totalBand.line) + ' 이 숫자는 관계의 성적표가 아니라, 어느 자리에서 힘이 붙고 어느 자리에서 힘이 빠지는지를 보여 주는 눈금이에요.</p>' +
       '<p class="p">가장 힘이 붙는 자리는 ' + esc(hi.ax.ko) + '(' + hi.score + '점, ' + esc(hi.band.label) + ')이고, ' +
       '가장 설명이 필요한 자리는 ' + esc(lo.ax.ko) + '(' + lo.score + '점, ' + esc(lo.band.label) + ')예요. ' +
-      '좋은 자리는 그냥 두어도 굴러가지만, 낮은 자리는 말로 확인하지 않으면 같은 곳에서 계속 부딪힙니다.</p>' +
+      '좋은 자리는 그냥 두어도 굴러가지만, 낮은 자리는 말로 확인하지 않으면 같은 곳에서 계속 부딪혀요.</p>' +
       '<p class="p">두 사람의 태양 원소는 ' + esc(nmA) + ' 쪽이 ' + elA + ', ' + esc(nmB) + ' 쪽이 ' + elB + '예요. ' +
-      (elA === elB ? '같은 원소라 설명을 덜 해도 통하는 대신, 둘 다 같은 곳에서 막히면 함께 막힙니다.'
-                   : '다른 원소라 서로에게 없는 것을 채워 주지만, 같은 말도 다르게 들립니다. 그래서 확인하는 문장이 이 관계에서는 특히 중요합니다.') +
+      (elA === elB ? '같은 원소라 설명을 덜 해도 통하는 대신, 둘 다 같은 곳에서 막히면 함께 막혀요.'
+                   : '다른 원소라 서로에게 없는 것을 채워 주지만, 같은 말도 다르게 들려요. 그래서 확인하는 문장이 이 관계에서는 특히 중요해요.') +
       '</p>' +
       '<p class="p">오늘 두 사람의 온도는 ' + today.score + '도예요. ' + esc(today.band.line || '') + ' ' +
-      '오늘 하루의 숫자로 관계를 판단하지는 마세요. 다만 오늘 말을 꺼낼지 미룰지 정하는 기준으로는 쓸 수 있습니다.</p>', '·');
+      '오늘 하루의 숫자로 관계를 판단하지는 마세요. 다만 오늘 말을 꺼낼지 미룰지 정하는 기준으로는 쓸 수 있어요.</p>', '·');
 
     var s5 = sec('총평 — 이 관계를 오래 쓰는 법',
-      '<p class="p">이 관계의 답은 점수가 아니라 순서에 있습니다. 감정이 올라올 때 사실을 먼저 말하고, 감정은 그다음에 붙이세요. ' +
-      '순서가 바뀌면 같은 내용도 싸움이 됩니다.</p>' +
+      '<p class="p">이 관계의 답은 점수가 아니라 순서에 있어요. 감정이 올라올 때 사실을 먼저 말하고, 감정은 그다음에 붙이세요. ' +
+      '순서가 바뀌면 같은 내용도 싸움이 돼요.</p>' +
       '<p class="p">' + esc(lo.ax.ko) + ' 자리는 두 사람이 다른 언어를 쓰는 곳이에요. 여기서는 맞히려 하지 말고 물어보세요. ' +
-      '물어보는 횟수가 늘어날수록 이 자리의 점수는 올라갑니다. 점수는 운명이 아니라 습관으로 바뀌는 값이에요.</p>' +
-      '<p class="p">마지막으로, 이 리포트를 두 사람이 함께 읽어 보세요. 한 사람만 읽으면 해석이 한쪽으로 기웁니다. ' +
+      '물어보는 횟수가 늘어날수록 이 자리의 점수는 올라가요. 점수는 운명이 아니라 습관으로 바뀌는 값이에요.</p>' +
+      '<p class="p">마지막으로, 이 리포트를 두 사람이 함께 읽어 보세요. 한 사람만 읽으면 해석이 한쪽으로 기울어요. ' +
       '같이 읽고 "이건 나 같은데" 하는 문장을 하나씩 고르면, 그게 두 사람에게 맞는 풀이예요.</p>', '·');
 
     out.full = s0 + s1 + s2 + s3 + s4 + s5;
@@ -459,7 +459,7 @@
     var s1 = sec('해 온도와 근거', rows([
       row('해', '2027 정미년', '화(火)의 해'),
       row('내 별', z.ko + ' · ' + el, bonus > 0 ? '+' + bonus : String(bonus)),
-      row('띠', br ? br.ko : '—', br ? br.theme : '생일을 넣으면 함께 읽습니다')
+      row('띠', br ? br.ko : '—', br ? br.theme : '생일을 넣으면 함께 읽어요')
     ]) + '<p class="p" style="margin-top:10px">실제 트랜짓 계산이 아니라 원소 관계로 낸 값이에요. 시기를 단정하지 않아요.</p>', '①');
 
     var months = (R.newyear.months || []).map(function (m) {
@@ -532,7 +532,7 @@
       '<div class="pils">' + pillars + '</div>' +
       '<p class="small">' + esc(r.summary.text) + ' · 일간 ' + esc(r.ilgan.ko) + '</p>' +
       ((r.warnings || []).indexOf('near_term_boundary') >= 0 ? '<p class="small" style="color:var(--lock)">절입 경계에 가까워 유파에 따라 다를 수 있어요.</p>' : '') +
-      ((r.warnings || []).indexOf('time_unknown') >= 0 ? '<p class="small">태어난 시각을 몰라 세 기둥으로 계산했습니다.</p>' : '') +
+      ((r.warnings || []).indexOf('time_unknown') >= 0 ? '<p class="small">태어난 시각을 몰라 세 기둥으로 계산했어요.</p>' : '') +
       '</div>';
     var free = '<div class="card saju">' + head +
       '<div class="ohangs">' + bars + '</div>' +

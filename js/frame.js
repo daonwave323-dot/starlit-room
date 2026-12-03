@@ -121,11 +121,11 @@
     var line1 = '행성 VSOP87D(Bretagnon & Francou 1988) · 달 ELP-2000/82 · 하우스 플라시두스 · 시간대 IANA tzdata';
     var line2 = b
       ? ('출생 ' + b.y + '.' + pad2(b.m) + '.' + pad2(b.d) + (b.unknown || b.h == null ? ' · 시각 미입력(정오 12:00 기준, 상승궁 제외)' : ' · ' + pad2(b.h) + ':' + pad2(b.mi == null ? 0 : b.mi)) + ' · ' + (b.city || '서울'))
-      : '생일 미입력 · 저장하지 않습니다';
+      : '생일 미입력 · 저장하지 않아요';
     return '<div class="fr-basis">' +
       '<b>계산 기준</b> <span>' + S.esc(line1) + '</span>' +
       '<span class="fr-basis-2">' + S.esc(line2) + '</span>' +
-      '<span class="fr-basis-2">해석은 오락과 자기 이해를 위한 참고이며, 계산값이 바뀌면 문장도 함께 바뀝니다.</span>' +
+      '<span class="fr-basis-2">해석은 오락과 자기 이해를 위한 참고이며, 계산값이 바뀌면 문장도 함께 바뀌어요.</span>' +
       '</div>';
   }
 
