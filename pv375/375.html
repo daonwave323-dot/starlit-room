@@ -16,21 +16,16 @@
 <script>
   var q = new URLSearchParams(location.search);
   var f = document.getElementById('f');
-  if (q.get('u')) f.src = q.get('u');
   if (q.get('h')) { f.style.height = q.get('h') + 'px'; document.getElementById('bar').textContent = '375 × ' + q.get('h'); }
-  /* 검수용: 오늘의 수정구를 이미 문지른 상태로 시작 (앱이 쓰는 키와 같은 자리) */
-  f.addEventListener('load', function () {
-    if (q.get('orb') !== '1') return;
-    try {
-      var w = f.contentWindow, d = new Date(w.Date.now() + (w.Date.now() ? 0 : 0));
-      var t = new Date(Date.now() + 9 * 3600 * 1000);   /* KST */
+  /* 검수용: 오늘의 수정구를 이미 문지른 상태로 시작 (같은 출처라 여기서 바로 기록) */
+  try {
+    if (q.get('orb') === '1') {
+      var t = new Date(Date.now() + 9 * 3600 * 1000);
       var key = t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
-      if (w.localStorage.getItem('starlit.orb.' + key) !== '1') {
-        w.localStorage.setItem('starlit.orb.' + key, '1');
-        w.location.reload();
-      }
-    } catch (e) { document.getElementById('bar').textContent = 'orb seed err: ' + e.message; }
-  });
+      localStorage.setItem('starlit.orb.' + key, '1');
+    }
+  } catch (e) { document.getElementById('bar').textContent = 'seed err: ' + e.message; }
+  if (q.get('u')) f.src = q.get('u');
   /* 같은 출처(같은 GitHub Pages 경로)라 안쪽 문서를 만질 수 있습니다 — 검수용 스크롤 훅 */
   window.__go = function (sel, off) {
     try {
