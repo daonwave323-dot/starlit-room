@@ -1,0 +1,477 @@
+/* 별빛 서재 · 행성 인장 애드온 (2026-12-04)
+   ─────────────────────────────────────────────────────────────
+   인장은 단독 상품이 아닙니다. 유료 결제 화면 안의 '선택 추가'입니다.
+
+   상품 구조 (2026-12-04 원강 님 확정 — 값을 새로 만들지 않습니다)
+     · 기본 4,900원 — 인장 1장 + 왜 이 인장인지 조합 판단 3~5줄 + 해설 1장 + 인쇄용 파일(PNG·PDF)
+     · 세트 9,900원 — 인장 3종 + 조합 해설. 종합 리포트(19,900원) 화면에서만 보입니다.
+
+   붙는 자리 (세 곳뿐)
+     · 내 차트(2,900) → 출생차트에서 각도가 가장 좁은 행성
+     · 타로(한 장 2,900 · 세 장 4,900) → 뽑은 카드의 원소
+     · 종합 리포트(19,900) → 부족한 원소 + 약한 행성 (세트는 여기서만)
+   같은 사람의 여러 축이 같은 인장을 가리키면 한 장으로 합칩니다(중복 금지).
+
+   문양: assets/img/seals/{이름}.svg — work/starlit-seals/svg/ 에서 만든 창작 도안(18종).
+   저작권 있는 원본 도해를 옮긴 것이 아닙니다.
+
+   결제는 아직 열지 않았습니다(js/config.js PAYWALL_READY=false).
+   여기서는 고른 값과 합계만 화면에 반영하고, 파일 전송은 붙이지 않습니다.
+*/
+(function () {
+  'use strict';
+  var S = window.SL;
+  if (!S) return;
+
+  var PRICE = 4900;        /* 애드온 기본값 */
+  var SET_PRICE = 9900;    /* 종합 리포트 구매자용 세 축 세트 */
+  var KEY = 'starlit.addon.seal';
+  var KEY_ALCHEMY = 'starlit.addon.alchemy';
+  var INTENT_MAX = 256;
+
+  /* ── 도안 경로는 이 두 줄에서만 정합니다 (2026-12-04 지시) ────────────────
+     · 원본: work/starlit-seals/svg/{slug}.svg → assets/img/seals/{slug}.svg
+     · 작은 크기 변형: work/starlit-seals/svg/small/{slug}.svg → assets/img/seals/small/{slug}.svg
+       (작은 크기에서 테두리가 흐려지는 문제로 따로 나올 예정 — 아직 없으면 원본을 씁니다)
+     그림만 새로 그려 갈아 끼울 때는 이 폴더에 같은 이름으로 넣으면 코드는 그대로입니다. */
+  var ASSET = 'assets/img/seals/';
+  var SMALL_ASSET = ASSET + 'small/';
+  var SMALL_READY = false;      /* small 세트를 복사해 넣은 뒤 true 로 바꿉니다 */
+  var SMALL_MAX = 128;          /* 이 크기(px) 이하의 카드 미리보기는 small 세트를 씁니다 */
+  function sealSrc(slug, size) {
+    return (SMALL_READY && size && size <= SMALL_MAX ? SMALL_ASSET : ASSET) + slug + '.svg';
+  }
+
+  /* ── 1. 인장 18종 ────────────────────────────────────────────
+     이름·원소·행성·한 줄 성격은 work/starlit-seals/인장-18종-목록.md 와 같은 값입니다.
+     '이 인장은 OO행성의 힘을 가진다'고 단정하지 않고 '~의 성격'으로만 적습니다. */
+  var SEALS = {
+    protect:  { ko: '보호',    el: '흙', pl: '토성', line: '경계를 세우고 흔들리지 않게 붙드는 성격', when: '새 일을 시작하기 전, 내 자리를 지켜야 할 때' },
+    defense:  { ko: '방어',    el: '불', pl: '화성', line: '들어오는 것을 막아 서는 성격', when: '부탁이 부담스럽거나 마음이 흔들릴 때' },
+    wealth:   { ko: '재물',    el: '불', pl: '목성', line: '쌓이고 넓어지는 흐름을 담는 성격', when: '돈의 흐름을 정리하고 세어 볼 때' },
+    bond:     { ko: '관계',    el: '흙', pl: '금성', line: '두 사람 사이에 놓이는 자리의 성격', when: '연락이 끊긴 사이를 다시 잇고 싶을 때' },
+    allure:   { ko: '매력',    el: '공기', pl: '금성', line: '사람의 시선이 머무는 성격', when: '처음 만나는 자리, 보여 주는 날' },
+    wish:     { ko: '소원',    el: '불', pl: '목성', line: '바라는 쪽으로 마음을 모으는 성격', when: '바라는 것을 구체적으로 적어 둘 때' },
+    heal:     { ko: '치유',    el: '물', pl: '달',   line: '천천히 채워지고 풀려 가는 성격', when: '쉬어야 하는 걸 알면서 미루고 있을 때' },
+    tide:     { ko: '감정',    el: '물', pl: '달',   line: '밀물과 썰물처럼 오갔다 빠지는 성격', when: '감정의 높낮이가 심한 날' },
+    purify:   { ko: '정화',    el: '불', pl: '태양', line: '묵은 것을 씻어 내리는 성격', when: '묵은 것을 버리고 방을 비울 때' },
+    travel:   { ko: '여행',    el: '공기', pl: '수성', line: '길을 찾고 옮겨 가는 성격', when: '낯선 곳으로 떠나거나 길을 바꿀 때' },
+    drive:    { ko: '추진',    el: '불', pl: '화성', line: '멈춰 있던 것을 밀어 올리는 성격', when: '미뤄 둔 일의 첫 단계를 열 때' },
+    focus:    { ko: '집중',    el: '불', pl: '화성', line: '한 점으로 모아 좁히는 성격', when: '해야 할 일이 많아 하나도 못 잡을 때' },
+    intuition:{ ko: '직관',    el: '물', pl: '달',   line: '말이 되기 전에 먼저 알아차리는 성격', when: '설명하기 어려운 느낌이 결정을 막을 때' },
+    study:    { ko: '학문',    el: '공기', pl: '수성', line: '읽고 쌓아 올리는 성격', when: '배움을 오래 끌고 가야 할 때' },
+    wisdom:   { ko: '지혜',    el: '공기', pl: '수성', line: '여러 조각을 하나로 꿰는 성격', when: '같은 고민이 반복되어 물음을 바꿔 볼 때' },
+    honor:    { ko: '인정',    el: '불', pl: '태양', line: '드러나고 환해지는 자리의 성격', when: '애쓴 것을 스스로에게 확인해 줄 때' },
+    close:    { ko: '정리',    el: '흙', pl: '토성', line: '열어 둔 것을 닫고 매듭짓는 성격', when: '끝내야 할 일에 마침표를 찍을 때' },
+    begin:    { ko: '새 시작', el: '불', pl: '태양', line: '열린 자리에서 다시 일어서는 성격', when: '멈춘 뒤 다시 첫걸음을 뚫을 때' }
+  };
+
+  /* 원소 하나에 인장 하나 — '덜 꺼내 쓰는 원소'에 곧바로 붙는 자리.
+     같은 원소에 여러 인장이 있어도 추천은 한 장만 냅니다(사람이 고르는 목록이 아니라 우리가 고르는 한 장). */
+  var EL_PICK = { '불': 'drive', '물': 'heal', '공기': 'wisdom', '흙': 'close' };
+
+  /* 행성 하나에 인장 하나 — 각도가 좁은(=다른 자리와 덜 이어진) 행성에 붙는 자리. */
+  var PL_PICK = {
+    sun: 'honor', moon: 'intuition', mercury: 'study', venus: 'bond', mars: 'focus',
+    jupiter: 'wish', saturn: 'protect', uranus: 'begin', neptune: 'heal', pluto: 'close'
+  };
+  var PL_KO = { sun: '태양', moon: '달', mercury: '수성', venus: '금성', mars: '화성',
+    jupiter: '목성', saturn: '토성', uranus: '천왕성', neptune: '해왕성', pluto: '명왕성' };
+  var PL_ORDER = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+
+  /* 타로 수트 → 원소. 메이저 카드는 카드 데이터의 element를 그대로 씁니다. */
+  var SUIT_EL = { wands: '불', cups: '물', swords: '공기', pentacles: '흙' };
+
+  var BASE = { chart: 2900, tarot: 2900, full: 19900 };
+  var SCREEN_KO = { chart: '내 차트', tarot: '타로', full: '종합 리포트' };
+  var FIXED = ['효과를 보장하지 않습니다', '의학·법률·투자 조언이 아닙니다', '디지털 상품은 다운로드 후 환불되지 않습니다'];
+
+  /* ── 2. 작은 도우미 ─────────────────────────────────────── */
+  function josa(word, a, b) {
+    var s = String(word || ''), c = s.charCodeAt(s.length - 1);
+    var jong = (c >= 0xAC00 && c <= 0xD7A3) ? (c - 0xAC00) % 28 !== 0 : false;
+    return s + (jong ? a : b);
+  }
+  function pctText(v) { var n = Math.round(v * 10) / 10; return (n % 1 === 0) ? String(n) : n.toFixed(1); }
+  function esc(s) { return S.esc(String(s == null ? '' : s)); }
+  function won(n) { return S.won(n); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ── 3. 고른 값 보관 (이 브라우저에만) ───────────────────────
+     이름·의도는 사람이 직접 적은 개인 정보라 서버로 보내지 않습니다.
+     공유 카드에도 넣지 않습니다(js/share.js 가 이 값을 읽지 않음). */
+  function read() {
+    var d = { name: '', intent: '', on: {}, set: {} };
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (v && typeof v === 'object') {
+        d.name = typeof v.name === 'string' ? v.name.slice(0, 40) : '';
+        d.intent = typeof v.intent === 'string' ? v.intent.slice(0, INTENT_MAX) : '';
+        d.on = (v.on && typeof v.on === 'object') ? v.on : {};
+        d.set = (v.set && typeof v.set === 'object') ? v.set : {};
+      }
+    } catch (e) {}
+    return d;
+  }
+  function write(d) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  function isOn(screen) { return !!read().on[screen]; }
+  function isSet() { return !!read().set.full; }
+  function alchemyOn() { try { return localStorage.getItem(KEY_ALCHEMY) === '1'; } catch (e) { return false; } }
+
+  /* ── 4. 축 → 인장 고르기 ────────────────────────────────── */
+
+  /* 원소 축 : 가장 적게 잡힌 원소 */
+  function pickElement(t) {
+    if (!t) return null;
+    var el = t.weakest, idx = ['불', '물', '공기', '흙'].indexOf(el);
+    var id = EL_PICK[el];
+    var lines = ['네 원소 가운데 ' + josa(el, '이', '가') + ' ' + pctText(t.pct[idx]) + '%로 가장 적게 잡혔습니다.'];
+    var L = window.ELEMENTS && window.ELEMENTS.LINES;
+    var s = L && L[el] && L[el][(t.state && t.state[el]) || 'low'];
+    if (s && s[0]) lines.push(s[0]);
+    lines.push('그래서 ' + el + '의 성격을 가진 ' + SEALS[id].ko + ' 인장을 골랐습니다 — ' + SEALS[id].when + '.');
+    return { id: id, axis: 'element', axisKo: '부족한 원소', head: el + ' ' + pctText(t.pct[idx]) + '%', lines: lines, el: el, pct: t.pct[idx] };
+  }
+
+  /* 차트 축 : 각을 가장 적게 맺은 행성 */
+  function aspectCounts(ch) {
+    var c = {}, list = (ch && ch.aspects) || [];
+    list.forEach(function (a) {
+      [a.a, a.b].forEach(function (k) {
+        if (PL_ORDER.indexOf(k) >= 0) c[k] = (c[k] || 0) + 1;
+      });
+    });
+    PL_ORDER.forEach(function (k) { if (!(k in c)) c[k] = 0; });
+    return c;
+  }
+  function weakestPlanet(ch) {
+    if (!ch || !ch.planets || !ch.planets.length) return null;
+    var c = aspectCounts(ch), best = null;
+    PL_ORDER.forEach(function (k) { if (best === null || c[k] < c[best]) best = k; });
+    var total = 0; PL_ORDER.forEach(function (k) { total += c[k]; });
+    return { key: best, count: c[best], avg: Math.round(total / PL_ORDER.length * 10) / 10, all: c };
+  }
+  function pickChart(ch) {
+    var w = weakestPlanet(ch);
+    if (!w) return null;
+    var ko = PL_KO[w.key], id = PL_PICK[w.key], sd = SEALS[id];
+    var lines = ['출생차트에서 ' + josa(ko, '은', '는') + ' 다른 점들과 각을 ' + w.count + '개만 맺었습니다' +
+      (w.count === 0 ? ' — 하나도 이어지지 않은 자리입니다.' : '.')];
+    lines.push('각이 적은 행성은 다른 자리와 덜 엮여 있어, 그 기능이 혼자 쓰일 때 가장 흐려집니다(열 행성 평균 ' + w.avg + '개).');
+    lines.push('그래서 ' + josa(sd.ko, '을', '를') + ' 골랐습니다 — ' + sd.line + '. ' + sd.when + ' 쓰는 자리입니다.');
+    return { id: id, axis: 'chart', axisKo: '약한 행성', head: ko + ' 각 ' + w.count + '개', lines: lines, planet: ko, count: w.count };
+  }
+
+  /* 타로 축 : 뽑은 카드의 원소 (세 장이면 가장 많은 원소, 같으면 마지막 카드) */
+  function cardEl(card) {
+    if (!card) return null;
+    if (card.element) return card.element;
+    if (card.suit && SUIT_EL[card.suit]) return SUIT_EL[card.suit];
+    return null;
+  }
+  function pickCards(cards) {
+    if (!cards || !cards.length) return null;
+    var cnt = {}, order = [];
+    cards.forEach(function (c) {
+      var el = cardEl(c);
+      if (!el) return;
+      if (!cnt[el]) { cnt[el] = 0; order.push(el); }
+      cnt[el]++;
+    });
+    if (!order.length) return null;
+    var el = order[0], last = null;
+    order.forEach(function (k) { if (cnt[k] > cnt[el]) el = k; });
+    /* 동률이면 마지막에 놓인 카드(세 장이면 '앞으로 자리')의 원소를 씁니다. */
+    var tie = order.filter(function (k) { return cnt[k] === cnt[el]; });
+    if (tie.length > 1) {
+      for (var i = cards.length - 1; i >= 0; i--) {
+        if (tie.indexOf(cardEl(cards[i])) >= 0) { el = cardEl(cards[i]); last = cards[i]; break; }
+      }
+    }
+    var id = EL_PICK[el], sd = SEALS[id];
+    var names = cards.map(function (c) { return c.ko || (c.card && c.card.ko) || ''; }).filter(Boolean);
+    var lines = ['뽑은 ' + (names.length ? names.join(' · ') : '카드') + '는 ' + el + '의 자리입니다.' +
+      (names.length === 1 ? '' : ' 세 장 가운데 ' + el + '이 ' + cnt[el] + '장으로 가장 많습니다.')];
+    lines.push(el + '은 ' + (window.ELEMENTS && window.ELEMENTS.META && window.ELEMENTS.META[el] ? window.ELEMENTS.META[el].domain : '') + ' 쪽 이야기를 하는 수트입니다.');
+    lines.push('그래서 ' + sealtime(sd) + ' — ' + sd.when + ' 쓰는 자리입니다.');
+    return { id: id, axis: 'tarot', axisKo: '뽑은 카드', head: el + ' · ' + (names[0] || '카드'), lines: lines, el: el, cards: names };
+  }
+  function sealtime(sd) { return josa(sd.ko, '을', '를') + ' 골랐습니다'; }
+
+  /* ── 5. 축을 합치기 — 같은 인장이 두 축에서 나오면 한 장 ─────── */
+  function merge(picks) {
+    var out = [], by = {};
+    picks.filter(Boolean).forEach(function (p) {
+      if (by[p.id]) { by[p.id].axes.push(p); return; }
+      var o = { id: p.id, axes: [p] };
+      by[p.id] = o; out.push(o);
+    });
+    out.forEach(function (o) {
+      o.seal = SEALS[o.id];
+      o.primary = o.axes[0];
+      if (o.axes.length > 1) {
+        var extra = o.axes.slice(1).map(function (a) { return a.axisKo + '에서는 ' + a.head + ' → 같은 ' + o.seal.ko; });
+        o.mergedNote = extra.join(' · ') + '. 두 축이 같은 자리를 가리켜 한 장으로 합쳤습니다.';
+      }
+    });
+    return out;
+  }
+
+  /* 세트(3종) — 합쳐서 3종이 안 되면 원소가 적게 잡힌 순서로 채웁니다. */
+  function fillSet(list, t) {
+    var out = list.slice(0, 3);
+    if (out.length >= 3 || !t) return out;
+    var ELS = ['불', '물', '공기', '흙'].slice().sort(function (a, b) {
+      return t.weights[a] - t.weights[b];
+    });
+    ELS.forEach(function (el) {
+      if (out.length >= 3) return;
+      var id = EL_PICK[el];
+      if (out.some(function (o) { return o.id === id; })) return;
+      out.push({ id: id, seal: SEALS[id], primary: { axis: 'element', axisKo: '덜 쓰는 원소', head: el + ' ' + pctText(t.pct[ELS_ORDER.indexOf(el)]) + '%', lines: [] }, axes: [], filled: true });
+    });
+    return out;
+  }
+  var ELS_ORDER = ['불', '물', '공기', '흙'];
+
+  /* ── 6. 화면별 계획 ────────────────────────────────────── */
+  function birthCtx(opts) {
+    var ch = (opts && opts.chart) || (S.birth() ? S.chartOf(S.birth()) : null);
+    var t = null;
+    if (window.ELEMENTS && window.ELEMENTS.tally) {
+      try { t = window.ELEMENTS.tally((opts && opts.birth) || S.birth()); } catch (e) { t = null; }
+    }
+    return { chart: ch, tally: t, cards: (opts && opts.cards) || null };
+  }
+
+  function plan(screen, opts) {
+    var ctx = birthCtx(opts);
+    var picks;
+    if (screen === 'tarot') picks = [pickCards(ctx.cards)];
+    else if (screen === 'chart') picks = [pickChart(ctx.chart), pickElement(ctx.tally)];
+    else picks = [pickElement(ctx.tally), pickChart(ctx.chart), pickCards(ctx.cards)];
+    var list = merge(picks);
+    return {
+      screen: screen, chart: ctx.chart, tally: ctx.tally,
+      list: list,
+      primary: list[0] || null,
+      set: screen === 'full' ? fillSet(list, ctx.tally) : list
+    };
+  }
+
+  /* 결과물에 들어갈 조합 판단 3~5줄 — 근거(원소·행성·카드)를 문장 안에 남깁니다. */
+  function judge(p) {
+    if (!p || !p.primary) return [];
+    var o = p.primary, sd = o.seal, lines = [];
+    o.axes.forEach(function (a) { a.lines.forEach(function (s) { lines.push(s); }); });
+    if (o.mergedNote) lines.push(o.mergedNote);
+    var st = read();
+    if (st.intent) {
+      lines.push('적어 주신 의도 "' + st.intent.slice(0, 40) + (st.intent.length > 40 ? '…' : '') + '"는 해설 1장에 그대로 새깁니다.');
+    }
+    lines.push('이 인장은 결과를 약속하는 물건이 아니라, ' + sd.line + '을 오늘 어디에 두겠다는 표식으로 씁니다.');
+    return lines.slice(0, 5);
+  }
+
+  /* ── 7. 화면 조각 ─────────────────────────────────────── */
+  function imgHTML(id, size) {
+    var sd = SEALS[id];
+    return '<img class="sb-img" src="' + sealSrc(id, size) + '" width="' + size + '" height="' + size +
+      '" alt="' + esc(sd.ko) + ' 인장 미리보기(회색)" loading="lazy" decoding="async">';
+  }
+
+  function previewHTML(p, setMode) {
+    if (!p) return '';
+    if (setMode && p.set && p.set.length) {
+      return '<div class="sb-set-prev">' + p.set.map(function (o) {
+        return '<figure class="sb-set-fig">' + imgHTML(o.id, 56) +
+          '<figcaption>' + esc(o.seal.ko) + '</figcaption></figure>';
+      }).join('') + '</div>' +
+        '<p class="sb-why">세 축이 가리킨 인장을 한 장씩, 겹치는 것은 합쳐 <b>' + p.set.length + '종</b>으로 골랐습니다. ' +
+        '세트는 조합 해설 한 장을 함께 보냅니다.</p>';
+    }
+    var o = p.primary, sd = o.seal;
+    var lines = o.primary.lines.slice(0, 3);
+    return '<div class="sb-prev">' +
+      '<figure class="sb-fig">' + imgHTML(o.id, 84) + '<figcaption>미리보기</figcaption></figure>' +
+      '<div class="sb-prev-tx">' +
+        '<p class="sb-k2">' + esc(o.primary.axisKo) + ' · ' + esc(o.primary.head) + '</p>' +
+        '<b class="sb-name">' + esc(sd.ko) + '의 인장</b>' +
+        '<p class="sb-why">' + lines.map(esc).join(' ') + '</p>' +
+      '</div></div>';
+  }
+
+  function sumHTML(screen, price) {
+    var st = read(), on = !!st.on[screen];
+    var set = screen === 'full' && !!st.set.full;
+    var add = on ? (set ? SET_PRICE : PRICE) : 0;
+    var alch = (screen === 'full' && alchemyOn()) ? 4900 : 0;
+    var total = price + alch + add;
+    var parts = [SCREEN_KO[screen] + ' ' + won(price) + '원'];
+    if (alch) parts.push('연금술 단계 해석 ' + won(alch) + '원');
+    if (add) parts.push('인장 ' + (set ? '3종 세트 ' : '1장 ') + won(add) + '원');
+    return '<p class="sb-sum-parts">' + parts.join(' + ') + '</p>' +
+      '<p class="sb-sum"><span>' + (add ? '합계' : '지금 합계') + '</span><b data-seal-sum>' + won(total) + '원</b></p>';
+  }
+
+  function blockHTML(screen, opts) {
+    opts = opts || {};
+    var p = plan(screen, opts);
+    if (!p.primary) return '';
+    var st = read();
+    var on = !!st.on[screen];
+    var set = screen === 'full' && !!st.set.full;
+    var price = opts.price || (screen === 'tarot' ? 2900 : BASE[screen]);
+    var head = p.primary.seal.ko;
+    return '<details class="seal-box" data-seal-box data-seal-screen="' + screen + '" data-seal-price="' + price + '"' + (on ? ' data-seal-on="1"' : '') + '>' +
+      '<summary class="sb-head">' +
+        '<span class="sb-head-tx">' +
+          '<span class="sb-k">선택 추가</span>' +
+          '<b>행성 인장</b>' +
+          '<span class="sb-head-sub">추천 · ' + esc(head) + ' 인장' + (on ? ' · <em>담았습니다</em>' : '') + '</span>' +
+        '</span>' +
+        '<span class="sb-head-price"><b>+' + won(PRICE) + '원</b><i class="sb-chev" aria-hidden="true"></i></span>' +
+      '</summary>' +
+      '<div class="sb-body">' +
+        '<p class="sb-lead">지금 읽은 ' + (screen === 'tarot' ? '카드' : screen === 'chart' ? '차트' : '차트와 원소') +
+          '에서 한 장을 골랐습니다. 인장 1장 + 왜 이 인장인지 조합 판단 + 해설 1장 + 인쇄용 파일을 함께 보냅니다.</p>' +
+        previewHTML(p, set) +
+        '<div class="sb-fields">' +
+          '<label class="sb-field"><span>이름</span>' +
+            '<input type="text" name="seal-name" maxlength="40" autocomplete="off" placeholder="인장과 해설에 새길 이름" value="' + esc(st.name) + '"></label>' +
+          '<label class="sb-field"><span>의도 <i>256자 이내 · 선택</i></span>' +
+            '<textarea name="seal-intent" rows="2" maxlength="' + INTENT_MAX + '" placeholder="이 인장을 어디에 두고 쓸지 한 줄">' + esc(st.intent) + '</textarea>' +
+            '<em class="sb-count" data-seal-count>' + st.intent.length + ' / ' + INTENT_MAX + '</em></label>' +
+        '</div>' +
+        '<label class="sb-switch">' +
+          '<input type="checkbox" data-seal-switch' + (on ? ' checked' : '') + '>' +
+          '<span class="sb-switch-tx"><b>인장 ' + (set && on ? '3종 세트' : '1장') + ' 함께 받기</b>' +
+          '<span>' + (set && on ? '인장 3종 + 조합 해설' : '인장 1장 + 조합 판단 + 해설 1장') + '</span></span>' +
+          '<span class="sb-switch-p">' + won(set && on ? SET_PRICE : PRICE) + '원</span>' +
+        '</label>' +
+        (screen === 'full'
+          ? '<div class="sb-set" role="radiogroup" aria-label="인장 추가 방식">' +
+              '<label class="sb-set-opt' + (set ? ' on' : '') + '"><input type="radio" name="seal-set" value="one"' + (set ? '' : ' checked') + '>' +
+                '<span><b>1장</b><i>4,900원</i></span></label>' +
+              '<label class="sb-set-opt' + (set ? '' : ' on') + '"><input type="radio" name="seal-set" value="set"' + (set ? ' checked' : '') + '>' +
+                '<span><b>3종 세트</b><i>9,900원</i></span></label>' +
+            '</div>' +
+            '<p class="sb-set-note">3종 세트는 종합 리포트에서만 고를 수 있습니다 — 인장 3종에 조합 해설 한 장을 더합니다.</p>'
+          : '') +
+        '<div class="sb-total" data-seal-total>' + sumHTML(screen, price) + '</div>' +
+        '<p class="sb-deliver">인장 인쇄용 PNG와 해설 1장은 결제가 끝나면 이 자리에서 내려받습니다. (결제 연결 준비 중)</p>' +
+        '<p class="sb-fixed">' + FIXED.join(' / ') + '.</p>' +
+      '</div></details>';
+  }
+
+  /* ── 8. 화면 갱신 ─────────────────────────────────────── */
+  function refresh(box) {
+    if (!box) return;
+    var screen = box.getAttribute('data-seal-screen');
+    var price = +(box.getAttribute('data-seal-price') || 0);
+    if (!price) price = screen === 'tarot' ? 2900 : BASE[screen];
+    var on = isOn(screen);
+    box.setAttribute('data-seal-on', on ? '1' : '0');
+    var sw = $('[data-seal-switch]', box);
+    if (sw) sw.checked = on;
+    var set = screen === 'full' && isSet();
+    $$('.sb-set-opt', box).forEach(function (el, i) {
+      el.classList.toggle('on', set ? i === 1 : i === 0);
+    });
+    var tl = $('[data-seal-total]', box);
+    if (tl) tl.innerHTML = sumHTML(screen, price);
+    /* 접힌 줄의 문구도 담김 여부를 따라갑니다 */
+    var sub = $('.sb-head-sub', box);
+    if (sub) {
+      var base = sub.textContent.replace(' · 담았습니다', '');
+      sub.innerHTML = esc(base) + (on ? ' · <em>담았습니다</em>' : '');
+    }
+    var frag = $('.sb-switch-tx b', box);
+    if (frag) frag.textContent = '인장 ' + (set && on ? '3종 세트' : '1장') + ' 함께 받기';
+    var pEl = $('.sb-switch-p', box);
+    if (pEl) pEl.textContent = won(set && on ? SET_PRICE : PRICE) + '원';
+    box.setAttribute('data-seal-price', price);
+    document.dispatchEvent(new CustomEvent('starlit:seal', { detail: { screen: screen, on: on } }));
+  }
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var box = t.closest('[data-seal-box]');
+    if (!box) return;
+    var screen = box.getAttribute('data-seal-screen');
+    var st = read();
+    if (t.matches('[data-seal-switch]')) {
+      st.on[screen] = !!t.checked;
+      write(st);
+      refresh(box);
+      return;
+    }
+    if (t.name === 'seal-set') {
+      st.set.full = t.value === 'set';
+      write(st);
+      refresh(box);
+      return;
+    }
+    if (t.name === 'seal-name') { st.name = t.value.slice(0, 40); write(st); return; }
+    if (t.name === 'seal-intent') {
+      st.intent = t.value.slice(0, INTENT_MAX); write(st);
+      var c = $('[data-seal-count]', box);
+      if (c) c.textContent = st.intent.length + ' / ' + INTENT_MAX;
+      return;
+    }
+    if (t.matches('[data-addon="alchemy"]')) {
+      $$('[data-seal-box][data-seal-screen="full"]').forEach(refresh);
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.matches) return;
+    if (t.name === 'seal-intent') {
+      var box = t.closest('[data-seal-box]');
+      var c = box && $('[data-seal-count]', box);
+      if (c) c.textContent = String(t.value || '').slice(0, INTENT_MAX).length + ' / ' + INTENT_MAX;
+    }
+  });
+
+  /* paywall.js 가 물어보는 값 — 결제 시트의 금액에 더할 액수 */
+  function addonFor(productId) {
+    var screen = productId === 'chart' ? 'chart'
+      : (productId === 'tarot-one' || productId === 'tarot-three') ? 'tarot'
+      : productId === 'full' ? 'full' : null;
+    if (!screen || !isOn(screen)) return 0;
+    return (screen === 'full' && isSet()) ? SET_PRICE : PRICE;
+  }
+  function alchemyFor(productId) {
+    return (productId === 'full' && alchemyOn()) ? 4900 : 0;
+  }
+  function sealLine(screen) {
+    var p = plan(screen, {});
+    if (!p.primary) return '';
+    var names = (screen === 'full' && isSet() && p.set.length) ? p.set.map(function (o) { return o.seal.ko; }).join(' · ') : p.primary.seal.ko;
+    return names;
+  }
+
+  window.SEALS = {
+    PRICE: PRICE, SET_PRICE: SET_PRICE, SEALS: SEALS, PL_PICK: PL_PICK, EL_PICK: EL_PICK,
+    addonHTML: function (screen, opts) { return blockHTML(screen, opts); },
+    refresh: function () { $$('[data-seal-box]').forEach(refresh); },
+    plan: plan, judge: judge, aspectCounts: aspectCounts, weakestPlanet: weakestPlanet,
+    addonFor: addonFor, alchemyFor: alchemyFor, sealLine: sealLine,
+    sealSrc: sealSrc, smallReady: function () { return SMALL_READY; },
+    state: read,
+    /* 검증용 — 브라우저 콘솔에서 조합 결과만 확인할 때 씁니다. */
+    explain: function (screen, opts) {
+      var p = plan(screen || 'full', opts || {});
+      return {
+        picks: p.list.map(function (o) { return { id: o.id, ko: o.seal.ko, axes: o.axes.map(function (a) { return a.axisKo + ':' + a.head; }), merged: !!o.mergedNote }; }),
+        set: p.set.map(function (o) { return o.id + '/' + o.seal.ko + (o.filled ? '(보충)' : ''); }),
+        judge: judge(p)
+      };
+    }
+  };
+}());

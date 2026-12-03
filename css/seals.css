@@ -1,0 +1,102 @@
+/* =========================================================
+   별빛 서재 · 행성 인장 애드온 (2026-12-04)
+   유료 결제 화면 안의 '선택 추가' 접이식 블록.
+   색은 기존 팔레트만 씁니다 — 크림 · 먹 · 짙은 초록 · 금. 그라데이션 없음.
+   375px 한 손 기준: 접힌 줄 60px, 스위치 48px.
+   ========================================================= */
+
+.seal-box{display:block;margin:14px 0 2px;border:1px solid #E2D3AE;border-radius:16px;
+  background:#FFFDF6;overflow:hidden}
+.seal-box[data-seal-on="1"]{border-color:var(--gold);background:#FCF8EC}
+
+/* ---------- 접힌 줄 ---------- */
+.sb-head{display:flex;align-items:center;gap:10px;min-height:60px;padding:11px 13px;
+  cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.sb-head::-webkit-details-marker{display:none}
+.sb-head::marker{content:''}
+.sb-head-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.sb-k{font-size:8.6px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.sb-head-tx b{font-family:var(--serif);font-size:14px;line-height:1.3;font-weight:700;color:var(--deep)}
+.sb-head-sub{font-size:10.2px;line-height:1.4;color:var(--leaf);word-break:keep-all}
+.sb-head-sub em{font-style:normal;font-weight:800;color:var(--gold-d)}
+.sb-head-price{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.sb-head-price b{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold-d);white-space:nowrap}
+.sb-chev{width:8px;height:8px;border-right:1.6px solid var(--leaf);border-bottom:1.6px solid var(--leaf);
+  transform:rotate(45deg);transition:transform .18s ease;margin-top:-3px}
+.seal-box[open] .sb-chev{transform:rotate(-135deg);margin-top:3px}
+
+/* ---------- 펼친 몸 ---------- */
+.sb-body{padding:0 13px 13px}
+.sb-lead{font-size:11px;line-height:1.7;color:var(--leaf);word-break:keep-all;
+  padding-top:10px;border-top:1px solid rgba(201,183,138,.55)}
+
+/* 미리보기 — 회색으로 흐리게 */
+.sb-prev{display:grid;grid-template-columns:84px minmax(0,1fr);gap:11px;align-items:start;margin-top:12px}
+.sb-fig{margin:0;position:relative;display:block}
+.sb-img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(.72) brightness(1.06);opacity:.5}
+.sb-fig figcaption{display:block;margin-top:3px;font-size:8.2px;letter-spacing:.1em;text-align:center;color:var(--silver2)}
+.sb-prev-tx{min-width:0}
+.sb-k2{font-size:8.8px;font-weight:800;letter-spacing:.12em;color:var(--gold-d)}
+.sb-name{display:block;margin-top:4px;font-family:var(--serif);font-size:14.5px;line-height:1.35;
+  font-weight:700;color:var(--deep);word-break:keep-all}
+.sb-why{margin-top:6px;font-size:10.6px;line-height:1.7;color:#333B32;word-break:keep-all}
+.sb-why b{color:var(--deep)}
+
+/* 세트 미리보기 — 3종 나란히 */
+.sb-set-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sb-set-fig{margin:0;padding:8px 6px 6px;border:1px solid #E8DCBC;border-radius:10px;background:#FFFDF6}
+.sb-set-fig .sb-img{width:56px;height:56px;margin:0 auto}
+.sb-set-fig figcaption{display:block;margin-top:5px;font-size:9.4px;font-weight:700;text-align:center;
+  color:var(--deep);word-break:keep-all}
+
+/* 입력칸 */
+.sb-fields{margin-top:13px}
+.sb-field{display:block;margin-top:10px}
+.sb-field:first-child{margin-top:0}
+.sb-field>span{display:block;font-size:9.4px;font-weight:800;letter-spacing:.14em;color:var(--gold-d)}
+.sb-field>span i{font-style:normal;font-weight:600;letter-spacing:0;color:var(--silver2);margin-left:3px}
+.sb-field input,.sb-field textarea{display:block;width:100%;margin-top:5px;padding:10px 11px;
+  border:1px solid #E2D3AE;border-radius:11px;background:#FFFDF6;color:#232920;
+  font-family:inherit;font-size:12.6px;line-height:1.5}
+.sb-field textarea{resize:vertical;min-height:56px}
+.sb-field input:focus,.sb-field textarea:focus{outline:none;border-color:var(--gold-d);
+  box-shadow:0 0 0 2px rgba(176,138,62,.14)}
+.sb-count{display:block;margin-top:3px;font-style:normal;font-size:9px;text-align:right;color:var(--silver2)}
+
+/* 추가 스위치 */
+.sb-switch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;
+  margin-top:13px;padding:12px 12px;border:1px solid #E2D3AE;border-radius:12px;background:#FFFDF6;cursor:pointer}
+.seal-box[data-seal-on="1"] .sb-switch{border-color:var(--gold);background:#FBF3DC}
+.sb-switch input{width:18px;height:18px;accent-color:#2F5445}
+.sb-switch-tx{min-width:0}
+.sb-switch-tx b{display:block;font-size:12.4px;font-weight:700;color:var(--deep);word-break:keep-all}
+.sb-switch-tx span{display:block;margin-top:2px;font-size:10px;line-height:1.5;color:var(--leaf);word-break:keep-all}
+.sb-switch-p{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold-d);white-space:nowrap}
+
+/* 세트 고르기 (종합 리포트 화면에만) */
+.sb-set{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sb-set-opt{display:block;padding:9px 10px;border:1px solid #E2D3AE;border-radius:11px;
+  background:#FFFDF6;cursor:pointer;text-align:center}
+.sb-set-opt input{position:absolute;opacity:0;pointer-events:none}
+.sb-set-opt.on{border-color:var(--gold);background:#FBF3DC}
+.sb-set-opt b{display:block;font-family:var(--serif);font-size:12.4px;font-weight:700;color:var(--deep)}
+.sb-set-opt i{display:block;margin-top:2px;font-style:normal;font-size:10.4px;color:var(--gold-d)}
+.sb-set-note{margin-top:6px;font-size:9.6px;line-height:1.6;color:var(--silver2);word-break:keep-all}
+
+/* 합계 */
+.sb-total{margin-top:12px;padding-top:11px;border-top:1px solid rgba(201,183,138,.65)}
+.sb-sum-parts{font-size:10.2px;line-height:1.6;color:var(--leaf);word-break:keep-all}
+.sb-sum{display:flex;align-items:baseline;gap:8px;margin-top:3px}
+.sb-sum span{font-size:10.2px;font-weight:800;letter-spacing:.1em;color:var(--gold-d)}
+.sb-sum b{margin-left:auto;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--deep)}
+
+/* 결제 후 받는 자리 · 고정 3문장 */
+.sb-deliver{margin-top:8px;font-size:9.8px;line-height:1.6;color:var(--silver2);word-break:keep-all}
+.sb-fixed{margin-top:8px;padding-top:8px;border-top:1px dotted rgba(201,183,138,.75);
+  font-size:9.4px;line-height:1.65;color:var(--silver2);word-break:keep-all}
+
+/* 넓은 화면 */
+@media (min-width:640px){
+  .sb-prev{grid-template-columns:104px minmax(0,1fr);gap:14px}
+  .sb-head{min-height:64px}
+}

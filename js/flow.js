@@ -752,7 +752,8 @@
         (paid ? paidBlock({ html: catHTML(items) + o.full })
           : lockFromItems(p, items, {
             note: '아래 ' + items.length + '개 항목과 행성·하우스 표가 이어집니다.',
-            payNote: '내 차트 정밀 — 한 번 결제로 끝까지 읽습니다.'
+            payNote: '내 차트 정밀 — 한 번 결제로 끝까지 읽습니다.',
+            beforePay: (window.SEALS ? window.SEALS.addonHTML('chart', { price: p.price, chart: ctx.chart }) : '')
           })) +
         (function () {
           var dp = prod('chart-deep');
@@ -814,6 +815,13 @@
       var lines = previewLines(items, 3);
       var pages = crossPages();
       var extra = pages.map(function (pg) { return '<section class="plus-sec"><h2>' + S.esc(pg.title) + '</h2>' + pg.html + '</section>'; }).join('');
+      /* 무료 화면에서 걷어낸 원소 해석·수트 카드·연금술 단계를 여기(유료 본문)로 옮겨 붙입니다. */
+      if (window.ELEMENTS && window.ELEMENTS.paidHTML) {
+        try {
+          var pt = window.ELEMENTS.tally(S.birth());
+          if (pt) extra += '<section class="plus-sec">' + window.ELEMENTS.paidHTML(pt, S.birth()) + '</section>';
+        } catch (e) { if (window.console) console.warn('[paid elements]', e); }
+      }
       /* 인쇄본(양피지 리포트)이 쓸 재료 — 화면과 같은 items·pages 를 넘깁니다. */
       window.__SL_REPORT = { items: items, pages: pages,
         addon: (function () { try { return localStorage.getItem('starlit.addon.alchemy') === '1'; } catch (e) { return false; } })() };
@@ -826,7 +834,8 @@
           : lockFromItems(f, items, {
             note: '아래 ' + items.length + '개 항목과 세 자리 교차, PDF 소장본이 이어집니다.',
             payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.',
-            beforePay: (window.ELEMENTS ? window.ELEMENTS.optionHTML(f) : '')
+            beforePay: (window.ELEMENTS ? window.ELEMENTS.optionHTML(f) : '') +
+              (window.SEALS ? window.SEALS.addonHTML('full', { price: f.price, chart: ch }) : '')
           })) +
         '<div class="op-foot">' + promoBtn(promoFullData(), '결과 카드 공유') + '</div>';
       return [pageStep({
@@ -1024,7 +1033,11 @@
           : (paid ? paidBlock({ html: catHTML(st.out.items) })
             : basic + lockFromItems(p, restItems, {
               note: '카드별 심화 해설 ' + restItems.length + '개 항목과 개운법이 이어집니다.',
-              payNote: (one ? '한 장 타로' : '세 장 타로') + ' — 결제하면 바로 열립니다.'
+              payNote: (one ? '한 장 타로' : '세 장 타로') + ' — 결제하면 바로 열립니다.',
+              beforePay: (window.SEALS ? window.SEALS.addonHTML('tarot', {
+                price: p.price,
+                cards: st.picks.map(function (pk) { return { ko: pk.card.ko, suit: pk.card.suit, element: pk.card.element, rev: !!pk.rev }; })
+              }) : '')
             }))) +
         '<div class="op-foot">' + shareBtn({
           type: 'tarot', kind: (one ? '한 장' : '세 장') + ' 타로',

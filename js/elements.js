@@ -391,11 +391,17 @@
           '<b>원소 균형 진단</b>' +
           '<em class="ee-go">열기 ›</em>' +
         '</span>' +
-        '<span class="ee-sub">불·물·공기·흙 비율, 덜 쓰는 원소 한 줄, 타로 수트 한 장</span>' +
+        '<span class="ee-sub">네 원소 비율과 부족한 원소까지 무료</span>' +
       '</button></div>';
   }
 
   /* ⑦ 공유 카드 데이터 — 생년월일·시각은 넣지 않습니다. 사이트 주소만. */
+  /* 받침 유무로 조사를 고릅니다 — '공기이' 같은 어긋남을 막습니다. */
+  function hasJong(word) {
+    var c = (word || '').charCodeAt((word || '').length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
   function pctText(v) {
     var n = Math.round(v * 10) / 10;
     return (n % 1 === 0) ? String(n) : n.toFixed(1);
@@ -436,45 +442,72 @@
       (msg ? '<p class="el-warn">' + S.esc(msg) + '</p>' : '') +
       '<p class="lead">시간과 도시는 모르면 그대로 두세요 — 그때는 낮 12시·서울로 계산하고 상승궁은 뺍니다. 한 번 넣으면 이 브라우저에만 저장됩니다.</p>' +
       S.birthFormHTML({ value: S.birth() || {}, submit: '원소 비율 보기' }) + '</div>' +
-      alchemyIntroHTML() +
       '</div>' + noticeHTML();
   }
 
   function resultHTML(b, t) {
-    var el = t.weakest, m = META[el], st = t.state[el];
-    var lines = LINES[el][st];
-    var card = suitCard(m.suit, birthKey(b));
-    var pW = t.pct[ELS.indexOf(el)];
-    var strongM = META[t.strongest];
+    var el = t.weakest, pW = pctText(t.pct[ELS.indexOf(el)]);
+    /* 같은 점수로 가장 얇은 원소가 둘 이상이면 함께 적습니다(숫자가 같으니 한쪽만 말하면 어긋납니다). */
+    var tie = ELS.filter(function (k) { return t.weights[k] === t.weights[el] && k !== el; });
+    var who = tie.length ? (el + '·' + tie.join('·')) : el;
+    var lastKo = tie.length ? tie[tie.length - 1] : el;
+    var josa = hasJong(lastKo) ? '이' : '가';
+    var tail = (tie.length ? ' 함께' : '') + ' 가장 얇습니다';
     return '<p class="el-lead">' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
       (b.unknown ? ' · 시각 모름' : ' · ' + S.pad(b.h) + ':' + S.pad(b.mi)) +
       (b.city ? ' · ' + b.city : '')) +
       ' 출생차트의 행성과 상승궁을 네 원소로 나눈 비율입니다.</p>' +
       barHTML(t) +
       shareBtnHTML() +
-      '<div class="el-sec">' +
-        '<p class="el-k">가장 덜 쓰는 원소 — ' + el + ' ' + pW + '%</p>' +
-        '<h2 class="el-h2">' + el + '은 지금 ' + STATE_KO[st] + '</h2>' +
-        '<ol class="el-lines">' + lines.map(function (s) { return '<li>' + S.esc(s) + '</li>'; }).join('') + '</ol>' +
-        '<p class="el-side">가장 많이 쓰는 쪽은 ' + t.strongest + ' ' + t.pct[ELS.indexOf(t.strongest)] +
-          '%입니다. ' + strongM.short + ' 쪽으로 기울어 있고, 그 반대편인 ' + m.short + '이 얇습니다.</p>' +
+      '<div class="el-sec el-oneline">' +
+        '<p class="el-k">가장 덜 쓰는 원소</p>' +
+        '<h2 class="el-h2">' + who + josa + tail + ' — ' + pW + '%</h2>' +
+        '<p class="el-side">' + el + ' 하나만 더 꺼내 쓰면 균형이 조금 가까워집니다.</p>' +
       '</div>' +
-      '<div class="el-sec">' +
-        '<p class="el-k">타로 수트 연결</p>' +
-        '<h2 class="el-h2">' + el + '의 수트에서 한 장</h2>' +
-        cardHTML(card, el) +
+      '<div class="el-sec el-more">' +
+        '<p class="el-k">여기서 더 보려면</p>' +
+        '<p class="el-p">원소가 지금 어디에 머물러 있는지, 어울리는 원소와 강점, 쉬어가는 법, 연금술 일곱 단계와 인장은 종합 리포트에 한 권으로 담았습니다.</p>' +
+        '<button class="el-bridge" type="button" data-axis="full">' +
+          '<span><b>종합 리포트에서 이어 읽기</b>' +
+          '<span>원소 해석 · 연금술 단계 · 인장</span></span>' +
+          '<em>종합 리포트 ›</em></button>' +
       '</div>' +
-      '<div class="el-sec">' +
-        '<p class="el-k">연금술 연결 · 한 줄</p>' +
-        '<p class="el-alchemy">' + S.esc(m.alchemyLine) + '</p>' +
-      '</div>' +
-      alchemyIntroHTML() +
-      premiumNoteHTML() +
-      '<button class="el-bridge" type="button" data-axis="full">' +
-        '<span><b>이 원소 구성이 지금 어떤 주기인지</b>' +
-        '<span>종합 리포트에서 연금술 단계로 더 읽기</span></span>' +
-        '<em>종합 리포트 ›</em></button>' +
       '<button class="el-rebirth" type="button" data-el-rebirth>생년월일 바꿔서 다시 보기</button>';
+  }
+
+  /* 유료(종합 리포트) 안으로 옮긴 원소 해석 — 무료에서는 위 비율·한 줄만 보입니다. */
+  var PAIR = { '불': '공기', '물': '흙', '공기': '불', '흙': '물' };
+  var REST = {
+    '불': '불이 얇은 날은 몸을 먼저 챙기는 쪽이 낫습니다. 잠을 반 시간 당기고, 아침에 햇빛을 오 분만 받아 두세요. 의욕은 그다음에 따라옵니다.',
+    '물': '물이 얇은 날은 감정을 정리하려 들지 말고, 한 사람에게 오늘 있었던 일을 세 문장으로 말해 보세요. 말로 꺼내면 머릿속에서 덜 맴돕니다.',
+    '공기': '공기가 얇은 날은 결론을 서두르지 않는 편이 좋습니다. 결정을 하루 미루고, 이유를 한 줄 적어 두면 다음 날 훨씬 쉽게 정해집니다.',
+    '흙': '흙이 얇은 날은 눈에 보이는 일 하나만 남기세요. 정리한 서랍, 적어 둔 지출 한 줄, 끝낸 작은 일 하나면 충분합니다.'
+  };
+  var SEAL = {
+    '불': '붉은 횃불 인장', '물': '은빛 물결 인장', '공기': '푸른 깃 인장', '흙': '청동 열매 인장'
+  };
+
+  function paidHTML(t, b) {
+    if (!t) return '';
+    var el = t.weakest, st = t.state[el], m = META[el];
+    var lines = LINES[el][st];
+    var pair = PAIR[el] || '공기';
+    var card = suitCard(m.suit, birthKey(b || {}));
+    return '<h2>원소로 읽는 나 — ' + el + '과 ' + t.strongest + '</h2>' +
+      '<p class="p">' + S.esc(lines[0]) + ' ' + S.esc(lines[1]) + '</p>' +
+      '<p class="p">' + S.esc(lines[2]) + '</p>' +
+      '<p class="p">가장 많이 쓰는 쪽은 ' + t.strongest + ' ' + pctText(t.pct[ELS.indexOf(t.strongest)]) +
+        '%입니다. ' + S.esc(META[t.strongest].short) + ' 쪽으로 기울어 있고, 그 반대편인 ' +
+        S.esc(m.short) + '이 얇습니다. 그래서 잘 풀리는 일과 자꾸 미뤄지는 일이 같은 방향에서 갈립니다. ' +
+        '강점은 ' + S.esc(t.strongest) + '에서 나오고, 막히는 자리는 ' + el + '에서 나오는 셈입니다.</p>' +
+      '<p class="p">어울리는 원소는 ' + pair + '입니다. ' + el + '을 직접 채우기보다, ' + pair +
+        ' 쪽 사람이나 일을 곁에 두면 같은 자리가 덜 비어 보입니다. ' + pair + '은 ' +
+        S.esc(META[pair].domain) + '의 자리라, ' + el + '이 놓치는 부분을 대신 붙잡아 줍니다.</p>' +
+      '<p class="p"><b>쉬어가는 법 — </b>' + S.esc(REST[el]) + '</p>' +
+      '<p class="p">인장은 ' + S.esc(SEAL[el]) + '을 골랐습니다. ' + el + '이 얇은 차트에 ' + pair +
+        '의 결을 더하는 쪽입니다. 인장은 재물이나 성공을 부르는 도구가 아니라, 오늘 어떤 재료를 꺼낼지 떠올리는 표식으로만 쓰세요.</p>' +
+      (card ? cardHTML(card, el) : '') +
+      alchemyIntroHTML();
   }
 
   /* ── 7. flow.js 연결 ─────────────────────────────────────── */
@@ -526,6 +559,7 @@
     entryHTML: entryHTML,
     steps: function (rebuild) { rebuildFn = rebuild || rebuildFn; return make; },
     premiumNoteHTML: premiumNoteHTML,
+    paidHTML: paidHTML,
     alchemyIntroHTML: alchemyIntroHTML,
     optionHTML: optionHTML,
     toggleAddon: toggleAddon,
