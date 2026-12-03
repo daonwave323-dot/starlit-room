@@ -120,8 +120,8 @@
 .rp-cover.v1 .rp-ribbon::after { right: 0; top: 0; bottom: 0; width: 0.3pt; }
 .rp-cover.v1 .rp-wax { right: 4mm; bottom: 10mm; }
 
-.rp-cover.v2 .rp-wax { right: 10mm; bottom: 16mm; }
-.rp-cover.v2 .rp-ribbon { left: -20mm; top: 40mm; width: 170mm; height: 14mm; transform: rotate(40deg); transform-origin: left center; }
+.rp-cover.v2 .rp-wax { right: 8mm; bottom: 18mm; }
+.rp-cover.v2 .rp-ribbon { left: -26mm; top: 26mm; width: 250mm; height: 13mm; transform: rotate(38deg); transform-origin: left center; }
 .rp-cover.v2 .rp-ribbon::before { left: 0; right: 0; top: 0; height: 0.3pt; }
 .rp-cover.v2 .rp-ribbon::after { left: 0; right: 0; bottom: 0; height: 0.3pt; }
 .rp-cover.v2 .rp-titlebox { width: 74%; }
