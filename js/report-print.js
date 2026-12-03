@@ -62,7 +62,8 @@
   /* =========================================================
      한글 어미 옮기기 — '…입니다 / …합니다' → '…예요 / …해요'
      ========================================================= */
-  var JONG_B = 17, JONG_S = 19, JONG_D = 7, JONG_H = 27, JONG_L = 8, HA = 11;
+  var JONG_B = 17, JONG_S = 19, JONG_D = 7, JONG_H = 27, JONG_L = 8;
+  var CHO_IEUNG = 11, CHO_HIEUH = 18;
 
   function syl(ch) {
     var c = ch.charCodeAt(0) - 0xAC00;
@@ -104,16 +105,20 @@
     var useA = (last.jung === 0 || last.jung === 2 || last.jung === 8);
     var v = useA ? 0 : 4;
     if (last.jong === 0) {
-      if (last.cho === HA && last.jung === 0) return stem.slice(0, -1) + '해요';
+      if (last.cho === CHO_HIEUH && last.jung === 0) return stem.slice(0, -1) + '해요';
+      /* 되다 → 돼요 */
+      if (last.cho === 3 && last.jung === 11) return stem.slice(0, -1) + '돼요';
       var m = contract(last.jung, v);
       if (m >= 0) return stem.slice(0, -1) + make(last.cho, m, 0) + '요';
-      return stem + make(HA, v, 0) + '요';
+      return stem + make(CHO_IEUNG, v, 0) + '요';
     }
-    return stem + make(HA, v, 0) + '요';
+    return stem + make(CHO_IEUNG, v, 0) + '요';
   }
 
   function fromBase(base) {
     if (!base) return null;
+    /* 만들다 → 만들어요 (…듭니다) */
+    if (/드$/.test(base) && base.length >= 1) return base.slice(0, -1) + '들어요';
     if (/르$/.test(base) && base.length > 1) {
       var prev = syl(base[base.length - 2]);
       if (prev && prev.jong === 0) {
@@ -127,21 +132,23 @@
   }
 
   function soften(s) {
-    var m = s.match(/^(.*?)(니다)([.!?]?)$/);
+    var m = s.match(/^(.*?)니다([.!?]?)$/);
     if (!m) return null;
-    var body = m[1], tail = m[3] || '';
-    if (/습니다$/.test(body)) {
-      var out = addAeo(body.slice(0, -3));
+    var body = m[1], tail = m[2] || '';
+    if (/습$/.test(body)) {
+      var out = addAeo(body.slice(0, -1));
       return out ? out + tail : null;
     }
-    if (/합니다$/.test(body)) return body.slice(0, -3) + '해요' + tail;
-    if (/입니다$/.test(body)) {
-      var noun = body.slice(0, -3);
+    if (/합$/.test(body)) return body.slice(0, -1) + '해요' + tail;
+    if (/입$/.test(body)) {
+      var noun = body.slice(0, -1);
       var last = noun ? syl(noun[noun.length - 1]) : null;
       if (!last) return null;
       if (/것$/.test(noun)) return noun.slice(0, -1) + '거예요' + tail;
+      if (/아니$/.test(noun)) return noun + '에요' + tail;
       return noun + (last.jong !== 0 ? '이에요' : '예요') + tail;
     }
+    if (/닙$/.test(body) && /아닙$/.test(body)) return body.replace(/닙$/, '니에요') + tail;
     var lastCh = body[body.length - 1];
     if (lastCh) {
       var sy = syl(lastCh);
