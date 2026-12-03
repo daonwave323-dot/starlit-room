@@ -40,7 +40,10 @@
   }
   function ctxOf() {
     var b = S.birth();
-    return { birth: b, chart: b ? meChart() : null };
+    var c = { birth: b, chart: b ? meChart() : null };
+    /* 본문을 만드는 시점에 근거 태그가 쓸 문맥을 먼저 넣어 둡니다. */
+    if (window.FRAME && window.FRAME.setCtx) window.FRAME.setCtx(c);
+    return c;
   }
   function safeContent(kind, ctx, pick) {
     try {
