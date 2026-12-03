@@ -238,7 +238,11 @@
     { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약은 무료 · 전체는 유료', art: 'assets/img/poses/staff.jpg' },
     { id: 'today', ko: '오늘의 운세', sub: '열두 별자리, 매일 새로', badge: '매일 새로 · 전부 무료', art: 'assets/img/poses/orb-peek.jpg' },
     { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수는 무료 · 해설은 유료', art: 'assets/img/poses/thread.jpg' },
-    { id: 'dream', ko: '꿈해몽', sub: '간밤의 꿈을 적으면 가까운 셋', badge: '148가지 전부 무료', art: 'assets/img/poses/scroll.jpg' }
+    { id: 'dream', ko: '꿈해몽', sub: '간밤의 꿈을 적으면 가까운 셋', badge: '148가지 전부 무료', art: 'assets/img/poses/scroll.jpg' },
+    /* 2026-12-04 — 라이브 다섯 장 뒤에 세 장만 붙입니다. 앞 다섯 장의 순서·문구·art는 그대로입니다. */
+    { id: 'sign', ko: '별자리', sub: '열두 별자리, 골라서 보기', badge: '요약은 무료 · 해설은 유료', art: 'assets/img/poses/skymap.jpg' },
+    { id: 'elements', ko: '연금술', sub: '네 원소의 균형', badge: '전부 무료', art: 'assets/img/luna-cut/pouch.webp' },
+    { id: 'sky', ko: '이번 주 하늘', sub: '이번 주의 흐름, 요일별로', badge: '전부 무료', art: 'assets/img/poses/moon.jpg', lead: true }
   ];
 
   function homeGauge() {
@@ -363,22 +367,18 @@
       '<p class="st-lead">하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 두세 줄을 먼저 읽고, 더 깊은 풀이만 열어 보세요.</p>' +
       homeEvHTML() +
       homeGauge() +
-      homeSkyHTML() +
+      /* 이번 주 하늘은 아래 카드 한 장으로만 (2026-12-04) */
       '<div class="fhome">' + AXES.map(function (a) {
         return '<button class="fcard' + (a.lead ? ' lead' : '') + '" type="button" data-axis="' + a.id + '">' +
           '<span class="fc-art"><img src="' + a.art + '" alt="" loading="lazy" decoding="async"></span>' +
           '<span class="fc-body"><b>' + a.ko + '</b><span class="fc-sub">' + a.sub + '</span>' +
           '<span class="fc-foot"><span class="fc-badge">' + a.badge + '</span></span></span></button>';
       }).join('') + '</div>' +
-      (window.ELEMENTS ? window.ELEMENTS.entryHTML() : '') +
-      dailyCardHTML() +
-      '<div class="topic-wrap"><p class="topic-k">30초 질문 고르기</p><div class="topic-row">' +
-      (P ? P.TOPICS.map(function (t) {
-        return '<button class="topic-chip" type="button" data-topic="' + t.id + '">' + t.ko + '<em>' + t.hint + '</em></button>';
-      }).join('') : '') + '</div></div>' +
-      homeCalHTML() +
-      homeCelebsHTML() +
-      homeReadingsHTML() +
+      /* 무료로 보기(원소 균형 진단) 줄·오늘의 한 장 카드는 카드와 겹쳐 2026-12-04 제거 */
+      /* 30초 질문 고르기 — 타로 안에 있어 홈에서 제거(2026-12-04) */
+      /* 이달의 길일 달력 — 홈에서 제거(2026-12-04) */
+      /* 같은 별자리 유명인 — 홈에서 제거(2026-12-04), 별자리 카드 안에서 봄 */
+      /* 지난 점 다시 보기 — 보관함과 겹쳐 홈에서 제거(2026-12-04) */
       '<button class="st-fullline" type="button" data-axis="full">' +
       '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>한 권으로 보기 ›</em></button>' +
       '<div class="st-homelinks"><button type="button" data-lib>보관함</button><button type="button" data-install>홈 화면에 추가</button><a href="terms.html">이용 규칙</a></div>' +
@@ -1290,10 +1290,12 @@
       }).join('') + '</div>';
 
       var list = w.planets.map(function (p) {
+        var read = window.SKY.read ? window.SKY.read(p) : '';
         return '<section class="sky-row">' +
           '<p class="sk-h"><b>' + S.esc(p.ko) + '</b><span>' + S.esc(p.signKo) + ' ' + p.deg + '°</span>' +
           (p.retro ? '<i class="rev">역행</i>' : '<i>순행</i>') + '</p>' +
-          '<p class="sk-p">' + S.esc(window.SKY.line(p)) + '</p>' +
+          (read ? '<p class="sk-p">' + S.esc(read) + '</p>'
+                : '<p class="sk-p">' + S.esc(window.SKY.line(p)) + '</p>') +
           '<p class="sk-tag">이번 주의 결 · ' + S.esc(p.adj) + '</p>' +
           (p.event ? '<p class="sk-ev">' + S.esc(p.event) + '</p>' : '') +
           '</section>';
@@ -1303,6 +1305,10 @@
         art: 'assets/img/poses/skymap.jpg', k: '이번 주 하늘', t: w.range,
         s: w.headline + (w.sub ? ' · ' + w.sub : ''), tall: true
       }) + days + '<div class="sky-list">' + list + '</div>' +
+        '<button class="st-fullline" type="button" data-axis="chart">' +
+        '<span><b>내 차트로 맞춤 심화</b> — 오늘 하늘을 내 출생차트와 겹쳐 읽기</span><em>2,900원 · 열기 ›</em></button>' +
+        '<button class="st-fullline" type="button" data-axis="full">' +
+        '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>19,900원 · 보기 ›</em></button>' +
         '<p class="sky-basis">' + S.esc(w.basis) + '</p>' +
         '<p class="sky-note">별자리와 역행, 달의 위상은 실제 천체 계산값입니다. 해설은 그 자리를 읽는 전통적인 방식이며 미래를 확정하지 않습니다.</p>';
       return [pageStep({ k: '', body: body })];

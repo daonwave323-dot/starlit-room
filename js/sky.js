@@ -30,6 +30,51 @@
     libra: '균형을 맞추는', scorpio: '깊이 파고드는', sagittarius: '넓게 보고 멀리 가는',
     capricorn: '쌓아 올리는', aquarius: '다르게 보는', pisces: '스며들어 느끼는'
   };
+  /* ---------- 2026-12-04 : 개인 행성 다섯 개의 오늘 풀이 ----------
+     위치(별자리·도수)와 순행/역행은 engine/astro.js 계산값만 쓰고, 문장은 그 자리를 읽는 전통적인 방식입니다. */
+  var SIGN_TONE = {
+    aries:       { el: '불', mode: '시작', tone: '먼저 움직이고 나서 생각을 정리하는 결' },
+    taurus:      { el: '흙', mode: '고정', tone: '한번 잡으면 쉽게 놓지 않고 오래 붙드는 결' },
+    gemini:      { el: '공기', mode: '변동', tone: '여럿을 동시에 열어 두고 오가는 결' },
+    cancer:      { el: '물', mode: '시작', tone: '먼저 안쪽을 살피고 품는 쪽으로 가는 결' },
+    leo:         { el: '불', mode: '고정', tone: '드러내 놓고 밀고 나가는 결' },
+    virgo:       { el: '흙', mode: '변동', tone: '하나씩 맞춰 보고 고쳐 가는 결' },
+    libra:       { el: '공기', mode: '시작', tone: '저울을 먼저 재고 나서 말하는 결' },
+    scorpio:     { el: '물', mode: '고정', tone: '깊이 들어가 끝까지 보는 결' },
+    sagittarius: { el: '불', mode: '변동', tone: '넓게 보고 멀리 두는 결' },
+    capricorn:   { el: '흙', mode: '시작', tone: '오래 갈 것을 먼저 고르는 결' },
+    aquarius:    { el: '공기', mode: '고정', tone: '한 걸음 물러나 거리를 두고 다시 보는 결' },
+    pisces:      { el: '물', mode: '변동', tone: '경계를 흐리며 섞이고 스며드는 결' }
+  };
+  var PLANET_READ = {
+    sun: { k: '내 중심',
+      body: '태양은 하루의 중심과 내가 서 있는 자리를 봅니다. 해가 있는 별자리가 그날 내가 힘을 쓰는 방식입니다.',
+      how: '그래서 오늘은 남이 정해 둔 기준보다 내가 납득한 기준으로 하루를 세워 볼 만합니다.' },
+    moon: { k: '감정의 결',
+      body: '달은 하루의 기분과 몸이 반응하는 방식을 봅니다. 달은 하루나 이틀이면 다음 자리로 옮겨 가므로 오늘의 결은 짧게 지나갑니다.',
+      how: '그래서 오늘은 기분이 흔들리는 순간을 바로 판단으로 옮기지 말고, 한 번 적어 두는 편이 좋습니다.' },
+    mercury: { k: '말과 생각',
+      body: '수성은 말과 생각, 오가는 연락을 봅니다. 같은 말도 어느 별자리를 지나느냐에 따라 빠르기가 달라집니다.',
+      how: '그래서 오늘은 말을 고르는 데 시간을 조금 더 쓰는 편이 좋습니다.' },
+    venus: { k: '관계와 취향',
+      body: '금성은 마음이 가는 쪽과 돈을 쓰는 결을 봅니다. 오늘 무엇이 좋아 보이는지가 이 자리에서 정해집니다.',
+      how: '그래서 오늘은 사고 싶은 것과 정말 쓰고 싶은 것을 한 번 갈라 보면 좋습니다.' },
+    mars: { k: '의욕과 행동',
+      body: '화성은 밀고 나가는 힘과 부딪히는 방식을 봅니다. 오늘 일이 빨리 풀리는지 자꾸 걸리는지가 이 자리에서 갈립니다.',
+      how: '그래서 오늘은 미뤄 둔 일 하나를 골라 작게 시작해 보면 좋습니다.' }
+  };
+  /* 개인 행성 다섯 개 — 오늘 자리를 근거로 세 문장 */
+  function planetRead(p) {
+    var t = PLANET_READ[p.key];
+    if (!t) return '';
+    var s = SIGN_TONE[p.sign];
+    var tone = s ? (s.el + '·' + s.mode + '의 자리로, ' + s.tone + '입니다.') : '지금 이 자리의 결을 띱니다.';
+    var out = t.body + ' 오늘 ' + p.ko + '은 ' + p.signKo + ' ' + p.deg + '°에 있습니다. ' +
+      p.signKo + '는 ' + tone + ' ' + t.how;
+    if (p.retro) out += ' 지금은 역행 중이라 겉으로 드러나는 속도가 느립니다. 서두르지 않아도 되는 자리입니다.';
+    return out;
+  }
+
   var PRIORITY = ['mercury', 'venus', 'mars', 'sun', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
 
   function kstDate(offset) {
@@ -176,5 +221,5 @@
     return line;
   }
 
-  window.SKY = { week: week, line: planetLine, SIGN_ADJ: SIGN_ADJ, SIGNS_KO: SIGNS_KO };
+  window.SKY = { week: week, line: planetLine, read: planetRead, SIGN_ADJ: SIGN_ADJ, SIGNS_KO: SIGNS_KO, SIGN_TONE: SIGN_TONE, PLANET_READ: PLANET_READ };
 }());

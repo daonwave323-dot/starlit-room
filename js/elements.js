@@ -288,9 +288,12 @@
     { ko: '응고', en: 'Coagulatio', mean: '다시 단단해져 손에 잡히는 형태가 되는 단계예요. 말이 아니라 결과로 남는 자리죠.', see: '말이 아니라 결과로 남았는지 — 상승궁의 자리에서 봐요.' }
   ];
 
-  /* ③ '연금술이란' — 마녀 연금술사 그림(assets/img/witch-alchemist.webp)을 배경으로 깐 설명부.
-     그림은 figure로 한 번 크게 보여 주고, 설명부 종이에는 같은 그림을 옅게(텍스처) 깔아
-     글 뒤로 이어지게 했습니다. 글자는 크림 종이 위에 있어 375px에서도 대비가 유지됩니다. */
+  /* 연금술 화면 그림 — 이 경로 하나만 바꾸면 됩니다 (2026-12-04).
+     지금은 홈 카드와 같은 루나 컷(투명 배경)을 그대로 씁니다. 새 그림이 오면 이 파일만 갈아 끼우면 됩니다. */
+  var ALCHEMY_ART = 'assets/img/luna-cut/pouch.webp';
+  var ALCHEMY_ALT = '마녀 루나가 두 손으로 빛나는 작은 병을 들어 살피는 모습';
+
+  /* ③ '연금술이란' — 연금술 일곱 단계 설명부. */
   function alchemyIntroHTML() {
     var rows = STEPS7.map(function (s, i) {
       return '<tr><td class="n"><span class="al-n">' + (i + 1) + ' · ' + S.esc(s.ko) + '</span>' +
@@ -299,12 +302,6 @@
         '<span class="al-see">우리가 보는 것 — ' + S.esc(s.see) + '</span></td></tr>';
     }).join('');
     return '<div class="el-sec al-sec" id="alchemy">' +
-      '<figure class="al-fig">' +
-        '<img src="assets/img/witch-alchemist.webp" width="1103" height="1426" ' +
-          'alt="은회색 긴 머리의 마녀 연금술사가 짙은 초록 로브를 입고 작업대 앞에 서 있다. 왼손으로 빛나는 플라스크를 들어 살피고 오른손은 펼친 책 위에 얹었다. 뒤로 아치 창의 초승달과 구리 증류기, 유리병이 놓여 있다." ' +
-          'loading="lazy" decoding="async">' +
-        '<figcaption class="al-fig-k">연금술의 재료와 과정</figcaption>' +
-      '</figure>' +
       '<div class="al-body">' +
       '<p class="el-k">연금술이란</p>' +
       '<h2 class="el-h2">납을 금으로 바꾸는 이야기가 아니에요</h2>' +
@@ -453,7 +450,9 @@
     var lastKo = tie.length ? tie[tie.length - 1] : el;
     var josa = hasJong(lastKo) ? '이' : '가';
     var tail = (tie.length ? ' 함께' : '') + ' 가장 얇아요';
-    return '<p class="el-lead">' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
+    return '<img class="el-art" src="' + ALCHEMY_ART + '" width="319" height="480" ' +
+      'alt="' + S.esc(ALCHEMY_ALT) + '" decoding="async">' +
+      '<p class="el-lead">' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
       (b.unknown ? ' · 시각 모름' : ' · ' + S.pad(b.h) + ':' + S.pad(b.mi)) +
       (b.city ? ' · ' + b.city : '')) +
       ' — 출생차트의 행성과 상승궁을 네 원소로 나눈 비율이에요.</p>' +
