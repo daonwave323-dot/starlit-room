@@ -91,6 +91,15 @@
 .sb-sum b{margin-left:auto;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--deep)}
 
 /* 결제 후 받는 자리 · 고정 3문장 */
+/* 결제 후 받는 자리 · 쓰는 법 · 고정 3문장 */
+.sb-howto{margin-top:12px;padding:11px 12px;border:1px solid #E8DCBC;border-radius:12px;background:#FCFAF3}
+.sb-howto-k{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.sb-howto ol{margin:6px 0 0;padding:0;list-style:none}
+.sb-howto li{position:relative;margin-top:5px;padding-left:15px;font-size:10.4px;line-height:1.65;
+  color:#333B32;word-break:keep-all}
+.sb-howto li:first-child{margin-top:0}
+.sb-howto li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;
+  transform:rotate(45deg);border:1px solid var(--gold-d)}
 .sb-deliver{margin-top:8px;font-size:9.8px;line-height:1.6;color:var(--silver2);word-break:keep-all}
 .sb-fixed{margin-top:8px;padding-top:8px;border-top:1px dotted rgba(201,183,138,.75);
   font-size:9.4px;line-height:1.65;color:var(--silver2);word-break:keep-all}

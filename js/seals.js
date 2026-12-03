@@ -373,6 +373,14 @@
             '<p class="sb-set-note">3종 세트는 종합 리포트에서만 고를 수 있습니다 — 인장 3종에 조합 해설 한 장을 더합니다.</p>'
           : '') +
         '<div class="sb-total" data-seal-total>' + sumHTML(screen, price) + '</div>' +
+        '<div class="sb-howto">' +
+          '<p class="sb-howto-k">쓰는 법</p>' +
+          '<ol>' +
+            '<li>인쇄해서 지갑이나 책상에 두거나, 휴대폰 배경으로 둡니다.</li>' +
+            '<li>하루 한 번, 넣어 둔 의도를 한 줄로 되새기는 식으로 씁니다.</li>' +
+            '<li>정해진 방식은 없습니다. 쓰는 사람이 정하면 됩니다.</li>' +
+          '</ol>' +
+        '</div>' +
         '<p class="sb-deliver">인장 인쇄용 PNG와 해설 1장은 결제가 끝나면 이 자리에서 내려받습니다. (결제 연결 준비 중)</p>' +
         '<p class="sb-fixed">' + FIXED.join(' / ') + '.</p>' +
       '</div></details>';
