@@ -77,7 +77,8 @@
 }
 .rp-cover .rp-cover-rule { position: absolute; inset: 4mm 2mm 3mm; border: 0.9pt solid #B08D57; }
 .rp-cover .rp-cover-rule::after { content: ''; position: absolute; inset: 1.6mm; border: 0.35pt solid rgba(176,141,87,.85); }
-.rp-cover > * { position: relative; z-index: 1; }
+.rp-cover .rp-sheet { z-index: 0; }
+.rp-cover > * { position: relative; z-index: 2; }
 
 .rp-wordmark { font-size: 9.6pt; letter-spacing: .62em; text-indent: .62em; color: #6B5A32; padding-top: 0; }
 .rp-wordmark small { display: block; margin-top: 2.4mm; font-size: 6.4pt; letter-spacing: .34em; color: #8A7748; }
@@ -108,7 +109,7 @@
 }
 .rp-wax .mark { font-size: 15pt; color: #F1D9C6; line-height: 1; }
 .rp-wax .ring { position: absolute; inset: 3.4mm; border: 0.4pt solid rgba(241,217,198,.5); border-radius: 50%; }
-.rp-ribbon { position: absolute; z-index: 0; background: #B08D57; }
+.rp-ribbon { position: absolute; z-index: 1; background: #B08D57; }
 .rp-ribbon::before, .rp-ribbon::after { content: ''; position: absolute; background: rgba(107,90,50,.5); }
 
 .rp-cover.v1 { padding-right: 24mm; }
