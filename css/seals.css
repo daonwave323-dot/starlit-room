@@ -100,3 +100,7 @@
   .sb-prev{grid-template-columns:104px minmax(0,1fr);gap:14px}
   .sb-head{min-height:64px}
 }
+
+/* ---------- 결제 시트 : 선택 추가 내역 한 줄 ---------- */
+.pay-addon{margin-top:7px;padding:0 2px;font-size:10.2px;line-height:1.55;color:var(--gold-d);
+  letter-spacing:-.01em;word-break:keep-all}
