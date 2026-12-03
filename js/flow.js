@@ -241,7 +241,7 @@
     { id: 'dream', ko: '꿈해몽', sub: '간밤의 꿈을 적으면 가까운 셋', badge: '148가지 전부 무료', art: 'assets/img/poses/scroll.jpg' },
     /* 2026-12-04 — 라이브 다섯 장 뒤에 세 장만 붙입니다. 앞 다섯 장의 순서·문구·art는 그대로입니다. */
     { id: 'sign', ko: '별자리', sub: '열두 별자리, 골라서 보기', badge: '요약은 무료 · 해설은 유료', art: 'assets/img/poses/moon.jpg' },
-    { id: 'sky', ko: '이번 주 하늘', sub: '이번 주의 흐름, 요일별로', badge: '전부 무료', art: 'assets/img/poses/skymap.jpg', lead: true },
+    { id: 'sky', ko: '이번 주 하늘', sub: '이번 주의 흐름, 요일별로', badge: '전부 무료', art: 'assets/img/poses/skymap.jpg' },
     { id: 'elements', ko: '연금술', sub: '네 원소의 균형', badge: '전부 무료', art: 'assets/img/luna-cut/pouch.webp' },
   ];
 
