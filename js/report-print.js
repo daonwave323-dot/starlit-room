@@ -1030,6 +1030,7 @@
     build: build, open: open, clear: clear, preload: preloadFont,
     _voice: toVoice, _intro: function (key, C) { return INTRO[key] ? INTRO[key](C || chartCtx()) : ''; },
     _ctx: chartCtx,
+    _ui: { busyOn: busyOn, busyOff: busyOff, showRetry: showRetry, idleHint: idleHint, pick: pickButton },
     check: function () {
       var root = document.getElementById('rp');
       if (!root) return [];
