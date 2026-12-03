@@ -880,7 +880,8 @@
     st.id = 'rp-ui-style';
     st.textContent =
       '.rp-hint{margin:8px 2px 0;font-size:11.5px;line-height:1.65;color:#8A7748;' +
-      'display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:.01em}' +
+      'display:flex;align-items:flex-start;gap:6px;flex-wrap:nowrap;letter-spacing:.01em}' +
+      '.rp-hint>span:last-child{flex:1 1 auto;min-width:0}' +
       '.rp-hint.quiet{color:#8A7748}.rp-hint.busy{color:#5A6B4F}.rp-hint.retry{color:#7E2B27}' +
       '.btn.is-busy{opacity:.9}' +
       '.rp-spin{width:11px;height:11px;border:1.6px solid currentColor;border-right-color:transparent;' +
@@ -918,7 +919,7 @@
   }
   function idleHint() {
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-    setHint('인쇄 화면에서 ' + (mobile ? '‘PDF로 저장’을 고르세요.' : '프린터 대신 ‘PDF로 저장’을 고르면 파일로 남습니다.'), 'quiet');
+    setHint('<span>인쇄 화면에서 ' + (mobile ? '‘PDF로 저장’을 고르세요.' : '프린터 대신 ‘PDF로 저장’을 고르면 파일로 남습니다.') + '</span>', 'quiet');
   }
   function busyOn() {
     var btn = ui.btn || pickButton();
@@ -929,7 +930,7 @@
     btn.classList.add('is-busy');
     btn.setAttribute('aria-busy', 'true');
     btn.innerHTML = '<span class="rp-spin" aria-hidden="true"></span>PDF를 준비하고 있어요';
-    setHint('<span class="rp-spin" aria-hidden="true"></span>서체를 확인하고 한 장씩 넘기는 중이에요 · 1~2초 걸립니다', 'busy');
+    setHint('<span class="rp-spin" aria-hidden="true"></span><span>서체를 확인하고 한 장씩 넘기는 중이에요 · 1~2초 걸립니다</span>', 'busy');
   }
   function busyOff() {
     var btn = ui.btn;
@@ -944,7 +945,7 @@
   }
   function showRetry(msg) {
     busyOff();
-    setHint((msg ? esc(msg) + ' ' : '') + '<button type="button" class="rp-again" data-rp-again>여기를 눌러 다시 시도하세요</button>', 'retry');
+    setHint('<span>' + (msg ? esc(msg) + ' ' : '') + '<button type="button" class="rp-again" data-rp-again>여기를 눌러 다시 시도하세요</button></span>', 'retry');
   }
 
   var printing = false;
@@ -1022,7 +1023,7 @@
     if (!again) return;
     e.preventDefault();
     e.stopPropagation();
-    setHint('<span class="rp-spin" aria-hidden="true"></span>다시 준비하고 있어요', 'busy');
+    setHint('<span class="rp-spin" aria-hidden="true"></span><span>다시 준비하고 있어요</span>', 'busy');
     setTimeout(function () { open(window.__SL_REPORT || null); }, 30);
   }, true);
 
