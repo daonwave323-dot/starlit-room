@@ -691,8 +691,35 @@
       tocEntries.push({ no: '✳', title: '연금술 단계 — 지금 머문 자리', key: 'alchemy' });
     }
 
-    /* --- 조판 --- */
-    var pages = paginate(blocks);
+    /* --- 조판: 16쪽에 맞게 활자 크기를 몇 단계 안에서 맞춥니다 --- */
+    var steps = [
+      { fs: '10.4pt', lh: 1.80 },
+      { fs: '10.2pt', lh: 1.76 },
+      { fs: '10pt', lh: 1.72 },
+      { fs: '9.8pt', lh: 1.68 },
+      { fs: '9.6pt', lh: 1.64 },
+      { fs: '9.4pt', lh: 1.60 }
+    ];
+    var target = 13;              /* 본문 13쪽 + 표지·목차·마지막장 = 16쪽 */
+    var pages = null, chosen = steps[1];
+    for (var si = 1; si < steps.length; si++) {
+      var st = steps[si];
+      document.documentElement.style.setProperty('--rp-fs', st.fs);
+      document.documentElement.style.setProperty('--rp-lh', String(st.lh));
+      pages = paginate(blocks);
+      chosen = st;
+      if (pages.length <= target) break;
+    }
+    /* 짧으면 여유 있는 단계까지 되돌려 채웁니다 */
+    for (var sj = steps.indexOf(chosen) - 1; sj >= 0; sj--) {
+      var st2 = steps[sj];
+      document.documentElement.style.setProperty('--rp-fs', st2.fs);
+      document.documentElement.style.setProperty('--rp-lh', String(st2.lh));
+      var tryPages = paginate(blocks);
+      if (tryPages.length <= target) { pages = tryPages; chosen = st2; } else break;
+    }
+    document.documentElement.style.setProperty('--rp-fs', chosen.fs);
+    document.documentElement.style.setProperty('--rp-lh', String(chosen.lh));
 
     /* 이어지는 쪽 표시는 각주 띠에만 (본문 높이를 건드리지 않게) */
 
