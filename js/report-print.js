@@ -798,7 +798,7 @@
       '<p class="rp-end-p">카드와 원소는 미래를 확정하지 않습니다. 적힌 것은 지금의 재료를 다르게 보는 한 가지 방법이고, 결정은 언제나 당신의 몫입니다.</p>' +
       '<p class="rp-sign">— 별빛 서재, 루나</p>' +
       colophonHTML() +
-      '<div class="rp-foot"><p class="rp-foot-ref"><span class="n">※</span>' + esc(SITE) + ' · ' + NAME + '</p><span class="rp-pno">' + (startNo + pages.length - 1) + '</span></div>' +
+      '<div class="rp-foot"><p class="rp-foot-ref"><span class="n">※</span>' + esc(SITE) + ' · ' + NAME + '</p><span class="rp-pno">' + (startNo + pages.length) + '</span></div>' +
       '</section>';
 
     var root = document.createElement('div');
