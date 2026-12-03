@@ -139,9 +139,11 @@
   }
   function catHTML(items) {
     if (!items || !items.length) return '';
+    var F = window.FRAME, fctx = F ? F.ctx() : null;
     return items.map(function (it, i) {
       return '<section class="plus-sec"><h2><i>' + (i + 1) + '</i>' + S.esc(it.title) + '</h2>' +
-        it.paras.map(function (p) { return '<p class="p">' + S.esc(p) + '</p>'; }).join('') +
+        (F ? F.tags(it, fctx) : '') +
+        it.paras.map(function (p, j) { return '<p class="p' + (j === 0 ? ' lead' : '') + '">' + S.esc(p) + '</p>'; }).join('') +
         (it.action ? '<p class="plus-act"><b>오늘 할 한 가지</b> ' + S.esc(it.action) + '</p>' : '') +
         '</section>';
     }).join('');
@@ -188,9 +190,16 @@
   }
 
   function pageStep(cfg) {
+    /* 모든 화면의 공통 뼈대 — ① 근거 요약 줄 ② 계산 기준 ④ 위계는 본문 렌더러가 맞춥니다. */
+    var FR = window.FRAME;
+    var fctx = null;
+    try { fctx = ctxOf(); } catch (e) { fctx = null; }
+    if (FR) FR.setCtx(fctx);
+    var evHTML = (FR && cfg.ev !== false) ? FR.bar(fctx, cfg.ev) : '';
+    var basisHTML = (FR && cfg.basis !== false) ? FR.basis(fctx || window.__SL_CTX) : '';
     var st = {
       id: 'page', k: cfg.k || '', t: cfg.t || '', hideNext: true,
-      html: '<div class="op-page">' + (cfg.body || '') +
+      html: '<div class="op-page">' + evHTML + (cfg.body || '') + basisHTML +
         (cfg.notice === false ? '' : noticeHTML()) + '</div>'
     };
     st.wire = function (host) {
