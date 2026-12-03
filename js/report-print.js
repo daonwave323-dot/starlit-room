@@ -488,7 +488,7 @@
     blocks.forEach(function (blk) {
       if (blk.newPage && cur.atoms.length) flush();
       if (blk.chapter) {
-        if (blk.chapter !== curChapter && cur.atoms.length) flush();
+        if (blk.forceBreak && cur.atoms.length) flush();
         curChapter = blk.chapter;
         cur.chapter = blk.chapter;
       }
@@ -596,16 +596,40 @@
     ] });
 
     var chapterNo = 0;
+    var seenSent = {};
+    function freshSentences(paras) {
+      /* 이미 책에 나온 문장은 다시 넣지 않습니다(같은 권고가 여러 장에 흩어지던 것) */
+      var keep = [];
+      paras.forEach(function (p) {
+        var txt = String(p || '').trim();
+        if (!txt) return;
+        var sents = txt.split(/(?<=[.!?])\s+/).map(function (s) { return s.replace(/[\s\u200b]/g, ''); }).filter(Boolean);
+        var novel = sents.filter(function (s) { return !seenSent[s]; });
+        if (!sents.length) return;
+        if (novel.length / sents.length < 0.5) return;   /* 절반 이상이 중복이면 빼기 */
+        sents.forEach(function (s) { seenSent[s] = 1; });
+        keep.push(txt);
+      });
+      return keep;
+    }
+
     BOOK.forEach(function (ch, ci) {
       var parts = [];
+      var acted = false;
       ch.ids.forEach(function (id) {
         var it = byId[id];
         if (!it || !it.paras || !it.paras.length) return;
+        var paras = freshSentences(it.paras);
+        if (!paras.length && !it.action) return;
         if (ch.ids.length > 1 && it.title) parts.push({ html: '<h3 class="rp-sub">' + esc(it.title) + '</h3>', keep: true });
-        it.paras.forEach(function (p) {
+        paras.forEach(function (p) {
           parts.push({ html: '<p class="rp-p">' + esc(toVoice(p)) + '</p>' });
         });
-        if (it.action) parts.push({ html: '<p class="rp-act"><span class="k">오늘 할 한 가지</span>' + esc(toVoice(it.action)) + '</p>' });
+        /* 장마다 '오늘 할 한 가지'는 하나로 */
+        if (it.action && !acted) {
+          acted = true;
+          parts.push({ html: '<p class="rp-act"><span class="k">오늘 할 한 가지</span>' + esc(toVoice(it.action)) + '</p>' });
+        }
       });
       if (!parts.length) return;
       chapterNo += 1;
@@ -616,7 +640,7 @@
         (ch.art ? '<img class="rp-plate" src="' + ch.art + '" alt="">' : '') + '</div>' +
         '<p class="rp-ev">근거 ' + ch.refs + (C && !C.timeKnown && /③/.test(ch.refs) ? ' · 상승궁은 출생 시각을 넣으면 열립니다' : '') + '</p>';
       var intro = (INTRO[ch.key] && C) ? '<p class="rp-voice">' + esc(INTRO[ch.key](C)) + '</p>' : '';
-      var atoms = [].concat([{ html: head, keep: true }], intro ? [{ html: intro, keep: true }] : [], parts);
+      var atoms = [{ html: head + intro }].concat(parts);
       blocks.push({ chapter: ch.key, chapterNo: chapterNo, tocTitle: ch.title, atoms: atoms, contHead: no + ' · ' + ch.title });
       tocEntries.push({ no: no, title: ch.title, key: ch.key });
     });
