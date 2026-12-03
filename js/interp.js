@@ -125,7 +125,14 @@
       paras(piece.body, piece.life) +
       balance(piece) +
       advice(piece, '오늘은');
-    if (temper) h += '<p class="marginnote">' + (signKo ? esc(signKo + '이(가) ') : '') + '이 자리에 와서 — ' + esc(temper) + '</p>';
+    if (temper) {
+      var josaI = '가';
+      if (signKo) {
+        var cc = signKo.charCodeAt(signKo.length - 1);
+        if (cc >= 0xAC00 && cc <= 0xD7A3 && ((cc - 0xAC00) % 28)) josaI = '이';
+      }
+      h += '<p class="marginnote">' + (signKo ? esc(signKo + josaI + ' ') : '') + '이 자리에 와서 — ' + esc(temper) + '</p>';
+    }
     return h + '</div>';
   }
 

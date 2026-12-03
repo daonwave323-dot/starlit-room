@@ -42,7 +42,7 @@
       (dateSun.cusp ? ' 경계일이라 하루 차이로 이웃 별자리가 될 수 있습니다.' : '') + '</p>';
 
   var lead = s.sunOne;
-  var why = s.ko + '는 ' + s.el + ' 원소에 ' + s.ruler + '가 지배하는 자리입니다. 그래서 ' + s.tag + ' 쪽으로 성질이 모입니다.';
+  var why = s.ko + '는 ' + s.el + ' 원소, 지배 행성 ' + s.ruler + '인 자리입니다. 그래서 ' + s.tag + ro(s.tag) + ' 성질이 모입니다.';
   var today = s.todo;
   function paint(piece) {
     var lines = [['요약', piece && piece.lead ? piece.lead : lead],

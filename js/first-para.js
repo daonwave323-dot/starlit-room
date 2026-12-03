@@ -8,6 +8,14 @@
   if (!CH) return;
   var st = document.getElementById('chartStamp');
   if (st) st.textContent = CH.stamp;
+  /* 세 줄 화면에는 세 줄만 — 뒤에 붙는 긴 문단은 다음 화면(첫 문단)에서 봅니다 */
+  document.addEventListener('DOMContentLoaded', function () {
+    var h = document.getElementById('summaryHost');
+    if (!h) return;
+    var prose = h.querySelector('.prose');
+    if (prose) prose.parentNode.removeChild(prose);
+  });
+
   var host = document.getElementById('firstPara');
   if (!host) return;
   var text = window.TRCHART.preview(CH);

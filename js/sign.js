@@ -12,6 +12,13 @@
   var s = T.signs.filter(function (x) { return x.id === id; })[0] || window.TR.signById(id);
   function $(x) { return document.getElementById(x); }
   function pad(n) { return window.TR.pad(n); }
+  function ro(w) {
+    var s2 = String(w || ''); if (!s2) return '로';
+    var c = s2.charCodeAt(s2.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '로';
+    return ((c - 0xAC00) % 28) ? '으로' : '로';
+  }
+
 
   document.title = '별빛서재 · ' + s.ko;
   if ($('signTitle')) $('signTitle').textContent = s.ko;
@@ -41,7 +48,7 @@
     sumHost.innerHTML =
       '<div class="layers" style="margin-top:0">' +
       '<div class="layer"><div class="n">一</div><div class="c"><b>요약</b><p id="sumLead">' + s.sunOne + '</p></div></div>' +
-      '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p id="sumWhy">' + s.ko + '는 ' + s.el + ' 원소에 ' + s.ruler + '가 지배하는 자리입니다. 그래서 ' + s.tag + '으로 성질이 모입니다.</p></div></div>' +
+      '<div class="layer"><div class="n">二</div><div class="c"><b>이유</b><p id="sumWhy">' + s.ko + '는 ' + s.el + ' 원소, 지배 행성 ' + s.ruler + '인 자리입니다. 그래서 ' + s.tag + ro(s.tag) + ' 성질이 모입니다.</p></div></div>' +
       '<div class="layer"><div class="n">三</div><div class="c"><b>오늘 할 일</b><p id="sumToday">' + s.todo + '</p></div></div>' +
       '</div>';
     if (window.TRINTERP) {
