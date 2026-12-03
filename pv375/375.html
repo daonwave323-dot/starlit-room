@@ -25,8 +25,10 @@
       var w = f.contentWindow, d = new Date(w.Date.now() + (w.Date.now() ? 0 : 0));
       var t = new Date(Date.now() + 9 * 3600 * 1000);   /* KST */
       var key = t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
-      w.localStorage.setItem('starlit.orb.' + key, '1');
-      if (!w.__orbSeeded) { w.__orbSeeded = 1; w.location.reload(); }
+      if (w.localStorage.getItem('starlit.orb.' + key) !== '1') {
+        w.localStorage.setItem('starlit.orb.' + key, '1');
+        w.location.reload();
+      }
     } catch (e) { document.getElementById('bar').textContent = 'orb seed err: ' + e.message; }
   });
   /* 같은 출처(같은 GitHub Pages 경로)라 안쪽 문서를 만질 수 있습니다 — 검수용 스크롤 훅 */
