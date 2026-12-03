@@ -556,7 +556,7 @@
       if (paid) { paidHTML += '<div class="op-visual">' + calendarHTML(sid, true) + '</div><div class="op-visual">' + sparkHTML(sid, true) + '</div>'; }
 
       var freeBody = scoreVisual(d.score, d.band, d.line) +
-        tasteBox('루나가 먼저 하는 말', lines, '무료') +
+        tasteBox('루나가 전하는 말', lines, '무료') +
         '<div class="op-visual">' + calendarHTML(sid, false) + '</div>' +
         '<div class="op-visual">' + sparkHTML(sid, false) + '</div>';
 
@@ -1050,7 +1050,7 @@
       var paid = paywallOn() && bought(p.id);
       var basic = '';
       if (!isDaily()) {
-        basic = tasteBox('루나가 먼저 하는 말', lines, '무료 세 줄') +
+        basic = tasteBox('루나가 전하는 말', lines, '무료 세 줄') +
           planBox({
             checks: TAROT_CHECKS[st.topic] || TAROT_CHECKS.today,
             inside: one ? ['총운', '이 카드가 말하는 것', '지금 내 자리', '조심할 것', '이번 주에 할 한 가지', '이번 달 흐름']
@@ -1064,7 +1064,7 @@
         '<p class="tp-res-k">' + S.esc(topicKo()) + ' · ' + (one ? '한 장' : '세 장') +
           (st.question ? ' · ' + S.esc(st.question) : '') + '</p>' +
         '<p class="tp-res-t">' + head + '</p>' + mini +
-        (isDaily() ? tasteBox('루나가 먼저 하는 말', lines, '오늘 무료') : '') +
+        (isDaily() ? tasteBox('루나가 전하는 말', lines, '오늘 무료') : '') +
         (isDaily()
           ? '<p class="tp-daily-note">오늘의 한 장은 하루 한 번, 자정에 새로 뽑힙니다.</p>' + basic
           : (paid ? paidBlock({ html: catHTML(st.out.items) })
