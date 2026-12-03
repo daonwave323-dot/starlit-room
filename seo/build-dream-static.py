@@ -160,7 +160,9 @@ def head(title, desc, url, ogimg, ld, extra=''):
 """
 
 
-TAIL = f"""<p class="dp-note"><b>꿈은 미래를 확정하지 않습니다.</b> 상징과 해석을 소개하는 오락용 콘텐츠이며, 의학적·법적·재무적 조언이 아닙니다. 이 글은 『{e(SITE)}』 꿈 소재 {len(ITEMS)}가지 가운데 하나입니다.</p>
+def tail(line):
+    """페이지 끝 — 면책 한 줄 + 발밑 링크. line 은 이 페이지가 무엇인지 한 문장."""
+    return f"""<p class="dp-note"><b>꿈은 미래를 확정하지 않습니다.</b> 상징과 해석을 소개하는 오락용 콘텐츠이며, 의학적·법적·재무적 조언이 아닙니다. {line}</p>
 <footer class="dp-foot">{e(SITE)} · STARLIT ROOM<br>
   <a href="{REL}">대문</a> · <a href="index.html">꿈해몽 {len(ITEMS)}가지</a> · <a href="{REL}terms.html">이용 규칙</a></footer>
 </main>
@@ -232,7 +234,7 @@ def page_item(it):
 </article>
 {app_cta()}
 <section class="dp-sec">
-  <div class="dp-sec-h"><h2>같은 갈래, 다른 소재</h2><span>{e(cname)}</span><a href="{cat}.html">{e(cname)} 전체 →</a></div>
+  <div class="dp-sec-h"><h2>같은 갈래, 다른 소재</h2><a href="{cat}.html">{e(cname)} 전체 →</a></div>
   <div class="dp-list">
 {chr(10).join('    <a href="%s.html"><b>%s</b><em>%s · %s</em>%s</a>' % (x['id'], e(x['title']), e(x['name']), e(first_sentence(x['symbol'], 34)), chip(x)) for x in rel)}
   </div>
@@ -242,7 +244,7 @@ def page_item(it):
   {cat_chips(cat)}
 </section>
 """
-    return h + body + TAIL
+    return h + body + tail(f"이 글은 『{SITE}』 꿈 소재 {len(ITEMS)}가지 가운데 하나입니다.")
 
 
 # ── 갈래 한 장 ────────────────────────────────────────────────
@@ -269,7 +271,7 @@ def page_cat(c):
     }
     h = head(title, desc, url, 'assets/img/og/og-home.png', ld)
     rows = '\n'.join(
-        '    <div class="dp-row"><a href="%s.html"><b>%s</b></a><span>%s · %s</span>%s</div>'
+        '    <a class="dp-row" href="%s.html"><b>%s</b><span>%s · %s</span>%s</a>'
         % (x['id'], e(x['title']), e(x['name']), e(first_sentence(x['symbol'], 46)), chip(x))
         for x in items)
     body = f"""<main class="main dp-main">
@@ -292,7 +294,7 @@ def page_cat(c):
   {cat_chips(c['id'])}
 </section>
 """
-    return h + body + TAIL
+    return h + body + tail(f"{c['name']} 갈래 {n}가지 — 꿈 소재 {len(ITEMS)}가지 전체는 꿈해몽에서 갈래별로 봅니다.")
 
 
 # ── 인덱스 ────────────────────────────────────────────────────
@@ -313,7 +315,7 @@ def page_index():
     for c in CATS:
         items = BYCAT[c['id']]
         rows = '\n'.join(
-            '    <div class="dp-row"><a href="%s.html"><b>%s</b></a><span>%s</span>%s</div>'
+            '    <a class="dp-row" href="%s.html"><b>%s</b><span>%s</span>%s</a>'
             % (x['id'], e(x['title']), e(first_sentence(x['symbol'], 46)), chip(x))
             for x in items)
         groups.append(f"""<section class="dp-grp">
@@ -337,7 +339,7 @@ def page_index():
 </section>
 {chr(10).join(groups)}
 """
-    return h + body + TAIL
+    return h + body + tail(f"일곱 갈래 {len(ITEMS)}가지.")
 
 
 # ── 쓰기 ─────────────────────────────────────────────────────
