@@ -224,7 +224,7 @@ def page_item(it):
 <div class="dp-hero">
   <p class="eyebrow">꿈해몽 · {e(cname)}</p>
   <h1>{e(it['title'])}</h1>
-  <p class="lead">{e(it['name'])} 꿈 · {e(cname)} 갈래</p>
+  <p class="lead">{e(it['name'])} — {e(cname)} 갈래</p>
 </div>
 <article class="dp-card">
   <div class="dp-blk"><span class="dp-lbl">상징</span><p>{e(it['symbol'])}</p></div>
