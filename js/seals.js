@@ -392,19 +392,45 @@
       el.classList.toggle('on', set ? i === 1 : i === 0);
     });
     var tl = $('[data-seal-total]', box);
-    if (tl) tl.innerHTML = sumHTML(screen, price);
+    if (tl) {
+      var html = sumHTML(screen, price);
+      if (tl.innerHTML !== html) tl.innerHTML = html;
+    }
     /* 접힌 줄의 문구도 담김 여부를 따라갑니다 */
     var sub = $('.sb-head-sub', box);
     if (sub) {
       var base = sub.textContent.replace(' · 담았습니다', '');
-      sub.innerHTML = esc(base) + (on ? ' · <em>담았습니다</em>' : '');
+      var next = esc(base) + (on ? ' · <em>담았습니다</em>' : '');
+      if (sub.innerHTML !== next) sub.innerHTML = next;
     }
     var frag = $('.sb-switch-tx b', box);
-    if (frag) frag.textContent = '인장 ' + (set && on ? '3종 세트' : '1장') + ' 함께 받기';
+    if (frag) {
+      var ft = '인장 ' + (set && on ? '3종 세트' : '1장') + ' 함께 받기';
+      if (frag.textContent !== ft) frag.textContent = ft;
+    }
     var pEl = $('.sb-switch-p', box);
-    if (pEl) pEl.textContent = won(set && on ? SET_PRICE : PRICE) + '원';
+    if (pEl) {
+      var pt = won(set && on ? SET_PRICE : PRICE) + '원';
+      if (pEl.textContent !== pt) pEl.textContent = pt;
+    }
     box.setAttribute('data-seal-price', price);
+    syncPayRow(box, price, on);
     document.dispatchEvent(new CustomEvent('starlit:seal', { detail: { screen: screen, on: on } }));
+  }
+
+  /* 바로 아래 결제 줄의 금액도 같은 숫자로 맞춥니다 — 화면마다 금액이 달라 보이면 안 됩니다. */
+  function syncPayRow(box, price, on) {
+    if (!box || !box.closest) return;
+    var lock = box.closest('.op-lock');
+    if (!lock) return;
+    var i = lock.querySelector('.op-buy i');
+    if (!i) return;
+    var screen = box.getAttribute('data-seal-screen');
+    var set = screen === 'full' && isSet();
+    var add = on ? (set ? SET_PRICE : PRICE) : 0;
+    var alch = (screen === 'full' && alchemyOn()) ? 4900 : 0;
+    var txt = (add || alch) ? ('합계 ' + won(price + alch + add) + '원') : ('정가 ' + won(price) + '원');
+    if (i.textContent !== txt) i.textContent = txt;
   }
 
   document.addEventListener('change', function (e) {
@@ -464,6 +490,18 @@
     if (!p.primary) return '';
     var names = (screen === 'full' && isSet() && p.set.length) ? p.set.map(function (o) { return o.seal.ko; }).join(' · ') : p.primary.seal.ko;
     return names;
+  }
+
+  /* 페이지가 다시 그려지면(화면 이동·결제 후) 블록의 합계와 결제 줄 금액을 맞춥니다. */
+  function syncAll() { $$('[data-seal-box]').forEach(refresh); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAll);
+  else setTimeout(syncAll, 0);
+  var moT = null;
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(function () {
+      clearTimeout(moT);
+      moT = setTimeout(syncAll, 80);
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   window.SEALS = {
