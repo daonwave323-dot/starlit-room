@@ -80,9 +80,13 @@
     if (!ch || !item) return '';
     var P = planets(ch);
     var text = (item.paras || []).join(' ') + ' ' + (item.title || '');
+    /* '시각을 넣으면 태양과 행성으로 읽었다' 같은 안내문은 근거가 아니므로 뺍니다. */
+    text = text.replace(/태양과 행성으로[^.]*\./g, '');
     var out = [];
     Object.keys(NAME2KEY).forEach(function (ko) {
-      if (text.indexOf(ko) < 0) return;
+      /* 그 행성을 실제로 논한 문장만 — '달은', '금성·' 처럼 주어로 세운 경우 */
+      var re = new RegExp(ko + '\\s*(은|는|이|가|·|,)');
+      if (!re.test(text)) return;
       var p = P[NAME2KEY[ko]];
       if (!p) return;
       var t = ko + ' ' + pos(p);
