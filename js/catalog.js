@@ -1,9 +1,9 @@
 /* 별빛서재 · 상품 한 곳 (2026-12-03 · 가격 확정판)
-   값은 셋뿐입니다 — 2,900(기본 풀이) · 4,900(타로 세 장) · 19,900(종합 리포트).
+   값은 네 단입니다 — 2,900(최저가) · 4,900(타로 세 장) · 9,900(타고난 성향 심화) · 19,900(종합 리포트).
    타로는 한 장 2,900 / 세 장 4,900 (세 장이 풀이가 더 많습니다).
    궁합은 단품 2,900으로 따로 팝니다 — 종합 리포트에 묶지 않습니다.
    종합 리포트(19,900)는 궁합을 뺀 나머지를 교차한 풀이 + PDF 소장본입니다.
-   머니팔자의 990 · 9,900원 · 코인 단가는 쓰지 않습니다.
+   옛 판의 낮은 단가와 2만 원대 심화 값은 쓰지 않습니다. 머니팔자의 990원·코인 단가도 쓰지 않습니다.
    값은 이 파일에서만 고칩니다. */
 window.CATALOG = {
   categories: [
@@ -16,7 +16,7 @@ window.CATALOG = {
   ],
 
   products: [
-    /* 2,900 — 기본 풀이 */
+    /* 2,900 — 최저가 · 기본 풀이 */
     { id: 'today', cat: 'today', ko: '오늘의 운세', sub: '오늘 온도와 한 줄, 하루 세 박자와 이번 주',
       price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'today' },
     { id: 'sign', cat: 'sign', ko: '내 별자리', sub: '성격·관계·일·돈, 그리고 올해 남은 달',
@@ -25,18 +25,22 @@ window.CATALOG = {
       price: 2900, art: 'assets/img/poses/staff.jpg', needs: 'birth', kind: 'chart' },
     { id: 'love', cat: 'love', ko: '궁합', sub: '두 사람의 여섯 축과 열두 달',
       price: 2900, art: 'assets/img/poses/thread.jpg', needs: 'love', kind: 'love' },
+    { id: 'celebs', cat: 'sign', ko: '유명인 차트', sub: '같은 별자리 120명의 태양·달·오행',
+      price: 2900, art: 'assets/img/poses/two-stars.jpg', needs: 'none', kind: 'celebs' },
 
     /* 타로 — 한 장 2,900 / 세 장 4,900(풀이가 더 많습니다) */
     { id: 'tarot-one', cat: 'tarot', ko: '한 장 타로', sub: '한 장으로 오늘을 읽기',
-      price: 900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one' },
+      price: 2900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one' },
     { id: 'tarot-three', cat: 'tarot', ko: '세 장 타로', sub: '지나온 것 · 지금 자리 · 앞으로',
-      price: 1900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three' },
+      price: 4900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three' },
 
-    /* 항목별 잠금 (2026-12-03) */
+    /* 2,900 — 항목별 잠금 (2026-12-03) */
     { id: 'calendar', cat: 'today', ko: '날짜별 상세', sub: '이번 달 날짜를 눌러 보는 상세 풀이',
-      price: 900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'calendar' },
+      price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'calendar' },
+
+    /* 9,900 — 타고난 성향 심화 (옛 2만 원대 값에서 내림) */
     { id: 'chart-deep', cat: 'saju', ko: '타고난 성향 심화', sub: '재능·적성과 과하게 쓸 때의 약점',
-      price: 29900, art: 'assets/img/poses/staff.jpg', needs: 'birth', kind: 'chart' },
+      price: 9900, art: 'assets/img/poses/staff.jpg', needs: 'birth', kind: 'chart' },
 
     /* 19,900 — 교차 풀이 + PDF 소장본 (궁합은 넣지 않습니다) */
     { id: 'full', cat: 'all', ko: '종합 리포트', sub: '오늘 · 별자리 · 차트를 겹쳐 읽은 한 권 + PDF',

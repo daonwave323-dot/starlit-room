@@ -510,7 +510,7 @@
     cups: '컵의 카드는 마음과 관계의 방향을 말합니다.',
     swords: '소드의 카드는 생각과 말의 방향을 말합니다.',
     pentacles: '펜타클의 카드는 돈과 몸의 방향을 말합니다.',
-    '': '메이저 아르카나는 하루의 큰 방향을 말합니다.'
+    '': '메이저 아르카나는 이 일의 큰 방향을 말합니다.'
   };
   var TOPIC_LINE = {
     love: {
@@ -579,9 +579,15 @@
   };
 
   function josa(word, a, b) {
-    var s = String(word || ''), ch = s.charAt(s.length - 1), cc = ch.charCodeAt(0);
-    var jong = (cc >= 0xAC00 && cc <= 0xD7A3) && (cc - 0xAC00) % 28 !== 0;
-    return s + (jong ? a : b);
+    var s = String(word || '');
+    if (!s) return s + b;
+    var ch = s.charAt(s.length - 1), cc = ch.charCodeAt(0);
+    if (cc >= 0xAC00 && cc <= 0xD7A3) return s + (((cc - 0xAC00) % 28 !== 0) ? a : b);
+    /* 숫자로 끝나면 읽는 소리로 조사를 고른다 — '컵 3은' · '소드 10은' · '컵 2는' */
+    var DIGIT = { '0': '영', '1': '일', '2': '이', '3': '삼', '4': '사', '5': '오', '6': '육', '7': '칠', '8': '팔', '9': '구' };
+    var read = DIGIT[ch];
+    if (read) return s + ('영일삼육칠팔'.indexOf(read) >= 0 ? a : b);
+    return s + b;
   }
   function cardRead(c) { return [].concat(c.read || c.daily || []).filter(Boolean); }
 
@@ -600,7 +606,9 @@
 
       item('here', '지금 내 자리', [
         POS_LINE[pos],
-        T.here,
+        pos === 1 ? T.here
+          : (pos === 0 ? '지나온 그 장면에서 이 카드가 어떤 역할을 했는지 한 번 떠올려 보세요.'
+                      : '아직 오지 않은 장면에 이 카드의 결이 어떻게 들어올지 그려 보세요.'),
         read[2],
         T.emp,
         '이 카드가 ' + (pos === 0 ? '지나온 자리' : pos === 1 ? '지금 자리' : '앞으로 자리') + '에서 말하는 것은 결론이 아니라 방향입니다. 그래서 오늘의 선택을 대신 정해 주지는 않아요.'
@@ -616,8 +624,8 @@
       ], '오늘은 이 카드가 말한 것과 반대되는 선택을 한 번 피해 보세요.'),
 
       item('act', '이번 주에 할 한 가지', [
+        '이 카드가 말한 결을 아주 작게, 한 번만 해 보세요. ' + josa(card.kw || card.line || '이 카드의 결', '을', '를') + ' 곁들이면 충분합니다.',
         T.act,
-        '이번 주에는 ' + (card.line || card.kw || '이 카드의 결') + '을 작게 한 번 해 보세요.',
         (card.daily && card.daily[2]) || read[2],
         '크게 하지 않아도 됩니다. 하루에 십 분이면 충분해요.'
       ], '십 분만 이 카드의 결대로 해 보세요.')
@@ -630,12 +638,15 @@
     var items = [];
     cards.forEach(function (c, i) {
       cardItems(c, revs[i], i, topic).forEach(function (it) {
-        items.push({ id: it.id + i, title: posName(i) + ' · ' + it.title, paras: it.paras.slice(0, 4), action: it.action });
+        /* 세 장에서는 '할 한 가지'를 마지막 카드에만 붙입니다 — 같은 안내가 세 번 반복되지 않게 */
+        if (it.id === 'act' && i < cards.length - 1) return;
+        var t = it.title === '지금 내 자리' ? '이 자리의 결' : it.title;
+        items.push({ id: it.id + i, title: posName(i) + ' · ' + t, paras: it.paras.slice(0, 4), action: it.action });
       });
     });
     var paras = [];
     if (combo) { paras.push(combo.lead); paras.push(combo.para); paras.push(combo.advice); }
-    paras.push('세 장을 한 줄로 놓고 보면, ' + cards[0].ko + '에서 시작해 ' + cards[2].ko + '로 넘어가는 사이에 ' +
+    paras.push('세 장을 한 줄로 놓고 보면, ' + cards[0].ko + '에서 시작해 ' + josa(cards[2].ko, '으로', '로') + ' 넘어가는 사이에 ' +
       (revs.some(Boolean) ? '뒤집힌 카드가 있어 속도를 한 번 늦추는 자리가 있습니다.' : '세 장이 모두 바르게 놓여 흐름이 한 방향으로 이어집니다.'));
     paras.push('이번 주에는 세 장 중 가운데 카드가 말한 것을 기준으로 삼아 보세요. 나머지 두 장은 그 기준을 거들어 줍니다.');
     paras.push('카드는 답을 정해 주지 않습니다. 오늘 읽은 세 문장 중 하나만 남겨도 충분해요.');

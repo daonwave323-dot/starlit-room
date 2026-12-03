@@ -183,7 +183,7 @@
 
   /* ---------- 대문 ---------- */
   var AXES = [
-    { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '한 장 900 · 세 장 1,900원', art: 'assets/img/poses/card-fan.jpg', lead: true },
+    { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '한 장 2,900 · 세 장 4,900원', art: 'assets/img/poses/card-fan.jpg', lead: true },
     { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약 무료 · 전체 2,900원', art: 'assets/img/poses/staff.jpg' },
     { id: 'today', ko: '오늘의 운세', sub: '수정구로 여는 오늘', badge: '점수 무료 · 상세 2,900원', art: 'assets/img/poses/orb-peek.jpg' },
     { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수 무료 · 해설 2,900원', art: 'assets/img/poses/thread.jpg' }
@@ -231,6 +231,45 @@
       '<div class="cal-g">' + cells + '</div>' +
       '<button class="hc-go" type="button" data-axis="today">날짜별 풀이 열기</button></div>';
   }
+  function homeSkyHTML() {
+    if (!window.SKY) return '';
+    var w = null;
+    try { w = window.SKY.week(); } catch (e) { return ''; }
+    if (!w) return '';
+    return '<button class="home-sky" type="button" data-axis="sky">' +
+      '<span class="hs-top"><b>이번 주 하늘</b><em>' + S.esc(w.range) + '</em></span>' +
+      '<span class="hs-line">' + S.esc(w.headline) + '</span>' +
+      (w.sub ? '<span class="hs-sub">' + S.esc(w.sub) + '</span>' : '') +
+      '<span class="hs-days">' + w.days.map(function (d) {
+        return '<i><b>' + S.esc(d.md) + '</b><u>' + S.esc(d.dow) + '</u><em>' + S.esc(d.phase) + '</em></i>';
+      }).join('') + '</span>' +
+      '<span class="hs-go">행성별 짧은 해설 보기 ›</span></button>';
+  }
+
+  function homeCelebsHTML() {
+    var d = window.CELEBS;
+    if (!d || !d.people || !d.people.length) return '';
+    var seen = {}, jobs = {}, picks = [];
+    d.people.forEach(function (p) {
+      if (picks.length >= 4 || seen[p.sun.s]) return;
+      if (jobs[p.job] && picks.length < 4) return;
+      seen[p.sun.s] = 1; jobs[p.job] = 1; picks.push(p);
+    });
+    if (picks.length < 4) {
+      d.people.forEach(function (p) {
+        if (picks.length >= 4 || seen[p.sun.s]) return;
+        seen[p.sun.s] = 1; picks.push(p);
+      });
+    }
+    return '<button class="home-celeb" type="button" data-axis="celebs">' +
+      '<span class="hc-k">같은 별자리 유명인 · ' + d.meta.count + '명</span>' +
+      '<span class="hce-row">' + picks.map(function (p) {
+        return '<i><b>' + S.esc(p.job) + '</b><u>' + S.esc(p.sun.ko) + '</u></i>';
+      }).join('') + '</span>' +
+      '<span class="hce-note">직업과 별자리로만 보여 줍니다. 생년월일은 공개 자료로 확인했고, 출생시간이 없어 낮 12시 기준으로 계산했습니다.</span>' +
+      '<span class="hs-go">유명인 차트 열기 ›</span></button>';
+  }
+
   function homeReadingsHTML() {
     var recs = readings().slice(0, 2);
     if (!recs.length) return '';
@@ -254,6 +293,7 @@
       '<h1 class="st-title">오늘은 <em>어디를</em> 볼까요</h1>' +
       '<p class="st-lead">하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 두세 줄을 먼저 읽고, 더 깊은 풀이만 열어 보세요.</p>' +
       homeGauge() +
+      homeSkyHTML() +
       '<div class="fhome">' + AXES.map(function (a) {
         return '<button class="fcard' + (a.lead ? ' lead' : '') + '" type="button" data-axis="' + a.id + '">' +
           '<span class="fc-art"><img src="' + a.art + '" alt="" loading="lazy" decoding="async"></span>' +
@@ -266,11 +306,12 @@
         return '<button class="topic-chip" type="button" data-topic="' + t.id + '">' + t.ko + '<em>' + t.hint + '</em></button>';
       }).join('') : '') + '</div></div>' +
       homeCalHTML() +
+      homeCelebsHTML() +
       homeReadingsHTML() +
       '<button class="st-fullline" type="button" data-axis="full">' +
       '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>19,900원</em></button>' +
       '<div class="st-homelinks"><button type="button" data-lib>보관함</button><button type="button" data-install>홈 화면에 추가</button><a href="terms.html">이용 규칙</a></div>' +
-      '<p class="st-note">가격은 시험판 임시값입니다. 결제는 이 브라우저 안에서만 기록되고 실제 돈은 나가지 않습니다.</p>' +
+      '<p class="st-note">지금은 결제 없이 모든 풀이를 열어 볼 수 있습니다. 결제를 연결하면 표시된 값으로 열립니다.</p>' +
       noticeHTML() + '</div></div>';
     var bar = document.getElementById('bar');
     bar.innerHTML = '';
@@ -851,7 +892,9 @@
         items = P ? P.tarotThree(cards, revs, combo, st.topic) : [];
       }
       if (st.question && items.length) {
-        items[0].paras.unshift('질문은 "' + st.question + '"이었습니다. 이 카드는 결론을 정해 주지 않고, 지금 어느 쪽으로 기울어 보이는지만 보여 줍니다.');
+        var qEnd = st.question.slice(-1), qJong = (qEnd.charCodeAt(0) - 0xAC00) % 28 !== 0;
+        items[0].paras.unshift('질문은 "' + st.question + '"' + (qJong ? '이었습니다' : '였습니다') +
+          '. 이 카드는 결론을 정해 주지 않고, 지금 어느 쪽으로 기울어 보이는지만 보여 줍니다.');
       }
       st.out = { items: items };
       if (!st.saved) {
@@ -1101,6 +1144,93 @@
     };
   }
 
+  /* =========================================================
+     이번 주 하늘 — engine/astro.js 의 실제 계산값
+     ========================================================= */
+  function makeSky() {
+    return function make() {
+      var w = null;
+      try { w = window.SKY ? window.SKY.week() : null; } catch (e) { w = null; }
+      if (!w) {
+        return [pageStep({ k: '', body: heroHTML({ art: 'assets/img/poses/skymap.jpg', k: '이번 주 하늘', t: '계산을 불러오지 못했습니다', s: '잠시 뒤 다시 열어 주세요.' }) })];
+      }
+      var days = '<div class="sky-days">' + w.days.map(function (d) {
+        return '<div class="sk-d"><b>' + S.esc(d.md) + '</b><span>' + S.esc(d.dow) + '</span>' +
+          '<em>' + S.esc(d.phase) + '</em><u>' + S.esc(d.moonKo) + '</u></div>';
+      }).join('') + '</div>';
+
+      var list = w.planets.map(function (p) {
+        return '<section class="sky-row">' +
+          '<p class="sk-h"><b>' + S.esc(p.ko) + '</b><span>' + S.esc(p.signKo) + ' ' + p.deg + '°</span>' +
+          (p.retro ? '<i class="rev">역행</i>' : '<i>순행</i>') + '</p>' +
+          '<p class="sk-p">' + S.esc(window.SKY.line(p)) + '</p>' +
+          '<p class="sk-tag">이번 주의 결 · ' + S.esc(p.adj) + '</p>' +
+          (p.event ? '<p class="sk-ev">' + S.esc(p.event) + '</p>' : '') +
+          '</section>';
+      }).join('');
+
+      var body = heroHTML({
+        art: 'assets/img/poses/skymap.jpg', k: '이번 주 하늘', t: w.range,
+        s: w.headline + (w.sub ? ' · ' + w.sub : ''), tall: true
+      }) + days + '<div class="sky-list">' + list + '</div>' +
+        '<p class="sky-basis">' + S.esc(w.basis) + '</p>' +
+        '<p class="sky-note">별자리와 역행, 달의 위상은 실제 천체 계산값입니다. 해설은 그 자리를 읽는 전통적인 방식이며 미래를 확정하지 않습니다.</p>';
+      return [pageStep({ k: '', body: body })];
+    };
+  }
+
+  /* =========================================================
+     유명인 차트 — 같은 별자리, 다른 사람들
+     ========================================================= */
+  function makeCelebs() {
+    return function make() {
+      var data = window.CELEBS;
+      var p = prod('celebs');
+      if (!data || !data.people || !data.people.length || !p) {
+        return [pageStep({ k: '', body: heroHTML({ art: 'assets/img/poses/two-stars.jpg', k: '유명인 차트', t: '명단을 불러오지 못했습니다', s: '잠시 뒤 다시 열어 주세요.' }) })];
+      }
+      var locked = paywallOn() && !bought(p.id);
+      var groups = {}, order = [];
+      data.people.forEach(function (x) {
+        if (!groups[x.sun.s]) { groups[x.sun.s] = []; order.push(x.sun.s); }
+        groups[x.sun.s].push(x);
+      });
+      var lockBox = locked ? ('<div class="op-lock cl-lock" data-op-lock>' +
+        '<p class="op-lock-k">앞 3명은 무료</p>' +
+        '<p class="op-lock-t">나머지 ' + (data.people.length - 3) + '명의 달 자리와 오행은 전체 보기에서 열립니다.</p>' +
+        payRow(p, '유명인 차트 — ' + data.people.length + '명 전부 보기') + '</div>') : '';
+
+      var n = 0, rows = '';
+      order.forEach(function (sid) {
+        var list = groups[sid];
+        rows += '<section class="cl-sec"><h2>' + S.esc(list[0].sun.ko) + '<i>' + list.length + '명</i></h2>';
+        list.forEach(function (x) {
+          var isLocked = locked && n >= 3;
+          rows += '<div class="cl-row' + (isLocked ? ' lk' : '') + '">' +
+            '<span class="cl-mask">' + S.esc(x.mask) + '</span>' +
+            '<span class="cl-job">' + S.esc(x.job) + '</span>' +
+            '<span class="cl-moon">달 ' + S.esc(x.moon.ko) + '</span>' +
+            '<span class="cl-el">' + S.esc(x.el.dayEl) + '</span></div>';
+          n++;
+          if (n === 3 && lockBox) rows += lockBox;
+        });
+        rows += '</section>';
+      });
+
+      var body = heroHTML({
+        art: 'assets/img/poses/two-stars.jpg', k: '유명인 차트',
+        t: '같은 별자리, ' + data.meta.count + '명',
+        s: '생년월일이 공개된 분들만 골라 태양·달·오행을 계산했습니다.'
+      }) +
+        '<div class="cl-sum"><span>국내 <b>' + data.meta.korean + '</b>명</span><span>해외 <b>' + data.meta.global + '</b>명</span></div>' +
+        '<p class="cl-note">출생시간이 공개되지 않아 <b>낮 12시 기준</b>으로 계산했습니다. 달은 하루에 약 13도를 움직여, 실제 태어난 시각에 따라 이웃 별자리일 수 있습니다.</p>' +
+        rows +
+        '<p class="cl-note">이름은 직업과 이니셜로만 적었습니다. 생년월일은 위키백과 문서와 위키데이터로 확인했습니다.</p>' +
+        noticeHTML();
+      return [pageStep({ k: '', body: body })];
+    };
+  }
+
   /* ---------- 내 차트 끝 주제 (보관함에서) ---------- */
   function productOfSub(sub) {
     if (sub === 'love') return prod('love');
@@ -1217,6 +1347,8 @@
     if (axis === 'chart') return sub ? makeSub(sub) : makeChart();
     if (axis === 'full') return sub ? makeSub(sub) : makeFull();
     if (axis === 'love') return makeLove();
+    if (axis === 'sky') return makeSky();
+    if (axis === 'celebs') return makeCelebs();
     return makeToday();
   }
   function titleOf(axis, sub) {
@@ -1226,6 +1358,8 @@
     if (axis === 'chart') { if (!sub) return '내 차트'; var p = productOfSub(sub); return p ? p.ko : '내 차트'; }
     if (axis === 'full') { if (!sub) return '종합 리포트'; var q2 = productOfSub(sub); return q2 ? q2.ko : '종합 리포트'; }
     if (axis === 'love') return '궁합';
+    if (axis === 'sky') return '이번 주 하늘';
+    if (axis === 'celebs') return '유명인 차트';
     return '별빛 서재';
   }
   function route(axis, sub) {
@@ -1369,7 +1503,7 @@
     if (!h) return false;
     var parts = h.split('/');
     if (parts[0] === 'library') { renderLibrary(); return true; }
-    if (['today', 'tarot', 'sign', 'chart', 'full', 'love'].indexOf(parts[0]) < 0) return false;
+    if (['today', 'tarot', 'sign', 'chart', 'full', 'love', 'sky', 'celebs'].indexOf(parts[0]) < 0) return false;
     openAxis(parts[0], parts[1] || null);
     return true;
   }

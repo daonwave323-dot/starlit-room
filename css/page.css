@@ -395,3 +395,74 @@ body.onepage .st-main{padding-bottom:44px}
 .sl-install-note p{font-size:12px;line-height:1.7;color:#333b32}
 .sl-install-note button{margin-top:8px;min-height:34px;padding:0 14px;border:1px solid var(--gold);
   border-radius:99px;font-size:11px;font-weight:800;color:var(--mid);background:transparent}
+
+/* =========================================================
+   대문 — 이번 주 하늘 · 유명인 차트 (2026-12-03)
+   ========================================================= */
+.home-sky,.home-celeb{display:block;width:100%;text-align:left;margin-top:16px;
+  border:1px solid #E2D3AE;border-radius:16px;background:#FFFDF8;padding:12px 13px 11px}
+.home-sky:active,.home-celeb:active{background:#FBF3DC}
+.hs-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hs-top b{font-family:var(--serif);font-size:13px;color:var(--deep)}
+.hs-top em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-d)}
+.hs-line{display:block;margin-top:7px;font-family:var(--serif);font-size:14px;line-height:1.5;color:#2C332B}
+.hs-sub{display:block;margin-top:3px;font-size:10.5px;color:var(--silver2);line-height:1.5}
+.hs-days{display:flex;gap:5px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.hs-days::-webkit-scrollbar{display:none}
+.hs-days i{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;
+  min-width:42px;padding:5px 6px;border:1px solid #EFE4C8;border-radius:9px;background:#FBF7EA}
+.hs-days i b{font-style:normal;font-size:9.5px;font-weight:800;color:var(--mid)}
+.hs-days i u{text-decoration:none;font-size:8px;color:var(--silver2)}
+.hs-days i em{font-style:normal;font-size:8px;font-weight:700;color:var(--gold-d);white-space:nowrap}
+.hs-go{display:block;margin-top:9px;font-size:10px;font-weight:800;color:var(--gold-d)}
+.hce-row{display:flex;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.hce-row::-webkit-scrollbar{display:none}
+.hce-row i{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 9px;border:1px solid #EFE4C8;border-radius:10px;background:#FBF7EA}
+.hce-row i b{font-style:normal;font-size:10px;font-weight:800;color:var(--mid);white-space:nowrap}
+.hce-row i u{text-decoration:none;font-size:8.5px;color:var(--silver2)}
+.hce-note{display:block;margin-top:9px;font-size:10px;line-height:1.6;color:var(--silver2)}
+
+/* 이번 주 하늘 화면 */
+.sky-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.sk-d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;
+  border:1px solid #EFE4C8;border-radius:11px;background:#FFFDF8}
+.sk-d b{font-family:var(--serif);font-size:13px;color:var(--deep)}
+.sk-d span{font-size:8.5px;color:var(--silver2)}
+.sk-d em{font-style:normal;margin-top:2px;font-size:8.5px;font-weight:800;color:var(--gold-d)}
+.sk-d u{text-decoration:none;font-size:8px;color:var(--silver2)}
+.sky-list{margin-top:20px}
+.sky-row{padding:13px 0;border-bottom:1px dotted var(--gold)}
+.sky-row:last-child{border-bottom:none}
+.sk-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.sk-h b{font-family:var(--serif);font-size:15px;color:var(--deep)}
+.sk-h span{font-size:10.5px;color:var(--silver2)}
+.sk-h i{margin-left:auto;font-style:normal;padding:2px 7px;border-radius:99px;
+  font-size:8.5px;font-weight:800;color:var(--leaf);background:#E1EFE4}
+.sk-h i.rev{color:#8E4A32;background:#F6E2D9}
+.sk-p{margin-top:6px;font-size:12.5px;line-height:1.85;color:#2B322A}
+.sk-tag{margin-top:5px;font-size:10px;font-weight:700;color:var(--gold-d)}
+.sk-ev{margin-top:5px;font-size:10px;color:#41503F;background:#F3F0E2;
+  display:inline-block;padding:3px 8px;border-radius:8px}
+.sky-basis{margin-top:18px;padding-top:12px;border-top:1px solid var(--gold);font-size:9.5px;color:var(--silver2)}
+.sky-note{margin-top:7px;font-size:10px;line-height:1.7;color:var(--silver2)}
+
+/* 유명인 차트 화면 */
+.cl-sum{display:flex;gap:8px;margin-top:14px}
+.cl-sum span{flex:1;padding:9px 10px;border:1px solid #EFE4C8;border-radius:11px;background:#FFFDF8;
+  font-size:10.5px;color:var(--silver2);text-align:center}
+.cl-sum b{font-family:var(--serif);font-size:16px;color:var(--deep);margin-right:2px}
+.cl-note{margin-top:12px;font-size:10.5px;line-height:1.75;color:var(--silver2)}
+.cl-note b{color:var(--mid)}
+.cl-sec{margin-top:22px;padding-top:14px;border-top:1px solid var(--gold)}
+.cl-sec h2{display:flex;align-items:baseline;gap:7px;font-family:var(--serif);font-size:15px;color:var(--deep)}
+.cl-sec h2 i{font-style:normal;font-size:9.5px;font-weight:800;color:var(--gold-d)}
+.cl-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px dotted rgba(201,183,138,.55)}
+.cl-row:last-child{border-bottom:none}
+.cl-mask{flex:1;min-width:0;font-size:12px;font-weight:700;color:#333b32}
+.cl-job{flex:0 0 auto;font-size:10px;color:var(--mid);background:#F3F0E2;padding:2px 7px;border-radius:8px}
+.cl-moon{flex:0 0 auto;font-size:9.5px;color:var(--silver2)}
+.cl-el{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--gold-d)}
+.cl-row.lk{filter:blur(3.2px);opacity:.55;user-select:none;pointer-events:none}
+.cl-lock{margin-top:14px}
