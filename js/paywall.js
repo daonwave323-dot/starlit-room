@@ -130,7 +130,7 @@
         if (window.SEALS && window.SEALS.addonFor(id)) {
           var sealAdd = window.SEALS.addonFor(id);
           var sealNames = window.SEALS.sealLine(id === 'full' ? 'full' : (id === 'chart' ? 'chart' : 'tarot'));
-          parts.push('인장 ' + (sealAdd === 9900 ? '3종 세트 ' : '1장 ') + won(sealAdd) + '원' + (sealNames ? ' (' + sealNames + ')' : ''));
+          parts.push('인장 ' + (window.SEALS.addonKind(id) === 'seal-set' ? '3종 세트 ' : '1장 ') + won(sealAdd) + '원' + (sealNames ? ' (' + sealNames + ')' : ''));
         }
         addLine.hidden = false;
         addLine.textContent = parts.join(' + ') + ' = ' + won(total) + '원';
@@ -202,7 +202,7 @@
        실제 제작·전송(PG 결제 확인 → 파일 생성 → 전달)은 아직 붙이지 않았습니다. */
     if (addonSeal && st) {
       order.addons = {
-        seal: { price: addonSeal, name: st.name, intent: st.intent, set: addonSeal === 9900 },
+        seal: { price: addonSeal, name: st.name, intent: st.intent, set: (window.SEALS && window.SEALS.addonKind ? window.SEALS.addonKind(p.id) === 'seal-set' : false) },
         alchemy: addonAlchemy || 0
       };
     } else if (addonAlchemy) {

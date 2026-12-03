@@ -2,9 +2,10 @@
    ─────────────────────────────────────────────────────────────
    인장은 단독 상품이 아닙니다. 유료 결제 화면 안의 '선택 추가'입니다.
 
-   상품 구조 (2026-12-04 원강 님 확정 — 값을 새로 만들지 않습니다)
-     · 기본 4,900원 — 인장 1장 + 왜 이 인장인지 조합 판단 3~5줄 + 해설 1장 + 인쇄용 파일(PNG·PDF)
-     · 세트 9,900원 — 인장 3종 + 조합 해설. 종합 리포트(19,900원) 화면에서만 보입니다.
+   상품 구조 (2026-12-04 원강 님 확정 — 상품마다 같은 값)
+     · 인장 1장 1,900원 — 인장 1장 + 왜 이 인장인지 조합 판단 3~5줄 + 해설 1장 + 인쇄용 파일(PNG·PDF)
+     · 3종 세트 4,900원 — 인장 3종 + 조합 해설. 종합 리포트(19,900원) 화면에서만 보입니다.
+       (1장 1,900 × 3 = 5,700원에서 조금 깎은 값 — '두 장 값에 한 장 더'로 읽히게)
 
    붙는 자리 (세 곳뿐)
      · 내 차트(2,900) → 출생차트에서 각도가 가장 좁은 행성
@@ -23,8 +24,15 @@
   var S = window.SL;
   if (!S) return;
 
-  var PRICE = 4900;        /* 애드온 기본값 */
-  var SET_PRICE = 9900;    /* 종합 리포트 구매자용 세 축 세트 */
+  /* ── 0. 값 — 이 표 하나에서만 정합니다 (2026-12-04 원강 님 확정) ─────────────
+     인장 1장 1,900원 · 3종 세트 4,900원. 차트·타로·종합 리포트 모두 같은 값입니다.
+     · 어떤 상품에 어떤 추가 상품이 붙는지는 js/catalog.js 의 products[].addons 가 정합니다.
+     · 값은 아래 ADDON_PRICE 한 곳에만 적고, 상품별로 달라질 때만 ADDON_PRICE_BY_PRODUCT 에 적습니다.
+     화면 표기·합계·결제 줄·결제 시트는 모두 이 값을 읽어 쓰므로, 숫자를 화면마다 따로 적지 않습니다. */
+  var ADDON_PRICE = { seal: 1900, 'seal-set': 4900 };
+  var ADDON_PRICE_BY_PRODUCT = {};         /* 예: { chart: { seal: 1900 } } — 지금은 비어 있습니다(전 상품 공통) */
+  var PRICE = ADDON_PRICE.seal;            /* 1,900 — 1장 */
+  var SET_PRICE = ADDON_PRICE['seal-set']; /* 4,900 — 3종 세트(종합 리포트에서만) */
   var KEY = 'starlit.addon.seal';
   var KEY_ALCHEMY = 'starlit.addon.alchemy';
   var INTENT_MAX = 256;
@@ -97,6 +105,24 @@
   function won(n) { return S.won(n); }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
+
+  /* 상품 id(js/catalog.js)로 값을 찾습니다 — catalog 의 addons 목록에 없는 상품이면 0. */
+  function productById(id) {
+    var list = (window.CATALOG && window.CATALOG.products) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function addonPrice(id, kind) {
+    var p = productById(id);
+    if (!p || (p.addons || []).indexOf(kind) < 0) return 0;
+    var row = ADDON_PRICE_BY_PRODUCT[id];
+    return (row && row[kind]) || ADDON_PRICE[kind] || 0;
+  }
+  /* 화면 이름 ↔ 상품 id (타로는 한 장·세 장 모두 'seal' 을 답니다) */
+  var SCREEN_PRODUCT = { chart: 'chart', tarot: 'tarot-one', full: 'full' };
+  var PRODUCT_SCREEN = { 'chart': 'chart', 'tarot-one': 'tarot', 'tarot-three': 'tarot', 'full': 'full' };
+  function sealOne(screen) { return addonPrice(SCREEN_PRODUCT[screen], 'seal') || PRICE; }
+  function sealSet(screen) { return screen === 'full' ? (addonPrice('full', 'seal-set') || SET_PRICE) : 0; }
 
   /* ── 3. 고른 값 보관 (이 브라우저에만) ───────────────────────
      이름·의도는 사람이 직접 적은 개인 정보라 서버로 보내지 않습니다.
@@ -322,7 +348,7 @@
   function sumHTML(screen, price) {
     var st = read(), on = !!st.on[screen];
     var set = screen === 'full' && !!st.set.full;
-    var add = on ? (set ? SET_PRICE : PRICE) : 0;
+    var add = on ? (set && sealSet(screen) ? sealSet(screen) : sealOne(screen)) : 0;
     var alch = (screen === 'full' && alchemyOn()) ? 4900 : 0;
     var total = price + alch + add;
     var parts = [SCREEN_KO[screen] + ' ' + won(price) + '원'];
@@ -340,6 +366,7 @@
     var on = !!st.on[screen];
     var set = screen === 'full' && !!st.set.full;
     var price = opts.price || (screen === 'tarot' ? 2900 : BASE[screen]);
+    var one = sealOne(screen), setP = sealSet(screen);
     var head = p.primary.seal.ko;
     return '<details class="seal-box" data-seal-box data-seal-screen="' + screen + '" data-seal-price="' + price + '"' + (on ? ' data-seal-on="1"' : '') + '>' +
       '<summary class="sb-head">' +
@@ -348,7 +375,7 @@
           '<b>행성 인장</b>' +
           '<span class="sb-head-sub">추천 · ' + esc(head) + ' 인장' + (on ? ' · <em>담았습니다</em>' : '') + '</span>' +
         '</span>' +
-        '<span class="sb-head-price"><b>+' + won(PRICE) + '원</b><i class="sb-chev" aria-hidden="true"></i></span>' +
+        '<span class="sb-head-price"><b>+' + won(one) + '원</b><i class="sb-chev" aria-hidden="true"></i></span>' +
       '</summary>' +
       '<div class="sb-body">' +
         '<p class="sb-lead">지금 읽은 ' + (screen === 'tarot' ? '카드' : screen === 'chart' ? '차트' : '차트와 원소') +
@@ -365,14 +392,14 @@
           '<input type="checkbox" data-seal-switch' + (on ? ' checked' : '') + '>' +
           '<span class="sb-switch-tx"><b>인장 ' + (set && on ? '3종 세트' : '1장') + ' 함께 받기</b>' +
           '<span>' + (set && on ? '인장 3종 + 조합 해설' : '인장 1장 + 조합 판단 + 해설 1장') + '</span></span>' +
-          '<span class="sb-switch-p">' + won(set && on ? SET_PRICE : PRICE) + '원</span>' +
+          '<span class="sb-switch-p">' + won(set && on && setP ? setP : one) + '원</span>' +
         '</label>' +
         (screen === 'full'
           ? '<div class="sb-set" role="radiogroup" aria-label="인장 추가 방식">' +
               '<label class="sb-set-opt' + (set ? ' on' : '') + '"><input type="radio" name="seal-set" value="one"' + (set ? '' : ' checked') + '>' +
-                '<span><b>1장</b><i>4,900원</i></span></label>' +
+                '<span><b>1장</b><i>' + won(one) + '원</i></span></label>' +
               '<label class="sb-set-opt' + (set ? '' : ' on') + '"><input type="radio" name="seal-set" value="set"' + (set ? ' checked' : '') + '>' +
-                '<span><b>3종 세트</b><i>9,900원</i></span></label>' +
+                '<span><b>3종 세트</b><i>' + won(setP) + '원</i></span></label>' +
             '</div>' +
             '<p class="sb-set-note">3종 세트는 종합 리포트에서만 고를 수 있습니다 — 인장 3종에 조합 해설 한 장을 더합니다.</p>'
           : '') +
@@ -436,7 +463,7 @@
     }
     var pEl = $('.sb-switch-p', box);
     if (pEl) {
-      var pt = won(set && on ? SET_PRICE : PRICE) + '원';
+      var pt = won(set && on && sealSet(screen) ? sealSet(screen) : sealOne(screen)) + '원';
       if (pEl.textContent !== pt) pEl.textContent = pt;
     }
     box.setAttribute('data-seal-price', price);
@@ -453,7 +480,7 @@
     if (!i) return;
     var screen = box.getAttribute('data-seal-screen');
     var set = screen === 'full' && isSet();
-    var add = on ? (set ? SET_PRICE : PRICE) : 0;
+    var add = on ? (set && sealSet(screen) ? sealSet(screen) : sealOne(screen)) : 0;
     var alch = (screen === 'full' && alchemyOn()) ? 4900 : 0;
     var txt = (add || alch) ? ('합계 ' + won(price + alch + add) + '원') : ('정가 ' + won(price) + '원');
     if (i.textContent !== txt) i.textContent = txt;
@@ -502,11 +529,15 @@
 
   /* paywall.js 가 물어보는 값 — 결제 시트의 금액에 더할 액수 */
   function addonFor(productId) {
-    var screen = productId === 'chart' ? 'chart'
-      : (productId === 'tarot-one' || productId === 'tarot-three') ? 'tarot'
-      : productId === 'full' ? 'full' : null;
+    var screen = PRODUCT_SCREEN[productId];
     if (!screen || !isOn(screen)) return 0;
-    return (screen === 'full' && isSet()) ? SET_PRICE : PRICE;
+    if (screen === 'full' && isSet()) return addonPrice(productId, 'seal-set');
+    return addonPrice(productId, 'seal');
+  }
+  /* 담긴 추가 상품의 종류 — 결제 시트가 '1장'·'3종 세트'를 고를 때 씁니다. */
+  function addonKind(productId) {
+    if (!addonFor(productId)) return null;
+    return (PRODUCT_SCREEN[productId] === 'full' && isSet() && addonPrice(productId, 'seal-set')) ? 'seal-set' : 'seal';
   }
   function alchemyFor(productId) {
     return (productId === 'full' && alchemyOn()) ? 4900 : 0;
@@ -529,7 +560,7 @@
     if (!sum) return;
     var base = +(box.getAttribute('data-seal-price') || 19900);
     var alch = alchemyOn() ? 4900 : 0;
-    var seal = isOn('full') ? (isSet() ? SET_PRICE : PRICE) : 0;
+    var seal = isOn('full') ? (isSet() && sealSet('full') ? sealSet('full') : sealOne('full')) : 0;
     var t = '합계 ' + won(base + alch + seal) + '원';
     if (sum.textContent !== t) sum.textContent = t;
     var part = document.querySelector('[data-addon-box] [data-addon-part]');
@@ -555,7 +586,7 @@
     addonHTML: function (screen, opts) { return blockHTML(screen, opts); },
     refresh: function () { $$('[data-seal-box]').forEach(refresh); },
     plan: plan, judge: judge, aspectCounts: aspectCounts, weakestPlanet: weakestPlanet,
-    addonFor: addonFor, alchemyFor: alchemyFor, sealLine: sealLine,
+    addonFor: addonFor, addonKind: addonKind, addonPrice: addonPrice, alchemyFor: alchemyFor, sealLine: sealLine,
     sealSrc: sealSrc, smallReady: function () { return SMALL_READY; },
     state: read,
     /* 검증용 — 브라우저 콘솔에서 조합 결과만 확인할 때 씁니다. */
