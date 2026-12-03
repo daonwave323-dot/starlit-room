@@ -1,0 +1,155 @@
+/* 별빛 서재 · 리포트 인쇄본 (양피지·판화 톤) — A4 세로
+   화면에서는 숨기고, 인쇄할 때만 #rp 를 보여 줍니다.
+   순백 대신 크림(#F6EEDD), 이중 괘선 + 모서리 장식, 명조 본문, 흑백 도판.
+   인쇄 시 배경을 살리려면 인쇄 대화상자의 '배경 그래픽'을 켜야 합니다. */
+
+/* 인쇄본 전용 명조 — OFL 라이선스(assets/fonts/OFL.txt). 인쇄할 때만 내려받습니다. */
+@font-face {
+  font-family: 'Starlit Serif';
+  src: url('../assets/fonts/NotoSerifKR-subset.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+#rp { display: none; }
+
+@media screen {
+  html.rp-mode /* 인쇄본 전용 명조 — OFL 라이선스(assets/fonts/OFL.txt). 인쇄할 때만 내려받습니다. */
+@font-face {
+  font-family: 'Starlit Serif';
+  src: url('../assets/fonts/NotoSerifKR-subset.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+#rp { display: none; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 20mm 18mm 18mm; }
+
+  /* 종이 바탕은 페이지 캔버스에 깔립니다(인쇄 시 '배경 그래픽'을 켜야 보입니다). */
+  html.rp-mode, html.rp-mode body {
+    background-color: #F6EEDD;
+    background-image: repeating-linear-gradient(0deg, rgba(120,96,52,.022) 0 0.35pt, transparent 0.35pt 3.6pt),
+                      repeating-linear-gradient(90deg, rgba(120,96,52,.016) 0 0.35pt, transparent 0.35pt 5.2pt);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  html.rp-mode body > *:not(#rp) { display: none !important; }
+  html.rp-mode #rp { display: block; }
+
+  #rp {
+    color: #2A2723;
+    background: #F6EEDD;
+    font-family: 'Starlit Serif', "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Batang", "바탕", serif;
+    font-size: 10.2pt;
+    line-height: 1.78;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    /* 아주 옅은 섬유 결 — 잉크를 적게 먹도록 2% 선만 */
+    background-image: repeating-linear-gradient(0deg, rgba(120,96,52,.022) 0 0.35pt, transparent 0.35pt 3.6pt),
+                      repeating-linear-gradient(90deg, rgba(120,96,52,.016) 0 0.35pt, transparent 0.35pt 5.2pt);
+  }
+
+  /* 괘선 — 인쇄 페이지마다 같은 자리에 그려집니다(position:fixed가 페이지마다 반복) */
+  .rp-frame { position: fixed; top: 7mm; left: 7mm; right: 7mm; bottom: 7mm; z-index: 0; pointer-events: none; }
+  .rp-frame::before {
+    content: ''; position: absolute; inset: 0;
+    border: 1.1pt solid #6B5A32;
+  }
+  .rp-frame::after {
+    content: ''; position: absolute; inset: 2.1mm;
+    border: 0.45pt solid #9C8657;
+  }
+  .rp-frame .c {
+    position: absolute; width: 2.3mm; height: 2.3mm; transform: rotate(45deg);
+    border: 0.5pt solid #6B5A32; background: #F6EEDD;
+  }
+  .rp-frame .tl { left: -1.15mm; top: -1.15mm; }
+  .rp-frame .tr { right: -1.15mm; top: -1.15mm; }
+  .rp-frame .bl { left: -1.15mm; bottom: -1.15mm; }
+  .rp-frame .br { right: -1.15mm; bottom: -1.15mm; }
+
+  /* 쪽 */
+  .rp-page { break-after: page; page-break-after: always; }
+  .rp-page:last-of-type { break-after: auto; page-break-after: auto; }
+
+  /* ---------- 표지 ---------- */
+  .rp-cover { text-align: center; padding-top: 24mm; }
+  .rp-seal {
+    position: relative; width: 30mm; height: 30mm; margin: 0 auto 10mm;
+    border: 1.1pt solid #6B5A32; border-radius: 50%;
+  }
+  .rp-seal::after {
+    content: ''; position: absolute; inset: 1.6mm; border: 0.5pt solid #9C8657; border-radius: 50%;
+  }
+  .rp-seal .st, .rp-seal .st2 {
+    position: absolute; left: 0; right: 0; text-align: center; font-size: 9pt;
+    letter-spacing: .3em; color: #6B5A32;
+  }
+  .rp-seal .st { top: 8.4mm; }
+  .rp-seal .st2 { top: 15.6mm; letter-spacing: .24em; }
+  .rp-kicker { font-size: 8pt; letter-spacing: .32em; color: #7A6533; }
+  .rp-title { margin-top: 6mm; font-size: 28pt; font-weight: 400; line-height: 1.3; letter-spacing: .02em; color: #1E3A31; }
+  .rp-name { margin-top: 12mm; font-size: 19pt; font-weight: 400; letter-spacing: .18em; color: #2A2723; }
+  .rp-birth { margin-top: 3mm; font-size: 8.6pt; letter-spacing: .06em; color: #5B5340; }
+  .rp-cover-line { width: 34mm; height: 0; margin: 12mm auto 0; border-top: 0.5pt solid #9C8657; }
+  .rp-issued { margin-top: 6mm; font-size: 8.4pt; color: #5B5340; }
+  .rp-site { margin-top: 2mm; font-size: 7.6pt; letter-spacing: .04em; color: #7A6533; }
+
+  /* ---------- 도판(원소 구성) ---------- */
+  .rp-fig-head h2, .rp-ch-head h2 {
+    font-size: 13.5pt; font-weight: 400; letter-spacing: .03em; color: #1E3A31;
+  }
+  .rp-fig-head h2 { margin-top: 2mm; }
+  .rp-chart { display: block; width: 100%; margin: 8mm 0 6mm; }
+  .rp-chart text { font-family: inherit; }
+
+  /* ---------- 장 ---------- */
+  .rp-ch { margin-top: 10mm; break-inside: auto; }
+  .rp-ch:first-of-type { margin-top: 0; }
+  .rp-ch-head {
+    position: relative; display: flex; align-items: flex-start; gap: 4mm;
+    padding: 0 22mm 2.5mm 0; margin-bottom: 3.4mm; border-bottom: 0.5pt solid #C9B78A;
+    break-inside: avoid; break-after: avoid; page-break-after: avoid;
+  }
+  .rp-ch-no {
+    flex: 0 0 auto; font-size: 12pt; letter-spacing: .06em; color: #8C6B22;
+    padding-top: .4mm;
+  }
+  .rp-ch-t { flex: 1; min-width: 0; }
+  .rp-ch-sub { margin-top: 1mm; font-size: 7.8pt; letter-spacing: .1em; color: #7A6533; }
+  .rp-plate {
+    position: absolute; right: 0; top: -1mm; width: 17mm; height: 17mm; object-fit: cover;
+    border: 0.4pt solid #9C8657; filter: grayscale(1) contrast(1.02) brightness(1.05);
+  }
+  .rp-plate-wide {
+    display: block; width: 100%; height: 46mm; object-fit: cover; object-position: 50% 22%;
+    margin: 2mm 0 4mm; border: 0.4pt solid #9C8657;
+    filter: grayscale(1) contrast(1.02) brightness(1.03);
+  }
+  .rp-p { text-indent: 1em; margin-top: 2.2mm; text-align: left; word-break: keep-all; }
+  .rp-p + .rp-p { margin-top: 2mm; }
+  .rp-act {
+    margin-top: 3.4mm; padding: 2.4mm 3mm; border-left: 1.4pt solid #9C8657;
+    background: #F1E6CE; text-indent: 0; font-size: 9.4pt;
+  }
+  .rp-note { margin-top: 3mm; font-size: 8.2pt; line-height: 1.7; color: #6B6350; text-indent: 0; }
+
+  /* 연금술 표 */
+  .rp-steps { width: 100%; margin-top: 4mm; border-collapse: collapse; }
+  .rp-steps td { padding: 1.8mm 0; border-bottom: 0.3pt solid #D8C69C; vertical-align: top; }
+  .rp-steps tr.on td { background: #F1E6CE; }
+  .rp-steps .no { width: 12mm; color: #8C6B22; font-size: 9pt; }
+  .rp-steps b { font-weight: 400; color: #1E3A31; }
+  .rp-steps .en { margin-left: 2mm; font-size: 7.6pt; color: #8C9A93; letter-spacing: .04em; }
+  .rp-steps .mean { display: block; margin-top: .6mm; font-size: 8.8pt; color: #3A3428; }
+
+  /* ---------- 마지막 장 ---------- */
+  .rp-end {
+    text-align: center; padding-top: 52mm; break-after: auto;
+    break-before: page; page-break-before: always; break-inside: avoid;
+  }
+  .rp-end .rp-seal { margin-bottom: 12mm; }
+  .rp-end-t { font-size: 12pt; font-weight: 400; line-height: 1.95; color: #1E3A31; }
+  .rp-end-p { margin: 8mm 12mm 0; font-size: 9.6pt; line-height: 1.9; color: #3A3428; }
+  .rp-end .rp-site { margin-top: 14mm; }
+}

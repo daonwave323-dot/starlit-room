@@ -799,7 +799,7 @@
       pages.push({
         title: 'PDF 소장본',
         html: '<p class="p">이 리포트를 PDF로 저장해 두면 화면 없이도 볼 수 있습니다. 브라우저 인쇄 창에서 "PDF로 저장"을 고르세요.</p>' +
-          '<button class="btn ghost" type="button" data-print style="margin-top:12px">PDF로 저장 (인쇄)</button>'
+          '<button class="btn ghost" type="button" data-report-print style="margin-top:12px">PDF 소장본 만들기 (인쇄)</button>'
       });
       return pages;
     }
@@ -814,6 +814,9 @@
       var lines = previewLines(items, 3);
       var pages = crossPages();
       var extra = pages.map(function (pg) { return '<section class="plus-sec"><h2>' + S.esc(pg.title) + '</h2>' + pg.html + '</section>'; }).join('');
+      /* 인쇄본(양피지 리포트)이 쓸 재료 — 화면과 같은 items·pages 를 넘깁니다. */
+      window.__SL_REPORT = { items: items, pages: pages,
+        addon: (function () { try { return localStorage.getItem('starlit.addon.alchemy') === '1'; } catch (e) { return false; } })() };
       var paid = paywallOn() && bought(f.id);
       var body = heroHTML({
         art: 'assets/img/poses/two-stars.jpg', k: '종합 리포트', t: '한 권으로',
@@ -1580,6 +1583,11 @@
     }
     var pr = t.closest('[data-print]');
     if (pr) { try { window.print(); } catch (err) {} return; }
+    if (t.closest('[data-report-print]')) {
+      if (window.REPORT_PRINT && window.__SL_REPORT) window.REPORT_PRINT.open(window.__SL_REPORT);
+      else { try { window.print(); } catch (err) {} }
+      return;
+    }
     var op = t.closest('[data-open-product]');
     if (op) {
       var id = op.getAttribute('data-open-product');

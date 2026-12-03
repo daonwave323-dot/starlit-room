@@ -110,6 +110,8 @@ def main():
          WITCH, 'og-full.png')
     card('오늘의 운세와 타로', '별빛 서재', '하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 몇 줄 먼저 읽어 보세요.',
          WITCH, 'og-home.png')
+    card('별자리 이야기', '열두 별자리', '성격과 관계, 오늘 할 한 가지. 무료로 읽고 오늘의 운세와 궁합으로 이어집니다.',
+         os.path.join(ROOT, 'assets/img/wheel-ornate.webp'), 'og-zodiac.png')
 
 
 if __name__ == '__main__':

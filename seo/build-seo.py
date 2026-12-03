@@ -190,8 +190,49 @@ def sitemap():
     print('robots.txt')
 
 
+STATIC_SEO = {
+    'terms.html': ('terms.html', 'og-home.png', '이용 규칙 — ' + NAME),
+}
+
+
+def fix_static_pages():
+    """free/*.html · terms.html 의 canonical·og·twitter 를 라이브 주소로 다시 씁니다.
+       (2026-12-04 thestarlitroom.com 이 남아 있던 것을 site-config 기준으로 교체)"""
+    import glob
+    files = sorted(glob.glob(os.path.join(ROOT, 'free/*.html')))
+    targets = [(f, 'free/' + os.path.basename(f), 'og-zodiac.png') for f in files]
+    terms = os.path.join(ROOT, 'terms.html')
+    if os.path.exists(terms):
+        targets.append((terms, 'terms.html', 'og-home.png'))
+    for fp, rel, ogimg in targets:
+        s = open(fp, encoding='utf-8').read()
+        s = s.replace('https://thestarlitroom.com/', BASE).replace('http://thestarlitroom.com/', BASE)
+        # 기존 og/twitter/canonical 태그 제거
+        s = re.sub(r'<meta property="og:(?:image|url|image:width|image:height)"[^>]*>\s*', '', s)
+        s = re.sub(r'<meta name="twitter:[^"]*"[^>]*>\s*', '', s)
+        s = re.sub(r'<link rel="canonical"[^>]*>\s*', '', s)
+        def grab(prop):
+            m = re.search(r'<meta property="og:%s" content="([^"]*)"' % prop, s)
+            return m.group(1) if m else NAME
+        title = grab('title')
+        desc = grab('description')
+        head = (f'<link rel="canonical" href="{BASE}{rel}">\n'
+                f'<meta property="og:url" content="{BASE}{rel}">\n'
+                f'<meta property="og:image" content="{BASE}assets/img/og/{ogimg}">\n'
+                f'<meta property="og:image:width" content="1200">\n'
+                f'<meta property="og:image:height" content="675">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="twitter:title" content="{title}">\n'
+                f'<meta name="twitter:description" content="{desc}">\n'
+                f'<meta name="twitter:image" content="{BASE}assets/img/og/{ogimg}">\n')
+        s = s.replace('</head>', head + '</head>', 1)
+        open(fp, 'w', encoding='utf-8').write(s)
+    print('static pages fixed:', len(targets))
+
+
 if __name__ == '__main__':
     print('base =', BASE)
     build_pages()
     write_index_seo()
     sitemap()
+    fix_static_pages()
