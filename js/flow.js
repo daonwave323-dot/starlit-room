@@ -647,6 +647,8 @@
         ev.preventDefault();
       });
       hit.addEventListener('pointermove', function (ev) { move(ev.clientX, ev.clientY); ev.preventDefault(); });
+      /* 2026-12-04 — 문지르기가 안 먹는 기기에서도 한 번 누르면 열리게 */
+      hit.addEventListener('click', function () { if (fired) return; e = 1; paint(); flash(); });
       hit.addEventListener('pointerup', function () { dragging = false; });
       hit.addEventListener('pointercancel', function () { dragging = false; });
       hit.addEventListener('pointerleave', function () { dragging = false; });
