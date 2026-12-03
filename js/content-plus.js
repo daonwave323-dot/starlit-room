@@ -578,6 +578,11 @@
     }
   };
 
+  function josa(word, a, b) {
+    var s = String(word || ''), ch = s.charAt(s.length - 1), cc = ch.charCodeAt(0);
+    var jong = (cc >= 0xAC00 && cc <= 0xD7A3) && (cc - 0xAC00) % 28 !== 0;
+    return s + (jong ? a : b);
+  }
   function cardRead(c) { return [].concat(c.read || c.daily || []).filter(Boolean); }
 
   function cardItems(card, rev, pos, topic) {
@@ -586,7 +591,7 @@
     var suit = card.suit || '';
     return [
       item('what', '이 카드가 말하는 것', [
-        card.ko + '은(는) ' + (card.kw || card.line || '') + '의 결을 가진 카드입니다.',
+        josa(card.ko, '은', '는') + ' ' + (card.kw || card.line || '') + '의 결을 가진 카드입니다.',
         T.what,
         read[0], read[1],
         SUIT_HINT[suit],
