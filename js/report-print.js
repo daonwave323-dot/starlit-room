@@ -413,7 +413,7 @@
     }).join('');
     var wi = ELS.indexOf(t.weakest);
     return [
-      { html: '<div class="rp-ch-head"><span class="rp-ch-no">✳</span>' +
+      { html: '<div class="rp-ch-head" data-ch="alchemy"><span class="rp-ch-no">✳</span>' +
         '<div class="rp-ch-t"><h2>연금술 단계 — 지금 머문 자리</h2>' +
         '<p class="rp-ch-sub">' + NAME + ' · 선택 항목</p></div></div>' },
       { html: '<p class="rp-ev">근거 ④</p>' },
@@ -499,6 +499,26 @@
     });
     if (cur.atoms.length) pages.push(cur);
 
+    /* 넘친 쪽은 마지막 덩이리를 다음 쪽으로 넘겨 높이를 맞춥니다 */
+    function verify(list) {
+      var h = measureHost();
+      for (var i = 0; i < list.length; i++) {
+        var page2 = resetMeasure(h);
+        var b2 = page2.querySelector('.rp-body');
+        var atoms = list[i].atoms.slice();
+        while (atoms.length > 1) {
+          b2.innerHTML = atoms.join('');
+          if (b2.getBoundingClientRect().height <= limit) break;
+          var moved = atoms.pop();
+          if (!list[i + 1]) list[i + 1] = { atoms: [], chapter: list[i].chapter };
+          list[i + 1].atoms.unshift(moved);
+        }
+        list[i].atoms = atoms;
+      }
+      return list.filter(function (p) { return p.atoms.length; });
+    }
+    pages = verify(pages);
+
     /* 소제목·장 머리가 쪽 끝에 홀로 남으면 다음 쪽으로 넘깁니다 */
     for (var i = 0; i < pages.length - 1; i++) {
       var last = pages[i].atoms[pages[i].atoms.length - 1] || '';
@@ -507,7 +527,7 @@
         if (!pages[i].atoms.length) { pages.splice(i, 1); i--; }
       }
     }
-    return pages;
+    return verify(pages);
   }
 
   function pageHTML(pg, C, idx) {
@@ -634,7 +654,7 @@
       if (!parts.length) return;
       chapterNo += 1;
       var no = ROMAN[ci] || String(ci + 1);
-      var head = '<div class="rp-ch-head"><span class="rp-ch-no">' + no + '</span>' +
+      var head = '<div class="rp-ch-head" data-ch="' + ch.key + '"><span class="rp-ch-no">' + no + '</span>' +
         '<div class="rp-ch-t"><h2>' + esc(ch.title) + '</h2>' +
         '<p class="rp-ch-sub">' + NAME + ' · ' + chapterNo + '장</p></div>' +
         (ch.art ? '<img class="rp-plate" src="' + ch.art + '" alt="">' : '') + '</div>' +
@@ -657,7 +677,7 @@
       });
       blocks.push({
         chapter: 'cross',
-        atoms: [{ html: '<div class="rp-ch-head"><span class="rp-ch-no">✧</span>' +
+        atoms: [{ html: '<div class="rp-ch-head" data-ch="cross"><span class="rp-ch-no">✧</span>' +
           '<div class="rp-ch-t"><h2>겹쳐 읽기 — 태양과 달 사이</h2>' +
           '<p class="rp-ch-sub">' + NAME + ' · 세 자리 교차</p></div><p class="rp-ev">근거 ①②③</p></div>', keep: true }].concat(catoms),
         contHead: '✧ · 겹쳐 읽기'
@@ -680,10 +700,13 @@
     var startNo = 3;
     pages.forEach(function (pg, i) { pg.pageNo = startNo + i; });
 
-    /* 목차 쪽 번호 채우기 */
+    /* 목차 쪽 번호 — 장 머리(data-ch)가 처음 나온 쪽 */
     var firstPageOf = {};
     pages.forEach(function (pg) {
-      if (pg.chapter && firstPageOf[pg.chapter] === undefined) firstPageOf[pg.chapter] = pg.pageNo;
+      pg.atoms.forEach(function (a) {
+        var m = /data-ch="([^"]+)"/.exec(a);
+        if (m && firstPageOf[m[1]] === undefined) firstPageOf[m[1]] = pg.pageNo;
+      });
     });
     tocEntries.forEach(function (e) { e.page = firstPageOf[e.key] || '—'; });
 
