@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="집중의 인장">
+<title>집중의 인장</title>
+<g fill="none" stroke="#16130F" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 256 6 C 394.07 6 506 117.93 506 256 M 506 256 C 506 394.07 394.07 506 256 506 M 256 506 C 117.93 506 6 394.07 6 256 M 6 256 C 6 117.93 117.93 6 256 6" stroke-width="1.6"/>
+<path d="M 256 12.5 C 390.48 12.5 499.5 121.52 499.5 256 M 499.5 256 C 499.5 390.48 390.48 499.5 256 499.5 M 256 499.5 C 121.52 499.5 12.5 390.48 12.5 256 M 12.5 256 C 12.5 121.52 121.52 12.5 256 12.5" stroke-width="1.6"/>
+<path d="M 256 32 L 449.99 144 L 449.99 368 L 256 480 L 62.01 368 L 62.01 144 Z" stroke-width="3.8"/>
+<path d="M 156.8 96 L 256 152 L 355.2 96" stroke-width="3"/>
+<path d="M 156.8 416 L 256 360 L 355.2 416" stroke-width="3"/>
+<path d="M 96 156.8 L 152 256 L 96 355.2" stroke-width="3"/>
+<path d="M 416 156.8 L 360 256 L 416 355.2" stroke-width="3"/>
+<path d="M 181.6 136 L 256 186 L 330.4 136" stroke-width="2.2"/>
+<path d="M 181.6 376 L 256 326 L 330.4 376" stroke-width="2.2"/>
+<path d="M 136 181.6 L 186 256 L 136 330.4" stroke-width="2.2"/>
+<path d="M 376 181.6 L 326 256 L 376 330.4" stroke-width="2.2"/>
+<path d="M 256 234 C 268.15 234 278 243.85 278 256 M 278 256 C 278 268.15 268.15 278 256 278 M 256 278 C 243.85 278 234 268.15 234 256 M 234 256 C 234 243.85 243.85 234 256 234" stroke-width="3"/>
+</g>
+</svg>

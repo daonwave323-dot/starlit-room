@@ -48,30 +48,24 @@
     return out;
   }
 
-  /* 원소 구성 — 흑백 막대 (화면의 색 막대를 인쇄용 선으로 바꿉니다) */
-  function ratioSVG(t) {
+  /* 원소 구성 — 흑백 막대 (인쇄용이라 색 대신 먹·금 두 톤만) */
+  function ratioHTML(t) {
     if (!t) return '';
     var ELS = ['불', '물', '공기', '흙'];
     var maxP = Math.max.apply(null, t.pct);
-    var w = 150, gap = 14, x0 = 6, y0 = 10, h = 92;
-    var bars = ELS.map(function (el, i) {
-      var x = x0 + i * (w + gap);
-      var bh = Math.max(Math.round(t.pct[i] / maxP * h), 4);
+    var cols = ELS.map(function (el, i) {
+      var h = Math.max(Math.round(t.pct[i] / maxP * 100), 6);
       var weak = el === t.weakest;
-      return '<g>' +
-        '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="none" stroke="#B9A578" stroke-width="0.7"/>' +
-        (weak
-          ? '<rect x="' + (x + 2) + '" y="' + (y0 + h - bh) + '" width="' + (w - 4) + '" height="' + bh + '" fill="#6B5A32" fill-opacity=".82"/>'
-          : '<rect x="' + (x + 2) + '" y="' + (y0 + h - bh) + '" width="' + (w - 4) + '" height="' + bh + '" fill="none" stroke="#3A3428" stroke-width="0.8"/>' +
-            '<line x1="' + (x + 10) + '" y1="' + (y0 + 12) + '" x2="' + (x + w - 10) + '" y2="' + (y0 + 12) + '" stroke="#3A3428" stroke-width=".3"/>' +
-            '<line x1="' + (x + 16) + '" y1="' + (y0 + 22) + '" x2="' + (x + w - 16) + '" y2="' + (y0 + 22) + '" stroke="#3A3428" stroke-width=".3"/>') +
-        '<text x="' + (x + w / 2) + '" y="' + (y0 + h + 16) + '" text-anchor="middle" font-size="11" fill="#1E3A31">' + el + '</text>' +
-        '<text x="' + (x + w / 2) + '" y="' + (y0 + h + 30) + '" text-anchor="middle" font-size="10" fill="#4E6E5C">' +
-          (Math.round(t.pct[i] * 10) / 10) + '%</text>' +
-        '</g>';
+      return '<div class="rp-bar' + (weak ? ' weak' : '') + '">' +
+        '<span class="pct">' + (Math.round(t.pct[i] * 10) / 10) + '%</span>' +
+        '<span class="track"><span class="fill" style="height:' + h + '%"></span></span>' +
+        '<span class="name">' + el + '</span>' +
+        '</div>';
     }).join('');
-    return '<svg class="rp-chart" viewBox="0 0 672 150" role="img" aria-label="네 원소 비율">' + bars + '</svg>';
+    return '<div class="rp-bars">' + cols + '</div>';
   }
+
+  function chNo(i) { return ROMAN[i] || String(i + 1); }
 
   function sealHTML() {
     return '<div class="rp-seal" aria-hidden="true">' +
@@ -111,23 +105,27 @@
     var plates = ['assets/img/poses/two-stars.jpg', 'assets/img/poses/card-fan.jpg',
       'assets/img/poses/staff.jpg', 'assets/img/poses/thread.jpg'];
 
-    var chapters = (report.items || []).map(function (it, i) {
+    var items = (report.items || []).filter(function (it) {
+      return !/PDF/.test(it.title || '');            /* PDF 안내는 인쇄본에서 뺍니다 */
+    });
+    var chapters = items.map(function (it, i) {
       var paras = (it.paras || []).map(function (p) { return '<p class="rp-p">' + esc(p) + '</p>'; }).join('');
       var act = it.action ? '<p class="rp-act">오늘 할 한 가지 — ' + esc(it.action) + '</p>' : '';
       return '<section class="rp-ch">' +
         '<div class="rp-ch-head">' +
-          '<span class="rp-ch-no">' + (ROMAN[i] || (i + 1)) + '</span>' +
+          '<span class="rp-ch-no">' + chNo(i) + '</span>' +
           '<div class="rp-ch-t"><h2>' + esc(it.title) + '</h2>' +
           '<p class="rp-ch-sub">' + NAME + ' · 종합 리포트</p></div>' +
           '<img class="rp-plate" src="' + plates[i % plates.length] + '" alt="">' +
         '</div>' + paras + act + '</section>';
     }).join('');
 
-    var cross = (report.pages || []).map(function (pg, i) {
+    var crossPages = (report.pages || []).filter(function (pg) { return !/PDF/.test(pg.title || ''); });
+    var cross = crossPages.map(function (pg, i) {
       var paras = paragraphsFromHTML(pg.html);
       return '<section class="rp-ch">' +
         '<div class="rp-ch-head">' +
-          '<span class="rp-ch-no">' + (ROMAN[(report.items || []).length + i] || '·') + '</span>' +
+          '<span class="rp-ch-no">' + chNo(items.length + i) + '</span>' +
           '<div class="rp-ch-t"><h2>' + esc(pg.title) + '</h2>' +
           '<p class="rp-ch-sub">겹쳐 읽기</p></div>' +
           '<img class="rp-plate" src="' + plates[(i + 2) % plates.length] + '" alt="">' +
@@ -157,7 +155,7 @@
       (t ? '<section class="rp-page rp-fig">' +
         '<div class="rp-fig-head"><span class="rp-kicker">도판 Ⅰ</span>' +
         '<h2>네 원소의 구성</h2></div>' +
-        ratioSVG(t) +
+        ratioHTML(t) +
         '<p class="rp-p">태양·달·상승궁을 각 2점, 나머지 행성을 1점으로 세었습니다(합계 ' + t.total + '점' +
           (t.ascUsed ? '' : ' · 출생시간을 몰라 상승궁 제외') + '). 가장 많이 쓰는 쪽은 ' + esc(t.strongest) +
           ', 가장 덜 쓰는 쪽은 ' + esc(t.weakest) + '입니다.</p>' +

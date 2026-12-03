@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="정화의 인장">
+<title>정화의 인장</title>
+<g fill="none" stroke="#16130F" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 256 6 C 394.07 6 506 117.93 506 256 M 506 256 C 506 394.07 394.07 506 256 506 M 256 506 C 117.93 506 6 394.07 6 256 M 6 256 C 6 117.93 117.93 6 256 6" stroke-width="1.6"/>
+<path d="M 256 12.5 C 390.48 12.5 499.5 121.52 499.5 256 M 499.5 256 C 499.5 390.48 390.48 499.5 256 499.5 M 256 499.5 C 121.52 499.5 12.5 390.48 12.5 256 M 12.5 256 C 12.5 121.52 121.52 12.5 256 12.5" stroke-width="1.6"/>
+<path d="M 256 24 C 384.13 24 488 127.87 488 256 M 488 256 C 488 384.13 384.13 488 256 488 M 256 488 C 127.87 488 24 384.13 24 256 M 24 256 C 24 127.87 127.87 24 256 24" stroke-width="3.8"/>
+<path d="M 256 74 C 272.57 74 286 87.43 286 104 M 286 104 C 286 120.57 272.57 134 256 134 M 256 134 C 239.43 134 226 120.57 226 104 M 226 104 C 226 87.43 239.43 74 256 74" stroke-width="3"/>
+<path d="M 148 176 L 364 176" stroke-width="3"/>
+<path d="M 160 176 L 160 326" stroke-width="2.2"/>
+<path d="M 192 176 L 192 272" stroke-width="2.2"/>
+<path d="M 224 176 L 224 326" stroke-width="2.2"/>
+<path d="M 256 176 L 256 272" stroke-width="2.2"/>
+<path d="M 288 176 L 288 326" stroke-width="2.2"/>
+<path d="M 320 176 L 320 272" stroke-width="2.2"/>
+<path d="M 352 176 L 352 326" stroke-width="2.2"/>
+<path d="M 166 392 L 346 392" stroke-width="2.2"/>
+</g>
+</svg>
