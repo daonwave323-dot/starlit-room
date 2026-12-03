@@ -262,8 +262,9 @@
   /* ---------- 공개 API ---------- */
   function read(cards, revs, deck) {
     cards = arr(cards).slice(0, 3);
-    revs = arr(revs).slice(0, cards.length);
-    while (revs.length < cards.length) revs.push(false);
+    var rv = [].concat(revs || []).slice(0, cards.length);   /* false도 자리를 지켜야 합니다 */
+    while (rv.length < cards.length) rv.push(false);
+    revs = rv;
     var A = analyze(cards, revs);
     var rnd = picker(seedOf(cards));
     var rules = ruleSentences(A, rnd, deck || (root && root.TAROT78) || []);

@@ -33,7 +33,7 @@ window.CATALOG = {
       price: 4900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three' },
 
     /* 19,900 — 교차 풀이 + PDF 소장본 (궁합은 넣지 않습니다) */
-    { id: 'full', cat: 'all', ko: '종합 리포트', sub: '오늘 · 타로 · 별자리 · 차트를 교차한 한 권 + PDF',
+    { id: 'full', cat: 'all', ko: '종합 리포트', sub: '오늘 · 별자리 · 차트를 겹쳐 읽은 한 권 + PDF',
       price: 19900, art: 'assets/img/poses/two-stars.jpg', needs: 'birth', kind: 'full', later: true },
 
     /* 내 차트 끝에서 이어 보는 주제 — 각각 단품 2,900 */

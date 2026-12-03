@@ -254,7 +254,7 @@
       chart: { ko: '내 차트', art: 'assets/img/poses/staff.jpg',
         line: '태어난 날의 사주 네 기둥과 출생차트를 그립니다. 생일이 있어야 계산됩니다.' },
       full: { ko: '종합 리포트', art: 'assets/img/poses/two-stars.jpg',
-        line: '네 축과 궁합·신년을 한 권에 묶습니다.' }
+        line: '오늘의 결, 별자리, 내 차트를 겹쳐 읽고 PDF로 남깁니다.' }
     }[axis] || { ko: '', art: 'assets/img/poses/lantern.jpg', line: '' };
     var art = O.art;
     if (axis === 'sign') {
@@ -339,7 +339,7 @@
           '<span class="fc-foot"><span class="fc-badge">' + a.badge + '</span></span></span></button>';
       }).join('') + '</div>' +
       '<button class="st-fullline" type="button" data-axis="full">' +
-      '<span><b>종합 리포트</b> — 네 축과 궁합·신년을 한 권으로</span><em>19,900원</em></button>' +
+      '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>19,900원</em></button>' +
       '<div class="st-homelinks"><button type="button" data-lib>보관함</button><a href="terms.html">이용 규칙</a></div>' +
       '<p class="st-note">가격은 시험판 임시값입니다. 결제는 이 브라우저 안에서만 기록되고 실제 돈은 나가지 않습니다.</p>' +
       '<div class="st-notice"><span>이 서비스는 오락과 자기 이해를 위한 것이며, 의학적·법적·재무적 조언이 아닙니다.</span>' +
@@ -620,7 +620,7 @@
               ? st.cards.map(function (c, i) {
                 return '<span class="gcol"><span class="gpos">' + posName(i) + '</span>' + cardFace(c, st.rev[i], 'xs') + '</span>';
               }).join('')
-              : cardFace(st.cards[0], st.rev[0], 'sm')
+              : '<span class="gcol solo">' + cardFace(st.cards[0], st.rev[0], 'sm') + '</span>'
           ) + '</div>'
         }));
         out.push(endStep({ again: '다시 뽑기', line: '카드는 같은 질문에 정답을 주지 않습니다. 오늘 읽은 한 줄만 챙겨 가세요.' }));

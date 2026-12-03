@@ -40,11 +40,14 @@
 .tcards3 .pos{display:block;text-align:center;font-size:9.4px;font-weight:800;letter-spacing:.05em;
   color:var(--gold-d);padding-bottom:5px;white-space:nowrap}
 .tcards3 .dir{display:block;text-align:center;margin-top:5px;font-size:8.8px;letter-spacing:.02em;color:var(--silver2)}
-.tcards3 .line{display:block;margin-top:4px;font-size:9.2px;line-height:1.55;color:#4F5C4A;word-break:keep-all}
+.tcards3 .line{display:-webkit-box;margin-top:4px;font-size:9.2px;line-height:1.55;color:#4F5C4A;word-break:keep-all;
+  -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 /* 잠금 화면 — 그림과 이름은 보이고 해설만 잠깁니다 */
 .st-gate-card{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin:14px 0 2px}
 .st-gate-card .gcol{display:block;width:30%;max-width:86px;text-align:center}
+.st-gate-card .gcol.solo{width:112px;max-width:112px}
+.st-gate-card .tcard{max-width:100%}
 .st-gate-card .gpos{display:block;font-size:8px;font-weight:800;letter-spacing:.03em;color:var(--gold-d);padding-bottom:4px}
 .tcard.xs{max-width:none;font-size:7.2px;padding:8% 6% 7%}
 .tcard.xs .tc-kw,.tcard.xs .tc-en{display:none}

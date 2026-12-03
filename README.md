@@ -45,8 +45,10 @@ js/content-extra.js   연애운 · 직장운 · 재물운
 js/paywall.js         결제 시트 (입력 → 진행 → 완료) · 실제 PG 자리는 주석
 js/share.js           결과 이미지 카드 (피드 4:5 · 스토리 9:16 · 정사각)
 engine/astro.js       천체 계산 · engine/saju.js 사주 만세력
-css/app.css · trial.css · four.css · share.css · flow.css
+css/app.css · trial.css · four.css · share.css · flow.css · tarot.css
 assets/img/…         루나 그림 · 타로 78장 · 별자리 12장
+assets/img/tarot-art/  타로 78장 일러스트(글자 없음). 카드 틀·이름·영문명은 css/tarot.css가 그립니다
+js/tarot-combo.js     세 장 조합 해설 엔진(규칙 기반) — 결과의 '세 장이 함께 말하는 것'
 free/*.html           별자리 검색 유입용 정적 글 (앱 흐름 밖)
 terms.html            환불 · 이용 규칙
 ```
