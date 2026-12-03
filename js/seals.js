@@ -353,7 +353,7 @@
       '<div class="sb-body">' +
         '<p class="sb-lead">지금 읽은 ' + (screen === 'tarot' ? '카드' : screen === 'chart' ? '차트' : '차트와 원소') +
           '에서 한 장을 골랐습니다. 인장 1장 + 왜 이 인장인지 조합 판단 + 해설 1장 + 인쇄용 파일을 함께 보냅니다.</p>' +
-        previewHTML(p, set) +
+        '<div data-seal-prev>' + previewHTML(p, set) + '</div>' +
         '<div class="sb-fields">' +
           '<label class="sb-field"><span>이름</span>' +
             '<input type="text" name="seal-name" maxlength="40" autocomplete="off" placeholder="인장과 해설에 새길 이름" value="' + esc(st.name) + '"></label>' +
@@ -420,6 +420,19 @@
     if (frag) {
       var ft = '인장 ' + (set && on ? '3종 세트' : '1장') + ' 함께 받기';
       if (frag.textContent !== ft) frag.textContent = ft;
+    }
+    var sub2 = $('.sb-switch-tx span', box);
+    if (sub2) {
+      var st2 = set && on ? '인장 3종 + 조합 해설' : '인장 1장 + 조합 판단 + 해설 1장';
+      if (sub2.textContent !== st2) sub2.textContent = st2;
+    }
+    /* 세트를 고르면 미리보기도 3종으로 바뀝니다. */
+    if (screen === 'full') {
+      var prev = $('[data-seal-prev]', box);
+      if (prev) {
+        var html2 = previewHTML(plan('full', { price: price }), set && on);
+        if (prev.innerHTML !== html2) prev.innerHTML = html2;
+      }
     }
     var pEl = $('.sb-switch-p', box);
     if (pEl) {
