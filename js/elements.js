@@ -456,7 +456,7 @@
     return '<p class="el-lead">' + S.esc(b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
       (b.unknown ? ' · 시각 모름' : ' · ' + S.pad(b.h) + ':' + S.pad(b.mi)) +
       (b.city ? ' · ' + b.city : '')) +
-      ' 출생차트의 행성과 상승궁을 네 원소로 나눈 비율이에요.</p>' +
+      ' — 출생차트의 행성과 상승궁을 네 원소로 나눈 비율이에요.</p>' +
       barHTML(t) +
       shareBtnHTML() +
       '<div class="el-sec el-oneline">' +
@@ -537,15 +537,19 @@
     if (!t) {
       return [{
         id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
-        html: formHTML('출생 정보로 차트를 계산하지 못했어요. 생년월일을 다시 확인해 주세요.'),
+        html: (window.FRAME ? window.FRAME.bar({ birth: b }) : '') + formHTML('출생 정보로 차트를 계산하지 못했어요. 생년월일을 다시 확인해 주세요.'),
         wire: function (host) {
           S.wireBirthForm(host, function () { if (rebuildFn) rebuildFn(); });
         }
       }];
     }
+    /* 이 화면도 같은 뼈대 — ① 근거 요약 줄 ④ 계산 기준. 값은 방금 센 그 차트에서만 꺼냅니다. */
+    var fctx = { birth: b, chart: ch };
+    var fr = window.FRAME;
     return [{
       id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
-      html: '<div class="op-page">' + resultHTML(b, t) + '</div>' + noticeHTML(),
+      html: '<div class="op-page">' + (fr ? fr.bar(fctx) : '') + resultHTML(b, t) +
+        (fr ? fr.basis(fctx) : '') + noticeHTML(),
       wire: function (host) {
         var rb = host.querySelector('[data-el-rebirth]');
         if (rb) rb.addEventListener('click', function () { forceForm = true; if (rebuildFn) rebuildFn(); });

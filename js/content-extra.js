@@ -37,12 +37,14 @@
      지금 무엇으로 읽었는지 밝힙니다. */
   function houseText(n, ch) {
     var h = house(n);
-    var name = n + '번째 하우스' + (h ? '(' + h.ko + ')' : '');
+    var ORD = { 1: '첫째', 2: '둘째', 3: '셋째', 4: '넷째', 5: '다섯째', 6: '여섯째',
+      7: '일곱째', 8: '여덟째', 9: '아홉째', 10: '열째', 11: '열한째', 12: '열두째' };
+    var name = (ORD[n] || n + '번째') + ' 하우스' + (h ? '(' + h.ko + ')' : '');
     var c = (ch && ch.houses && ch.houses[n - 1]) || null;
     if (!c) return name + '는 출생 시각을 넣어야 열려요. 지금은 태양과 행성으로 읽은 만큼만 적었어요.';
     var sg = S.signOf(c.sign);
     return name + '는 지금 ' + c.signKo + '에 있어요. 그 자리가 \'' +
-      ((sg && sg.tag) || '그 별자리의 결') + '\' 쪽으로 기울어요.';
+      ((sg && sg.tag) || '그 별자리의 결') + '\'으로 기울어요.';
   }
   function houseName(n) { var h = house(n); return h ? h.ko : n + '하우스'; }
   function planetKo(k) {
@@ -75,18 +77,18 @@
           '이번 풀이는 세 행성과 다섯·일곱 하우스, 앞으로 열두 달의 흐름을 겹쳐 읽었어요. 오늘 밤에 결론을 낼 필요는 없어요. 어디서 어긋나는지만 알아 두면, 다음에 같은 자리에서 덜 다쳐요.'
         ] },
         { t: '끌리는 방식과 첫인상', ps: [
-          '{h1}',
           '끌림은 취향에서 시작하지만, 관계는 첫인상에서 방향이 정해져요. 당신은 처음 만나는 자리에서 설명을 많이 하는 쪽이 아니라, 상대가 어떤 사람인지 먼저 읽는 쪽에 가까워요. 그 시간이 짧으면 성급해 보이고, 길면 관심이 없다고 읽혀요.',
+          '{h1}',
           '그래서 첫 만남에서는 마음을 감추는 대신, 궁금한 것을 하나만 물어보세요. 질문 하나가 침묵 세 번보다 오래 남아요.'
         ] },
         { t: '마음이 열리는 조건', ps: [
           '마음이 열리는 조건은 대개 취향이 아니라 안전함이에요. 상대를 웃게 만드는 것보다, 긴장을 풀게 하는 쪽이 오래 남죠.',
-          '당신은 상대가 자기 이야기를 편하게 꺼낼 수 있는 자리를 만들어 줄 때 가장 매력적으로 보여요. {p2c} {p3c}',
+          '당신은 상대가 자기 이야기를 편하게 꺼낼 수 있는 자리를 만들어 줄 때 가장 매력적으로 보여요. {p2c}',
           '반대로 상대를 시험하는 질문, 답을 정해 두고 확인하는 질문은 이 자리에서 가장 빨리 마음을 닫게 해요. 오늘은 확인하고 싶은 것이 있어도 한 번만 물어보고, 답이 늦으면 기다려 주세요.'
         ] },
         { t: '오래 가는 관계의 결', ps: [
-          '{h2}',
           '오래 가는 관계에서 당신이 조심할 것은 포기가 아니라 참는 방식이에요. 서운한 것을 말하지 않고 넘기면, 그 감정이 쌓여 어느 날 설명 없이 멀어지게 돼요. 상대는 그 이유를 끝까지 모를 수 있어요.',
+          '{h2}',
           '그래서 이 관계에서 쓸 문장은 "괜찮아"가 아니라 "이건 조금 서운했어"예요. 길게 설명하지 않아도, 사실만 말하면 관계가 훨씬 오래 가요.'
         ] },
         { t: '주의할 점', ps: [
@@ -101,7 +103,7 @@
         ] },
         { t: '개운법 — 오늘 할 세 가지', ps: [
           '개운법은 특별한 것을 더하는 게 아니라, 이미 가진 것을 한 번 쓰는 일이에요.',
-          '이 주제에서 보는 세 자리는 금성·화성·달이고, 지금 가장 흔들리는 자리는 금성이에요. {p1c} {p2c}',
+          '이 주제에서 보는 세 자리는 금성·화성·달이고, 지금 가장 흔들리는 자리는 금성이에요. {p1c}',
           '세 번째는 내 쪽에서 하나를 정하는 일이에요. 상대가 정해 주기를 기다리는 대신, 이번 주에 같이 하고 싶은 것을 하나 골라 말해 보세요. 구체적인 제안 하나가 마음 확인 열 번보다 분명해요.',
           '오늘은 작은 것 하나만 해 보세요. 하나면 충분해요.'
         ] },
@@ -209,7 +211,7 @@
         { t: '나가는 자리', ps: [
           '{h2}',
           '새는 돈은 대개 기분과 함께 나가요. 기분이 좋을 때도, 나쁠 때도 결제가 늘어요. 금성이 {s1}에 있어, 마음이 움직이는 순간 지출이 따라 움직이는 자리예요.',
-          '{p1c} {p2c}',
+          '{p1c}',
           '오늘은 결제 전에 한 번만 물어보세요. "이걸 사면 이번 주가 편해지나, 아니면 잠깐 기분이 좋아지나." 답이 뒤쪽이면 하루만 두고 보세요.'
         ] },
         { t: '지키는 습관', ps: [
@@ -289,10 +291,19 @@
       var free = '<div class="card"><p class="small" style="color:var(--gold-d);font-weight:700">' + A.freeTitle + '</p>' + lines + '</div>' +
         '<div class="oneline"><p class="k">이번 달</p><p class="t">' + S.esc(monthLine(A, p1.lon, A.points[0]).text) + '</p></div>';
 
-      /* 유료 — 포스텔러 순서 */
+      /* 유료 — 포스텔러 순서. 첫 문단은 요약(lead), 그 아래는 해석. 항목마다 근거 태그. */
+      function parasOf(sec) {
+        return sec.ps.map(function (p) { return p === '{ACT}' ? '' : fill(p, map); }).filter(Boolean);
+      }
+      function secHTML(sec, inner) {
+        var ps = parasOf(sec);
+        var tag = (window.FRAME && ps.length) ? window.FRAME.tags({ title: sec.t, paras: ps }, window.FRAME.ctx()) : '';
+        return '<section class="plus-sec"><h2>' + S.esc(sec.t) + '</h2>' + tag + inner + '</section>';
+      }
       var head = A.secs.slice(0, 4).map(function (sec) {
-        return '<section class="plus-sec"><h2>' + S.esc(sec.t) + '</h2>' +
-          sec.ps.map(function (p) { var x = fill(p, map); return x ? '<p class="p">' + S.esc(x) + '</p>' : ''; }).join('') + '</section>';
+        return secHTML(sec, parasOf(sec).map(function (x, i) {
+          return '<p class="p' + (i === 0 ? ' lead' : '') + '">' + S.esc(x) + '</p>';
+        }).join(''));
       }).join('');
 
       /* 근거 — 이 풀이에 쓴 자리 (계산값 그대로) */
@@ -339,6 +350,7 @@
         A.final.map(function (x) { return '<p class="p">' + S.esc(x) + '</p>'; }).join('') + '</section>' : '';
 
       var tail = A.secs.slice(4).map(function (sec) {
+        var k = 0;
         var inner = sec.ps.map(function (p) {
           if (p === '{ACT}') {
             return A.actions.map(function (t, i) {
@@ -346,9 +358,11 @@
             }).join('');
           }
           var x = fill(p, map);
-          return x ? '<p class="p">' + S.esc(x) + '</p>' : '';
+          if (!x) return '';
+          k++;
+          return '<p class="p' + (k === 1 ? ' lead' : '') + '">' + S.esc(x) + '</p>';
         }).join('');
-        return '<section class="plus-sec"><h2>' + S.esc(sec.t) + '</h2>' + inner + '</section>';
+        return secHTML(sec, inner);
       }).join('');
 
       return {

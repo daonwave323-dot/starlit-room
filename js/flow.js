@@ -329,6 +329,22 @@
     }).join('') + '<button class="hc-go" type="button" data-lib>전체 보기</button></div>';
   }
 
+  /* 대문의 근거 한 줄 — 계산된 오늘 값만. 없으면 날짜만 적습니다. */
+  function homeEvHTML() {
+    if (!window.FRAME) return '';
+    var extra = [];
+    var f = todayFact();
+    if (f && f.score != null) extra.push('오늘 온도 ' + f.score + '도' + (f.band && f.band.label ? ' · ' + f.band.label : ''));
+    try {
+      var now = S.kstNow();
+      extra.push('오늘 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일');
+    } catch (e) {}
+    var ctx = null;
+    try { ctx = ctxOf(); } catch (e) { ctx = null; }
+    if (window.FRAME) window.FRAME.setCtx(ctx);
+    return window.FRAME.bar(ctx, extra);
+  }
+
   function home() {
     flow.axis = null; flow.sub = null; flow.parent = null; flow.steps = []; flow.make = null;
     document.body.classList.remove('onepage');
@@ -340,6 +356,7 @@
     main.innerHTML = '<div class="st-scr"><div class="st-home">' +
       '<h1 class="st-title">오늘은 <em>어디를</em> 볼까요</h1>' +
       '<p class="st-lead">하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 두세 줄을 먼저 읽고, 더 깊은 풀이만 열어 보세요.</p>' +
+      homeEvHTML() +
       homeGauge() +
       homeSkyHTML() +
       '<div class="fhome">' + AXES.map(function (a) {
@@ -361,6 +378,7 @@
       '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>한 권으로 보기 ›</em></button>' +
       '<div class="st-homelinks"><button type="button" data-lib>보관함</button><button type="button" data-install>홈 화면에 추가</button><a href="terms.html">이용 규칙</a></div>' +
       '<p class="st-note">지금은 결제 없이 모든 풀이를 열어 볼 수 있습니다. 결제를 연결하면 표시된 값으로 열립니다.</p>' +
+      (window.FRAME ? window.FRAME.basis((function () { try { return ctxOf(); } catch (e) { return null; } })()) : '') +
       noticeHTML() + '</div></div>';
     var bar = document.getElementById('bar');
     bar.innerHTML = '';
