@@ -254,7 +254,7 @@
       '<div class="ho-say"><p class="k">루나</p>' +
       '<p class="t">' + S.esc(d.line) + '</p>' +
       '<div class="ho-score"><b>' + d.score + '</b><i>°</i><span>' + S.esc(d.band) + '</span></div>' +
-      '<p class="s">오늘 온도는 무료입니다. 눌러서 수정구를 열어 보세요.</p></div>' +
+      '<p class="s">매일 수정구를 문질러 보세요. 그러면 오늘의 온도를 알 수 있습니다.</p></div>' +
       '</button>';
   }
 
