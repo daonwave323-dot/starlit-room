@@ -188,6 +188,25 @@ body.shd-open,body.shs-open{overflow:hidden}
 .shshelf-b.filled{background:#DCCFB0;border-color:#C9B78A}
 .sh-libfoot{margin-top:18px;font-size:10px;line-height:1.7;color:var(--silver2);text-align:center}
 
+/* 보관함 — 섹션별(운세 종류별) 최근 3건 · 더 보기 · 빈 자리 배너 (2026-12-04) */
+.sh-seen{margin-top:8px;border:1px solid #E2D3AE;border-radius:14px;background:#FFFDF8;overflow:hidden}
+.sh-seen-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #F0E5C9}
+.sh-seen-row:first-child{border-top:none}
+.sh-seen-row button{flex:1;min-width:0;text-align:left}
+.sh-seen-row b{display:block;font-family:var(--serif);font-size:13px;color:var(--deep)}
+.sh-seen-row span{display:block;margin-top:2px;font-size:10.6px;color:var(--silver2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.sh-seen-row em{flex:0 0 auto;font-style:normal;font-size:9.6px;color:var(--gold-d)}
+.sh-empty-banner{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:14px;
+  border:1px dashed #DCC9A2;border-radius:14px;background:#FBF8EF;text-align:left}
+.sh-empty-banner span{flex:1;min-width:0}
+.sh-empty-banner b{display:block;font-family:var(--serif);font-size:13px;color:#8A7E68;font-weight:700}
+.sh-empty-banner em{display:block;margin-top:3px;font-style:normal;font-size:11px;color:var(--gold-d);font-weight:800}
+.sh-empty-banner i{flex:0 0 auto;font-style:normal;color:#C6A96E;font-size:16px}
+.sh-hidden{display:none}
+.sh-more{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #E2D3AE;border-radius:12px;
+  background:#FFFDF8;font-size:11.5px;font-weight:800;color:var(--gold-d)}
+
 /* ---------- 오늘의 운세 ---------- */
 .td{padding-bottom:6px}
 .td-kick{font-size:9.6px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}

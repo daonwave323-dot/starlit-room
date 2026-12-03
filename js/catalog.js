@@ -38,6 +38,10 @@ window.CATALOG = {
     { id: 'calendar', cat: 'today', ko: '날짜별 상세', sub: '이번 달 날짜를 눌러 보는 상세 풀이',
       price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'calendar' },
 
+    /* 연금술 — 원소 궁합 해설 (2026-12-04 · 점수는 무료, 해설만 이 값) */
+    { id: 'elements-love', cat: 'all', ko: '원소 궁합 해설', sub: '두 사람의 원소 비율과 관계 해설',
+      price: 2900, art: 'assets/img/poses/two-stars.jpg', needs: 'birth', kind: 'elements-love' },
+
     /* 9,900 — 타고난 성향 심화 (옛 2만 원대 값에서 내림) */
     { id: 'chart-deep', cat: 'saju', ko: '타고난 성향 심화', sub: '재능·적성과 과하게 쓸 때의 약점',
       price: 9900, art: 'assets/img/poses/staff.jpg', needs: 'birth', kind: 'chart' },

@@ -155,3 +155,21 @@
   .al-body{grid-column:2;grid-row:1;border-left:1px solid rgba(201,183,138,.55)}
   .al-table th:first-child{width:30%}
 }
+
+/* ---------- 연금술 결과 : 오늘의 루틴 · 원소 궁합 (2026-12-04) ---------- */
+.el-routine{background:#FFFDF8}
+.el-rt-l{list-style:none;margin:10px 0 0;padding:0}
+.el-rt-l li{position:relative;margin-top:8px;padding:10px 12px 10px 30px;border:1px solid var(--gold);
+  border-radius:12px;background:#FBF4E2;font-size:12.6px;line-height:1.6;color:#333B32;word-break:keep-all}
+.el-rt-l li:first-child{margin-top:0}
+.el-rt-l li::before{content:"\2726";position:absolute;left:11px;top:9px;color:var(--gold-d);font-size:11px}
+.el-love{margin-top:26px;padding-top:20px;border-top:1px solid rgba(201,183,138,.6)}
+.el-love-form{margin-top:12px;border:1px solid var(--gold);border-radius:14px;background:#FFFDF8;padding:12px}
+.el-love-score{display:flex;align-items:baseline;gap:5px;margin:10px 0 4px;flex-wrap:wrap}
+.el-love-score b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--deep)}
+.el-love-score i{font-style:normal;font-size:12px;color:var(--gold-d);font-weight:800}
+.el-love-score span{font-size:11px;color:var(--leaf);line-height:1.5}
+.el-love-full{margin-top:6px}
+.el-love-lock{margin-top:10px;padding:13px;border:1px dashed rgba(140,107,34,.5);border-radius:14px;background:#FBF4E2}
+.el-love-lock .el-bridge{margin-top:10px}
+.el-love-again{margin-top:6px}
