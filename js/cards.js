@@ -1,11 +1,11 @@
-window.TAROT78 = [
+window.TAROT78 =[
 {
 "id": "major_0",
 "arcana": "major",
-"num": "0",
+"num": 0,
 "ko": "바보",
 "kw": "첫걸음 · 가벼운 짐",
-"art": "assets/img/tarot_00_fool.jpg",
+"art": "assets/img/tarot-art/00-maj_0.jpg",
 "line": "가벼운 짐",
 "daily": [
 "바보는 아무것도 정해지지 않은 자리에서 한 발을 내딛는 카드입니다.",
@@ -18,15 +18,17 @@ window.TAROT78 = [
 "확신이 설 때까지 기다리지 말고, 오늘 한 걸음만 떼어 두세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Fool",
+"element": "공기"
 },
 {
 "id": "major_I",
 "arcana": "major",
-"num": "I",
+"num": 1,
 "ko": "마법사",
 "kw": "가진 도구 · 시작의 손",
-"art": "assets/img/tarot_01_magician.jpg",
+"art": "assets/img/tarot-art/01-maj_I.jpg",
 "line": "시작의 손",
 "daily": [
 "마법사는 이미 가진 것으로 시작하는 카드입니다.",
@@ -39,15 +41,17 @@ window.TAROT78 = [
 "더 준비하지 말고, 이미 가진 도구 하나로 시작해 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Magician",
+"element": "공기"
 },
 {
 "id": "major_II",
 "arcana": "major",
-"num": "II",
+"num": 2,
 "ko": "여사제",
-"kw": "드러내지 않는 앎 · 직관",
-"art": "assets/img/tarot_02_high_priestess.jpg",
+"kw": "침묵 · 아직 드러나지 않은 것",
+"art": "assets/img/tarot-art/02-maj_II.jpg",
 "line": "직관",
 "daily": [
 "여사제는 말하지 않고 아는 것을 그립니다.",
@@ -60,15 +64,17 @@ window.TAROT78 = [
 "결론을 미루고, 마음에 남은 문장을 적어 두세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The High Priestess",
+"element": "물"
 },
 {
 "id": "major_III",
 "arcana": "major",
-"num": "III",
+"num": 3,
 "ko": "여황제",
 "kw": "돌봄 · 자라남",
-"art": "assets/img/tarot_03_empress.jpg",
+"art": "assets/img/tarot-art/03-maj_III.jpg",
 "line": "자라남",
 "daily": [
 "여황제는 돌보는 일이 곧 자라는 일이라는 카드입니다.",
@@ -81,15 +87,17 @@ window.TAROT78 = [
 "돌보는 일 하나와 나를 돌보는 일 하나를 오늘 같이 해 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Empress",
+"element": "흙"
 },
 {
 "id": "major_IV",
 "arcana": "major",
-"num": "IV",
+"num": 4,
 "ko": "황제",
-"kw": "질서 · 경계",
-"art": "assets/img/tarot_04_emperor.jpg",
+"kw": "자리 · 규칙",
+"art": "assets/img/tarot-art/04-maj_IV.jpg",
 "line": "경계",
 "daily": [
 "황제는 경계를 세우는 카드입니다.",
@@ -102,15 +110,17 @@ window.TAROT78 = [
 "지킬 수 있는 작은 규칙 하나를 오늘 정해 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Emperor",
+"element": "불"
 },
 {
 "id": "major_V",
 "arcana": "major",
-"num": "V",
+"num": 5,
 "ko": "교황",
-"kw": "배움 · 전통",
-"art": "assets/img/tarot_05_hierophant.jpg",
+"kw": "배움 · 물려받은 방식",
+"art": "assets/img/tarot-art/05-maj_V.jpg",
 "line": "전통",
 "daily": [
 "교황은 혼자 알아낸 것보다 배워 온 것을 쓰는 카드입니다.",
@@ -123,15 +133,17 @@ window.TAROT78 = [
 "이 일을 겪어 본 사람에게 짧게 한 번 물어보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Hierophant",
+"element": "흙"
 },
 {
 "id": "major_VI",
 "arcana": "major",
-"num": "VI",
+"num": 6,
 "ko": "연인",
 "kw": "선택 · 마음의 방향",
-"art": "assets/img/tarot_06_lovers.jpg",
+"art": "assets/img/tarot-art/06-maj_VI.jpg",
 "line": "마음의 방향",
 "daily": [
 "연인은 둘 중 하나를 고르는 카드입니다.",
@@ -144,15 +156,17 @@ window.TAROT78 = [
 "고르는 데 쓸 시간을 정하고, 지나면 말해 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Lovers",
+"element": "공기"
 },
 {
 "id": "major_VII",
 "arcana": "major",
-"num": "VII",
+"num": 7,
 "ko": "전차",
-"kw": "몰이 · 전진",
-"art": "",
+"kw": "전진 · 두 힘의 결속",
+"art": "assets/img/tarot-art/07-maj_VII.jpg",
 "line": "전진",
 "daily": [
 "전차는 서로 다른 두 힘을 한 방향으로 모는 카드입니다.",
@@ -165,15 +179,17 @@ window.TAROT78 = [
 "이번 주 방향을 한 문장으로 적고, 그 문장만 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Chariot",
+"element": "물"
 },
 {
 "id": "major_VIII",
 "arcana": "major",
-"num": "VIII",
+"num": 8,
 "ko": "힘",
-"kw": "부드러운 힘 · 다스림",
-"art": "",
+"kw": "다스림 · 부드러운 용기",
+"art": "assets/img/tarot-art/08-maj_VIII.jpg",
 "line": "다스림",
 "daily": [
 "힘은 사자 입을 손으로 다스리는 그림입니다.",
@@ -186,15 +202,17 @@ window.TAROT78 = [
 "참고 있던 일 하나를 부드럽게 말로 꺼내 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "Strength",
+"element": "불"
 },
 {
 "id": "major_IX",
 "arcana": "major",
-"num": "IX",
+"num": 9,
 "ko": "은둔자",
-"kw": "물러남 · 등불",
-"art": "",
+"kw": "혼자 걷기 · 등불",
+"art": "assets/img/tarot-art/09-maj_IX.jpg",
 "line": "등불",
 "daily": [
 "은둔자는 무리에서 한 걸음 물러나 자기 등불을 드는 카드입니다.",
@@ -207,15 +225,17 @@ window.TAROT78 = [
 "삼십 분만 아무에게도 답하지 않는 시간을 두세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Hermit",
+"element": "흙"
 },
 {
 "id": "major_X",
 "arcana": "major",
-"num": "X",
+"num": 10,
 "ko": "운명의 수레바퀴",
-"kw": "국면 전환 · 한 바퀴",
-"art": "",
+"kw": "전환 · 도는 흐름",
+"art": "assets/img/tarot-art/10-maj_X.jpg",
 "line": "한 바퀴",
 "daily": [
 "운명의 수레바퀴는 국면이 한 바퀴 도는 카드입니다.",
@@ -228,15 +248,17 @@ window.TAROT78 = [
 "지금 상태를 한 줄로 적어 두세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "Wheel of Fortune",
+"element": "불"
 },
 {
 "id": "major_XI",
 "arcana": "major",
-"num": "XI",
+"num": 11,
 "ko": "정의",
-"kw": "저울 · 사실",
-"art": "",
+"kw": "저울 · 판단",
+"art": "assets/img/tarot-art/11-maj_XI.jpg",
 "line": "사실",
 "daily": [
 "정의는 감정이 아니라 사실을 저울에 올리는 카드입니다.",
@@ -249,15 +271,17 @@ window.TAROT78 = [
 "사실과 짐작을 두 칸으로 나눠 적어 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "Justice",
+"element": "공기"
 },
 {
 "id": "major_XII",
 "arcana": "major",
-"num": "XII",
+"num": 12,
 "ko": "매달린 사람",
-"kw": "멈춤 · 다른 각도",
-"art": "",
+"kw": "멈춤 · 거꾸로 보기",
+"art": "assets/img/tarot-art/12-maj_XII.jpg",
 "line": "다른 각도",
 "daily": [
 "매달린 사람은 거꾸로 매달려 세상을 다른 각도로 보는 카드입니다.",
@@ -270,15 +294,17 @@ window.TAROT78 = [
 "같은 문제를 반대편에서 한 번 적어 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Hanged Man",
+"element": "물"
 },
 {
 "id": "major_XIII",
 "arcana": "major",
-"num": "XIII",
+"num": 13,
 "ko": "죽음",
-"kw": "끝맺음 · 다음 계절",
-"art": "",
+"kw": "끝과 시작 · 접기",
+"art": "assets/img/tarot-art/13-maj_XIII.jpg",
 "line": "다음 계절",
 "daily": [
 "죽음 카드는 사람의 끝이 아니라 계절의 끝을 말합니다.",
@@ -291,15 +317,17 @@ window.TAROT78 = [
 "이미 끝난 일 하나를 목록에서 지워 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "Death",
+"element": "물"
 },
 {
 "id": "major_XIV",
 "arcana": "major",
-"num": "XIV",
+"num": 14,
 "ko": "절제",
 "kw": "섞기 · 알맞음",
-"art": "",
+"art": "assets/img/tarot-art/14-maj_XIV.jpg",
 "line": "알맞음",
 "daily": [
 "절제는 두 컵 사이로 물을 옮기는 카드입니다.",
@@ -312,15 +340,17 @@ window.TAROT78 = [
 "하려던 일의 절반만 하고 멈춰 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "Temperance",
+"element": "불"
 },
 {
 "id": "major_XV",
 "arcana": "major",
-"num": "XV",
+"num": 15,
 "ko": "악마",
-"kw": "붙잡음 · 습관",
-"art": "",
+"kw": "족쇄 · 습관",
+"art": "assets/img/tarot-art/15-maj_XV.jpg",
 "line": "습관",
 "daily": [
 "악마는 족쇄를 스스로 차고 있는 그림입니다.",
@@ -333,15 +363,17 @@ window.TAROT78 = [
 "그 습관이 채워 주는 것을 한 줄로 적어 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Devil",
+"element": "흙"
 },
 {
 "id": "major_XVI",
 "arcana": "major",
-"num": "XVI",
+"num": 16,
 "ko": "탑",
 "kw": "무너짐 · 드러남",
-"art": "",
+"art": "assets/img/tarot-art/16-maj_XVI.jpg",
 "line": "드러남",
 "daily": [
 "탑은 오래 쌓은 것이 한 번에 드러나는 카드입니다.",
@@ -354,15 +386,17 @@ window.TAROT78 = [
 "흔들린 자리에서 다시 세울 것 하나만 골라 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Tower",
+"element": "불"
 },
 {
 "id": "major_XVII",
 "arcana": "major",
-"num": "XVII",
+"num": 17,
 "ko": "별",
-"kw": "회복 · 붓는 손",
-"art": "assets/img/tarot_17_star.jpg",
+"kw": "희망 · 맑아짐",
+"art": "assets/img/tarot-art/17-maj_XVII.jpg",
 "line": "붓는 손",
 "daily": [
 "별은 한 사람이 두 항아리로 물을 붓고 있는 카드입니다.",
@@ -375,15 +409,17 @@ window.TAROT78 = [
 "잘 되고 있는지 확인하지 말고, 오늘 분량만 하고 덮어 두세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Star",
+"element": "공기"
 },
 {
 "id": "major_XVIII",
 "arcana": "major",
-"num": "XVIII",
+"num": 18,
 "ko": "달",
-"kw": "흐림 · 직관",
-"art": "",
+"kw": "안개 · 흐린 길",
+"art": "assets/img/tarot-art/18-maj_XVIII.jpg",
 "line": "직관",
 "daily": [
 "달은 흐릿한 것을 흐릿한 채로 두고 지나가는 카드입니다.",
@@ -396,15 +432,17 @@ window.TAROT78 = [
 "불안한 것 하나에 사실·짐작 표시를 해 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Moon",
+"element": "물"
 },
 {
 "id": "major_XIX",
 "arcana": "major",
-"num": "XIX",
+"num": 19,
 "ko": "해",
-"kw": "드러남 · 따뜻함",
-"art": "",
+"kw": "드러남 · 밝음",
+"art": "assets/img/tarot-art/19-maj_XIX.jpg",
 "line": "따뜻함",
 "daily": [
 "해는 숨기지 않아도 되는 자리를 그립니다.",
@@ -417,15 +455,17 @@ window.TAROT78 = [
 "아무에게도 말하지 않았던 것 하나를 한 사람에게 말해 보세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The Sun",
+"element": "불"
 },
 {
 "id": "major_XX",
 "arcana": "major",
-"num": "XX",
+"num": 20,
 "ko": "심판",
-"kw": "인정 · 다시 부름",
-"art": "",
+"kw": "부름 · 다시 보기",
+"art": "assets/img/tarot-art/20-maj_XX.jpg",
 "line": "다시 부름",
 "daily": [
 "심판은 새로 시작하는 카드가 아니라 지나온 것을 인정하는 카드입니다.",
@@ -438,15 +478,17 @@ window.TAROT78 = [
 "지난 일 하나에 \"그때는 그럴 수밖에 없었다\"를 붙여 주세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "Judgement",
+"element": "불"
 },
 {
 "id": "major_XXI",
 "arcana": "major",
-"num": "XXI",
+"num": 21,
 "ko": "세계",
 "kw": "완성 · 한 바퀴",
-"art": "",
+"art": "assets/img/tarot-art/21-maj_XXI.jpg",
 "line": "한 바퀴",
 "daily": [
 "세계는 한 바퀴를 다 돌아 문을 나서는 카드입니다.",
@@ -459,15 +501,17 @@ window.TAROT78 = [
 "끝낸 일 하나에 스스로 마침표를 찍어 주세요."
 ],
 "suit": "",
-"rank": ""
+"rank": "",
+"en": "The World",
+"element": "흙"
 },
 {
 "id": "minor_wands_a",
 "arcana": "minor",
-"num": "",
+"num": 1,
 "ko": "완드 에이스",
-"kw": "시작 · 의욕과 일",
-"art": "",
+"kw": "불씨 · 시작의 충동",
+"art": "assets/img/tarot-art/22-wands_a.jpg",
 "line": "의욕과 일의 시작",
 "daily": [
 "의욕과 일 쪽에서 그 자리의 문이 막 열린 상태입니다.",
@@ -480,15 +524,16 @@ window.TAROT78 = [
 "오늘 그 문 앞에서 한 걸음만 떼어 보세요."
 ],
 "suit": "wands",
-"rank": "a"
+"rank": "a",
+"en": "Ace of Wands"
 },
 {
 "id": "minor_wands_2",
 "arcana": "minor",
-"num": "",
+"num": 2,
 "ko": "완드 2",
-"kw": "균형 · 의욕과 일",
-"art": "",
+"kw": "계획 · 넓히기 전",
+"art": "assets/img/tarot-art/23-wands_2.jpg",
 "line": "의욕과 일의 균형",
 "daily": [
 "의욕과 일 쪽에서 두 가지 사이에 서 있는 상태입니다.",
@@ -501,15 +546,16 @@ window.TAROT78 = [
 "오늘 하나를 고르고, 고른 이유를 적어 두세요."
 ],
 "suit": "wands",
-"rank": "2"
+"rank": "2",
+"en": "Two of Wands"
 },
 {
 "id": "minor_wands_3",
 "arcana": "minor",
-"num": "",
+"num": 3,
 "ko": "완드 3",
-"kw": "확장 · 의욕과 일",
-"art": "",
+"kw": "멀리 보기 · 배가 오는 중",
+"art": "assets/img/tarot-art/24-wands_3.jpg",
 "line": "의욕과 일의 확장",
 "daily": [
 "의욕과 일 쪽에서 한 사람에서 여럿으로 번지는 상태입니다.",
@@ -522,15 +568,16 @@ window.TAROT78 = [
 "오늘 도움을 한 번 청해 보세요."
 ],
 "suit": "wands",
-"rank": "3"
+"rank": "3",
+"en": "Three of Wands"
 },
 {
 "id": "minor_wands_4",
 "arcana": "minor",
-"num": "",
+"num": 4,
 "ko": "완드 4",
-"kw": "고정 · 의욕과 일",
-"art": "",
+"kw": "자리 잡기 · 작은 축하",
+"art": "assets/img/tarot-art/25-wands_4.jpg",
 "line": "의욕과 일의 고정",
 "daily": [
 "의욕과 일 쪽에서 자리를 굳히고 지키는 상태입니다.",
@@ -543,15 +590,16 @@ window.TAROT78 = [
 "오늘 문을 조금 열어 두세요."
 ],
 "suit": "wands",
-"rank": "4"
+"rank": "4",
+"en": "Four of Wands"
 },
 {
 "id": "minor_wands_5",
 "arcana": "minor",
-"num": "",
+"num": 5,
 "ko": "완드 5",
-"kw": "부족 · 의욕과 일",
-"art": "",
+"kw": "겨루기 · 서로 다른 힘",
+"art": "assets/img/tarot-art/26-wands_5.jpg",
 "line": "의욕과 일의 부족",
 "daily": [
 "의욕과 일 쪽에서 무언가 빠져 있다고 느끼는 상태입니다.",
@@ -564,15 +612,16 @@ window.TAROT78 = [
 "오늘 빠진 것 하나만 이름 붙여 보세요."
 ],
 "suit": "wands",
-"rank": "5"
+"rank": "5",
+"en": "Five of Wands"
 },
 {
 "id": "minor_wands_6",
 "arcana": "minor",
-"num": "",
+"num": 6,
 "ko": "완드 6",
-"kw": "나눔 · 의욕과 일",
-"art": "",
+"kw": "인정 · 앞에 서기",
+"art": "assets/img/tarot-art/27-wands_6.jpg",
 "line": "의욕과 일의 나눔",
 "daily": [
 "의욕과 일 쪽에서 주고받음이 오가는 상태입니다.",
@@ -585,15 +634,16 @@ window.TAROT78 = [
 "오늘 받은 것만 세어 보세요."
 ],
 "suit": "wands",
-"rank": "6"
+"rank": "6",
+"en": "Six of Wands"
 },
 {
 "id": "minor_wands_7",
 "arcana": "minor",
-"num": "",
+"num": 7,
 "ko": "완드 7",
-"kw": "평가 · 의욕과 일",
-"art": "",
+"kw": "지키기 · 높은 자리",
+"art": "assets/img/tarot-art/28-wands_7.jpg",
 "line": "의욕과 일의 평가",
 "daily": [
 "의욕과 일 쪽에서 무엇이 참인지 가려 보는 상태입니다.",
@@ -606,15 +656,16 @@ window.TAROT78 = [
 "오늘 판단을 하루만 미뤄 두세요."
 ],
 "suit": "wands",
-"rank": "7"
+"rank": "7",
+"en": "Seven of Wands"
 },
 {
 "id": "minor_wands_8",
 "arcana": "minor",
-"num": "",
+"num": 8,
 "ko": "완드 8",
-"kw": "집중 · 의욕과 일",
-"art": "",
+"kw": "속도 · 한꺼번에 오는 소식",
+"art": "assets/img/tarot-art/29-wands_8.jpg",
 "line": "의욕과 일의 집중",
 "daily": [
 "의욕과 일 쪽에서 한 곳으로 힘이 모이는 상태입니다.",
@@ -627,15 +678,16 @@ window.TAROT78 = [
 "오늘 옆을 한 번 둘러보세요."
 ],
 "suit": "wands",
-"rank": "8"
+"rank": "8",
+"en": "Eight of Wands"
 },
 {
 "id": "minor_wands_9",
 "arcana": "minor",
-"num": "",
+"num": 9,
 "ko": "완드 9",
-"kw": "성숙 · 의욕과 일",
-"art": "",
+"kw": "버팀 · 마지막 한 걸음",
+"art": "assets/img/tarot-art/30-wands_9.jpg",
 "line": "의욕과 일의 성숙",
 "daily": [
 "의욕과 일 쪽에서 거의 다 온 상태입니다.",
@@ -648,15 +700,16 @@ window.TAROT78 = [
 "오늘 마무리 하나를 끝내세요."
 ],
 "suit": "wands",
-"rank": "9"
+"rank": "9",
+"en": "Nine of Wands"
 },
 {
 "id": "minor_wands_10",
 "arcana": "minor",
-"num": "",
+"num": 10,
 "ko": "완드 10",
-"kw": "완결 · 의욕과 일",
-"art": "",
+"kw": "무거운 짐 · 다 짊어짐",
+"art": "assets/img/tarot-art/31-wands_10.jpg",
 "line": "의욕과 일의 완결",
 "daily": [
 "의욕과 일 쪽에서 한 바퀴가 닫히는 상태입니다.",
@@ -669,15 +722,16 @@ window.TAROT78 = [
 "오늘 끝난 일에 마침표를 찍으세요."
 ],
 "suit": "wands",
-"rank": "10"
+"rank": "10",
+"en": "Ten of Wands"
 },
 {
 "id": "minor_wands_p",
 "arcana": "minor",
-"num": "",
+"num": 11,
 "ko": "완드 시종",
-"kw": "소식 · 의욕과 일",
-"art": "",
+"kw": "소식 · 새로운 흥미",
+"art": "assets/img/tarot-art/32-wands_p.jpg",
 "line": "의욕과 일의 소식",
 "daily": [
 "의욕과 일 쪽에서 작은 소식이 들어오는 상태입니다.",
@@ -690,15 +744,16 @@ window.TAROT78 = [
 "오늘 온 연락 하나를 그냥 넘기지 마세요."
 ],
 "suit": "wands",
-"rank": "p"
+"rank": "p",
+"en": "Page of Wands"
 },
 {
 "id": "minor_wands_n",
 "arcana": "minor",
-"num": "",
+"num": 12,
 "ko": "완드 기사",
-"kw": "움직임 · 의욕과 일",
-"art": "",
+"kw": "돌진 · 뜨거운 추진",
+"art": "assets/img/tarot-art/33-wands_n.jpg",
 "line": "의욕과 일의 움직임",
 "daily": [
 "의욕과 일 쪽에서 한 방향으로 달려가는 상태입니다.",
@@ -711,15 +766,16 @@ window.TAROT78 = [
 "오늘 출발 전에 목적지를 한 줄로 적으세요."
 ],
 "suit": "wands",
-"rank": "n"
+"rank": "n",
+"en": "Knight of Wands"
 },
 {
 "id": "minor_wands_q",
 "arcana": "minor",
-"num": "",
+"num": 13,
 "ko": "완드 여왕",
-"kw": "품음 · 의욕과 일",
-"art": "",
+"kw": "당당함 · 따뜻한 중심",
+"art": "assets/img/tarot-art/34-wands_q.jpg",
 "line": "의욕과 일의 품음",
 "daily": [
 "의욕과 일 쪽에서 안으로 깊게 들어가는 상태입니다.",
@@ -732,15 +788,16 @@ window.TAROT78 = [
 "오늘 내 몫을 따로 챙겨 두세요."
 ],
 "suit": "wands",
-"rank": "q"
+"rank": "q",
+"en": "Queen of Wands"
 },
 {
 "id": "minor_wands_k",
 "arcana": "minor",
-"num": "",
+"num": 14,
 "ko": "완드 왕",
-"kw": "다스림 · 의욕과 일",
-"art": "",
+"kw": "비전 · 방향 제시",
+"art": "assets/img/tarot-art/35-wands_k.jpg",
 "line": "의욕과 일의 다스림",
 "daily": [
 "의욕과 일 쪽에서 밖으로 드러나 이끄는 상태입니다.",
@@ -753,15 +810,16 @@ window.TAROT78 = [
 "오늘 결정 하나에 이유를 붙여 보세요."
 ],
 "suit": "wands",
-"rank": "k"
+"rank": "k",
+"en": "King of Wands"
 },
 {
 "id": "minor_cups_a",
 "arcana": "minor",
-"num": "",
+"num": 1,
 "ko": "컵 에이스",
-"kw": "시작 · 감정과 관계",
-"art": "",
+"kw": "마음의 시작 · 넘치는 감정",
+"art": "assets/img/tarot-art/36-cups_a.jpg",
 "line": "감정과 관계의 시작",
 "daily": [
 "감정과 관계 쪽에서 그 자리의 문이 막 열린 상태입니다.",
@@ -774,15 +832,16 @@ window.TAROT78 = [
 "오늘 그 문 앞에서 한 걸음만 떼어 보세요."
 ],
 "suit": "cups",
-"rank": "a"
+"rank": "a",
+"en": "Ace of Cups"
 },
 {
 "id": "minor_cups_2",
 "arcana": "minor",
-"num": "",
+"num": 2,
 "ko": "컵 2",
-"kw": "균형 · 감정과 관계",
-"art": "",
+"kw": "마주 봄 · 통하는 사이",
+"art": "assets/img/tarot-art/37-cups_2.jpg",
 "line": "감정과 관계의 균형",
 "daily": [
 "감정과 관계 쪽에서 두 가지 사이에 서 있는 상태입니다.",
@@ -795,15 +854,16 @@ window.TAROT78 = [
 "오늘 하나를 고르고, 고른 이유를 적어 두세요."
 ],
 "suit": "cups",
-"rank": "2"
+"rank": "2",
+"en": "Two of Cups"
 },
 {
 "id": "minor_cups_3",
 "arcana": "minor",
-"num": "",
+"num": 3,
 "ko": "컵 3",
-"kw": "확장 · 감정과 관계",
-"art": "",
+"kw": "함께 기쁨 · 축하",
+"art": "assets/img/tarot-art/38-cups_3.jpg",
 "line": "감정과 관계의 확장",
 "daily": [
 "감정과 관계 쪽에서 한 사람에서 여럿으로 번지는 상태입니다.",
@@ -816,15 +876,16 @@ window.TAROT78 = [
 "오늘 도움을 한 번 청해 보세요."
 ],
 "suit": "cups",
-"rank": "3"
+"rank": "3",
+"en": "Three of Cups"
 },
 {
 "id": "minor_cups_4",
 "arcana": "minor",
-"num": "",
+"num": 4,
 "ko": "컵 4",
-"kw": "고정 · 감정과 관계",
-"art": "",
+"kw": "권태 · 못 본 것",
+"art": "assets/img/tarot-art/39-cups_4.jpg",
 "line": "감정과 관계의 고정",
 "daily": [
 "감정과 관계 쪽에서 자리를 굳히고 지키는 상태입니다.",
@@ -837,15 +898,16 @@ window.TAROT78 = [
 "오늘 문을 조금 열어 두세요."
 ],
 "suit": "cups",
-"rank": "4"
+"rank": "4",
+"en": "Four of Cups"
 },
 {
 "id": "minor_cups_5",
 "arcana": "minor",
-"num": "",
+"num": 5,
 "ko": "컵 5",
-"kw": "부족 · 감정과 관계",
-"art": "",
+"kw": "상실 · 남은 두 잔",
+"art": "assets/img/tarot-art/40-cups_5.jpg",
 "line": "감정과 관계의 부족",
 "daily": [
 "감정과 관계 쪽에서 무언가 빠져 있다고 느끼는 상태입니다.",
@@ -858,15 +920,16 @@ window.TAROT78 = [
 "오늘 빠진 것 하나만 이름 붙여 보세요."
 ],
 "suit": "cups",
-"rank": "5"
+"rank": "5",
+"en": "Five of Cups"
 },
 {
 "id": "minor_cups_6",
 "arcana": "minor",
-"num": "",
+"num": 6,
 "ko": "컵 6",
-"kw": "나눔 · 감정과 관계",
-"art": "",
+"kw": "그리움 · 오래된 온기",
+"art": "assets/img/tarot-art/41-cups_6.jpg",
 "line": "감정과 관계의 나눔",
 "daily": [
 "감정과 관계 쪽에서 주고받음이 오가는 상태입니다.",
@@ -879,15 +942,16 @@ window.TAROT78 = [
 "오늘 받은 것만 세어 보세요."
 ],
 "suit": "cups",
-"rank": "6"
+"rank": "6",
+"en": "Six of Cups"
 },
 {
 "id": "minor_cups_7",
 "arcana": "minor",
-"num": "",
+"num": 7,
 "ko": "컵 7",
-"kw": "평가 · 감정과 관계",
-"art": "",
+"kw": "많은 선택 · 환상",
+"art": "assets/img/tarot-art/42-cups_7.jpg",
 "line": "감정과 관계의 평가",
 "daily": [
 "감정과 관계 쪽에서 무엇이 참인지 가려 보는 상태입니다.",
@@ -900,15 +964,16 @@ window.TAROT78 = [
 "오늘 판단을 하루만 미뤄 두세요."
 ],
 "suit": "cups",
-"rank": "7"
+"rank": "7",
+"en": "Seven of Cups"
 },
 {
 "id": "minor_cups_8",
 "arcana": "minor",
-"num": "",
+"num": 8,
 "ko": "컵 8",
-"kw": "집중 · 감정과 관계",
-"art": "",
+"kw": "떠남 · 더 나은 곳으로",
+"art": "assets/img/tarot-art/43-cups_8.jpg",
 "line": "감정과 관계의 집중",
 "daily": [
 "감정과 관계 쪽에서 한 곳으로 힘이 모이는 상태입니다.",
@@ -921,15 +986,16 @@ window.TAROT78 = [
 "오늘 옆을 한 번 둘러보세요."
 ],
 "suit": "cups",
-"rank": "8"
+"rank": "8",
+"en": "Eight of Cups"
 },
 {
 "id": "minor_cups_9",
 "arcana": "minor",
-"num": "",
+"num": 9,
 "ko": "컵 9",
-"kw": "성숙 · 감정과 관계",
-"art": "",
+"kw": "만족 · 원하던 것",
+"art": "assets/img/tarot-art/44-cups_9.jpg",
 "line": "감정과 관계의 성숙",
 "daily": [
 "감정과 관계 쪽에서 거의 다 온 상태입니다.",
@@ -942,15 +1008,16 @@ window.TAROT78 = [
 "오늘 마무리 하나를 끝내세요."
 ],
 "suit": "cups",
-"rank": "9"
+"rank": "9",
+"en": "Nine of Cups"
 },
 {
 "id": "minor_cups_10",
 "arcana": "minor",
-"num": "",
+"num": 10,
 "ko": "컵 10",
-"kw": "완결 · 감정과 관계",
-"art": "",
+"kw": "온기 · 함께 있는 자리",
+"art": "assets/img/tarot-art/45-cups_10.jpg",
 "line": "감정과 관계의 완결",
 "daily": [
 "감정과 관계 쪽에서 한 바퀴가 닫히는 상태입니다.",
@@ -963,15 +1030,16 @@ window.TAROT78 = [
 "오늘 끝난 일에 마침표를 찍으세요."
 ],
 "suit": "cups",
-"rank": "10"
+"rank": "10",
+"en": "Ten of Cups"
 },
 {
 "id": "minor_cups_p",
 "arcana": "minor",
-"num": "",
+"num": 11,
 "ko": "컵 시종",
-"kw": "소식 · 감정과 관계",
-"art": "",
+"kw": "서툰 마음 · 작은 소식",
+"art": "assets/img/tarot-art/46-cups_p.jpg",
 "line": "감정과 관계의 소식",
 "daily": [
 "감정과 관계 쪽에서 작은 소식이 들어오는 상태입니다.",
@@ -984,15 +1052,16 @@ window.TAROT78 = [
 "오늘 온 연락 하나를 그냥 넘기지 마세요."
 ],
 "suit": "cups",
-"rank": "p"
+"rank": "p",
+"en": "Page of Cups"
 },
 {
 "id": "minor_cups_n",
 "arcana": "minor",
-"num": "",
+"num": 12,
 "ko": "컵 기사",
-"kw": "움직임 · 감정과 관계",
-"art": "",
+"kw": "청하는 마음 · 다정한 제안",
+"art": "assets/img/tarot-art/47-cups_n.jpg",
 "line": "감정과 관계의 움직임",
 "daily": [
 "감정과 관계 쪽에서 한 방향으로 달려가는 상태입니다.",
@@ -1005,15 +1074,16 @@ window.TAROT78 = [
 "오늘 출발 전에 목적지를 한 줄로 적으세요."
 ],
 "suit": "cups",
-"rank": "n"
+"rank": "n",
+"en": "Knight of Cups"
 },
 {
 "id": "minor_cups_q",
 "arcana": "minor",
-"num": "",
+"num": 13,
 "ko": "컵 여왕",
-"kw": "품음 · 감정과 관계",
-"art": "",
+"kw": "공감 · 깊은 이해",
+"art": "assets/img/tarot-art/48-cups_q.jpg",
 "line": "감정과 관계의 품음",
 "daily": [
 "감정과 관계 쪽에서 안으로 깊게 들어가는 상태입니다.",
@@ -1026,15 +1096,16 @@ window.TAROT78 = [
 "오늘 내 몫을 따로 챙겨 두세요."
 ],
 "suit": "cups",
-"rank": "q"
+"rank": "q",
+"en": "Queen of Cups"
 },
 {
 "id": "minor_cups_k",
 "arcana": "minor",
-"num": "",
+"num": 14,
 "ko": "컵 왕",
-"kw": "다스림 · 감정과 관계",
-"art": "",
+"kw": "감정의 균형 · 성숙한 마음",
+"art": "assets/img/tarot-art/49-cups_k.jpg",
 "line": "감정과 관계의 다스림",
 "daily": [
 "감정과 관계 쪽에서 밖으로 드러나 이끄는 상태입니다.",
@@ -1047,15 +1118,16 @@ window.TAROT78 = [
 "오늘 결정 하나에 이유를 붙여 보세요."
 ],
 "suit": "cups",
-"rank": "k"
+"rank": "k",
+"en": "King of Cups"
 },
 {
 "id": "minor_swords_a",
 "arcana": "minor",
-"num": "",
+"num": 1,
 "ko": "소드 에이스",
-"kw": "시작 · 생각과 말",
-"art": "",
+"kw": "선명한 생각 · 진실의 칼",
+"art": "assets/img/tarot-art/50-swords_a.jpg",
 "line": "생각과 말의 시작",
 "daily": [
 "생각과 말 쪽에서 그 자리의 문이 막 열린 상태입니다.",
@@ -1068,15 +1140,16 @@ window.TAROT78 = [
 "오늘 그 문 앞에서 한 걸음만 떼어 보세요."
 ],
 "suit": "swords",
-"rank": "a"
+"rank": "a",
+"en": "Ace of Swords"
 },
 {
 "id": "minor_swords_2",
 "arcana": "minor",
-"num": "",
+"num": 2,
 "ko": "소드 2",
-"kw": "균형 · 생각과 말",
-"art": "",
+"kw": "두 길 · 눈 감은 선택",
+"art": "assets/img/tarot-art/51-swords_2.jpg",
 "line": "생각과 말의 균형",
 "daily": [
 "생각과 말 쪽에서 두 가지 사이에 서 있는 상태입니다.",
@@ -1089,15 +1162,16 @@ window.TAROT78 = [
 "오늘 하나를 고르고, 고른 이유를 적어 두세요."
 ],
 "suit": "swords",
-"rank": "2"
+"rank": "2",
+"en": "Two of Swords"
 },
 {
 "id": "minor_swords_3",
 "arcana": "minor",
-"num": "",
+"num": 3,
 "ko": "소드 3",
-"kw": "확장 · 생각과 말",
-"art": "",
+"kw": "아픈 진실 · 상처",
+"art": "assets/img/tarot-art/52-swords_3.jpg",
 "line": "생각과 말의 확장",
 "daily": [
 "생각과 말 쪽에서 한 사람에서 여럿으로 번지는 상태입니다.",
@@ -1110,15 +1184,16 @@ window.TAROT78 = [
 "오늘 도움을 한 번 청해 보세요."
 ],
 "suit": "swords",
-"rank": "3"
+"rank": "3",
+"en": "Three of Swords"
 },
 {
 "id": "minor_swords_4",
 "arcana": "minor",
-"num": "",
+"num": 4,
 "ko": "소드 4",
-"kw": "고정 · 생각과 말",
-"art": "",
+"kw": "쉼 · 회복",
+"art": "assets/img/tarot-art/53-swords_4.jpg",
 "line": "생각과 말의 고정",
 "daily": [
 "생각과 말 쪽에서 자리를 굳히고 지키는 상태입니다.",
@@ -1131,15 +1206,16 @@ window.TAROT78 = [
 "오늘 문을 조금 열어 두세요."
 ],
 "suit": "swords",
-"rank": "4"
+"rank": "4",
+"en": "Four of Swords"
 },
 {
 "id": "minor_swords_5",
 "arcana": "minor",
-"num": "",
+"num": 5,
 "ko": "소드 5",
-"kw": "부족 · 생각과 말",
-"art": "",
+"kw": "이기고도 진 · 승부",
+"art": "assets/img/tarot-art/54-swords_5.jpg",
 "line": "생각과 말의 부족",
 "daily": [
 "생각과 말 쪽에서 무언가 빠져 있다고 느끼는 상태입니다.",
@@ -1152,15 +1228,16 @@ window.TAROT78 = [
 "오늘 빠진 것 하나만 이름 붙여 보세요."
 ],
 "suit": "swords",
-"rank": "5"
+"rank": "5",
+"en": "Five of Swords"
 },
 {
 "id": "minor_swords_6",
 "arcana": "minor",
-"num": "",
+"num": 6,
 "ko": "소드 6",
-"kw": "나눔 · 생각과 말",
-"art": "",
+"kw": "옮겨감 · 조용한 이동",
+"art": "assets/img/tarot-art/55-swords_6.jpg",
 "line": "생각과 말의 나눔",
 "daily": [
 "생각과 말 쪽에서 주고받음이 오가는 상태입니다.",
@@ -1173,15 +1250,16 @@ window.TAROT78 = [
 "오늘 받은 것만 세어 보세요."
 ],
 "suit": "swords",
-"rank": "6"
+"rank": "6",
+"en": "Six of Swords"
 },
 {
 "id": "minor_swords_7",
 "arcana": "minor",
-"num": "",
+"num": 7,
 "ko": "소드 7",
-"kw": "평가 · 생각과 말",
-"art": "",
+"kw": "숨은 셈 · 돌아가는 길",
+"art": "assets/img/tarot-art/56-swords_7.jpg",
 "line": "생각과 말의 평가",
 "daily": [
 "생각과 말 쪽에서 무엇이 참인지 가려 보는 상태입니다.",
@@ -1194,15 +1272,16 @@ window.TAROT78 = [
 "오늘 판단을 하루만 미뤄 두세요."
 ],
 "suit": "swords",
-"rank": "7"
+"rank": "7",
+"en": "Seven of Swords"
 },
 {
 "id": "minor_swords_8",
 "arcana": "minor",
-"num": "",
+"num": 8,
 "ko": "소드 8",
-"kw": "집중 · 생각과 말",
-"art": "",
+"kw": "묶임 · 스스로 만든 벽",
+"art": "assets/img/tarot-art/57-swords_8.jpg",
 "line": "생각과 말의 집중",
 "daily": [
 "생각과 말 쪽에서 한 곳으로 힘이 모이는 상태입니다.",
@@ -1215,15 +1294,16 @@ window.TAROT78 = [
 "오늘 옆을 한 번 둘러보세요."
 ],
 "suit": "swords",
-"rank": "8"
+"rank": "8",
+"en": "Eight of Swords"
 },
 {
 "id": "minor_swords_9",
 "arcana": "minor",
-"num": "",
+"num": 9,
 "ko": "소드 9",
-"kw": "성숙 · 생각과 말",
-"art": "",
+"kw": "밤의 걱정 · 커진 생각",
+"art": "assets/img/tarot-art/58-swords_9.jpg",
 "line": "생각과 말의 성숙",
 "daily": [
 "생각과 말 쪽에서 거의 다 온 상태입니다.",
@@ -1236,15 +1316,16 @@ window.TAROT78 = [
 "오늘 마무리 하나를 끝내세요."
 ],
 "suit": "swords",
-"rank": "9"
+"rank": "9",
+"en": "Nine of Swords"
 },
 {
 "id": "minor_swords_10",
 "arcana": "minor",
-"num": "",
+"num": 10,
 "ko": "소드 10",
-"kw": "완결 · 생각과 말",
-"art": "",
+"kw": "끝 · 더 내려갈 곳 없음",
+"art": "assets/img/tarot-art/59-swords_10.jpg",
 "line": "생각과 말의 완결",
 "daily": [
 "생각과 말 쪽에서 한 바퀴가 닫히는 상태입니다.",
@@ -1257,15 +1338,16 @@ window.TAROT78 = [
 "오늘 끝난 일에 마침표를 찍으세요."
 ],
 "suit": "swords",
-"rank": "10"
+"rank": "10",
+"en": "Ten of Swords"
 },
 {
 "id": "minor_swords_p",
 "arcana": "minor",
-"num": "",
+"num": 11,
 "ko": "소드 시종",
-"kw": "소식 · 생각과 말",
-"art": "",
+"kw": "지켜보기 · 호기심과 경계",
+"art": "assets/img/tarot-art/60-swords_p.jpg",
 "line": "생각과 말의 소식",
 "daily": [
 "생각과 말 쪽에서 작은 소식이 들어오는 상태입니다.",
@@ -1278,15 +1360,16 @@ window.TAROT78 = [
 "오늘 온 연락 하나를 그냥 넘기지 마세요."
 ],
 "suit": "swords",
-"rank": "p"
+"rank": "p",
+"en": "Page of Swords"
 },
 {
 "id": "minor_swords_n",
 "arcana": "minor",
-"num": "",
+"num": 12,
 "ko": "소드 기사",
-"kw": "움직임 · 생각과 말",
-"art": "",
+"kw": "직진 · 빠른 말",
+"art": "assets/img/tarot-art/61-swords_n.jpg",
 "line": "생각과 말의 움직임",
 "daily": [
 "생각과 말 쪽에서 한 방향으로 달려가는 상태입니다.",
@@ -1299,15 +1382,16 @@ window.TAROT78 = [
 "오늘 출발 전에 목적지를 한 줄로 적으세요."
 ],
 "suit": "swords",
-"rank": "n"
+"rank": "n",
+"en": "Knight of Swords"
 },
 {
 "id": "minor_swords_q",
 "arcana": "minor",
-"num": "",
+"num": 13,
 "ko": "소드 여왕",
-"kw": "품음 · 생각과 말",
-"art": "",
+"kw": "냉정한 판단 · 명료함",
+"art": "assets/img/tarot-art/62-swords_q.jpg",
 "line": "생각과 말의 품음",
 "daily": [
 "생각과 말 쪽에서 안으로 깊게 들어가는 상태입니다.",
@@ -1320,15 +1404,16 @@ window.TAROT78 = [
 "오늘 내 몫을 따로 챙겨 두세요."
 ],
 "suit": "swords",
-"rank": "q"
+"rank": "q",
+"en": "Queen of Swords"
 },
 {
 "id": "minor_swords_k",
 "arcana": "minor",
-"num": "",
+"num": 14,
 "ko": "소드 왕",
-"kw": "다스림 · 생각과 말",
-"art": "",
+"kw": "원칙 · 판단의 자리",
+"art": "assets/img/tarot-art/63-swords_k.jpg",
 "line": "생각과 말의 다스림",
 "daily": [
 "생각과 말 쪽에서 밖으로 드러나 이끄는 상태입니다.",
@@ -1341,15 +1426,16 @@ window.TAROT78 = [
 "오늘 결정 하나에 이유를 붙여 보세요."
 ],
 "suit": "swords",
-"rank": "k"
+"rank": "k",
+"en": "King of Swords"
 },
 {
 "id": "minor_pentacles_a",
 "arcana": "minor",
-"num": "",
+"num": 1,
 "ko": "펜타클 에이스",
-"kw": "시작 · 생활과 돈",
-"art": "",
+"kw": "씨앗 · 현실의 기회",
+"art": "assets/img/tarot-art/64-pentacles_a.jpg",
 "line": "생활과 돈의 시작",
 "daily": [
 "생활과 돈 쪽에서 그 자리의 문이 막 열린 상태입니다.",
@@ -1362,15 +1448,16 @@ window.TAROT78 = [
 "오늘 그 문 앞에서 한 걸음만 떼어 보세요."
 ],
 "suit": "pentacles",
-"rank": "a"
+"rank": "a",
+"en": "Ace of Pentacles"
 },
 {
 "id": "minor_pentacles_2",
 "arcana": "minor",
-"num": "",
+"num": 2,
 "ko": "펜타클 2",
-"kw": "균형 · 생활과 돈",
-"art": "",
+"kw": "저울질 · 두 가지 사이",
+"art": "assets/img/tarot-art/65-pentacles_2.jpg",
 "line": "생활과 돈의 균형",
 "daily": [
 "생활과 돈 쪽에서 두 가지 사이에 서 있는 상태입니다.",
@@ -1383,15 +1470,16 @@ window.TAROT78 = [
 "오늘 하나를 고르고, 고른 이유를 적어 두세요."
 ],
 "suit": "pentacles",
-"rank": "2"
+"rank": "2",
+"en": "Two of Pentacles"
 },
 {
 "id": "minor_pentacles_3",
 "arcana": "minor",
-"num": "",
+"num": 3,
 "ko": "펜타클 3",
-"kw": "확장 · 생활과 돈",
-"art": "",
+"kw": "함께 짓기 · 역할",
+"art": "assets/img/tarot-art/66-pentacles_3.jpg",
 "line": "생활과 돈의 확장",
 "daily": [
 "생활과 돈 쪽에서 한 사람에서 여럿으로 번지는 상태입니다.",
@@ -1404,15 +1492,16 @@ window.TAROT78 = [
 "오늘 도움을 한 번 청해 보세요."
 ],
 "suit": "pentacles",
-"rank": "3"
+"rank": "3",
+"en": "Three of Pentacles"
 },
 {
 "id": "minor_pentacles_4",
 "arcana": "minor",
-"num": "",
+"num": 4,
 "ko": "펜타클 4",
-"kw": "고정 · 생활과 돈",
-"art": "",
+"kw": "쥐고 있기 · 지킴",
+"art": "assets/img/tarot-art/67-pentacles_4.jpg",
 "line": "생활과 돈의 고정",
 "daily": [
 "생활과 돈 쪽에서 자리를 굳히고 지키는 상태입니다.",
@@ -1425,15 +1514,16 @@ window.TAROT78 = [
 "오늘 문을 조금 열어 두세요."
 ],
 "suit": "pentacles",
-"rank": "4"
+"rank": "4",
+"en": "Four of Pentacles"
 },
 {
 "id": "minor_pentacles_5",
 "arcana": "minor",
-"num": "",
+"num": 5,
 "ko": "펜타클 5",
-"kw": "부족 · 생활과 돈",
-"art": "",
+"kw": "어려운 시기 · 곁의 도움",
+"art": "assets/img/tarot-art/68-pentacles_5.jpg",
 "line": "생활과 돈의 부족",
 "daily": [
 "생활과 돈 쪽에서 무언가 빠져 있다고 느끼는 상태입니다.",
@@ -1446,15 +1536,16 @@ window.TAROT78 = [
 "오늘 빠진 것 하나만 이름 붙여 보세요."
 ],
 "suit": "pentacles",
-"rank": "5"
+"rank": "5",
+"en": "Five of Pentacles"
 },
 {
 "id": "minor_pentacles_6",
 "arcana": "minor",
-"num": "",
+"num": 6,
 "ko": "펜타클 6",
-"kw": "나눔 · 생활과 돈",
-"art": "",
+"kw": "나눔 · 주고받음",
+"art": "assets/img/tarot-art/69-pentacles_6.jpg",
 "line": "생활과 돈의 나눔",
 "daily": [
 "생활과 돈 쪽에서 주고받음이 오가는 상태입니다.",
@@ -1467,15 +1558,16 @@ window.TAROT78 = [
 "오늘 받은 것만 세어 보세요."
 ],
 "suit": "pentacles",
-"rank": "6"
+"rank": "6",
+"en": "Six of Pentacles"
 },
 {
 "id": "minor_pentacles_7",
 "arcana": "minor",
-"num": "",
+"num": 7,
 "ko": "펜타클 7",
-"kw": "평가 · 생활과 돈",
-"art": "",
+"kw": "기다림 · 자라는 중",
+"art": "assets/img/tarot-art/70-pentacles_7.jpg",
 "line": "생활과 돈의 평가",
 "daily": [
 "생활과 돈 쪽에서 무엇이 참인지 가려 보는 상태입니다.",
@@ -1488,15 +1580,16 @@ window.TAROT78 = [
 "오늘 판단을 하루만 미뤄 두세요."
 ],
 "suit": "pentacles",
-"rank": "7"
+"rank": "7",
+"en": "Seven of Pentacles"
 },
 {
 "id": "minor_pentacles_8",
 "arcana": "minor",
-"num": "",
+"num": 8,
 "ko": "펜타클 8",
-"kw": "집중 · 생활과 돈",
-"art": "",
+"kw": "익히기 · 반복",
+"art": "assets/img/tarot-art/71-pentacles_8.jpg",
 "line": "생활과 돈의 집중",
 "daily": [
 "생활과 돈 쪽에서 한 곳으로 힘이 모이는 상태입니다.",
@@ -1509,15 +1602,16 @@ window.TAROT78 = [
 "오늘 옆을 한 번 둘러보세요."
 ],
 "suit": "pentacles",
-"rank": "8"
+"rank": "8",
+"en": "Eight of Pentacles"
 },
 {
 "id": "minor_pentacles_9",
 "arcana": "minor",
-"num": "",
+"num": 9,
 "ko": "펜타클 9",
-"kw": "성숙 · 생활과 돈",
-"art": "",
+"kw": "스스로 누림 · 자립",
+"art": "assets/img/tarot-art/72-pentacles_9.jpg",
 "line": "생활과 돈의 성숙",
 "daily": [
 "생활과 돈 쪽에서 거의 다 온 상태입니다.",
@@ -1530,15 +1624,16 @@ window.TAROT78 = [
 "오늘 마무리 하나를 끝내세요."
 ],
 "suit": "pentacles",
-"rank": "9"
+"rank": "9",
+"en": "Nine of Pentacles"
 },
 {
 "id": "minor_pentacles_10",
 "arcana": "minor",
-"num": "",
+"num": 10,
 "ko": "펜타클 10",
-"kw": "완결 · 생활과 돈",
-"art": "",
+"kw": "오래 쌓은 것 · 함께 있는 자리",
+"art": "assets/img/tarot-art/73-pentacles_10.jpg",
 "line": "생활과 돈의 완결",
 "daily": [
 "생활과 돈 쪽에서 한 바퀴가 닫히는 상태입니다.",
@@ -1551,15 +1646,16 @@ window.TAROT78 = [
 "오늘 끝난 일에 마침표를 찍으세요."
 ],
 "suit": "pentacles",
-"rank": "10"
+"rank": "10",
+"en": "Ten of Pentacles"
 },
 {
 "id": "minor_pentacles_p",
 "arcana": "minor",
-"num": "",
+"num": 11,
 "ko": "펜타클 시종",
-"kw": "소식 · 생활과 돈",
-"art": "",
+"kw": "배움의 첫걸음 · 관찰",
+"art": "assets/img/tarot-art/74-pentacles_p.jpg",
 "line": "생활과 돈의 소식",
 "daily": [
 "생활과 돈 쪽에서 작은 소식이 들어오는 상태입니다.",
@@ -1572,15 +1668,16 @@ window.TAROT78 = [
 "오늘 온 연락 하나를 그냥 넘기지 마세요."
 ],
 "suit": "pentacles",
-"rank": "p"
+"rank": "p",
+"en": "Page of Pentacles"
 },
 {
 "id": "minor_pentacles_n",
 "arcana": "minor",
-"num": "",
+"num": 12,
 "ko": "펜타클 기사",
-"kw": "움직임 · 생활과 돈",
-"art": "",
+"kw": "꾸준함 · 한 걸음씩",
+"art": "assets/img/tarot-art/75-pentacles_n.jpg",
 "line": "생활과 돈의 움직임",
 "daily": [
 "생활과 돈 쪽에서 한 방향으로 달려가는 상태입니다.",
@@ -1593,15 +1690,16 @@ window.TAROT78 = [
 "오늘 출발 전에 목적지를 한 줄로 적으세요."
 ],
 "suit": "pentacles",
-"rank": "n"
+"rank": "n",
+"en": "Knight of Pentacles"
 },
 {
 "id": "minor_pentacles_q",
 "arcana": "minor",
-"num": "",
+"num": 13,
 "ko": "펜타클 여왕",
-"kw": "품음 · 생활과 돈",
-"art": "",
+"kw": "살림의 지혜 · 돌봄",
+"art": "assets/img/tarot-art/76-pentacles_q.jpg",
 "line": "생활과 돈의 품음",
 "daily": [
 "생활과 돈 쪽에서 안으로 깊게 들어가는 상태입니다.",
@@ -1614,15 +1712,16 @@ window.TAROT78 = [
 "오늘 내 몫을 따로 챙겨 두세요."
 ],
 "suit": "pentacles",
-"rank": "q"
+"rank": "q",
+"en": "Queen of Pentacles"
 },
 {
 "id": "minor_pentacles_k",
 "arcana": "minor",
-"num": "",
+"num": 14,
 "ko": "펜타클 왕",
-"kw": "다스림 · 생활과 돈",
-"art": "",
+"kw": "안정된 자리 · 성취",
+"art": "assets/img/tarot-art/77-pentacles_k.jpg",
 "line": "생활과 돈의 다스림",
 "daily": [
 "생활과 돈 쪽에서 밖으로 드러나 이끄는 상태입니다.",
@@ -1635,6 +1734,7 @@ window.TAROT78 = [
 "오늘 결정 하나에 이유를 붙여 보세요."
 ],
 "suit": "pentacles",
-"rank": "k"
+"rank": "k",
+"en": "King of Pentacles"
 }
 ];
