@@ -59,7 +59,7 @@
 .rp-frame .br { right: -1.15mm; bottom: -1.15mm; }
 
 /* ═══════════════ 표지 ═══════════════ */
-.rp-cover { text-align: center; padding: 0 8mm; min-height: 250mm; }
+.rp-cover { text-align: center; padding: 9mm 8mm 0; min-height: 250mm; }
 .rp-cover .rp-sheet {
   position: absolute; inset: -4mm -3mm -2mm;
   background-color: #F6EEDD;
@@ -79,7 +79,7 @@
 .rp-cover .rp-cover-rule::after { content: ''; position: absolute; inset: 1.6mm; border: 0.35pt solid rgba(176,141,87,.85); }
 .rp-cover > * { position: relative; z-index: 1; }
 
-.rp-wordmark { font-size: 9.6pt; letter-spacing: .62em; text-indent: .62em; color: #6B5A32; padding-top: 3mm; }
+.rp-wordmark { font-size: 9.6pt; letter-spacing: .62em; text-indent: .62em; color: #6B5A32; padding-top: 0; }
 .rp-wordmark small { display: block; margin-top: 2.4mm; font-size: 6.4pt; letter-spacing: .34em; color: #8A7748; }
 .rp-titlebox { margin: 8mm auto 0; padding: 3.4mm 0 3.8mm; width: 76%; border-top: 0.5pt solid #B08D57; border-bottom: 0.5pt solid #B08D57; }
 .rp-title { font-size: 25pt; font-weight: 400; line-height: 1.28; letter-spacing: .06em; color: #1E3A31; }

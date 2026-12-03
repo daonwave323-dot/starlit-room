@@ -162,12 +162,27 @@
     [/당신 님/g, '당신'],
     [/이 차트는 — · — · —에 놓여 있습니다/g, '이 차트는 출생 시각을 넣지 않아 하우스 자리를 열지 않았어요'],
     [/— · — · —/g, '비워 둔 자리'],
-    [/계산 전/g, '시각을 몰라 비워 둔 자리']
+    [/계산 전/g, '시각을 몰라 비워 둔 자리'],
+    /* 사이트 본문의 해요체 변환에서 남은 조각 — 인쇄본에서 바로잡습니다 */
+    [/있서요/g, '있어요'], [/없서요/g, '없어요'], [/않서요/g, '않아요'],
+    [/맞서요/g, '맞아요'], [/좋서요/g, '좋아요'], [/같서요/g, '같아요'],
+    [/많서요/g, '많아요'], [/싶서요/g, '싶어요'], [/되요/g, '돼요'],
+    [/([가-힣])하요/g, '$1해요'],
+    [/여요/g, '여요']
   ];
+  /* '…날여요' → '…날이에요', '…색여요' → '…색이에요' — 받침 여부로 가릅니다 */
+  function fixYeoyo(s) {
+    return s.replace(/([가-힣])여요/g, function (m, ch) {
+      var sy = syl(ch);
+      if (!sy) return m;
+      return sy.jong === 0 ? ch + '예요' : ch + '이에요';
+    });
+  }
 
   function toVoice(text) {
     var s = String(text || '');
     FIXES.forEach(function (f) { s = s.replace(f[0], f[1]); });
+    s = fixYeoyo(s);
     s = s.replace(/이 차트의 사람은/g, '당신은').replace(/이 차트의 사람이/g, '당신이')
          .replace(/이 별의 사람은/g, '당신은').replace(/이 별의 사람이/g, '당신이')
          .replace(/이 차트의 사람/g, '당신');
@@ -459,12 +474,21 @@
     var limit = mmToPx(PAGE_H - FOOT_H);
     var pages = [], cur = { atoms: [], chapter: null };
     var curChapter = null;
+    var runningFor = '';
 
-    function flush() {
+    function flush(cont) {
       pages.push(cur);
       cur = { atoms: [], chapter: curChapter };
       page = resetMeasure(host);
       body = page.querySelector('.rp-body');
+      if (cont && runningFor) {
+        var rh = '<p class="rp-running">' + runningFor + ' <span>이어서</span></p>';
+        var node = document.createElement('div');
+        node.className = 'rp-atom';
+        node.innerHTML = rh;
+        body.appendChild(node);
+        cur.atoms.push(rh);
+      }
     }
     function room() {
       return body.getBoundingClientRect().height <= limit;
@@ -476,7 +500,7 @@
       body.appendChild(probe);
       if (!room()) {
         body.removeChild(probe);
-        flush();
+        flush(true);
         var again = document.createElement('div');
         again.className = 'rp-atom';
         again.innerHTML = html;
@@ -486,14 +510,15 @@
     }
 
     blocks.forEach(function (blk) {
-      if (blk.newPage && cur.atoms.length) flush();
+      if (blk.newPage && cur.atoms.length) flush(false);
       if (blk.chapter) {
-        if (blk.forceBreak && cur.atoms.length) flush();
+        if (blk.forceBreak && cur.atoms.length) flush(false);
         curChapter = blk.chapter;
         cur.chapter = blk.chapter;
       }
+      if (blk.contHead) runningFor = esc(blk.contHead);
       (blk.atoms || (blk.html ? [{ html: blk.html }] : [])).forEach(function (a) {
-        if (a.newPage && cur.atoms.length) flush();
+        if (a.newPage && cur.atoms.length) flush(false);
         push(a.html);
       });
     });
@@ -617,6 +642,12 @@
 
     var chapterNo = 0;
     var seenSent = {};
+    function noteSentences(text) {
+      String(text || '').split(/(?<=[.!?])\s+/).forEach(function (s) {
+        var k = s.replace(/[\s\u200b]/g, '');
+        if (k) seenSent[k] = 1;
+      });
+    }
     function freshSentences(paras) {
       /* 이미 책에 나온 문장은 다시 넣지 않습니다(같은 권고가 여러 장에 흩어지던 것) */
       var keep = [];
@@ -633,7 +664,17 @@
       return keep;
     }
 
+    function tooSimilar(a, b) {
+      var A = String(a || '').replace(/[\s·—\-]/g, ''), B = String(b || '').replace(/[\s·—\-]/g, '');
+      if (!A.length || !B.length) return false;
+      var hit = 0;
+      for (var i = 0; i < A.length; i++) if (B.indexOf(A.charAt(i)) >= 0) hit += 1;
+      return hit / A.length >= 0.75;
+    }
+
     BOOK.forEach(function (ch, ci) {
+      var introText = (INTRO[ch.key] && C) ? INTRO[ch.key](C) : '';
+      if (introText) noteSentences(introText);   /* 도입과 겹치는 본문은 빼기 위해 먼저 적어 둡니다 */
       var parts = [];
       var acted = false;
       ch.ids.forEach(function (id) {
@@ -641,7 +682,7 @@
         if (!it || !it.paras || !it.paras.length) return;
         var paras = freshSentences(it.paras);
         if (!paras.length && !it.action) return;
-        if (ch.ids.length > 1 && it.title) parts.push({ html: '<h3 class="rp-sub">' + esc(it.title) + '</h3>', keep: true });
+        if (ch.ids.length > 1 && it.title && !tooSimilar(it.title, ch.title)) parts.push({ html: '<h3 class="rp-sub">' + esc(it.title) + '</h3>', keep: true });
         paras.forEach(function (p) {
           parts.push({ html: '<p class="rp-p">' + esc(toVoice(p)) + '</p>' });
         });
@@ -654,12 +695,13 @@
       if (!parts.length) return;
       chapterNo += 1;
       var no = ROMAN[ci] || String(ci + 1);
+      var evText = ch.refs && ch.refs !== '—' ? '근거 ' + ch.refs + (C && !C.timeKnown && /③/.test(ch.refs) ? ' · 상승궁은 출생 시각을 넣으면 열립니다' : '') : '';
       var head = '<div class="rp-ch-head" data-ch="' + ch.key + '"><span class="rp-ch-no">' + no + '</span>' +
         '<div class="rp-ch-t"><h2>' + esc(ch.title) + '</h2>' +
         '<p class="rp-ch-sub">' + NAME + ' · ' + chapterNo + '장</p></div>' +
         (ch.art ? '<img class="rp-plate" src="' + ch.art + '" alt="">' : '') + '</div>' +
-        '<p class="rp-ev">근거 ' + ch.refs + (C && !C.timeKnown && /③/.test(ch.refs) ? ' · 상승궁은 출생 시각을 넣으면 열립니다' : '') + '</p>';
-      var intro = (INTRO[ch.key] && C) ? '<p class="rp-voice">' + esc(INTRO[ch.key](C)) + '</p>' : '';
+        (evText ? '<p class="rp-ev">' + evText + '</p>' : '');
+      var intro = introText ? '<p class="rp-voice">' + esc(introText) + '</p>' : '';
       var atoms = [{ html: head + intro }].concat(parts);
       blocks.push({ chapter: ch.key, chapterNo: chapterNo, tocTitle: ch.title, atoms: atoms, contHead: no + ' · ' + ch.title });
       tocEntries.push({ no: no, title: ch.title, key: ch.key });
@@ -743,7 +785,7 @@
     var L = nowLabels();
     var endPage = '<section class="rp-page rp-end">' +
       sealHTML(true) +
-      '<p class="rp-end-t">' + esc(name ? '이 리포트는 ' + name + ' 님을 위해 ' + L.ko + ' 에 작성되었습니다.' : '이 리포트는 ' + L.ko + ' 에 작성되었습니다.') + '</p>' +
+      '<p class="rp-end-t">' + esc(name ? '이 리포트는 ' + name + ' 님을 위해 작성되었습니다.' : '이 리포트는 작성되었습니다.') + '</p>' +
       '<p class="rp-end-p">카드와 원소는 미래를 확정하지 않습니다. 적힌 것은 지금의 재료를 다르게 보는 한 가지 방법이고, 결정은 언제나 당신의 몫입니다.</p>' +
       '<p class="rp-sign">— 별빛 서재, 루나</p>' +
       colophonHTML() +
