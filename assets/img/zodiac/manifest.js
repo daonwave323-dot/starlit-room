@@ -1,1 +1,1 @@
-window.ZODIAC_ART = ["aquarius", "aries"];
+window.ZODIAC_ART = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
