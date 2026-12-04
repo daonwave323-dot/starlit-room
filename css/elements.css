@@ -68,7 +68,7 @@
   font-size:10.5px;line-height:1.75;color:var(--silver2);word-break:keep-all}
 
 /* ---------- 연금술 화면 맨 위 그림 (2026-12-04) — 틀·배경 없이 원본 비율 그대로 ---------- */
-.el-art{display:block;width:calc(100% + 36px);height:min(52vh,440px);object-fit:cover;object-position:50% 30%;margin:0 -18px 12px;border-radius:0}
+.el-art{display:block;width:auto;max-width:100%;height:min(38vh,320px);object-fit:contain;margin:0 auto 12px;border-radius:12px}
 
 /* ---------- 연금술이란 : 그림을 배경으로 ---------- */
 .al-sec{position:relative;margin-top:26px;padding:0;overflow:hidden;border:1px solid var(--gold);
