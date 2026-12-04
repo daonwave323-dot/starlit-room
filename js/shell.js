@@ -1,4 +1,4 @@
-/* 별빛 서재 · 화면 껍데기 — 하단 탭 · 프로필 드로어 · 은화 · 보관함 (2026-12-04)
+/* 별빛서재 · 화면 껍데기 — 하단 탭 · 프로필 드로어 · 은화 · 보관함 (2026-12-04)
    ─────────────────────────────────────────────────────────────
    모든 화면이 같은 탭과 같은 드로어를 씁니다. 화면마다 따로 만들지 않습니다.
      ① 하단 고정 탭 4개 : 홈 · 오늘의 운세 · 타로 · 보관함   (기본 A안 '먹띠')
@@ -193,7 +193,7 @@
     return '<div class="shd-bg" data-shd-close></div>' +
       '<aside class="shd-panel" role="dialog" aria-modal="true" aria-label="프로필과 전체 메뉴">' +
         '<header class="shd-hd">' +
-          '<span class="shd-brand"><b>별빛 서재</b><i>STARLIT ROOM</i></span>' +
+          '<span class="shd-brand"><b>별빛서재</b><i>STARLIT ROOM</i></span>' +
           '<button class="shd-x" type="button" data-shd-close aria-label="닫기">' + ic('close') + '</button>' +
         '</header>' +
         '<div class="shd-body">' +
@@ -404,7 +404,7 @@
     return '<div class="shp">' +
       '<section class="shp-cover">' +
         (it.art ? '<img src="' + S.esc(it.art) + '" alt="">' : '') +
-        '<p class="shp-brand">별빛 서재 · STARLIT ROOM</p>' +
+        '<p class="shp-brand">별빛서재 · STARLIT ROOM</p>' +
         '<h1>' + S.esc(it.title) + '</h1>' +
         (it.sub ? '<p class="shp-sub">' + S.esc(it.sub) + '</p>' : '') +
         '<p class="shp-name">' + S.esc(myName()) + '</p>' +
@@ -425,7 +425,7 @@
         }).join('') + '</div>' : '') +
         '<p class="shp-fine">이 PDF는 보관함의 풀이를 그대로 옮긴 사본입니다. 풀이는 한 벌이고, 보는 방법만 둘입니다.</p>' +
       '</section>' +
-      '<footer class="shp-foot">별빛 서재 · ' +
+      '<footer class="shp-foot">별빛서재 · ' +
         S.esc((window.SITE && window.SITE.host) || 'daonwave323-dot.github.io/starlit-room') +
         ' · ' + S.esc(it.dateDot) + '</footer>' +
       '</div>';
@@ -456,7 +456,7 @@
     if (!o) return;
     var p = productArt(o.product);
     var d = new Date(o.at);
-    var title = o.name || (p && p.ko) || '별빛 서재 풀이';
+    var title = o.name || (p && p.ko) || '별빛서재 풀이';
     var rows = [
       ['산 날', ymdDot(d)],
       ['값', S.won(o.price) + '원'],

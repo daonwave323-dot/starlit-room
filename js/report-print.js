@@ -1,4 +1,4 @@
-/* 별빛 서재 · 리포트 인쇄본 (2026-12-04 개정판)
+/* 별빛서재 · 리포트 인쇄본 (2026-12-04 개정판)
    ─────────────────────────────────────────────────────────────
    화면의 PDF 버튼([data-report-print])을 누르면 이 모듈이
      ① 서체를 미리 받아 두고(유료 화면이 열릴 때)
@@ -22,7 +22,7 @@
   if (!S) return;
 
   var SITE = (window.SITE && window.SITE.host) || 'daonwave323-dot.github.io/starlit-room';
-  var NAME = (window.SITE && window.SITE.name) || '별빛 서재';
+  var NAME = (window.SITE && window.SITE.name) || '별빛서재';
   var FONT_URL = 'assets/fonts/NotoSerifKR-subset.woff2';
   var FONT_FAMILY = 'Starlit Serif';
   var ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ', 'Ⅸ', 'Ⅹ', 'Ⅺ', 'Ⅻ'];
@@ -601,7 +601,7 @@
     return '<section class="rp-page rp-cover ' + v + '">' +
       '<div class="rp-sheet" aria-hidden="true"></div>' +
       '<div class="rp-cover-rule" aria-hidden="true"></div>' +
-      '<p class="rp-wordmark">별빛 서재<small>STARLIT ROOM</small></p>' +
+      '<p class="rp-wordmark">별빛서재<small>STARLIT ROOM</small></p>' +
       '<div class="rp-titlebox"><h1 class="rp-title">한 권으로</h1><p class="rp-subt">종합 리포트</p></div>' +
       '<figure class="rp-cover-art"><img src="assets/img/witch-alchemist.webp" alt="마녀 연금술사의 작업대">' +
       '<figcaption>연금술의 재료와 과정 · 컬러 도판</figcaption></figure>' +
@@ -796,7 +796,7 @@
       sealHTML(true) +
       '<p class="rp-end-t">' + esc(name ? '이 리포트는 ' + name + ' 님을 위해 작성되었습니다.' : '이 리포트는 작성되었습니다.') + '</p>' +
       '<p class="rp-end-p">카드와 원소는 미래를 확정하지 않습니다. 적힌 것은 지금의 재료를 다르게 보는 한 가지 방법이고, 결정은 언제나 당신의 몫입니다.</p>' +
-      '<p class="rp-sign">— 별빛 서재, 루나</p>' +
+      '<p class="rp-sign">— 별빛서재, 루나</p>' +
       colophonHTML() +
       '<div class="rp-foot"><p class="rp-foot-ref"><span class="n">※</span>' + esc(SITE) + ' · ' + NAME + '</p><span class="rp-pno">' + (startNo + pages.length) + '</span></div>' +
       '</section>';

@@ -1,4 +1,4 @@
-/* 별빛 서재 · 공유 카드 (2026-12-04)
+/* 별빛서재 · 공유 카드 (2026-12-04)
    ─────────────────────────────────────────────────────────────
    결과 화면과 보관함의 '공유'에서 열립니다.
      · 카드 세 규격 — 정사각 1080×1080(인스타 피드) · 세로 1080×1350(4:5) · 가로 1200×675(X 미리보기)
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var SITE_NAME = (window.SITE && window.SITE.name) || '별빛 서재';
+  var SITE_NAME = (window.SITE && window.SITE.name) || '별빛서재';
   var SITE_LINE = (window.SITE && window.SITE.host) || 'daonwave323-dot.github.io/starlit-room';
   var BASE = (window.SITE && window.SITE.url) || 'https://daonwave323-dot.github.io/starlit-room/';
   var FREE_LINE = '생년월일시만 넣으면 무료로 원소 균형을 봅니다';

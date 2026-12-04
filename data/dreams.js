@@ -1,10 +1,10 @@
-/* 별빛 서재 · 꿈 소재 사전 (자동 생성 — 고치지 마세요)
+/* 별빛서재 · 꿈 소재 사전 (자동 생성 — 고치지 마세요)
    원고: work/starlit-content/dreams-source.json → build_dreams.py
    꿈해몽은 전부 무료입니다. PAYWALL_ON과 무관하게 열립니다. */
 window.DREAMS = {
  "meta": {
   "title": "꿈 소재 148가지",
-  "service": "별빛 서재",
+  "service": "별빛서재",
   "version": "2차 판 (새 틀, 148가지)",
   "date": "2026-12-04",
   "note": "꿈은 미래를 확정하지 않습니다. 상징과 해석을 소개하는 오락용 콘텐츠이며, 의학적·법적·재무적 조언이 아닙니다."
