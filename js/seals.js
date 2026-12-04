@@ -13,7 +13,7 @@
      · 종합 리포트(19,900) → 부족한 원소 + 약한 행성 (세트는 여기서만)
    같은 사람의 여러 축이 같은 인장을 가리키면 한 장으로 합칩니다(중복 금지).
 
-   문양: assets/img/seals/{이름}.svg — work/starlit-seals/svg/ 에서 만든 창작 도안(18종).
+   문양: assets/img/seals/art/{이름}.webp — 직접 그린 인장 그림판 18종(2026-12-04 적용).
    저작권 있는 원본 도해를 옮긴 것이 아닙니다.
 
    결제는 아직 열지 않았습니다(js/config.js PAYWALL_READY=false).
@@ -37,17 +37,14 @@
   var KEY_ALCHEMY = 'starlit.addon.alchemy';
   var INTENT_MAX = 256;
 
-  /* ── 도안 경로는 이 두 줄에서만 정합니다 (2026-12-04 지시) ────────────────
-     · 원본: work/starlit-seals/svg/{slug}.svg → assets/img/seals/{slug}.svg
-     · 작은 크기 변형: work/starlit-seals/svg/small/{slug}.svg → assets/img/seals/small/{slug}.svg
-       (작은 크기에서 테두리가 흐려지는 문제로 따로 나올 예정 — 아직 없으면 원본을 씁니다)
-     그림만 새로 그려 갈아 끼울 때는 이 폴더에 같은 이름으로 넣으면 코드는 그대로입니다. */
-  var ASSET = 'assets/img/seals/';
-  var SMALL_ASSET = ASSET + 'small/';
-  var SMALL_READY = false;      /* small 세트를 복사해 넣은 뒤 true 로 바꿉니다 */
-  var SMALL_MAX = 128;          /* 이 크기(px) 이하의 카드 미리보기는 small 세트를 씁니다 */
-  function sealSrc(slug, size) {
-    return (SMALL_READY && size && size <= SMALL_MAX ? SMALL_ASSET : ASSET) + slug + '.svg';
+  /* ── 도안 경로는 이 두 줄에서만 정합니다 (2026-12-04 그림판 적용) ─────────────
+     · 인쇄·보관용 원본: assets/img/seals/art/{slug}.png (1024×1024) — 웹에서는 내려받지 않습니다.
+     · 웹용: assets/img/seals/art/{slug}.webp (512×512, quality 80, 장당 평균 84KB)
+     그림만 새로 그려 갈아 끼울 때는 같은 이름으로 넣고 ART_VER만 올리면 코드는 그대로입니다. */
+  var ART = 'assets/img/seals/art/';
+  var ART_VER = '202612041835'; /* ?v= — 그림판을 갈아 끼우면 이 값만 올립니다(브라우저 캐시 무력화) */
+  function sealSrc(slug) {
+    return ART + slug + '.webp?v=' + ART_VER;
   }
 
   /* ── 1. 인장 18종 ────────────────────────────────────────────
@@ -320,8 +317,8 @@
   /* ── 7. 화면 조각 ─────────────────────────────────────── */
   function imgHTML(id, size) {
     var sd = SEALS[id];
-    return '<img class="sb-img" src="' + sealSrc(id, size) + '" width="' + size + '" height="' + size +
-      '" alt="' + esc(sd.ko) + ' 인장 미리보기(회색)" loading="lazy" decoding="async">';
+    return '<img class="sb-img" src="' + sealSrc(id) + '" width="' + size + '" height="' + size +
+      '" alt="' + esc(sd.ko) + ' 인장 그림" loading="lazy" decoding="async">';
   }
 
   function previewHTML(p, setMode) {
@@ -594,7 +591,7 @@
     refresh: function () { $$('[data-seal-box]').forEach(refresh); },
     plan: plan, judge: judge, aspectCounts: aspectCounts, weakestPlanet: weakestPlanet,
     addonFor: addonFor, addonKind: addonKind, addonPrice: addonPrice, alchemyFor: alchemyFor, sealLine: sealLine,
-    sealSrc: sealSrc, smallReady: function () { return SMALL_READY; },
+    sealSrc: sealSrc,
     state: read,
     /* 검증용 — 브라우저 콘솔에서 조합 결과만 확인할 때 씁니다. */
     explain: function (screen, opts) {

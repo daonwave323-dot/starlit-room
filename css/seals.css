@@ -30,10 +30,10 @@
 .sb-lead{font-size:11px;line-height:1.7;color:var(--leaf);word-break:keep-all;
   padding-top:10px;border-top:1px solid rgba(201,183,138,.55)}
 
-/* 미리보기 — 회색으로 흐리게 */
+/* 미리보기 — 그림판 색 그대로 */
 .sb-prev{display:grid;grid-template-columns:84px minmax(0,1fr);gap:11px;align-items:start;margin-top:12px}
 .sb-fig{margin:0;position:relative;display:block}
-.sb-img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(.72) brightness(1.06);opacity:.5}
+.sb-img{display:block;width:100%;height:auto;border-radius:10px;background:#FBF6E8}
 .sb-fig figcaption{display:block;margin-top:3px;font-size:8.2px;letter-spacing:.1em;text-align:center;color:var(--silver2)}
 .sb-prev-tx{min-width:0}
 .sb-k2{font-size:8.8px;font-weight:800;letter-spacing:.12em;color:var(--gold-d)}
