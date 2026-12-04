@@ -290,7 +290,7 @@
 
   /* 연금술 화면 그림 — 이 경로 하나만 바꾸면 됩니다 (2026-12-04).
      지금은 홈 카드와 같은 루나 컷(투명 배경)을 그대로 씁니다. 새 그림이 오면 이 파일만 갈아 끼우면 됩니다. */
-  var ALCHEMY_ART = 'assets/img/luna-cut/alchemy.png';
+  var ALCHEMY_ART = 'assets/img/luna-cut/alchemy-bench.jpg';
   var ALCHEMY_ALT = '마녀 루나가 작은 가마솥의 물약을 젓고, 다른 손에 빛나는 초록 물약병을 든 모습';
 
   /* ③ '연금술이란' — 연금술 일곱 단계 설명부. */
