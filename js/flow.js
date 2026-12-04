@@ -569,7 +569,7 @@
       var scene = '<div class="orb-scene' + (doneBefore ? ' done' : '') + '" data-orb>' +
         '<div class="orb-stage">' +
         '<img class="orb-art" src="assets/img/poses/orb-peek.jpg" alt="수정구에 손을 얹은 루나">' +
-        '<img class="orb-alt" src="assets/img/poses/wink.jpg" alt="" aria-hidden="true">' +
+        '<img class="orb-alt" src="assets/img/poses/orb-surprise.jpg" alt="" aria-hidden="true">' +
         '<span class="orb-ball"><i class="orb-swirl"></i></span>' +
         '<span class="orb-glow"></span>' +
         '<span class="orb-flash"></span>' +
@@ -613,9 +613,10 @@
       if (fired) return;
       fired = true;
       scene.classList.add('flash');
-      scene.classList.add('blink');
       if (hint) hint.textContent = '수정구가 빛났습니다';
-      setTimeout(function () { scene.classList.remove('blink'); }, 900);
+      /* 번쩍이 가장 밝은 순간(약 0.2초)에 표정이 바뀌도록 조금 늦춰 겹칩니다 */
+      setTimeout(function () { scene.classList.add('blink'); }, 150);
+      setTimeout(function () { scene.classList.remove('blink'); }, 1500);
       setTimeout(function () {
         orbMark(dayKeyStr());
         if (read) { read.classList.add('on'); }
@@ -896,7 +897,7 @@
     today: ['오늘 하루가 유난히 무거웠다면', '오늘 조심할 것을 미리 알고 싶다면', '하루를 정리하고 잠들고 싶다면']
   };
 
-  var TAROT_N = 9;
+  var TAROT_N = 30;
   var pendingTopic = null;
   var restoreTarot = null;
 
@@ -924,14 +925,14 @@
     restoreTarot = null;
     var topic = (restore && restore.topic) || pendingTopic || 'love';
     pendingTopic = null;
-    var st = { mode: (restore && restore.mode) || 'one', topic: topic, phase: 'shuffle', picks: [], out: null, saved: false };
+    var st = { mode: (restore && restore.mode) || 'one', topic: topic, picks: [], out: null, saved: false,
+      table: null, pos: null };
     if (restore && restore.cards && restore.cards.length) {
-      restore.cards.forEach(function (c, i) {
+      restore.cards.forEach(function (c) {
         var card = cardById(c.id);
-        if (card) st.picks.push({ slot: [2, 4, 6][i] || 4, card: card, rev: !!c.rev });
+        if (card) st.picks.push({ card: card, rev: !!c.rev });
       });
       st.mode = restore.mode || (st.picks.length > 1 ? 'three' : 'one');
-      st.phase = 'done';
       st.saved = true;
     }
 
@@ -940,26 +941,81 @@
     function pOf() { return prod(st.mode === 'three' ? 'tarot-three' : 'tarot-one'); }
     function topicKo() { for (var i = 0; i < (P ? P.TOPICS.length : 0); i++) if (P.TOPICS[i].id === st.topic) return P.TOPICS[i].ko; return '오늘'; }
 
+    /* 78장을 섞어 그중 서른 장만 탁자에 뿌립니다. 이미 집은 카드는 그대로 두고 나머지만 새로 뽑습니다. */
+    function odds() { return Math.random() < 0.38; }
+    function dealt() {
+      var taken = {};
+      st.picks.forEach(function (p) { taken[p.card.id] = 1; });
+      var pool = [], all = tarotDeck(), i;
+      for (i = 0; i < all.length; i++) if (!taken[all[i].id]) pool.push(all[i]);
+      for (i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = pool[i];
+        pool[i] = pool[j]; pool[j] = t;
+      }
+      var rows = [];
+      st.picks.forEach(function (p) { rows.push({ card: p.card, rev: !!p.rev, picked: true }); });
+      for (i = 0; i < pool.length && rows.length < TAROT_N; i++) {
+        rows.push({ card: pool[i], rev: odds(), picked: false });
+      }
+      st.table = rows;
+      st.pos = scatter(rows.length);
+    }
+
+    /* 탁자 위에 흩뿌린 자리 — 무작위로 놓되 카드 중심이 다른 장에 가리지 않게 거리를 둡니다 */
+    function scatter(n) {
+      var pts = [], i, tries;
+      var minDx = 9.2, minDy = 21.6;   /* % — 이보다 가까우면 서로 중심을 가립니다 */
+      for (i = 0; i < n; i++) {
+        var got = null;
+        for (tries = 0; tries < 600; tries++) {
+          var relax = tries > 500 ? 0.82 : (tries > 380 ? 0.92 : 1);
+          var x = 8.4 + Math.random() * 83.2, y = 7.5 + Math.random() * 85;
+          var ok = true;
+          for (var k = 0; k < pts.length; k++) {
+            if (Math.abs(x - pts[k].x) < minDx * relax && Math.abs(y - pts[k].y) < minDy * relax) { ok = false; break; }
+          }
+          if (ok) { got = { x: x, y: y }; break; }
+        }
+        if (!got) { got = { x: 8.4 + Math.random() * 83.2, y: 7.5 + Math.random() * 85 }; }
+        got.rot = (Math.random() - 0.5) * 34;
+        got.dl = Math.round(Math.random() * 230);
+        got.dx = Math.round((Math.random() - 0.5) * 44);
+        pts.push(got);
+      }
+      /* 아래쪽 카드가 위에 오도록 — 자기가 가린 카드의 중심까지 덮지 않게 */
+      pts.sort(function (a, b) { return a.y - b.y; });
+      pts.forEach(function (p, idx) { p.z = 10 + Math.round(idx * 0.9); });
+      return pts;
+    }
+
+    function faceHTML(e) {
+      return '<img src="' + cardArt(e.card) + '" alt="' + S.esc(e.card.ko) + '"' +
+        (e.rev ? ' style="transform:rotate(180deg)"' : '') + '>' +
+        (e.rev ? '<span class="rev">역</span>' : '');
+    }
+
     function slotsHTML() {
+      if (!st.table) dealt();
       var h = '';
-      for (var i = 0; i < TAROT_N; i++) {
-        var t = (i - (TAROT_N - 1) / 2) / ((TAROT_N - 1) / 2);
-        var left = (3.8 + i * (92.4 / (TAROT_N - 1))).toFixed(2);
-        var top = (5 + Math.abs(t) * 7).toFixed(2);
-        var rot = (t * 21).toFixed(1);
-        var dl = Math.round(Math.abs(i - (TAROT_N - 1) / 2) * 42);
-        var pick = null;
-        for (var k = 0; k < st.picks.length; k++) if (st.picks[k].slot === i) pick = st.picks[k];
-        h += '<button class="tp-slot' + (pick ? ' flip' : '') + '" type="button" data-tp-i="' + i + '" ' +
-          'style="left:' + left + '%;top:' + top + '%;--rot:' + rot + 'deg;--dl:' + dl + 'ms;z-index:' + (20 - Math.abs(i - 4)) + '" ' +
+      for (var i = 0; i < st.table.length; i++) {
+        var e = st.table[i], p = st.pos[i] || { x: 50, y: 50, rot: 0, z: 10, dl: 0, dx: 0 };
+        h += '<button class="tp-slot' + (e.picked ? ' flip' : '') + '" type="button" data-tp-i="' + i + '" ' +
+          'style="left:' + p.x.toFixed(2) + '%;top:' + p.y.toFixed(2) + '%;--rot:' + p.rot.toFixed(1) + 'deg;' +
+          '--dl:' + p.dl + 'ms;--dx:' + p.dx + 'px;z-index:' + (e.picked ? 90 : p.z) + '" ' +
           'aria-label="' + (i + 1) + '번째 카드">' +
           '<span class="inner"><span class="side back"><img src="assets/img/tarot-cards/back.jpg" alt=""></span>' +
-          '<span class="side face">' + (pick
-            ? '<img src="' + cardArt(pick.card) + '" alt="' + S.esc(pick.card.ko) + '"' + (pick.rev ? ' style="transform:rotate(180deg)"' : '') + '>' +
-              (pick.rev ? '<span class="rev">역</span>' : '')
-            : '') + '</span></span></button>';
+          '<span class="side face">' + (e.picked ? faceHTML(e) : '') + '</span></span></button>';
       }
       return h;
+    }
+
+    function ctHTML() {
+      if (done()) return '다 놓였습니다';
+      if (st.mode === 'three') {
+        var no = st.picks.length + 1;
+        return '<b>' + no + '</b>/3 · ' + (no >= 3 ? '마지막 카드' : '카드를 탭하세요');
+      }
+      return '카드를 <b>1</b>장 탭하세요';
     }
 
     function topicObj() {
@@ -980,19 +1036,19 @@
     }
 
     function sceneHTML() {
-      var bundling = st.phase === 'shuffle';
       return '<div class="tp-scene">' +
-        '<img class="art" src="assets/img/poses/card-fan.jpg" alt="책상에 앉아 카드를 펼친 마녀">' +
+        '<div class="tp-photo"><img class="art" src="assets/img/poses/card-fan.jpg" alt="탁자에 앉아 카드를 펼친 루나"></div>' +
+        '<div class="tp-table" aria-hidden="true"></div>' +
         '<div class="tp-scrim"></div>' +
         '<div class="tp-head"><p class="k">타로 · ' + S.esc(topicKo()) + '</p>' +
-        '<h1>' + (done() ? '카드가 놓였습니다' : (bundling ? '카드를 섞고 있습니다' : '책상 위에서 고르세요')) + '</h1>' +
-        '<p class="s">' + (done() ? '아래로 내려 읽으세요' : (bundling ? '잠시 뒤 카드가 펼쳐집니다' : '마음이 가는 카드를 탭하면 그 자리에서 뒤집힙니다')) + '</p></div>' +
-        (bundling
-          ? '<div class="tp-shuffle" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' +
-            '<p class="tp-mixing">카드를 섞는 중…</p>'
-          : '<div class="tp-deck" data-tp-deck>' + slotsHTML() + '</div>') +
+        '<h1>' + (done() ? '카드가 놓였습니다' : '탁자 위에서 고르세요') + '</h1>' +
+        '<p class="s">' + (done() ? '아래로 내려 읽으세요' : '마음이 가는 카드를 탭하면 그 자리에서 뒤집힙니다') + '</p></div>' +
+        '<div class="tp-deck" data-tp-deck>' + slotsHTML() + '</div>' +
         '<div class="tp-bar">' +
-        '<span class="ct" data-tp-ct>' + (bundling ? '카드를 섞는 중' : (done() ? '다 놓였습니다' : '카드를 <b>' + (need() - st.picks.length) + '장</b> 탭하세요')) + '</span>' +
+        '<span class="ct" data-tp-ct>' + ctHTML() + '</span>' +
+        '<button class="tp-mix" type="button" data-tp-shuffle aria-label="카드를 다시 섞어 흩뿌리기"' + (done() ? ' disabled' : '') + '>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5l9 10H20M4 17h3.5l9-10H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.4 4.2 20.5 7l-3.1 2.8M17.4 14.2 20.5 17l-3.1 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<i>섞기</i></button>' +
         '<span class="tp-seg">' +
         '<button type="button" data-tp-mode="one" class="' + (st.mode === 'one' ? 'on' : '') + '">한 장</button>' +
         '<button type="button" data-tp-mode="three" class="' + (st.mode === 'three' ? 'on' : '') + '">세 장</button>' +
@@ -1091,33 +1147,31 @@
 
     function tap(btn, i) {
       if (done()) return;
-      if (st.picks.some(function (p) { return p.slot === i; })) return;
-      var list = tarotDeck().filter(function (c) { return !st.picks.some(function (p) { return p.card.id === c.id; }); });
-      if (!list.length) return;
-      var card, rev;
+      var e = st.table[i];
+      if (!e || e.picked) return;
+      var card = e.card, rev = e.rev;
       if (isDaily()) {
         var dd = drawFor(dayKeyStr() + '|daily|' + (S.birth() ? (S.birth().y + '-' + S.birth().m + '-' + S.birth().d) : 'guest'));
-        card = (dd && dd.card) || list[Math.floor(Math.random() * list.length)];
-        rev = dd ? dd.rev : Math.random() < 0.38;
-        if (list.indexOf(card) < 0) card = list[Math.floor(Math.random() * list.length)];
-      } else {
-        card = list[Math.floor(Math.random() * list.length)];
-        rev = Math.random() < 0.38;
+        if (dd && dd.card) { card = dd.card; rev = !!dd.rev; }
+        e.card = card; e.rev = rev;
       }
-      st.picks.push({ slot: i, card: card, rev: rev });
+      e.picked = true;
+      st.picks.push({ card: card, rev: rev });
       var face = btn.querySelector('.face');
-      if (face) {
-        face.innerHTML = '<img src="' + cardArt(card) + '" alt="' + S.esc(card.ko) + '"' +
-          (rev ? ' style="transform:rotate(180deg)"' : '') + '>' + (rev ? '<span class="rev">역</span>' : '');
-      }
+      if (face) face.innerHTML = faceHTML(e);
       btn.classList.add('flip');
       btn.disabled = true;
+      btn.style.zIndex = 90;
       if (st.mode === 'one') {
         [].forEach.call(btn.parentNode.children, function (x) { if (x !== btn) x.classList.add('dim'); });
       }
       var ct = document.querySelector('[data-tp-ct]');
-      if (ct) ct.innerHTML = done() ? '다 놓였습니다' : '카드를 <b>' + (need() - st.picks.length) + '장</b> 탭하세요';
-      if (done()) setTimeout(showResult, 560);
+      if (ct) ct.innerHTML = ctHTML();
+      if (done()) {
+        var mx = document.querySelector('[data-tp-shuffle]');
+        if (mx) mx.disabled = true;
+        setTimeout(showResult, 560);
+      }
     }
 
     function showResult() {
@@ -1129,7 +1183,7 @@
       try { attachReview(document.getElementById('main'), 'tarot'); } catch (e5) {}
       var again = document.querySelector('[data-tp-again]');
       if (again) again.addEventListener('click', function () {
-        st.picks = []; st.out = null; st.phase = 'shuffle'; st.saved = false;
+        st.picks = []; st.out = null; st.table = null; st.pos = null; st.saved = false;
         pendingSel = null; rebuild();
       });
       var h = document.querySelector('.tp-head h1');
@@ -1145,7 +1199,7 @@
         b.addEventListener('click', function () {
           var m = b.getAttribute('data-tp-mode');
           if (m === st.mode) return;
-          st.mode = m; st.picks = []; st.out = null; st.phase = 'shuffle'; st.saved = false;
+          st.mode = m; st.picks = []; st.out = null; st.table = null; st.pos = null; st.saved = false;
           pendingSel = null; rebuild();
         });
       });
@@ -1153,7 +1207,7 @@
         b.addEventListener('click', function () {
           var t = b.getAttribute('data-tp-topic');
           if (t === st.topic) return;
-          st.topic = t; st.question = null; st.picks = []; st.out = null; st.phase = 'shuffle'; st.saved = false;
+          st.topic = t; st.question = null; st.picks = []; st.out = null; st.table = null; st.pos = null; st.saved = false;
           pendingSel = null; rebuild();
         });
       });
@@ -1161,28 +1215,31 @@
         b.addEventListener('click', function () {
           var q = b.getAttribute('data-tp-q');
           if (q === st.question) return;
-          st.question = q; st.picks = []; st.out = null; st.phase = 'shuffle'; st.saved = false;
+          st.question = q; st.picks = []; st.out = null; st.table = null; st.pos = null; st.saved = false;
           pendingSel = null; rebuild();
         });
       });
-      if (st.phase === 'shuffle') {
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setTimeout(function () {
-          if (st.phase !== 'shuffle') return;
-          st.phase = 'fan';
-          rebuild();
-        }, reduce ? 0 : 1550);
-        return;
-      }
       var deck = host.querySelector('[data-tp-deck]');
       if (deck) deck.addEventListener('click', function (e) {
         var b = e.target.closest('[data-tp-i]');
         if (!b || b.disabled) return;
         tap(b, +b.getAttribute('data-tp-i'));
       });
+      /* 섞기 — 원할 때만. 이미 집은 카드는 뒤집힌 채로 남고 나머지가 새로 뿌려집니다. */
+      var mix = host.querySelector('[data-tp-shuffle]');
+      if (mix) mix.addEventListener('click', function () {
+        if (done()) return;
+        st.out = null;
+        dealt();
+        if (deck) deck.innerHTML = slotsHTML();
+        var ct = host.querySelector('[data-tp-ct]');
+        if (ct) ct.innerHTML = ctHTML();
+        mix.classList.add('mix-on');
+        setTimeout(function () { mix.classList.remove('mix-on'); }, 620);
+      });
       var again = host.querySelector('[data-tp-again]');
       if (again) again.addEventListener('click', function () {
-        st.picks = []; st.out = null; st.phase = 'shuffle'; st.saved = false; rebuild();
+        st.picks = []; st.out = null; st.table = null; st.pos = null; st.saved = false; rebuild();
       });
     }
 
