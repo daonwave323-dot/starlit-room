@@ -5,6 +5,7 @@
    ========================================================= */
 
 :root{
+  color-scheme: only light;
   --ink:#1C2018; --deep:#1E3A31; --mid:#2F5445; --leaf:#4E6E5C;
   --gold:#C9B78A; --gold-d:#8C6B22; --cream:#FBF3DC; --cream2:#EFE4C8;
   --page:#F6F7F4; --accent:#6E8C5E; --lock:#8E4A32;
