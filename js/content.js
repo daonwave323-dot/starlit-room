@@ -295,8 +295,22 @@
 
     var blur = '행성 열 개가 놓인 자리를 하나씩 풀어, 태양은 무엇을 향해 움직이는 사람인지, 달은 어떤 장면에서 마음이 먼저 반응하는지 적었습니다. 하우스 열두 칸으로 그 힘이 사는 자리 어디에 쓰이는지도 이어집니다.';
     return { free: free, blur: blur, full: full,
-      share: { kind: '출생차트', name: b.name || '', line: sSun.sunOne,
-        sub: '태양 ' + sun.signKo + ' · 달 ' + moon.signKo + ' · 상승궁 ' + (ascSign ? ascSign.ko : '보지 않음'), axes: S.axesOf(ch) },
+      /* 카드에는 무료로 공개한 것만 싣습니다 — 원판, 세 자리의 별자리, 그 별자리의 기본 성격 한 줄.
+         결제로 연 본편 문장·이름·생년월일시는 넣지 않습니다(2026-12-05). */
+      share: { type: 'chart', kind: '출생차트', title: '내 출생차트', line: sSun.sunOne,
+        sub: '태양 ' + sun.signKo + ' · 달 ' + moon.signKo + ' · 상승궁 ' + (ascSign ? ascSign.ko : '보지 않음'),
+        art: 'assets/img/luna-cut/skymap.webp',
+        lines: [
+          { k: '태양', sign: sun.signKo, t: sSun.sunOne },
+          { k: '달', sign: moon.signKo, t: sMoon.moonOne },
+          { k: '상승궁', sign: ascSign ? ascSign.ko : '보지 않음',
+            t: ascSign ? ascSign.risOne : '출생 시각을 몰라 이 자리는 비워 두었습니다.' }
+        ],
+        chart: { timeKnown: !!ch.timeKnown,
+          asc: asc ? { lon: asc.lon, deg: asc.deg, signKo: asc.signKo } : null,
+          houses: (ch.houses || []).map(function (h) { return { n: h.n, cusp: h.cusp, deg: h.deg }; }),
+          planets: (ch.planets || []).map(function (p) { return { key: p.key, lon: p.lon, deg: p.deg, signKo: p.signKo, retro: !!p.retrograde }; }) },
+        axes: S.axesOf(ch) },
       mount: function (root) {
       var pr = root.querySelector('[data-print]');
       if (pr) pr.addEventListener('click', function () { window.print(); });
