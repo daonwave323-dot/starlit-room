@@ -60,7 +60,7 @@ PAGES = [
 ]
 
 STYLE = """
-:root{--ink:#1C2018;--deep:#1E3A31;--mid:#2F5445;--leaf:#4E6E5C;--gold:#C9B78A;--gold-d:#8C6B22;--cream:#FBF3DC;--cream2:#EFE4C8;--page:#F6F7F4}
+:root{color-scheme:only light;--ink:#1C2018;--deep:#1E3A31;--mid:#2F5445;--leaf:#4E6E5C;--gold:#C9B78A;--gold-d:#8C6B22;--cream:#FBF3DC;--cream2:#EFE4C8;--page:#F6F7F4}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--page);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   font-size:15px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
@@ -105,6 +105,8 @@ def landing(p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FBF3DC">
 <title>{p['title']}</title>
 <meta name="description" content="{p['desc']}">
 {head_block(p)}

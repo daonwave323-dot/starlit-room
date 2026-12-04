@@ -19,7 +19,7 @@ import os, re, sys, json, html, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dream')
-CSS_V = '20261204090000'
+CSS_V = '202612041000'
 APP = '../#/dream'             # 앱 안 꿈해몽 화면(/dream/ 한 단계 아래이므로 '../')
 REL = '../'                     # /dream/ → 사이트 뿌리(한 단계)
 
@@ -146,6 +146,7 @@ def head(title, desc, url, ogimg, ld, extra=''):
 <meta name="twitter:description" content="{ea(desc)}">
 <meta name="twitter:image" content="{ea(BASE + ogimg)}">
 <script type="application/ld+json">{ld_json(ld)}</script>
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FBF3DC">
 <link rel="icon" href="{REL}static/luna/avatar-64.png">
 <link rel="apple-touch-icon" href="{REL}static/luna/avatar-256.png">
