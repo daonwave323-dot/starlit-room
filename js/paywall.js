@@ -25,15 +25,18 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
-  /* 2026-12-05 (윤창 님 지시) — 수정구 갈래 단품은 아주 첫 결제만 1,900원, 그 뒤로는 2,900원 */
-  function firstOrb(id) {
-    if (!id || id.indexOf('orb-') !== 0 || id === 'orb-all') return false;
-    return !readOrders().some(function (o) { return o.status === 'paid'; });
+  /* 2026-12-05 (윤창 님 지시) — 수정구 갈래 단품은 첫 결제 1,900원, 그다음부터 1,000원씩 올립니다
+     (1,900 → 2,900 → 3,900 …). 다른 상품 가격은 그대로입니다. */
+  function orbPaidCount() {
+    return readOrders().filter(function (o) {
+      return o.status === 'paid' && String(o.product).indexOf('orb-') === 0;
+    }).length;
   }
   function priceOf(id) {
     var p = product(id);
     if (!p) return 0;
-    return firstOrb(id) ? 1900 : p.price;
+    if (!id || id.indexOf('orb-') !== 0) return p.price;
+    return 1900 + 1000 * orbPaidCount();
   }
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function methodName(k) {
@@ -75,7 +78,6 @@
           '<button class="sheet-x" type="button" data-close aria-label="닫기">×</button></div>' +
           '<div class="money"><b id="pwAmt">0</b><span>원</span><span class="r">1회 결제 · 구독 아님</span></div>' +
           '<p class="pw-coinline" id="pwCoin"></p>' +
-          '<button class="pw-upsell" id="pwUpsell" type="button" hidden></button>' +
           '<p class="pay-addon" id="pwAddon" hidden></p>' +
           '<p class="pay-note" id="pwNote" hidden></p>' +
           '<div class="methods" id="pwMethods" role="radiogroup" aria-label="결제수단"></div>' +
@@ -100,7 +102,6 @@
     d.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) { close(); return; }
       if (e.target.closest('[data-open]')) { finish(); }
-      if (e.target.closest('#pwUpsell')) { close(); open('orb-all'); return; }
     });
     d.querySelector('#pwMethods').addEventListener('change', function (e) {
       if (e.target.name === 'pwMethod') state.method = e.target.value;
@@ -162,12 +163,6 @@
     if (note) {
       if (id === 'full') { note.hidden = false; note.textContent = '궁합은 포함되지 않습니다. 궁합은 별도 2,900원입니다.'; }
       else { note.hidden = true; note.textContent = ''; }
-    }
-    var up = modal.querySelector('#pwUpsell');
-    if (up) {
-      var orbOne = id.indexOf('orb-') === 0 && id !== 'orb-all';
-      up.hidden = !orbOne;
-      up.textContent = orbOne ? '오늘 갈래 전부 5,900원에 열기' : '';
     }
     modal.querySelector('#pwAgree').checked = false;
     modal.querySelector('#pwMsg').classList.remove('on');

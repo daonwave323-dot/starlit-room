@@ -741,10 +741,6 @@
       if (hint) hint.textContent = '아래로 내리면 루나의 말이 이어집니다';
       if (ask) ask.classList.add('done');
     });
-    var detail = host.querySelector('[data-orb-detail],[data-orb-unlock]');
-    if (detail) detail.addEventListener('click', function () {
-      if (window.PAYWALL) window.PAYWALL.open('orb-all');
-    });
     var glow = scene.querySelector('.orb-glow');
     var e = 0, dragging = false, lastX = 0, lastY = 0, fired = false;
 
@@ -757,7 +753,7 @@
       var sec = (ans && ans.sec) || [];
       var ev = (ans && ans.ev) || [];
       var paidNow = !!(window.PAYWALL && window.PAYWALL.has &&
-        (window.PAYWALL.has('orb-all') || (id && window.PAYWALL.has('orb-' + id))));
+        (id && window.PAYWALL.has('orb-' + id)));
       /* 결제하고 나면 맨 위에 한 방 — 설명 전에 한 대 맞는 문장 (2026-12-05 윤창 님 지시) */
       var kickHTML = (paidNow && ans && ans.kick) ? '<div class="orb-card orb-kick"><p class="ok-t">' + S.esc(ans.kick) + '</p></div>' : '';
       /* 지난 답과 나란히 — 같은 갈래를 예전에 물었으면 그때 문장을 보여 줍니다 */
@@ -818,7 +814,7 @@
             var dd = ev && ev.detail || {};
             var last = read.__orbLast;
             if (!last) return;
-            if (dd.product && dd.product !== 'orb-all' && dd.product !== ('orb-' + last.id)) return;
+            if (dd.product && dd.product !== ('orb-' + last.id)) return;
             renderRead(last.id, last.ans, last.t);
           } catch (e) {}
         });
