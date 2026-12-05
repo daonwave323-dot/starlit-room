@@ -358,6 +358,7 @@
     document.body.classList.remove('onepage');
     document.body.classList.remove('st-room');
     if (window.STARLIT_ENTER) window.STARLIT_ENTER.unmount();
+    if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.unmount();
     history.replaceState(null, '', location.pathname + location.search);
     var main = document.getElementById('main');
     main.__opUnlock = null;
@@ -1768,6 +1769,7 @@
     flow.axis = 'library'; flow.sub = null; flow.make = null; flow.steps = []; flow.parent = null;
     document.body.classList.remove('onepage');
     document.body.classList.remove('st-room');
+    if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.unmount();
     history.replaceState(null, '', location.pathname + location.search + '#/library');
     var list = orders().filter(function (o) { return o && o.status === 'paid'; })
       .sort(function (a, b) { return b.at - a.at; });
@@ -1935,6 +1937,7 @@
   }
   function openAxis(axis, sub, opts) {
     opts = opts || {};
+    if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.unmount();
     flow.axis = axis; flow.sub = sub || null; flow.parent = opts.parent || null;
     flow.title = titleOf(axis, sub);
     flow.make = builderOf(axis, sub);
@@ -2128,6 +2131,10 @@
       if (window.STARLIT_ORACLE) window.STARLIT_ORACLE.mount();
       return true;
     }
+    if (parts[0] === 'village') {
+      if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.mount();
+      return true;
+    }
     if (parts[0] === 'unified') {
       if (window.STARLIT_UNIFIED) window.STARLIT_UNIFIED.mount();
       return true;
@@ -2152,6 +2159,7 @@
     reset: function () {
       flow.axis = null; flow.sub = null; flow.parent = null; flow.steps = []; flow.make = null; flow.title = '';
       document.body.classList.remove('onepage');
+      if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.unmount();
       var m = document.getElementById('main');
       if (m) m.__opUnlock = null;
     },
