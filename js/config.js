@@ -4,4 +4,4 @@
    PAYWALL_ON = true  : 항목별로 잠깁니다. 결제 연결 전이므로 버튼은 '결제 준비 중'으로 동작합니다.
    이 한 곳만 바꾸면 전 화면이 함께 바뀝니다. */
 window.PAYWALL_ON = false;     /* 지금은 열어 둠 */
-window.PAYWALL_READY = false;  /* PG 연결 여부 — false 면 실제 결제를 받지 않습니다 */
+window.PAYWALL_READY = true;   /* 2026-12-05 (윤창 님 지시) — PG 연결 전 시험 모드: 버튼을 누르면 결제창 없이 바로 열립니다 */
