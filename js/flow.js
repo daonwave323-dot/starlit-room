@@ -750,6 +750,9 @@
 
     /* 고른 고민의 답 하나만 그립니다. 아래층(전문)은 결제 뒤에 열립니다. */
     function renderRead(id, ans, t) {
+      /* 화면이 다시 그려지면 참조가 끊기므로 그때마다 지금 화면의 자리를 찾습니다 */
+      var cur = host.querySelector('[data-op-read]');
+      if (cur) read = cur;
       if (!read) return;
       var sec = (ans && ans.sec) || [];
       var ev = (ans && ans.ev) || [];
@@ -760,9 +763,8 @@
         '</div>';
       var deeper = '';
       if (sec.length) {
-        /* 2026-12-05 (윤창 님 지시) — 지금은 무료로 전문까지 다 보이게. PG 연결 때 아래 줄로 되돌린다.
-           var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today')); */
-        var paidNow = true;
+        /* 2026-12-05 (윤창 님 지시) — 결제 단계는 두되, 결제 버튼을 누르면 바로 열립니다. */
+        var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today'));
         if (paidNow) {
           deeper = sec.map(function (x) {
             return '<div class="orb-card"><p class="oc-k">' + S.esc(x.k || '') + '</p>' +
