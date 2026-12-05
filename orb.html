@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>루나의 수정구 — 답 전문</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css?v=202612051600">
+<link rel="stylesheet" href="css/share.css?v=202612051600">
+<link rel="stylesheet" href="css/page.css?v=202612051600">
+<style>
+body{margin:0;background:#12101A;color:#F3EDDF;font-family:inherit}
+.opw{max-width:520px;margin:0 auto;padding:22px 18px 60px}
+.opw-k{font-size:10px;letter-spacing:.16em;color:#C9B27A;font-weight:800}
+.opw-t{font-size:20px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
+.opw-q{font-size:11.5px;color:#A99F8C;margin:0 0 14px}
+.opw-ev{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.opw-ev span{padding:4px 9px;border-radius:999px;background:#241F2E;border:1px solid #3A3145;
+  font-size:10px;font-weight:700;color:#D8C69A}
+.opw-hero{background:#1A1723;border:1px solid #2C2638;border-radius:16px;padding:16px 15px;margin-bottom:12px}
+.opw-hero p{font-size:14.5px;line-height:1.8;margin:0;color:#F6EFDD;font-weight:700}
+.opw-hero b{font-size:9.5px;letter-spacing:.14em;color:#C9B27A;display:block;margin-bottom:7px}
+.opw-sec{background:#1A1723;border:1px solid #2C2638;border-radius:14px;padding:14px 15px;margin-bottom:9px}
+.opw-sec h2{font-size:9.5px;letter-spacing:.14em;color:#C9B27A;margin:0 0 7px;font-weight:800}
+.opw-sec p{font-size:12.5px;line-height:1.85;color:#E7DFCD;margin:0}
+.opw-tarot{display:flex;gap:11px;align-items:center;background:#1E1A2B;border:1px solid #3A3050;
+  border-radius:14px;padding:12px;margin-bottom:9px}
+.opw-tarot img{width:52px;border-radius:6px;display:block}
+.opw-tarot h3{margin:0 0 3px;font-size:12px;color:#E9D9B0}
+.opw-tarot p{margin:0;font-size:10.5px;line-height:1.6;color:#B3A995}
+.opw-basis{font-size:9.5px;color:#8B8272;line-height:1.6;margin:12px 0 0}
+.opw-cmp{background:#151827;border:1px solid #2B3350;border-radius:14px;padding:13px 15px;margin-bottom:9px}
+.opw-cmp h2{font-size:9.5px;letter-spacing:.14em;color:#8FA6D8;margin:0 0 7px;font-weight:800}
+.opw-cmp .r{display:flex;gap:8px;font-size:11px;line-height:1.6;color:#C9D2E4;margin:5px 0}
+.opw-cmp .r i{font-style:normal;color:#7F8AA8;flex:0 0 62px;font-size:10px}
+.opw-foot{display:flex;gap:8px;margin-top:16px}
+.opw-back,.opw-log{flex:1;text-align:center;padding:11px 8px;border-radius:12px;border:1px solid #3A3145;
+  color:#D8C69A;font-size:11.5px;font-weight:800;text-decoration:none}
+.opw-log{border-color:#4A3E60;color:#C6B6E8}
+.opw-x{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.opw-x a,.opw-x button{flex:1 1 46%;text-align:center;padding:10px 6px;border-radius:11px;background:#1A1723;
+  border:1px solid #2C2638;color:#B7A9D6;font:800 10.5px/1.2 inherit;text-decoration:none;cursor:pointer}
+.opw-x .opw-share{flex:1 1 100%;background:#241F2E;border-color:#4A3E60;color:#E9D9B0}
+.opw-lock{position:relative;margin-top:4px}
+.opw-veil{filter:blur(4px);opacity:.32;pointer-events:none;max-height:190px;overflow:hidden}
+.opw-lockbox{position:absolute;left:0;right:0;bottom:0;top:auto;text-align:center;
+  background:linear-gradient(180deg,rgba(18,16,26,0) 0%,rgba(18,16,26,.96) 42%);
+  padding:30px 12px 6px}
+.opw-lockbox .k{font-size:9.5px;letter-spacing:.16em;color:#C9B27A;font-weight:800;margin:0 0 5px}
+.opw-lockbox .t{font-size:11px;color:#B7AE9C;line-height:1.6;margin:0 0 10px}
+.opw-buy{display:block;width:100%;padding:13px 0;border:0;border-radius:12px;
+  background:#C9A85F;color:#221B0C;font:800 12.5px/1 inherit;letter-spacing:-.01em}
+.opw-lockbox .f{font-size:9px;color:#7E7668;margin:7px 0 0}
+.opw-paid{}
+.opw-empty{font-size:12px;color:#A99F8C;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="opw" id="opw">
+  <p class="opw-k">루나의 수정구</p>
+  <p class="opw-empty">아직 저장된 답이 없어요. 고민을 고르고 수정구를 문질러 보세요.</p>
+  <a class="opw-back" href="index.html">돌아가기</a>
+</main>
+<script src="js/config.js?v=202612051600"></script>
+<script src="js/catalog.js?v=202612051600"></script>
+<script src="js/paywall.js?v=202612051600"></script>
+<script src="js/share.js?v=202612051600"></script>
+<script>
+(function () {
+  var raw = null;
+  try { raw = localStorage.getItem('starlit.orb.last'); } catch (e) {}
+  if (!raw) return;
+  var d;
+  try { d = JSON.parse(raw); } catch (e) { return; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  var when = '';
+  if (d.at) {
+    var t = new Date(d.at);
+    when = t.getFullYear() + '. ' + (t.getMonth() + 1) + '. ' + t.getDate() + '. '
+      + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+  }
+  var ev = (d.ev || []).map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('');
+  var sec = (d.sec || []).map(function (x) {
+    return '<div class="opw-sec"><h2>' + esc(x.k) + '</h2><p>' + esc(x.v) + '</p></div>';
+  }).join('');
+  var tarot = d.tarot ? '<div class="opw-tarot">' +
+      (d.tarot.art ? '<img src="' + esc(d.tarot.art) + '" alt="">' : '') +
+      '<div><h3>' + esc(d.tarot.ko) + (d.tarot.rev ? ' · 역' : '') + '</h3>' +
+      '<p>' + esc(d.tarot.line || d.tarot.kw || '') + '</p></div></div>' : '';
+
+  /* 지난번 같은 고민과 비교 */
+  var cmp = '';
+  try {
+    var lg = JSON.parse(localStorage.getItem('starlit.orb.log') || '[]');
+    if (Array.isArray(lg)) {
+      var past = lg.filter(function (x) {
+        return x.topic === d.topic && x.at !== d.at && x.short !== (d.short || d.line);
+      }).slice(0, 2);
+      if (past.length) {
+        cmp = '<div class="opw-cmp"><h2>지난번엔 이랬어요</h2>' + past.map(function (x) {
+          var p = new Date(x.at);
+          return '<div class="r"><i>' + (p.getMonth() + 1) + '/' + p.getDate() + '</i><span>' + esc(x.short) + '</span></div>';
+        }).join('') + '</div>';
+      }
+    }
+  } catch (e3) {}
+
+  /* 두 층까지 무료, 그 뒤는 결제 후 — 결제 시트는 사이트와 같은 것을 씁니다 */
+  var FREE = 2;
+  var secAll = d.sec || [];
+  var freeSec = secAll.slice(0, FREE).map(function (x) {
+    return '<div class="opw-sec"><h2>' + esc(x.k) + '</h2><p>' + esc(x.v) + '</p></div>';
+  }).join('');
+  var restSec = secAll.slice(FREE).map(function (x) {
+    return '<div class="opw-sec"><h2>' + esc(x.k) + '</h2><p>' + esc(x.v) + '</p></div>';
+  }).join('');
+  var paid = false;
+  try { paid = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today')); } catch (e4) {}
+  var restHTML = '';
+  if (restSec || tarot) {
+    restHTML = paid
+      ? '<div class="opw-paid">' + restSec + tarot + '</div>'
+      : '<div class="opw-lock" id="orbLock">' +
+          '<div class="opw-veil">' + restSec + tarot + '</div>' +
+          '<div class="opw-lockbox">' +
+          '<p class="k">여기까지 무료</p>' +
+          '<p class="t">아래 ' + Math.max(0, secAll.length - FREE) + '개 층과 타로 한 장이 이어집니다.</p>' +
+          '<button class="opw-buy" type="button" id="orbBuy">전문 열기 · 2,900원</button>' +
+          '<p class="f">결제하면 이 자리에서 바로 열립니다</p>' +
+          '</div></div>';
+  }
+
+  document.getElementById('opw').innerHTML =
+    '<p class="opw-k">루나의 수정구</p>' +
+    '<p class="opw-t">' + esc(d.q || '오늘의 결') + '</p>' +
+    '<p class="opw-q">' + esc(when) + (d.ko ? ' · ' + esc(d.ko) : '') + '</p>' +
+    (ev ? '<div class="opw-ev">' + ev + '</div>' : '') +
+    '<div class="opw-hero"><b>수정구의 답</b><p>' + esc(d.short || d.line) + '</p></div>' +
+    cmp + freeSec + restHTML +
+    (d.basis ? '<p class="opw-basis">' + esc(d.basis) + '</p>' : '') +
+    '<div class="opw-x">' +
+    '<button type="button" class="opw-share" id="orbShare">카드로 저장 · 공유</button>' +
+    '<a href="index.html#/tarot">타로 한 장 더 보기</a>' +
+    '<a href="index.html#/elements">내 원소 균형 진단</a>' +
+    '</div>' +
+    '<div class="opw-foot"><a class="opw-back" href="index.html">돌아가기</a>' +
+    '<a class="opw-log" href="orb-log.html">내 기록</a></div>';
+
+  var buy = document.getElementById('orbBuy');
+  if (buy) buy.addEventListener('click', function () {
+    if (window.PAYWALL && window.PAYWALL.open) window.PAYWALL.open('today');
+    else location.href = 'index.html#/today';
+  });
+  var sh = document.getElementById('orbShare');
+  if (sh) sh.addEventListener('click', function () {
+    if (window.SHARE && window.SHARE.open) {
+      window.SHARE.open({
+        type: 'today',
+        kind: '루나의 수정구',
+        line: d.short || d.line,
+        sub: (d.q || '오늘의 결') + (d.ev && d.ev.length ? ' · ' + d.ev[0] : ''),
+        art: 'assets/img/poses/orb-peek.jpg'
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

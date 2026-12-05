@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>루나의 수정구 — 내 기록</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/page.css?v=202612051545">
+<style>
+body{margin:0;background:#12101A;color:#F3EDDF;font-family:inherit}
+.opl{max-width:520px;margin:0 auto;padding:22px 18px 60px}
+.opl-k{font-size:10px;letter-spacing:.16em;color:#C9B27A;font-weight:800;margin:0}
+.opl-t{font-size:19px;font-weight:800;margin:6px 0 3px}
+.opl-s{font-size:11px;color:#A99F8C;margin:0 0 16px}
+.opl-item{display:block;background:#1A1723;border:1px solid #2C2638;border-radius:14px;
+  padding:13px 14px;margin-bottom:8px;text-decoration:none;color:inherit}
+.opl-item .d{font-size:9.5px;color:#8B8272;letter-spacing:.06em}
+.opl-item .q{font-size:11px;color:#C9B27A;font-weight:800;margin:4px 0 3px}
+.opl-item .l{font-size:12px;line-height:1.7;color:#E7DFCD;margin:0}
+.opl-item .tt{font-size:9.5px;color:#9C8FC0;margin:6px 0 0}
+.opl-empty{font-size:12px;color:#A99F8C;line-height:1.7}
+.opl-back{display:inline-block;margin-top:16px;padding:11px 16px;border-radius:12px;
+  border:1px solid #3A3145;color:#D8C69A;font-size:11.5px;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="opl" id="opl">
+  <p class="opl-k">루나의 수정구</p>
+  <p class="opl-t">내가 물어본 것들</p>
+  <p class="opl-s">같은 고민을 다시 물으면 그때와 지금을 나란히 볼 수 있어요.</p>
+  <div id="list"></div>
+  <a class="opl-back" href="index.html">돌아가기</a>
+</main>
+<script>
+(function () {
+  var box = document.getElementById('list');
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  var lg = [];
+  try { lg = JSON.parse(localStorage.getItem('starlit.orb.log') || '[]'); } catch (e) {}
+  if (!Array.isArray(lg) || !lg.length) {
+    box.innerHTML = '<p class="opl-empty">아직 기록이 없어요. 수정구에 고민을 물으면 여기에 하나씩 쌓입니다.</p>';
+    return;
+  }
+  box.innerHTML = lg.map(function (x) {
+    var p = new Date(x.at);
+    var d = p.getFullYear() + '. ' + (p.getMonth() + 1) + '. ' + p.getDate() + '. '
+      + String(p.getHours()).padStart(2, '0') + ':' + String(p.getMinutes()).padStart(2, '0');
+    return '<div class="opl-item">' +
+      '<p class="d">' + esc(d) + '</p>' +
+      '<p class="q">' + esc(x.ko || '') + (x.q ? ' · ' + esc(x.q) : '') + '</p>' +
+      '<p class="l">' + esc(x.short || '') + '</p>' +
+      (x.tarot ? '<p class="tt">타로 · ' + esc(x.tarot) + '</p>' : '') +
+      '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -543,7 +543,7 @@
       }
       if (data.sub) {
         ctx.fillStyle = '#8C6B22'; ctx.font = '600 26px ' + SANS;
-        ctx.fillText(data.sub, 84, bodyTop + (data.temp != null ? 128 : 0) + lineSize * 1.55 * 2.3);
+        ctx.fillText(data.sub, 84, bodyTop + (data.temp != null ? 128 : 0) + lineSize * 1.55 * 3.3);
       }
     }
 
