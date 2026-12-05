@@ -975,7 +975,7 @@
         art: zodiacArt(sid), k: '내 별자리', t: s.ko,
         s: s.range + ' · ' + s.el + ' · 지배 행성 ' + s.ruler, tall: true
       }) +
-        S.signCard(sid, { k: '내 별자리 · ' + s.ko, line: s.tag, deg: myDeg + '°' }) +
+        S.signCard(sid, { k: '내 별자리 · ' + s.ko, line: s.tag, deg: myDeg + '°', art: false }) +
         tasteBox('이 별의 두세 줄', lines, '무료') +
         (paid ? paidBlock({ html: catHTML(items) })
           : lockFromItems(p, items, {
