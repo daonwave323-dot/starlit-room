@@ -634,8 +634,8 @@
         '<p class="orb-pop-tip">위 한 줄은 오늘의 결, 자세한 이야기는 아래에서 이어집니다.</p>' +
         '<p class="orb-pop-basis" data-orb-pop-basis></p>' +
         '<div class="orb-pop-btns">' +
-        '<button class="orb-pop-detail" type="button" data-orb-detail>자세한 풀이는 여기에서</button>' +
-        '<button class="orb-pop-x" type="button" data-orb-pop-close>확인</button>' +
+        '<button class="orb-pop-detail" type="button" data-orb-unlock>전문 풀이 보기 · 2,900원</button>' +
+        '<button class="orb-pop-x" type="button" data-orb-pop-close>닫기</button>' +
         '</div>' +
         '</div>' +
         '</div>' +
@@ -742,9 +742,9 @@
       if (hint) hint.textContent = '아래로 내리면 루나의 말이 이어집니다';
       if (ask) ask.classList.add('done');
     });
-    var detail = host.querySelector('[data-orb-detail]');
+    var detail = host.querySelector('[data-orb-detail],[data-orb-unlock]');
     if (detail) detail.addEventListener('click', function () {
-      window.location.href = 'orb.html';
+      if (window.PAYWALL) window.PAYWALL.open('today');
     });
     var glow = scene.querySelector('.orb-glow');
     var e = 0, dragging = false, lastX = 0, lastY = 0, fired = false;
@@ -758,8 +758,6 @@
         '<p class="oc-k">' + S.esc((t && t.ko) || '오늘의 고민') + '</p>' +
         '<p class="oc-q">' + S.esc((t && t.q) || (ans && ans.t) || '') + '</p>' +
         '<div class="oc-a">' + S.esc((ans && (ans.s || ans.a)) || '') + '</div>' +
-        (ev.length ? '<div class="oc-ev">' + ev.map(function (v) { return '<span class="ope">' + S.esc(v) + '</span>'; }).join('') + '</div>' : '') +
-        ((ans && ans.basis) ? '<p class="oc-basis">' + S.esc(ans.basis) + '</p>' : '') +
         '</div>';
       var deeper = '';
       if (sec.length) {
@@ -767,8 +765,11 @@
         if (paidNow) {
           deeper = sec.map(function (x) {
             return '<div class="orb-card"><p class="oc-k">' + S.esc(x.k || '') + '</p>' +
-              '<div class="oc-a">' + S.esc(x.a || x.t || '') + '</div></div>';
-          }).join('');
+              '<div class="oc-a">' + S.esc(x.a || x.t || x.v || '') + '</div></div>';
+          }).join('') +
+          (ev.length ? '<div class="orb-card"><p class="oc-k">이 답의 근거</p><div class="oc-ev">' +
+            ev.map(function (v) { return '<span class="ope">' + S.esc(v) + '</span>'; }).join('') + '</div>' +
+            ((ans && ans.basis) ? '<p class="oc-basis">' + S.esc(ans.basis) + '</p>' : '') + '</div>' : '');
         } else {
           deeper = '<div class="orb-lock">' +
             '<p class="ol-k">이어지는 풀이 ' + sec.length + '단</p>' +
