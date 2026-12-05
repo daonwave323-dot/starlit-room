@@ -519,3 +519,19 @@
     };
   };
 }());
+
+/* 수정구 갈래별 상품 (2026-12-05 윤창 님 확정) — 갈래 하나 2,900원, 오늘 전 갈래 5,900원 */
+(function () {
+  var C = window.CATALOG;
+  if (!C || !C.products) return;
+  var ids = {};
+  C.products.forEach(function (x) { ids[x.id] = 1; });
+  (window.ORB_TOPICS || []).forEach(function (t) {
+    var id = 'orb-' + t.id;
+    if (ids[id]) return;
+    C.products.push({ id: id, cat: 'today', ko: '수정구 · ' + t.ko, sub: t.q,
+      price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'today' });
+  });
+  if (!ids['orb-all']) C.products.push({ id: 'orb-all', cat: 'today', ko: '오늘 전 갈래', sub: '오늘 수정구의 갈래 전부',
+    price: 5900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'today' });
+}());

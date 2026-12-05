@@ -743,7 +743,7 @@
     });
     var detail = host.querySelector('[data-orb-detail],[data-orb-unlock]');
     if (detail) detail.addEventListener('click', function () {
-      if (window.PAYWALL) window.PAYWALL.open('today');
+      if (window.PAYWALL) window.PAYWALL.open('orb-all');
     });
     var glow = scene.querySelector('.orb-glow');
     var e = 0, dragging = false, lastX = 0, lastY = 0, fired = false;
@@ -756,7 +756,8 @@
       if (!read) return;
       var sec = (ans && ans.sec) || [];
       var ev = (ans && ans.ev) || [];
-      var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today'));
+      var paidNow = !!(window.PAYWALL && window.PAYWALL.has &&
+        (window.PAYWALL.has('orb-all') || (id && window.PAYWALL.has('orb-' + id))));
       /* 결제하고 나면 맨 위에 한 방 — 설명 전에 한 대 맞는 문장 (2026-12-05 윤창 님 지시) */
       var kickHTML = (paidNow && ans && ans.kick) ? '<div class="orb-card orb-kick"><p class="ok-t">' + S.esc(ans.kick) + '</p></div>' : '';
       /* 지난 답과 나란히 — 같은 갈래를 예전에 물었으면 그때 문장을 보여 줍니다 */
@@ -802,7 +803,7 @@
           setTimeout(function () {
             var b = read.querySelector('[data-orb-unlock]');
             if (b) b.addEventListener('click', function () {
-              if (window.PAYWALL) window.PAYWALL.open('today');
+              if (window.PAYWALL) window.PAYWALL.open('orb-' + id);
             });
           }, 0);
         }
@@ -814,9 +815,10 @@
         document.addEventListener('starlit:unlock', function (ev) {
           try {
             var dd = ev && ev.detail || {};
-            if (dd.product && dd.product !== 'today') return;
             var last = read.__orbLast;
-            if (last) renderRead(last.id, last.ans, last.t);
+            if (!last) return;
+            if (dd.product && dd.product !== 'orb-all' && dd.product !== ('orb-' + last.id)) return;
+            renderRead(last.id, last.ans, last.t);
           } catch (e) {}
         });
       }

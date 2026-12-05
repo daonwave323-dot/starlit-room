@@ -65,6 +65,7 @@
           '<button class="sheet-x" type="button" data-close aria-label="닫기">×</button></div>' +
           '<div class="money"><b id="pwAmt">0</b><span>원</span><span class="r">1회 결제 · 구독 아님</span></div>' +
           '<p class="pw-coinline" id="pwCoin"></p>' +
+          '<button class="pw-upsell" id="pwUpsell" type="button" hidden></button>' +
           '<p class="pay-addon" id="pwAddon" hidden></p>' +
           '<p class="pay-note" id="pwNote" hidden></p>' +
           '<div class="methods" id="pwMethods" role="radiogroup" aria-label="결제수단"></div>' +
@@ -89,6 +90,7 @@
     d.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) { close(); return; }
       if (e.target.closest('[data-open]')) { finish(); }
+      if (e.target.closest('#pwUpsell')) { close(); open('orb-all'); return; }
     });
     d.querySelector('#pwMethods').addEventListener('change', function (e) {
       if (e.target.name === 'pwMethod') state.method = e.target.value;
@@ -149,6 +151,12 @@
     if (note) {
       if (id === 'full') { note.hidden = false; note.textContent = '궁합은 포함되지 않습니다. 궁합은 별도 2,900원입니다.'; }
       else { note.hidden = true; note.textContent = ''; }
+    }
+    var up = modal.querySelector('#pwUpsell');
+    if (up) {
+      var orbOne = id.indexOf('orb-') === 0 && id !== 'orb-all';
+      up.hidden = !orbOne;
+      up.textContent = orbOne ? '오늘 갈래 전부 5,900원에 열기' : '';
     }
     modal.querySelector('#pwAgree').checked = false;
     modal.querySelector('#pwMsg').classList.remove('on');
