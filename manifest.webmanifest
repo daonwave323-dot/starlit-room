@@ -7,13 +7,36 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FBF3DC",
-  "theme_color": "#FBF3DC",
+  "background_color": "#101826",
+  "theme_color": "#101826",
   "icons": [
-    { "src": "static/luna/icon-64.png", "sizes": "64x64", "type": "image/png" },
-    { "src": "static/luna/icon-128.png", "sizes": "128x128", "type": "image/png" },
-    { "src": "static/luna/icon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
-    { "src": "static/luna/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "static/luna/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "static/luna/icon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "static/luna/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "static/luna/icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "static/luna/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "static/luna/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
