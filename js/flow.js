@@ -634,8 +634,7 @@
         '<p class="orb-pop-tip">위 한 줄은 오늘의 결, 자세한 이야기는 아래에서 이어집니다.</p>' +
         '<p class="orb-pop-basis" data-orb-pop-basis></p>' +
         '<div class="orb-pop-btns">' +
-        '<button class="orb-pop-detail" type="button" data-orb-unlock>전문 풀이 보기 · 2,900원</button>' +
-        '<button class="orb-pop-x" type="button" data-orb-pop-close>닫기</button>' +
+        '<button class="orb-pop-detail" type="button" data-orb-pop-close>확인</button>' +
         '</div>' +
         '</div>' +
         '</div>' +
@@ -761,7 +760,9 @@
         '</div>';
       var deeper = '';
       if (sec.length) {
-        var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today'));
+        /* 2026-12-05 (윤창 님 지시) — 지금은 무료로 전문까지 다 보이게. PG 연결 때 아래 줄로 되돌린다.
+           var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today')); */
+        var paidNow = true;
         if (paidNow) {
           deeper = sec.map(function (x) {
             return '<div class="orb-card"><p class="oc-k">' + S.esc(x.k || '') + '</p>' +
