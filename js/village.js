@@ -1,5 +1,5 @@
 /* =========================================================
-   달빛 서재 · 마을 (2026-12-06 · 라이브)
+   별빛 서재 · 마을 (2026-12-06 · 라이브)
    지도가 '도면'이라면 마을은 '실제 밤 풍경'입니다.
    그림 한 장 위에 네 방과 서재 입구를 얹고, 누르면 그 방으로 들어갑니다.
 
@@ -8,7 +8,7 @@
      타로의 방   → #/room/tarot   (언덕 위 집 — 커튼 친 방)
      해몽의 방   → #/room/dream   (류트가 기대인 돌집 — 음유시인)
      연금술의 방 → #/room/alchemy (왼쪽 집 — 창가의 증류기)
-     달빛 서재   → #/unified      (가운데 성당 — 네 방의 현관)
+     별빛 서재   → #/unified      (가운데 성당 — 네 방의 현관)
      '지도로'     → #/map
 
    그림은 가로 16:9 한 장, 세로 9:16 한 장. 화면 비율에 맞춰 골라 쓰고
@@ -48,7 +48,7 @@
       dx: 86.2, dy: 63.4, mx: 73.3, my: 59.5, rot: 2.8,  fs: 8.5 },
     { id: 'alchemy', ko: '연금술의 방', sub: '네 원소의 균형',    icon: 'flask', href: '#/room/alchemy',
       dx: 11.8, dy: 63.6, mx: 29.3, my: 52.9, rot: 1.0, fs: 8.5 },
-    { id: 'shelf',   ko: '달빛 서재',   icon: 'book', href: '#/unified', main: true,
+    { id: 'shelf',   ko: '별빛 서재',   icon: 'book', href: '#/unified', main: true,
       dx: 50.9, dy: 47.6, mx: 50.2, my: 36.3, rot: -2.4, fs: 10 }
   ];
 
@@ -70,11 +70,11 @@
       '<div class="vlg-world">' +
         '<picture class="vlg-pic">' +
           '<source media="(max-aspect-ratio: 1/1)" srcset="' + TALL + '">' +
-          '<img src="' + WIDE + '" alt="달빛 서재의 마을 — 밤하늘 아래 관측탑과 서재, 네 채의 방" decoding="async">' +
+          '<img src="' + WIDE + '" alt="별빛 서재의 마을 — 밤하늘 아래 관측탑과 서재, 네 채의 방" decoding="async">' +
         '</picture>' +
         '<div class="vlg-ns">' + NODES.map(nodeHTML).join('') + '</div>' +
       '</div>' +
-      '<h1 class="vlg-t">달빛 서재</h1>' +
+      '<h1 class="vlg-t">별빛서재의 마을</h1>' +
       '<p class="vlg-hint">방을 누르면 들어갑니다</p>' +
     '</div>';
   }
@@ -139,7 +139,7 @@
     if (bar) { bar.hidden = true; bar.innerHTML = ''; }
 
     main.innerHTML = stageHTML();
-    document.title = '달빛 서재';
+    document.title = '별빛서재의 마을';
     fitStage();
     requestAnimationFrame(fitStage);
     window.removeEventListener('resize', onResize);

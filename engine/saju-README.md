@@ -1,6 +1,6 @@
 # 사주 만세력 계산 엔진 — 붙이는 방법
 
-『달빛 서재』 사주 상품용 계산 엔진입니다. **새 파일만 추가했고 기존 화면 코드(index.html · css · js/*.js)는 건드리지 않았습니다.**
+『별빛 서재』 사주 상품용 계산 엔진입니다. **새 파일만 추가했고 기존 화면 코드(index.html · css · js/*.js)는 건드리지 않았습니다.**
 연결은 아래 세 줄을 넣는 것으로 끝납니다.
 
 ```html
@@ -14,7 +14,7 @@ const r = SaJu.compute({ y: 1990, m: 5, d: 15, h: 10, mi: 30, gender: 'male', la
 // r.ok === true → r.summary.text = '경오년 신사월 경진일 신사시', r.ilgan.id = 'gyeong'
 ```
 
-사주 원고(`work/달빛 서재-콘텐츠/saju.json`)와의 연결은 `r.forContent` 를 그대로 쓰면 됩니다.
+사주 원고(`work/별빛 서재-콘텐츠/saju.json`)와의 연결은 `r.forContent` 를 그대로 쓰면 됩니다.
 `ilgan[].id`(gap·eul·byeong…), `elements[].id`(mok·hwa·to·geum·su) 가 원고 키와 같습니다.
 
 ---

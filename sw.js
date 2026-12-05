@@ -1,4 +1,4 @@
-/* 달빛 서재 — 설치형 앱(PWA) 최소 서비스 워커 */
+/* 별빛 서재 — 설치형 앱(PWA) 최소 서비스 워커 */
 const CACHE = 'dalbit-v1';
 self.addEventListener('install', (e) => {
   self.skipWaiting();

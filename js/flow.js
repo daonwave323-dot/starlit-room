@@ -1,4 +1,4 @@
-/* 달빛 서재 · 한 페이지 축 (2026-12-03 · 카테고리판)
+/* 별빛 서재 · 한 페이지 축 (2026-12-03 · 카테고리판)
    대문에서 축 하나를 고르면, 그 축의 내용이 한 페이지에 위에서 아래로 이어집니다.
    ① 도입(그림·의식) ② 무료 두세 줄 ③ 카테고리 잠금 미리보기 ④ 결제 → 같은 자리에서 열림
    단계 넘김·'다음' 버튼은 없습니다.
@@ -363,7 +363,7 @@
     var main = document.getElementById('main');
     main.__opUnlock = null;
     document.getElementById('top').innerHTML = '<div class="st-top-in" style="grid-template-columns:1fr auto">' +
-      '<span class="st-name" style="text-align:left;padding-left:8px">달빛 서재 · STARLIT ROOM</span>' +
+      '<span class="st-name" style="text-align:left;padding-left:8px">별빛 서재 · STARLIT ROOM</span>' +
       (window.SHELL ? window.SHELL.menuBtn() : '') + '</div>';
     /* 홈은 지도 D2안입니다 — 가운데 서재 + 둘레의 네 방 (2026-12-06) */
     main.innerHTML = '<div class="st-scr"><div id="mapHost"></div>' +
@@ -1702,7 +1702,7 @@
   function makeSub(sub) {
     var p = productOfSub(sub);
     return function make() {
-      if (!p) return [pageStep({ k: '', body: heroHTML({ art: 'assets/img/poses/lantern.jpg', k: '달빛 서재', t: '이 상품을 찾지 못했습니다' }) })];
+      if (!p) return [pageStep({ k: '', body: heroHTML({ art: 'assets/img/poses/lantern.jpg', k: '별빛 서재', t: '이 상품을 찾지 못했습니다' }) })];
       if (!S.birth() || askBirth) return [birthPage(p.art, p.ko, p.sub || '생일 한 번만 넣어 주세요.')];
       if (p.needs === 'love' && !S.partner()) {
         return [pageStep({
@@ -1800,7 +1800,7 @@
         var p = prod(o.product);
         var d = new Date(o.at);
         var art = (p && p.art) || 'assets/img/poses/two-stars.jpg';
-        var title = o.name || (p && p.ko) || '달빛 서재 풀이';
+        var title = o.name || (p && p.ko) || '별빛 서재 풀이';
         return '<div class="sh-libcard">' +
           '<span class="cv"><img src="' + S.esc(art) + '" alt="" loading="lazy"></span>' +
           '<div class="tx"><b>' + S.esc(title) + '</b>' +
@@ -1929,7 +1929,7 @@
     if (axis === 'celebs') return '유명인 차트';
     if (axis === 'elements') return '원소 균형 진단';
     if (axis === 'dream') return '꿈해몽';
-    return '달빛 서재';
+    return '별빛 서재';
   }
   function route(axis, sub) {
     var h = '#/' + axis + (sub ? '/' + sub : '');

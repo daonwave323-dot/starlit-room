@@ -1,4 +1,4 @@
-/* 달빛 서재 · 공유 카드 (2026-12-04)
+/* 별빛 서재 · 공유 카드 (2026-12-04)
    ─────────────────────────────────────────────────────────────
    결과 화면과 보관함의 '공유'에서 열립니다.
      · 카드 세 규격 — 정사각 1080×1080(인스타 피드) · 세로 1080×1350(4:5) · 가로 1200×675(X 미리보기)
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var SITE_NAME = (window.SITE && window.SITE.name) || '달빛 서재';
+  var SITE_NAME = (window.SITE && window.SITE.name) || '별빛 서재';
   var SITE_LINE = (window.SITE && window.SITE.host) || 'daonwave323-dot.github.io/starlit-room';
   var BASE = (window.SITE && window.SITE.url) || 'https://daonwave323-dot.github.io/starlit-room/';
   var FREE_LINE = '생년월일시만 넣으면 무료로 원소 균형을 봅니다';
@@ -305,14 +305,14 @@
     lines.push('얇다고 모자란 게 아니라, 지금 덜 꺼내 쓰고 있다는 뜻이라고 하더라고요.');
     lines.push('오늘은 그 재료 하나만 작게 꺼내 보는 중입니다.');
     lines.push(FREE_LINE + ' — ' + SITE_LINE);
-    lines.push('#달빛 서재 #원소균형 #점성술 #타로 #자기이해');
+    lines.push('#별빛 서재 #원소균형 #점성술 #타로 #자기이해');
     return lines.join('\n');
   }
   function captionX(o) {
     var w = siteWords(o);
     var t = '불·물·공기·흙으로 나눠 보니 ' +
       (w.has ? ('가장 얇은 쪽은 ' + w.weak + ', 두꺼운 쪽은 ' + (w.strong || '다른 원소') + '.') : (o.line || '제 재료를 다시 봤습니다.')) +
-      ' 얇은 쪽을 하나만 꺼내 쓰는 중입니다. #달빛 서재 #원소균형';
+      ' 얇은 쪽을 하나만 꺼내 쓰는 중입니다. #별빛 서재 #원소균형';
     return t;
   }
 

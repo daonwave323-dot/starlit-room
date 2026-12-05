@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""달빛 서재 · 검색·공유 메타 생성기 (2026-12-04)
+"""별빛 서재 · 검색·공유 메타 생성기 (2026-12-04)
    주소는 js/site-config.js 한 곳에서 읽습니다. 도메인을 사면 그 파일의 url·host만 고치고
    이 스크립트를 한 번 돌리면 canonical · og:url · og:image · sitemap.xml · robots.txt ·
    공유 안내 페이지(s/*.html)가 함께 맞춰집니다.
@@ -114,13 +114,13 @@ def landing(p):
 </head>
 <body>
 <main class="wrap">
-  <p class="k">달빛 서재 · STARLIT ROOM</p>
+  <p class="k">별빛 서재 · STARLIT ROOM</p>
   <h1>{p['h1']}</h1>
   <p class="lead">{p['lead']}</p>
   <div class="img"><img src="{rel}" width="1200" height="675" alt="{p['h1']} 미리보기"></div>
-  <a class="btn" href="{p['app']}">달빛 서재에서 열기</a>
+  <a class="btn" href="{p['app']}">별빛 서재에서 열기</a>
   <p class="note">잠시 뒤 자동으로 열립니다. 열리지 않으면 위 버튼을 눌러 주세요.<br>
-    <a href="../">달빛 서재 처음으로</a></p>
+    <a href="../">별빛 서재 처음으로</a></p>
 </main>
 <script>setTimeout(function () {{ location.replace('{p['app']}'); }}, 1800);</script>
 </body>

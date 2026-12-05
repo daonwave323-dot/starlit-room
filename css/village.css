@@ -1,5 +1,5 @@
 /* =========================================================
-   달빛 서재 · 마을 (2026-12-06)
+   별빛 서재 · 마을 (2026-12-06)
    그림 한 장을 화면 가득 덮고, 그 위에 방 간판 다섯 개.
    색은 그림의 야간 팔레트(청회색·촛불 금빛) 안에서만 씁니다.
 
@@ -87,7 +87,7 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
     0 0 26px -4px rgba(255,180,80,.4)}
 .vlg-n:active .vlg-plate{filter:brightness(1.2)}
 
-/* 가운데 성당 — 달빛 서재. 청동에 금을 입힌 판 하나만 밝게 */
+/* 가운데 성당 — 별빛 서재. 청동에 금을 입힌 판 하나만 밝게 */
 .vlg-n-main .vlg-plate{min-height:48px;padding:6px 24px 7px 20px;border-color:#C09A50;
   background:
     linear-gradient(180deg,rgba(255,224,160,.24) 0%,rgba(255,214,140,.05) 46%,rgba(0,0,0,.34) 100%),

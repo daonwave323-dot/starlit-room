@@ -1,6 +1,6 @@
-/* 달빛 서재 · 원고 연결표 (2026-12-02)
+/* 별빛 서재 · 원고 연결표 (2026-12-02)
    어느 화면이 어느 원고 파일을 읽는지 한 곳에 적어 둡니다.
-   원본은 work/달빛 서재-콘텐츠/*.json 이고, 같은 내용을 data/content/ 에 그대로 복사해 두었습니다.
+   원본은 work/별빛 서재-콘텐츠/*.json 이고, 같은 내용을 data/content/ 에 그대로 복사해 두었습니다.
    data/content/real.js 가 그 JSON 을 동기로 실어 window.REAL 로 올리고,
    js/content-real.js 가 아래 표대로 화면에 붙입니다. (fetch 대기 없이 첫 문장이 바로 뜹니다) */
 window.CONTENT_MANIFEST = {

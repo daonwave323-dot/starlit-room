@@ -1,5 +1,5 @@
 /*!
- * saju.js — 사주 만세력 계산 엔진 (달빛 서재)
+ * saju.js — 사주 만세력 계산 엔진 (별빛 서재)
  * 의존성: engine/astro.js (태양 황경·율리우스일·시간대), engine/saju-data/lunar-table.js (음양력 표)
  *   둘 다 읽기만 하고 고치지 않는다. 브라우저에서는 <script> 순서만 맞추면 되고,
  *   Node 에서는 require 로 불러온다.
@@ -686,7 +686,7 @@
         elementCounts: { mok: ec.simple['목'], hwa: ec.simple['화'], to: ec.simple['토'], geum: ec.simple['금'], su: ec.simple['수'] },
         manyElements: elements.many.map(function (k) { return ELEMENT_ID[k]; }),
         fewElements: elements.few.map(function (k) { return ELEMENT_ID[k]; }),
-        note: 'work/달빛 서재-콘텐츠/saju.json 의 ilgan[].id · elements[].id 와 같은 키입니다.'
+        note: 'work/별빛 서재-콘텐츠/saju.json 의 ilgan[].id · elements[].id 와 같은 키입니다.'
       },
       warnings: warnings,
       meta: {
