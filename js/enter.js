@@ -119,6 +119,11 @@
     var isReduce = reduce();
 
     /* ── 값 채우기 (rooms.js) ─────────────────────────────── */
+    /* 방 그림을 처음부터 조금 올려 탁자 위 도구(수정구·카드)가 대사창에 가리지 않게 */
+    if (R.shift) {
+      stage.style.setProperty('--sy', '-' + Math.round(R.shift * 0.55) + '%');
+      stage.classList.add('shift');
+    }
     document.title = R.docTitle;
     $('#stRoomImg').alt = R.alt;
     $('#stRoomName').textContent = R.name;

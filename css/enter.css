@@ -34,10 +34,8 @@ body.st-room .st-main > .st-scr{padding:0;max-width:none;margin:0}
 .stage .bg{position:absolute; inset:0; overflow:hidden; transform:translateY(0);
   transition:transform .55s cubic-bezier(.22,.7,.3,1)}
 .stage.shift .bg{transform:translateY(var(--sy,0))}
-.stage .bg img{width:100%; height:100%; object-fit:cover; object-position:50% 50%;
-  transform:scale(1.02); transform-origin:50% 46%}
-.stage.in .bg img{animation:stDolly 3.4s cubic-bezier(.22,.7,.3,1) both}
-@keyframes stDolly{from{transform:scale(1.02)}to{transform:scale(1.055)}}
+.stage .bg img{width:100%; height:100%; object-fit:contain; object-position:50% 50%}
+.stage.in .bg img{animation:none}
 
 /* 맨 위 — 밖으로 나가기 · 방 이름 */
 .stage .top{position:absolute; left:0; right:0; top:0; z-index:4;

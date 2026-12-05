@@ -136,56 +136,46 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
    ========================================================= */
 @media (max-aspect-ratio:1/1){
 
-  .vlg-n{left:clamp(72px,var(--mx),calc(100% - 72px));top:calc(var(--my) + 52px)}
+  .vlg-n{left:clamp(72px,var(--mx),calc(100% - 72px));top:calc(var(--my) + 30px)}
   .vlg-l{align-items:flex-start}
   .vlg-l i{display:block}
 
-  /* 사슬 두 줄 — 위 한 점에서 판의 위 모서리 양쪽으로 벌어집니다 */
-  .vlg-hang{display:block;position:absolute;left:50%;bottom:100%;width:0;height:0;z-index:1}
-  .vlg-hang::before,.vlg-hang::after{content:"";position:absolute;left:0;top:-30px;width:2.5px;height:34px;
-    border-radius:1px;transform-origin:top center;
-    background:repeating-linear-gradient(180deg,#33260F 0 1px,#D9BC80 1px 3px,#8A6F3E 3px 4px,#2A1F12 4px 5px);
-    box-shadow:0 0 1px rgba(0,0,0,.9)}
-  .vlg-hang::before{transform:rotate(35deg)}
-  .vlg-hang::after{transform:rotate(-35deg)}
-  /* 사슬이 만나는 고리 — 화면 밖으로 밀린 간판은 놋쇠 팔로 벽까지 이어집니다 */
-  .vlg-hang b{position:absolute;top:-31px;height:3px;left:calc(-1 * var(--arm,0px));right:0;
-    border-radius:2px;background:linear-gradient(180deg,#D9BC80 0%,#8A6F3E 55%,#4A3A20 100%);
-    box-shadow:0 1px 0 rgba(0,0,0,.75)}
-  .vlg-hang i{position:absolute;left:calc(-1 * var(--arm,0px) - 3.5px);top:-34px;width:7px;height:7px;
-    border-radius:50%;border:1px solid #D3B478;background:#2A1D12;box-shadow:0 0 7px rgba(255,190,90,.55)}
-
+  /* 사슬·고리는 쓰지 않습니다 — 판은 건물 벽에 못으로 박힌 낡은 나무판 */
+  .vlg-hang{display:none}
   /* 나무 판 — 결이 살아 있는 어두운 목재 + 촛불빛 */
-  .vlg-plate{min-height:46px;padding:5px 15px 6px 12px;border:1px solid #C7A365;border-radius:2px;
+  .vlg-plate{min-height:46px;padding:5px 15px 6px 12px;border:1px solid #7A5C31;border-radius:2px;
+    filter:saturate(.92);transform:rotate(-.6deg);
     background:
-      linear-gradient(180deg,rgba(255,214,150,.16) 0%,rgba(255,214,150,0) 38%,rgba(0,0,0,.42) 100%),
-      repeating-linear-gradient(91deg,rgba(255,224,170,.04) 0 1px,rgba(0,0,0,.13) 1px 2px,rgba(0,0,0,0) 2px 9px),
-      linear-gradient(168deg,#4B3724 0%,#3A2A1B 55%,#2B1F14 100%);
+      radial-gradient(ellipse 60% 120% at 18% 0%,rgba(255,206,132,.10) 0%,rgba(0,0,0,0) 70%),
+      linear-gradient(180deg,rgba(255,214,150,.10) 0%,rgba(255,214,150,0) 40%,rgba(0,0,0,.46) 100%),
+      repeating-linear-gradient(91deg,rgba(255,224,170,.035) 0 1px,rgba(0,0,0,.15) 1px 2px,rgba(0,0,0,0) 2px 9px),
+      repeating-linear-gradient(2deg,rgba(0,0,0,.10) 0 2px,rgba(0,0,0,0) 2px 9px),
+      repeating-linear-gradient(88deg,rgba(0,0,0,.28) 0 1px,rgba(0,0,0,0) 1px 46px),
+      linear-gradient(168deg,#43301F 0%,#33251A 55%,#241A11 100%);
     box-shadow:
-      inset 0 1px 0 rgba(255,232,180,.30),
+      inset 0 1px 0 rgba(255,232,180,.16),
       inset 0 -10px 16px -12px rgba(0,0,0,.95),
-      0 3px 8px -2px rgba(0,0,0,.60),
-      0 0 26px -6px rgba(255,166,60,.30)}
+      0 2px 6px -2px rgba(0,0,0,.55),
+      0 0 10px -6px rgba(255,166,60,.14)}
   /* 금박 테두리 한 줄 + 모서리 못 네 개 */
-  .vlg-plate::before{content:"";position:absolute;inset:4px;border:1px solid rgba(214,176,104,.55);border-radius:1px;
+  .vlg-plate::before{content:"";position:absolute;inset:4px;border:1px solid rgba(196,158,92,.34);border-radius:1px;
     pointer-events:none;
     background:
       radial-gradient(circle 2px at 0 0,#EFD08C 60%,rgba(0,0,0,0) 62%),
       radial-gradient(circle 2px at 100% 0,#EFD08C 60%,rgba(0,0,0,0) 62%),
       radial-gradient(circle 2px at 0 100%,#EFD08C 60%,rgba(0,0,0,0) 62%),
       radial-gradient(circle 2px at 100% 100%,#EFD08C 60%,rgba(0,0,0,0) 62%)}
-  /* 사슬이 닿는 자리의 놋쇠 장식 */
-  .vlg-plate::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;pointer-events:none;
-    transform:translateX(-50%) rotate(45deg);border-radius:1px;
-    background:linear-gradient(135deg,#F3D89B 0%,#C29C50 55%,#8A6A2A 100%);
-    box-shadow:0 0 0 1px #5B4522,0 0 10px -1px rgba(255,190,90,.55)}
+  /* 못 자국 — 판 위 두 곳에 박힌 쇠못 */
+  .vlg-plate::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle 2.4px at 12px 9px,#8E7448 0 45%,#241A10 90%,rgba(0,0,0,0) 100%),
+      radial-gradient(circle 2.4px at calc(100% - 12px) 9px,#8E7448 0 45%,#241A10 90%,rgba(0,0,0,0) 100%)}
 
   /* 금박 글자 */
   .vlg-l b{font-family:var(--serif);font-size:14.5px;font-weight:700;letter-spacing:.06em;
-    color:#F6DFAE;
-    background:linear-gradient(180deg,#FFF8E0 0%,#F3D694 38%,#D8B25C 72%,#EBD79F 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+    color:#E7C98C;
+    background:none;-webkit-text-fill-color:currentColor;
+    text-shadow:0 1px 0 rgba(0,0,0,.85),0 -1px 0 rgba(255,240,200,.10)}
   .vlg-l i{font-style:normal;margin-top:3px;font-family:var(--serif);font-size:11px;font-weight:400;
     letter-spacing:.10em;color:#DDBF84;text-shadow:0 1px 0 rgba(0,0,0,.6)}
   .vlg-i{width:16px;height:16px;color:#DFBE7C;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}

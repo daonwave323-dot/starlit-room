@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="보호의 인장">
+<title>보호의 인장</title>
+<g fill="none" stroke="#C6A15B" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+<path d="M 256 46 L 452 158 L 452 306 L 256 470 L 60 306 L 60 158 Z" stroke-width="5"/>
+<path d="M 256 102 L 259.383 119.833 L 274.385 109.615 L 264.167 124.617 L 282 128 L 264.167 131.383 L 274.385 146.385 L 259.383 136.167 L 256 154 L 252.617 136.167 L 237.615 146.385 L 247.833 131.383 L 230 128 L 247.833 124.617 L 237.615 109.615 L 252.617 119.833 Z" stroke-width="3.1"/>
+<path d="M 226.1 222 L 285.9 222" stroke-width="3.1"/>
+<path d="M 256 222 L 256 316.3" stroke-width="3.1"/>
+<path d="M 256 316.3 C 210 316.3 210 263.4 237.6 263.4" stroke-width="3.1"/>
+<path d="M 256 420 L 273.32 390 L 238.68 390 Z M 246.474 402 L 265.526 402" stroke-width="3.1"/>
+<path d="M 256 424 L 226 472" stroke-width="3.1"/>
+<path d="M 256 424 L 286 472" stroke-width="3.1"/>
+<path d="M 234 452 L 278 452" stroke-width="3.1"/>
+<path d="M 120 263 A 5 5 0 1 1 120 273 A 5 5 0 1 1 120 263" stroke-width="3.1"/>
+<path d="M 392 263 A 5 5 0 1 1 392 273 A 5 5 0 1 1 392 263" stroke-width="3.1"/>
+</g></svg>
