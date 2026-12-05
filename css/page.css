@@ -650,3 +650,7 @@ body.onepage .st-main{padding-bottom:44px}
 .orb-lock .ol-k{margin:0 0 6px;font-size:11px;font-weight:800;color:var(--gold-d)}
 .orb-lock .ol-t{margin:0 0 12px;font-size:13px;color:#4E5C50}
 .orb-lock .ol-btn{width:100%;padding:13px 10px;border:0;border-radius:999px;background:#22401F;color:#FBF3DC;font-size:14px;font-weight:800}
+.orb-card.orb-kick{background:linear-gradient(160deg,#FFF8EC,#F6EEDF);border:1px solid #E8DCC6}
+.orb-kick .ok-t{margin:0;font-family:var(--serif);font-size:19px;line-height:1.55;color:var(--deep);letter-spacing:-.01em}
+.orb-card.orb-past{background:#F7F5F0}
+.orb-past .oc-basis{margin:8px 0 0;font-size:12px;color:#8A8574}

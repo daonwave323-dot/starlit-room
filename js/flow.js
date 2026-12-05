@@ -756,15 +756,35 @@
       if (!read) return;
       var sec = (ans && ans.sec) || [];
       var ev = (ans && ans.ev) || [];
+      var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today'));
+      /* 결제하고 나면 맨 위에 한 방 — 설명 전에 한 대 맞는 문장 (2026-12-05 윤창 님 지시) */
+      var kickHTML = (paidNow && ans && ans.kick) ? '<div class="orb-card orb-kick"><p class="ok-t">' + S.esc(ans.kick) + '</p></div>' : '';
+      /* 지난 답과 나란히 — 같은 갈래를 예전에 물었으면 그때 문장을 보여 줍니다 */
+      var pastHTML = '';
+      if (paidNow && id) {
+        try {
+          var lg = JSON.parse(localStorage.getItem('starlit.orb.log') || '[]');
+          var today = new Date().toISOString().slice(0, 10);
+          var prev = (lg || []).filter(function (x) {
+            return x && x.topic === id && x.short && String(x.at).slice(0, 10) !== today;
+          })[0];
+          if (prev) {
+            var dt = new Date(prev.at);
+            var pd = (dt.getMonth() + 1) + '/' + dt.getDate();
+            pastHTML = '<div class="orb-card orb-past"><p class="oc-k">지난번엔 이랬어요 · ' + pd + '</p>' +
+              '<div class="oc-a">' + S.esc(prev.short) + '</div>' +
+              '<p class="oc-basis">그때와 지금, 하늘이 달라서 답도 달라졌습니다.</p></div>';
+          }
+        } catch (e) { pastHTML = ''; }
+      }
       var head = '<div class="orb-card">' +
         '<p class="oc-k">' + S.esc((t && t.ko) || '오늘의 고민') + '</p>' +
         '<p class="oc-q">' + S.esc((t && t.q) || (ans && ans.t) || '') + '</p>' +
         '<div class="oc-a">' + S.esc((ans && (ans.s || ans.a)) || '') + '</div>' +
-        '</div>';
+        '</div>' + kickHTML + pastHTML;
       var deeper = '';
       if (sec.length) {
         /* 2026-12-05 (윤창 님 지시) — 결제 단계는 두되, 결제 버튼을 누르면 바로 열립니다. */
-        var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today'));
         if (paidNow) {
           deeper = sec.map(function (x) {
             return '<div class="orb-card"><p class="oc-k">' + S.esc(x.k || '') + '</p>' +
