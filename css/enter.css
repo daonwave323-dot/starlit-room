@@ -1,0 +1,160 @@
+/* =========================================================
+   별빛 서재 · 네 방 입장 화면 — 한 벌의 틀 (라이브, 2026-12-06)
+   값은 js/rooms.js 한 곳. 화면(CSS·구조)은 js/enter.js 한 벌.
+   색: --deep #1E3A31 · --gold #C9B78A · --cream #FBF3DC (투명도만 추가)
+   그라데이션·글로우·그림자 없음 — 형광·유리 느낌 없이 판과 선만 씁니다.
+   ========================================================= */
+
+/* 방에 들어와 있는 동안은 앱 머리글·하단 탭을 감춥니다(밖으로 나가기로 복귀) */
+body.st-room{background:var(--deep);overflow:hidden}
+body.st-room .st-top{display:none}
+body.st-room #shtabs{display:none}
+body.st-room .st-main{padding:0;max-width:none;margin:0;min-height:0}
+body.st-room .st-main > .st-scr{padding:0;max-width:none;margin:0}
+
+.stage{
+  position:relative; width:100%; height:100dvh; min-height:520px; overflow:hidden;
+  background:var(--deep); color:var(--cream);
+  font-family:var(--sans); font-size:15px; line-height:1.75; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  border-left:1px solid rgba(201,183,138,.14); border-right:1px solid rgba(201,183,138,.14);
+  margin:0 auto;
+}
+@media (min-width:700px){
+  .stage{max-width:calc(100vh * .4618); max-width:calc(100dvh * .4618);}
+}
+.stage img{display:block; max-width:100%}
+.stage button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+.stage a{color:inherit; text-decoration:none}
+.stage [hidden]{display:none !important}
+.stage :focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+.stage .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* 방 그림 — 폰 화면 비율(375:812)을 지키고 넓은 화면에서는 가운데 기둥 */
+.stage .bg{position:absolute; inset:0; overflow:hidden; transform:translateY(0);
+  transition:transform .55s cubic-bezier(.22,.7,.3,1)}
+.stage.shift .bg{transform:translateY(var(--sy,0))}
+.stage .bg img{width:100%; height:100%; object-fit:cover; object-position:50% 50%;
+  transform:scale(1.02); transform-origin:50% 46%}
+.stage.in .bg img{animation:stDolly 3.4s cubic-bezier(.22,.7,.3,1) both}
+@keyframes stDolly{from{transform:scale(1.02)}to{transform:scale(1.055)}}
+
+/* 맨 위 — 밖으로 나가기 · 방 이름 */
+.stage .top{position:absolute; left:0; right:0; top:0; z-index:4;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 12px 0; pointer-events:none}
+.stage .out{pointer-events:auto; display:inline-flex; align-items:center; gap:6px; min-height:36px;
+  padding:0 13px 0 10px; border:1px solid rgba(201,183,138,.8); border-radius:999px;
+  background:rgba(30,58,49,.62); color:var(--cream);
+  font-size:12px; font-weight:700; white-space:nowrap}
+.stage .out svg{flex:0 0 auto; color:var(--gold)}
+.stage .out:hover, .stage .out:active{background:rgba(30,58,49,.85)}
+.stage .rname{padding:5px 12px 6px; border:1px solid rgba(201,183,138,.36); border-radius:999px;
+  background:rgba(30,58,49,.55);
+  font-family:var(--serif); font-size:12.5px; font-weight:700; letter-spacing:.02em;
+  color:var(--cream); white-space:nowrap}
+
+/* 방 소개 한 줄 */
+.stage .intro{position:absolute; left:0; right:0; top:calc(58px + env(safe-area-inset-top)); z-index:3;
+  padding:0 16px; text-align:center; pointer-events:none}
+.stage .intro .in{display:inline-block; padding:4px 13px 5px; border-radius:999px;
+  background:rgba(30,58,49,.62);
+  font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:var(--cream)}
+.stage .intro em{font-style:normal; color:var(--gold)}
+
+/* 아래 — 대사창 · 입력 패널 · 알아보기 */
+.stage .dock{position:absolute; left:0; right:0; bottom:0; z-index:5;
+  padding:0 10px calc(10px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:8px}
+.stage .panel{border:1px solid rgba(201,183,138,.55); border-radius:14px;
+  background:rgba(30,58,49,.9)}
+
+/* 방 소개 — 접혔다 펼쳐진다 */
+.stage .info{max-height:0; opacity:0; overflow:hidden; overscroll-behavior:contain;
+  border-radius:14px; border:1px solid transparent; background:rgba(30,58,49,.94);
+  transition:max-height .32s ease, opacity .22s ease}
+.stage .info.on{max-height:min(42vh,352px); overflow-y:auto; opacity:1; border-color:rgba(201,183,138,.55)}
+.stage .info .body{padding:14px 16px 15px}
+.stage .info h2{font-family:var(--serif); font-size:13.5px; font-weight:700; line-height:1.5; color:var(--cream);
+  padding-bottom:9px; border-bottom:1px solid rgba(201,183,138,.35); margin:0}
+.stage .info dl{margin-top:9px; display:flex; flex-direction:column; gap:7px}
+.stage .info dl > div{display:flex; gap:9px; align-items:baseline}
+.stage .info dt{flex:0 0 60px; font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold)}
+.stage .info dd{flex:1 1 auto; min-width:0; font-size:12px; line-height:1.62; color:rgba(251,243,220,.9); margin:0}
+.stage .info .gex{margin-top:10px; padding-top:9px; border-top:1px solid rgba(201,183,138,.32);
+  font-size:10.5px; line-height:1.6; color:rgba(251,243,220,.6)}
+
+/* 대사창 */
+.stage .dialog{padding:14px 15px 14px}
+.stage .dhead{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.stage .name{padding:3px 11px 4px; border:1px solid var(--gold); border-radius:999px; background:var(--cream);
+  font-family:var(--serif); font-size:11.5px; font-weight:700; letter-spacing:-.01em; color:var(--deep);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stage .tw{flex:0 0 auto; width:32px; height:28px; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid rgba(201,183,138,.5); border-radius:8px; color:var(--gold)}
+.stage .tw svg{display:block; transition:transform .24s ease}
+.stage .dialog.collapsed .tw svg{transform:rotate(180deg)}
+.stage .dialog.collapsed{padding-bottom:12px}
+.stage .dbody{margin-top:10px}
+.stage .say .ln{font-family:var(--serif); font-size:14.5px; line-height:1.74; letter-spacing:-.015em;
+  color:var(--cream); margin:0}
+.stage .say .ln + .ln{margin-top:4px}
+
+.stage .start{margin-top:12px; width:100%; min-height:50px; border-radius:11px;
+  background:var(--gold); color:var(--deep);
+  font-size:15.5px; font-weight:800; letter-spacing:.01em}
+.stage .start:active{opacity:.92}
+.stage .start[disabled]{background:rgba(201,183,138,.34); color:rgba(30,58,49,.62); cursor:default}
+
+/* 입력 패널 — 시작하기를 누르면 대사창 자리에 열린다 */
+.stage .ipanel{padding:13px 14px 13px}
+.stage .itab{display:inline-block; padding:4px 2px 5px; border-bottom:2px solid var(--gold);
+  font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--cream)}
+.stage .fields{margin-top:10px; display:flex; flex-direction:column; gap:9px}
+.stage .frow{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.stage .fld{display:flex; flex-direction:column; gap:3px; min-width:0}
+.stage .fld > label{font-size:10.5px; font-weight:800; letter-spacing:.02em; color:rgba(251,243,220,.72)}
+.stage .fld input, .stage .fld select, .stage .fld textarea{
+  width:100%; min-height:40px; padding:7px 10px; border-radius:9px;
+  border:1px solid rgba(201,183,138,.62); background:rgba(251,243,220,.97);
+  color:var(--deep); font:inherit; font-size:14px; line-height:1.5; letter-spacing:-.01em;
+  color-scheme:only light}
+.stage .fld textarea{min-height:56px; padding:8px 10px; resize:none; line-height:1.6}
+.stage .fld input[type="date"]{font-size:13px; padding-right:4px}
+.stage .fld input::placeholder, .stage .fld textarea::placeholder{color:rgba(30,58,49,.45)}
+.stage .fld input:focus, .stage .fld select:focus, .stage .fld textarea:focus{outline:2px solid var(--gold); outline-offset:1px}
+.stage .ipanel .start{margin-top:11px}
+.stage .iresult{margin-top:9px; padding-top:8px; border-top:1px solid rgba(201,183,138,.3);
+  font-size:11px; line-height:1.6; color:rgba(251,243,220,.62)}
+
+/* 알아보기 */
+.stage .more{align-self:center; margin-top:-1px; padding:4px 10px;
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11.5px; font-weight:700; color:rgba(251,243,220,.94)}
+.stage .more .ar{display:inline-block; color:var(--gold); transition:transform .24s ease}
+.stage .more[aria-expanded="true"] .ar{transform:rotate(180deg)}
+
+@media (min-width:700px){
+  .stage .out{min-height:40px; font-size:12.5px; padding:0 15px 0 11px}
+  .stage .rname{font-size:13px; padding:6px 14px 7px}
+  .stage .intro .in{font-size:15px; padding:5px 16px 6px}
+  .stage .intro{top:64px}
+  .stage .dock{padding:0 14px calc(14px + env(safe-area-inset-bottom)); gap:10px}
+  .stage .dialog{padding:16px 18px 16px}
+  .stage .name{font-size:12.5px}
+  .stage .say .ln{font-size:16px; line-height:1.8}
+  .stage .start{min-height:54px; font-size:16px}
+  .stage .ipanel{padding:16px 18px}
+  .stage .ipanel textarea{min-height:84px; font-size:15px}
+  .stage .iresult{font-size:11.5px}
+  .stage .info dd{font-size:12.5px}
+  .stage .more{font-size:12.5px}
+}
+
+/* 입장 전환 — 어두웠다가 밝아진다(0.26 + 0.42 = 0.68초) */
+#stVeil{position:fixed; inset:0; z-index:90; background:var(--deep); opacity:1; pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  .stage *, .stage *::before, .stage *::after{animation:none !important; transition:none !important}
+  #stVeil{display:none}
+}

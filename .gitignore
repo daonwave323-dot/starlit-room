@@ -26,3 +26,6 @@ tools/
 
 # 생성 중인 원본 그림(대용량) — 웹용 webp만 저장소에 넣는다
 assets/img/zodiac/_*.png
+
+# 이번 검수 캡처 (375·1280) — 로컬에만 두고 저장소에는 넣지 않습니다
+docs/verify-shots/

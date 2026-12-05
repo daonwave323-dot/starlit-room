@@ -1,0 +1,173 @@
+/* =========================================================
+   별빛 서재 · 오라클 55장 뽑기 (라이브, 2026-12-06)
+   · 카드 55장과 뒷면은 static/oracle/ 의 웹용 사본(600×900 webp)
+   · 문구는 data/oracle.js (= work/starlit-oracle/오라클-55장-문구.md 그대로)
+   · 한 장 1,900원. PAYWALL_ON = false 인 동안에는 결제 없이 뽑힙니다.
+   · 화자는 '서재의 어른' — 방 주인 배역과 섞지 않습니다(화자-규칙).
+   ========================================================= */
+(function () {
+  'use strict';
+  var S = window.SL;
+  var KEY = 'starlit.oracle';
+
+  function deck() { return window.ORACLE_DECK || []; }
+  function art(n) { return 'static/oracle/cards/' + (n < 10 ? '0' + n : n) + '.webp'; }
+  function back() { return 'static/oracle/back.webp'; }
+  function won(n) { return S ? S.won(n) : String(n); }
+  function esc(s) { return S ? S.esc(String(s == null ? '' : s)) : String(s == null ? '' : s); }
+  function paywallOn() { return !!window.PAYWALL_ON; }
+
+  function read() {
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function write(a) {
+    try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 20))); } catch (e) {}
+  }
+  function todayKo() {
+    var d = new Date();
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+  }
+
+  function draw() {
+    var d = deck();
+    if (!d.length) return null;
+    return d[Math.floor(Math.random() * d.length)];
+  }
+  function pick(exclude) {
+    var d = deck().filter(function (c) { return !exclude || c.n !== exclude; });
+    return d.length ? d[Math.floor(Math.random() * d.length)] : deck()[0];
+  }
+
+  /* 풀이 화면 끝에 붙는 오라클 입구 — 차트·타로 결과에서 부릅니다 */
+  function linkHTML(note) {
+    return '<a class="orc-link" href="#/oracle">' +
+      '<span><b>오라클 55장 — 한 장 더</b><span>' + esc(note || '지금 어느 쪽으로 볼지, 한 마디') + '</span></span>' +
+      '<em>›</em></a>';
+  }
+
+  var pendingDraw = false;
+  var activeDraw = null;   /* 지금 화면의 doDraw */
+
+  /* 결제가 끝나면(시험 모드 포함) 뽑습니다 — 문서에 한 번만 겁니다 */
+  document.addEventListener('starlit:unlock', function (e) {
+    if (!pendingDraw) return;
+    var pr = e && e.detail ? e.detail.product : null;
+    if (pr && pr !== 'oracle-one') return;
+    pendingDraw = false;
+    if (activeDraw) activeDraw();
+  });
+
+  function mount() {
+    document.body.classList.remove('st-room');
+    if (window.STARLIT_FLOW && window.STARLIT_FLOW.reset) window.STARLIT_FLOW.reset();
+    if (window.STARLIT_ENTER) window.STARLIT_ENTER.unmount();
+    var top = document.getElementById('top');
+    var main = document.getElementById('main');
+    var bar = document.getElementById('bar');
+    if (bar) { bar.hidden = true; bar.innerHTML = ''; }
+    if (top) {
+      top.innerHTML = '<div class="st-top-in">' +
+        '<button class="st-back" type="button" data-orc-back aria-label="뒤로">←</button>' +
+        '<span class="st-name">오라클 55장</span><span class="st-cnt"></span>' +
+        (window.SHELL ? window.SHELL.menuBtn() : '') + '</div>';
+    }
+    try { history.replaceState(null, '', location.pathname + location.search + '#/oracle'); } catch (e) {}
+
+    var recent = read();
+    main.innerHTML = '<div class="st-scr"><div class="op-page orc">' +
+      '<p class="orc-k">ORACLE · 55</p>' +
+      '<h1 class="orc-t">한 장이 <em>한 마디</em>를 건넵니다</h1>' +
+      '<p class="orc-lead">오라클은 앞일을 정하지 않습니다. 지금 어느 쪽으로 볼지, 무엇을 두고 무엇을 놓을지 — 그 방향만 건넵니다.</p>' +
+      '<div class="orc-stage" data-orc-stage>' +
+        '<div class="orc-card back" data-orc-card><img src="' + back() + '" alt="오라클 카드 뒷면"></div>' +
+        '<button class="orc-btn" type="button" data-orc-draw>한 장 뽑기 · ' + won(1900) + '원</button>' +
+        '<p class="orc-btn-note">' + (paywallOn() ? (window.PAYWALL_READY === false ? '결제 연결 준비 중입니다. 결제를 연결하면 이 값으로 열립니다.' : '결제 연결 전 시험 모드입니다. 결제창에서 바로 열리고, 기록은 이 브라우저에만 남습니다.') : '지금은 결제 연결 전이라 결제 없이 뽑힙니다.') + '</p>' +
+      '</div>' +
+      '<div data-orc-out></div>' +
+      '<section class="orc-recent" data-orc-recent>' + recentHTML(recent) + '</section>' +
+      '<div class="op-foot"><button type="button" class="orc-btn sub" data-orc-home>서재 지도로 돌아가기</button></div>' +
+    '</div></div>';
+
+    function recentHTML(list) {
+      if (!list || !list.length) return '<h2>최근에 뽑은 카드</h2><p class="orc-empty">아직 없습니다. 한 장 뽑으면 날짜와 함께 여기 남습니다.</p>';
+      return '<h2>최근에 뽑은 카드</h2><ul>' + list.slice(0, 5).map(function (r) {
+        return '<li><img src="' + art(r.n) + '" alt="">' +
+          '<span><b>' + esc(r.name) + '</b> · ' + esc(r.fam) + ' 계열</span><i>' + esc(r.date || '') + '</i></li>';
+      }).join('') + '</ul>';
+    }
+
+    var out = main.querySelector('[data-orc-out]');
+    var stage = main.querySelector('[data-orc-stage]');
+    var cardEl = main.querySelector('[data-orc-card]');
+    var btn = main.querySelector('[data-orc-draw]');
+
+    function reveal(c) {
+      out.innerHTML = '<section class="orc-out" aria-live="polite">' +
+        '<div class="orc-card"><img src="' + art(c.n) + '" alt="' + esc(c.name) + ' 카드"></div>' +
+        '<p class="orc-fam">' + esc(c.fam) + ' · ' + (c.n < 10 ? '0' + c.n : c.n) + ' <i>' + esc(c.famKo) + '</i></p>' +
+        '<h2 class="orc-name">' + esc(c.name) + '<small>오라클 55장</small></h2>' +
+        '<p class="orc-scene">' + esc(c.scene) + '</p>' +
+        '<div class="orc-box"><p class="orc-say">' + esc(c.text) + '</p>' +
+          '<p class="orc-one"><b>한 가지</b>' + esc(c.one) + '</p></div>' +
+        '<div class="orc-talk"><span class="orc-face">서재</span>' +
+          '<p>이 카드는 결과를 약속하지 않습니다. 오늘 어디에 눈을 둘지 정하는 표식으로만 쓰세요.</p></div>' +
+        '<p class="orc-btn-note" style="margin-top:12px">' + todayKo() + ' 뽑음 · ' + won(1900) + '원</p>' +
+        '<div class="orc-stage" style="margin-top:14px"><button class="orc-btn sub" type="button" data-orc-again>한 장 더 뽑기</button></div>' +
+      '</section>';
+      var recent = read();
+      recent.unshift({ n: c.n, name: c.name, fam: c.fam, date: todayKo(), at: Date.now() });
+      write(recent);
+      var r = main.querySelector('[data-orc-recent]');
+      if (r) r.innerHTML = recentHTML(recent);
+      try { out.scrollIntoView({ block: 'start' }); } catch (e) { }
+    }
+
+    function go(except) {
+      if (paywallOn()) {
+        /* 한 장 1,900원 — 라이브 결제 시트를 그대로 씁니다(PAYWALL_READY 시험 모드에서는 바로 열림) */
+        if (window.PAYWALL && window.PAYWALL_READY !== false && window.PAYWALL.open) {
+          pendingDraw = true;
+          window.PAYWALL.open('oracle-one');
+          return;
+        }
+        var note = main.querySelector('.orc-btn-note');
+        if (note) note.textContent = '결제 연결 준비 중입니다. 결제를 연결하면 이 값으로 뽑을 수 있습니다.';
+        return;
+      }
+      doDraw(except);
+    }
+
+    function doDraw(except) {
+      btn.disabled = true;
+      if (cardEl) {
+        cardEl.classList.remove('shake');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('shake');
+      }
+      setTimeout(function () {
+        var c = pick(except);
+        if (!c) { btn.disabled = false; return; }
+        reveal(c);
+        btn.disabled = false;
+        btn.textContent = '한 장 더 · ' + won(1900) + '원';
+      }, 480);
+    }
+
+    activeDraw = function () { doDraw(null); };
+
+    main.addEventListener('click', function (e) {
+      if (e.target.closest('[data-orc-back]') || e.target.closest('[data-orc-home]')) {
+        if (window.STARLIT_FLOW) window.STARLIT_FLOW.home();
+        return;
+      }
+      if (e.target.closest('[data-orc-draw]')) { go(null); return; }
+      if (e.target.closest('[data-orc-again]')) { go(null); return; }
+    });
+
+    window.scrollTo(0, 0);
+    if (window.SHELL) window.SHELL.sync();
+  }
+
+  window.STARLIT_ORACLE = { mount: mount, linkHTML: linkHTML, deck: deck };
+}());

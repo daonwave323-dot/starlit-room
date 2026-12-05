@@ -15,6 +15,7 @@
   var CATS = D.categories || [];
   var ITEMS = D.items;
   var byId = {};
+  var pendingText = '';      /* 방 입장 화면이 넘겨준 꿈 한 줄 */
   ITEMS.forEach(function (it) { byId[it.id] = it; });
 
   function esc(s) {
@@ -252,7 +253,8 @@
       '<form class="dm-form" data-dm-form>' +
         '<label class="dm-k" for="dmText">꿈에 나온 것</label>' +
         '<textarea id="dmText" class="dm-text" rows="4" data-dm-text ' +
-          'placeholder="예: 마당 한가운데 큰 나무가 서 있었고, 나무 밑에 할머니가 앉아 계셨어요. 잎이 우수수 떨어졌는데 발이 떨어지지 않았어요."></textarea>' +
+          'placeholder="예: 마당 한가운데 큰 나무가 서 있었고, 나무 밑에 할머니가 앉아 계셨어요. 잎이 우수수 떨어졌는데 발이 떨어지지 않았어요.">' +
+          (pendingText ? esc(pendingText) : '') + '</textarea>' +
         '<p class="dm-hint">누가 · 어디서 · 무슨 일 · 어떤 느낌 — 네 가지만 있으면 충분해요.</p>' +
         '<div class="dm-btns"><button type="submit" class="dm-go">꿈에서 가까운 셋 찾기</button>' +
         '<button type="button" class="dm-reset" data-dm-reset>지우기</button></div>' +
@@ -402,6 +404,7 @@
       var list3 = fill3(match(textValue));
       out.hidden = false;
       out.innerHTML = resultHTML(list3, textValue);
+      saveDream(textValue, list3);
       if (list3.length) {
         out.scrollIntoView({ block: 'start' });
       }
@@ -447,10 +450,39 @@
     });
 
     drawList();
+    /* 방 입장 화면에서 넘겨받은 꿈 한 줄이 있으면 그대로 풉니다 */
+    if (pendingText) {
+      var pv = pendingText;
+      pendingText = '';
+      text.value = pv;
+      run(pv);
+    }
+  }
+
+  /* 마지막 꿈 한 줄 — 통합 뽑기(js/unified.js)가 읽습니다. 이 기기에만 저장. */
+  var DREAM_KEY = 'starlit.dreams';
+  function saveDream(textValue, list3) {
+    try {
+      var a = JSON.parse(localStorage.getItem(DREAM_KEY) || '[]');
+      if (!Array.isArray(a)) a = [];
+      var top = list3 && list3[0] && list3[0].item;
+      a.unshift({
+        at: Date.now(), text: String(textValue || '').slice(0, 300),
+        name: top ? top.name : '', cat: top ? top.cat : ''
+      });
+      localStorage.setItem(DREAM_KEY, JSON.stringify(a.slice(0, 20)));
+    } catch (e) {}
+  }
+  function lastDream() {
+    try {
+      var a = JSON.parse(localStorage.getItem(DREAM_KEY) || '[]');
+      return (Array.isArray(a) && a[0]) ? a[0] : null;
+    } catch (e) { return null; }
   }
 
   window.DREAM = {
     match: match,
+    last: lastDream,
     steps: function () {
       return [{
         id: 'dream',
@@ -460,6 +492,8 @@
         html: pageHTML(),
         wire: wire
       }];
-    }
+    },
+    get pending() { return pendingText; },
+    set pending(v) { pendingText = String(v || ''); }
   };
 }());

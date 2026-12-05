@@ -1,0 +1,128 @@
+/* =========================================================
+   별빛서재 · 지도 — D2안 (가운데 서재 + 넓어진 둘레의 방)
+   2026-12-06 · 미리보기 단계 (라이브 미반영)
+
+   색·서체·여백은 css/app.css 의 변수를 그대로 씁니다. 새 변수 없음.
+   플랫 단색만 — 그라데이션·글로우·그림자 없음.
+   라이브에 올릴 때 이 파일은 css/map.css 로 들어갑니다.
+   ========================================================= */
+
+.mp-title em{font-style:normal;color:var(--gold-d)}
+/* 지도는 한 장의 도면처럼 — 제목도 지도와 같은 중심선에 둡니다 */
+.mp-head{text-align:center}
+/* 판을 크게 — 375 폭에서는 양쪽 18px 여백만 남기고 꽉 채웁니다.
+   세로로 길어지면 스크롤됩니다(가로 스크롤은 없음). */
+.mp-frame{margin:12px auto 0;max-width:600px}
+.mp-svg{display:block;width:100%;height:auto;margin:0 auto;-webkit-tap-highlight-color:transparent}
+
+/* 종이 · 테두리 */
+.mp-paper{fill:var(--cream);stroke:var(--gold);stroke-width:1}
+.mp-edge{fill:none;stroke:var(--gold);stroke-width:1;opacity:.4}
+
+/* 둘레 선 · 방사선 */
+.mp-ring{fill:none;stroke:#C9B78A;stroke-width:1.2;opacity:.75}
+.mp-spoke{stroke:#C9B78A;stroke-width:1;stroke-dasharray:3 4;opacity:.8}
+
+/* 방 — 누르는 자리 */
+.mp-hit{cursor:pointer}
+.mp-hit:focus{outline:none}
+.mp-hit:focus-visible .mp-nodeedge,
+.mp-hit:focus-visible .mp-cnd{stroke:var(--ink);stroke-width:3.4}
+.mp-ic{fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mp-nodering{fill:none;stroke:#C9B78A;stroke-width:1;opacity:.55}
+.mp-nodeedge{fill:none;stroke:var(--gold-d);stroke-width:2.4}
+.mp-hit:active .mp-nodeedge{stroke:var(--ink);stroke-width:3.4}
+
+/* 방 이름 — 그림 위에 얹는 이름패 */
+.mp-plate rect{fill:var(--cream);stroke:var(--gold-d);stroke-width:1.2}
+.mp-plate text{font-family:var(--serif);font-size:26px;font-weight:700;fill:var(--ink);
+  text-anchor:middle;letter-spacing:-.02em}
+.mp-hit:hover .mp-plate rect{fill:#F4E4BE}
+.mp-hit:hover .mp-plate text{fill:var(--gold-d)}
+.mp-sb{font-family:var(--sans);font-size:19px;fill:#7A7A66;text-anchor:middle}
+
+/* 가운데 서재 — 지금 머문 방 · 오늘의 운세 입구 */
+.mp-cnd{fill:#F4E4BE;stroke:var(--gold-d);stroke-width:2}
+.mp-cring{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.8}
+.mp-ci{stroke-width:1.1}
+.mp-ct{font-family:var(--serif);font-size:38px;font-weight:700;fill:var(--deep);text-anchor:middle}
+.mp-cs{font-family:var(--sans);font-size:18px;fill:var(--leaf);text-anchor:middle}
+.mp-cbt{font-family:var(--sans);font-size:21px;font-weight:800;fill:var(--mid);text-anchor:middle}
+.mp-cbl{stroke:var(--gold-d);stroke-width:1.6;opacity:.5}
+.mp-hit:hover .mp-cbt{fill:var(--gold-d)}
+.mp-tag{fill:var(--gold-d)}
+.mp-tagt{font-family:var(--sans);font-size:16px;font-weight:800;fill:var(--cream);
+  text-anchor:middle;letter-spacing:.04em}
+
+/* 지도 아래 — 보관함 · 준비 중 칸 (지도 밖 HTML: 글자가 줄어들지 않게) */
+.mp-below{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+.mp-lib{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;
+  border:1px solid var(--gold-d);border-radius:999px;background:#FFFDF8;color:var(--deep);
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.mp-lib:active{background:var(--cream2)}
+.mp-libic{flex:0 0 auto;color:var(--deep)}
+.mp-libar{color:var(--gold-d);font-size:15px;font-weight:800}
+.mp-soons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:372px}
+.mp-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:52px;padding:5px 4px;border:1px dashed #A79C85;border-radius:14px;
+  line-height:1.2;color:#6F6A5A;white-space:nowrap;background:none}
+.mp-soon b{font-size:12.5px;font-weight:700;color:#6F6A5A}
+.mp-soon i{font-style:normal;font-size:10px;letter-spacing:.04em;color:#9A937F}
+.mp-soon:active{background:var(--cream2)}
+
+/* 안내 한 줄 — 하단 탭 위에 잠깐 떠 있습니다 */
+.mp-toast{position:fixed;left:50%;bottom:calc(var(--shtab-h) + env(safe-area-inset-bottom) + 12px);
+  transform:translateX(-50%) translateY(6px);opacity:0;pointer-events:none;z-index:80;
+  max-width:calc(100vw - 40px);padding:10px 16px;border:1px solid var(--gold);border-radius:12px;
+  background:var(--cream);color:var(--deep);font-size:12px;line-height:1.5;text-align:center;
+  transition:opacity .18s ease,transform .18s ease}
+.mp-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── 방 미리보기 패널 ───────────────────────────────────── */
+html.mp-lock{overflow:hidden}
+.mp-sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.mp-sheet[hidden]{display:none}
+.mp-sheet-bg{position:absolute;inset:0;background:rgba(27,42,34,.58)}
+.mp-sheet-card{position:relative;width:100%;max-width:520px;max-height:92dvh;overflow:auto;
+  background:var(--cream);border:1px solid var(--gold);border-bottom:none;
+  border-radius:20px 20px 0 0}
+.mp-sheet-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:54dvh;overflow:hidden;
+  background:#1B2A22;border-radius:19px 19px 0 0}
+.mp-sheet-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.mp-sheet-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:rgba(251,243,220,.94);
+  color:var(--deep);border:1px solid var(--gold)}
+.mp-sheet-body{padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
+.mp-sheet-kick{font-size:10px;letter-spacing:.2em;color:var(--gold-d);font-weight:800}
+.mp-sheet-title{margin-top:4px;font-family:var(--serif);font-size:23px;line-height:1.3;color:var(--deep)}
+.mp-sheet-keeper{margin-top:6px;font-size:13.5px;color:var(--ink)}
+.mp-sheet-keeper b{font-family:var(--serif);font-size:16px;color:var(--gold-d)}
+.mp-sheet-keeper span{color:#7A7A66}
+.mp-sheet-sub{margin-top:2px;font-size:12.5px;color:var(--leaf)}
+.mp-sheet-go{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;border-radius:999px;background:var(--mid);color:var(--cream);
+  font-size:15px;font-weight:800;letter-spacing:.01em}
+.mp-sheet-go:active{background:var(--deep)}
+
+@media (min-width:700px){
+  /* 데스크톱은 한 화면에 지도가 다 들어오게 높이로 줄입니다(폭은 비율대로 따라 줄어듦) */
+  .mp-svg{max-height:calc(100dvh - 396px)}
+  .mp-sheet{align-items:center}
+  .mp-sheet-card{border:1px solid var(--gold);border-radius:20px}
+  .mp-sheet-photo{border-radius:19px 19px 0 0;max-height:52dvh}
+}
+
+/* ── 서재 문 패널 — 통합 뽑기 · 보관함 · 오늘의 문 ─────────── */
+.mp-shelf{max-width:520px}
+.mp-shelf .mp-sheet-body{padding-top:18px}
+.mp-shelf-lead{font-size:12.5px;line-height:1.7;color:var(--leaf);margin-top:6px}
+.mp-shelf-list{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.mp-shelf-list li{margin:0}
+.mp-shelf-list a{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:58px;padding:10px 14px;border:1px solid var(--gold);border-radius:14px;
+  background:#FFFDF8;color:var(--deep)}
+.mp-shelf-list a:active{background:var(--cream2)}
+.mp-shelf-list b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.4}
+.mp-shelf-list i{display:block;font-style:normal;font-size:11.5px;color:var(--leaf);line-height:1.5}
+.mp-shelf-ar{flex:0 0 auto;color:var(--gold-d);font-size:18px;font-weight:800}
+.mp-shelf-foot{margin-top:12px;font-size:11px;line-height:1.65;color:#7A7A66}

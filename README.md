@@ -1,4 +1,12 @@
-# 별빛서재 — 한 페이지 구조 (2026-12-03)
+# 별빛서재 — 한 페이지 구조 (2026-12-06 갱신)
+
+> **2026-12-06 — 대문이 지도가 됐습니다.** 아래 '대문 일곱 칸' 설명은 12-03 판이고,
+> 지금 대문은 가운데 서재 + 둘레 네 방의 지도입니다(`js/map.js` · `css/map.css`).
+> 방을 누르면 입장 화면(`#/room/{astro|tarot|dream|alchemy}`, `js/enter.js` · `css/enter.css`)이 열리고,
+> 그 방의 입력이 실제 풀이로 이어집니다. 가운데 서재는 `#/unified`(통합 뽑기) · `#/library` · `#/today` · `#/full`로 보냅니다.
+> 오라클 55장은 `#/oracle`(`js/oracle.js` · `data/oracle.js` · `static/oracle/`), 한 장 1,900원입니다.
+> 잠금 스위치는 지금 `PAYWALL_ON = true` · `PAYWALL_READY = true`(결제창에서 바로 열리는 시험 모드)입니다 — `js/config.js`.
+> 12-06 검수 기록: `docs/verify-shots/probe.json`(375·1280, 콘솔 오류 0 · 가로 스크롤 0 · 이미지 깨짐 0).
 
 대문에서 갈래를 하나 고르면, 그 갈래의 이야기가 **한 페이지에 위에서 아래로** 이어집니다.
 단계 넘김·'다음' 버튼은 없습니다. 화면 이동은 `index.html` 한 장뿐입니다.

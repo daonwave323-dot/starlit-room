@@ -88,7 +88,7 @@
   var SUIT_EL = { wands: '불', cups: '물', swords: '공기', pentacles: '흙' };
 
   var BASE = { chart: 2900, tarot: 2900, full: 19900 };
-  var SCREEN_KO = { chart: '내 차트', tarot: '타로', full: '종합 리포트' };
+  var SCREEN_KO = { chart: '내 차트', 'chart-deep': '타고난 성향 심화', tarot: '타로', full: '종합 리포트' };
   var FIXED = ['효과를 보장하지 않습니다', '의학·법률·투자 조언이 아닙니다', '디지털 상품은 다운로드 후 환불되지 않습니다'];
 
   /* ── 2. 작은 도우미 ─────────────────────────────────────── */
@@ -115,9 +115,9 @@
     var row = ADDON_PRICE_BY_PRODUCT[id];
     return (row && row[kind]) || ADDON_PRICE[kind] || 0;
   }
-  /* 화면 이름 ↔ 상품 id (타로는 한 장·세 장 모두 'seal' 을 답니다) */
-  var SCREEN_PRODUCT = { chart: 'chart', tarot: 'tarot-one', full: 'full' };
-  var PRODUCT_SCREEN = { 'chart': 'chart', 'tarot-one': 'tarot', 'tarot-three': 'tarot', 'full': 'full' };
+  /* 화면 이름 ↔ 상품 id (2026-12-06 — 인장은 9,900 타고난 성향 심화·19,900 종합 리포트 끝에만) */
+  var SCREEN_PRODUCT = { chart: 'chart-deep', tarot: 'tarot-one', full: 'full' };
+  var PRODUCT_SCREEN = { 'chart': 'chart', 'chart-deep': 'chart', 'tarot-one': 'tarot', 'tarot-three': 'tarot', 'full': 'full' };
   function sealOne(screen) { return addonPrice(SCREEN_PRODUCT[screen], 'seal') || PRICE; }
   function sealSet(screen) { return screen === 'full' ? (addonPrice('full', 'seal-set') || SET_PRICE) : 0; }
 
@@ -284,7 +284,7 @@
     var ctx = birthCtx(opts);
     var picks;
     if (screen === 'tarot') picks = [pickCards(ctx.cards)];
-    else if (screen === 'chart') picks = [pickChart(ctx.chart), pickElement(ctx.tally)];
+    else if (screen === 'chart' || screen === 'chart-deep') picks = [pickChart(ctx.chart), pickElement(ctx.tally)];
     else picks = [pickElement(ctx.tally), pickChart(ctx.chart), pickCards(ctx.cards)];
     var list = merge(picks);
     return {
@@ -348,7 +348,7 @@
     var add = on ? (set && sealSet(screen) ? sealSet(screen) : sealOne(screen)) : 0;
     var alch = (screen === 'full' && alchemyOn()) ? 4900 : 0;
     var total = price + alch + add;
-    var parts = [SCREEN_KO[screen] + ' ' + won(price) + '원'];
+    var parts = [(screen === 'chart' && price >= 9900 ? SCREEN_KO['chart-deep'] : SCREEN_KO[screen]) + ' ' + won(price) + '원'];
     if (alch) parts.push('연금술 단계 해석 ' + won(alch) + '원');
     if (add) parts.push('인장 ' + (set ? '3종 세트 ' : '1장 ') + won(add) + '원');
     return '<p class="sb-sum-parts">' + parts.join(' + ') + '</p>' +
