@@ -251,10 +251,10 @@
     var d = F.dayScore(new Date(), sid);
     return '<button class="home-orb" type="button" data-axis="today" data-sub="me" aria-label="수정구 열기">' +
       '<div class="ho-img"><img src="assets/img/poses/orb-peek.jpg" alt="수정구에 손을 얹은 루나"></div>' +
+      /* 2026-12-05 (윤창 님 지시) — 오늘의 온도·점수는 수정구와 상관없으므로 대문에서 뺍니다. */
       '<div class="ho-say"><p class="k">루나의 수정구</p>' +
-      '<p class="t">' + S.esc(d.line) + '</p>' +
-      '<div class="ho-score"><b>' + d.score + '</b><i>°</i><span>' + S.esc(d.band) + '</span></div>' +
-      '<p class="s">매일 수정구를 문질러 보세요. 그러면 오늘의 온도를 알 수 있습니다.</p></div>' +
+      '<p class="t">오늘의 고민, 하나만 골라 물어보세요.</p>' +
+      '<p class="s">연애 · 속마음 · 이직 · 재테크 — 수정구를 문지르면 그 고민의 답이 나옵니다.</p></div>' +
       '</button>';
   }
 
