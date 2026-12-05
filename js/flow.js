@@ -647,7 +647,7 @@
         '<div class="op-read" data-op-read></div>' +
         '<div class="op-foot">' + shareBtn({ type: 'tarot', kind: '오늘의 운세', cards: [], line: d.line, sub: d.band, art: null }) +
         '<button class="op-again" type="button" data-orb-replay>수정구 다시 문지르기</button>' +
-        '<a class="op-again" href="#/today/daily" style="display:block;text-align:center;text-decoration:none">오늘의 운세 여섯 항목 보기</a></div>' +
+        '</div>' +
         '</div></div>';
 
       return [pageStep({
@@ -1872,7 +1872,7 @@
   function builderOf(axis, sub) {
     if (axis === 'today') {
       /* 2026-12-05 (윤창 님 지시) — 대표 화면은 수정구, 열두 별자리 운세는 #/today/daily */
-      if (!sub || sub === 'me') return makeToday();
+      if (!sub || sub === 'me' || sub === 'daily') return makeToday();
       var dsub = (sub && S.SIGNS.indexOf(sub) >= 0) ? sub : null;
       return function () {
         return (window.DAILY ? window.DAILY.make(rebuild, dsub) : makeToday()());
