@@ -968,9 +968,6 @@
       var lines = previewLines(items, 3);
       var paid = paywallOn() && bought(p.id);
       var myDeg = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].deg : 0;
-      var grid = S.SIGNS.map(function (x) {
-        return S.signCard(x, { className: x === sid ? 'mine' : '', k: x === sid ? '내 별자리' : '' , line: false });
-      }).join('');
       var body = heroHTML({
         art: zodiacArt(sid), k: '내 별자리', t: s.ko,
         s: s.range + ' · ' + s.el + ' · 지배 행성 ' + s.ruler, tall: true
@@ -982,8 +979,6 @@
             note: '아래 ' + items.length + '개 항목이 이어집니다.',
             payNote: '내 별자리 해설 — 한 번 결제로 끝까지 읽습니다.'
           })) +
-        '<div class="zc-head"><b>열두 별자리 한눈에</b><span>기호 · 기간 · 원소 · 지배 행성을 카드 한 장에 담았습니다. 내 별자리 카드는 크림 바탕으로 표시했습니다.</span></div>' +
-        '<div class="zgrid">' + grid + '</div>' +
         '<div class="op-foot">' + shareBtn({ kind: '별자리', name: s.ko, line: s.sunOne, sub: s.el + ' · ' + s.ruler, axes: ch ? S.axesOf(ch) : null }) + '</div>';
       return [pageStep({
         k: '', body: body,
