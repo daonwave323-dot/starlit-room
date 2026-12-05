@@ -786,6 +786,18 @@
       }
       read.innerHTML = head + deeper;
       read.classList.add('on');
+      if (!read.__orbUnlockBound) {
+        read.__orbUnlockBound = true;
+        document.addEventListener('starlit:unlock', function (ev) {
+          try {
+            var dd = ev && ev.detail || {};
+            if (dd.product && dd.product !== 'today') return;
+            var last = read.__orbLast;
+            if (last) renderRead(last.id, last.ans, last.t);
+          } catch (e) {}
+        });
+      }
+      read.__orbLast = { id: id, ans: ans, t: t };
     }
 
     function paint() {

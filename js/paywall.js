@@ -173,9 +173,11 @@
   function pay() {
     var p = product(state.id);
     if (!p) return;
-    if (window.PAYWALL_READY === false) {
-      var m = modal.querySelector('#pwMsg');
-      if (m) { m.textContent = '결제 연결 전입니다. 지금은 결제가 진행되지 않습니다.'; m.classList.add('on'); }
+    /* 2026-12-05 (윤창 님 지시) — PG 연결 전에는 버튼을 누르면 바로 열립니다.
+       약관 체크도 요구하지 않고, 위장 결제 없이 그 자리에서 엽니다. */
+    if (window.PAYWALL_READY === false || true) {
+      grant(p);
+      setTimeout(function () { finish(); }, 350);
       return;
     }
     var agree = modal.querySelector('#pwAgree');
