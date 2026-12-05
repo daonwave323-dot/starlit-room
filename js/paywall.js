@@ -25,6 +25,16 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
+  /* 2026-12-05 (윤창 님 지시) — 수정구 갈래 단품은 아주 첫 결제만 1,900원, 그 뒤로는 2,900원 */
+  function firstOrb(id) {
+    if (!id || id.indexOf('orb-') !== 0 || id === 'orb-all') return false;
+    return !readOrders().some(function (o) { return o.status === 'paid'; });
+  }
+  function priceOf(id) {
+    var p = product(id);
+    if (!p) return 0;
+    return firstOrb(id) ? 1900 : p.price;
+  }
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function methodName(k) {
     for (var i = 0; i < METHODS.length; i++) if (METHODS[i].key === k) return METHODS[i].name;
@@ -122,13 +132,14 @@
     modal.querySelector('#pwSub').textContent = p.sub;
     /* 선택 추가(인장 · 연금술 단계 해석)가 담겨 있으면 금액에 함께 넣어 보여 줍니다. */
     var addonSum = (window.SEALS ? (window.SEALS.addonFor(id) + window.SEALS.alchemyFor(id)) : 0);
-    var total = p.price + addonSum;
+    var base = priceOf(id);
+    var total = base + addonSum;
     modal.querySelector('#pwAmt').textContent = won(total);
     modal.querySelector('#pwPay').textContent = window.PAYWALL_READY ? (won(total) + '원 결제하기') : '결제 준비 중';
     var addLine = modal.querySelector('#pwAddon');
     if (addLine) {
       if (addonSum) {
-        var parts = [won(p.price) + '원'];
+        var parts = [won(base) + '원'];
         if (window.SEALS && window.SEALS.alchemyFor(id)) parts.push('연금술 단계 해석 ' + won(4900) + '원');
         if (window.SEALS && window.SEALS.addonFor(id)) {
           var sealAdd = window.SEALS.addonFor(id);
@@ -192,7 +203,7 @@
     var msg = modal.querySelector('#pwMsg');
     if (!agree.checked) { msg.textContent = '환불 규정 확인에 체크해야 결제할 수 있습니다.'; msg.classList.add('on'); return; }
     pane('doing');
-    modal.querySelector('#pwDoing').textContent = methodName(state.method) + '로 ' + won(p.price + (window.SEALS ? (window.SEALS.addonFor(p.id) + window.SEALS.alchemyFor(p.id)) : 0)) + '원을 확인하고 있습니다.';
+    modal.querySelector('#pwDoing').textContent = methodName(state.method) + '로 ' + won(priceOf(p.id) + (window.SEALS ? (window.SEALS.addonFor(p.id) + window.SEALS.alchemyFor(p.id)) : 0)) + '원을 확인하고 있습니다.';
 
     /* ------------------------------------------------------------------
        TODO: PG(포트원 · 토스페이먼츠) 결제 요청 지점
@@ -209,9 +220,10 @@
     var addonSeal = window.SEALS ? window.SEALS.addonFor(p.id) : 0;
     var addonAlchemy = window.SEALS ? window.SEALS.alchemyFor(p.id) : 0;
     var st = (window.SEALS && window.SEALS.state) ? window.SEALS.state() : null;
+    var pbase = priceOf(p.id);
     var order = {
       id: 'SL' + Date.now().toString(36).toUpperCase(),
-      product: p.id, name: p.ko, price: p.price + addonSeal + addonAlchemy, base: p.price,
+      product: p.id, name: p.ko, price: pbase + addonSeal + addonAlchemy, base: pbase,
       method: state.method, methodName: methodName(state.method),
       at: Date.now(), status: 'paid', trial: true
     };
@@ -276,7 +288,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
-  window.PAYWALL = { apply: apply, has: has, open: open, orders: readOrders, won: won };
+  window.PAYWALL = { apply: apply, has: has, open: open, orders: readOrders, won: won, priceOf: priceOf };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply(document); });
   else apply(document);
 }());

@@ -798,7 +798,8 @@
           deeper = '<div class="orb-lock">' +
             '<p class="ol-k">이어지는 풀이 ' + sec.length + '단</p>' +
             '<p class="ol-t">' + S.esc(sec[0].k || '자세한 풀이') + '부터 이어집니다.</p>' +
-            '<button class="ol-btn" type="button" data-orb-unlock>전문 풀이 보기 · 2,900원</button>' +
+            '<button class="ol-btn" type="button" data-orb-unlock>전문 풀이 보기 · ' +
+              ((window.PAYWALL && window.PAYWALL.priceOf) ? window.PAYWALL.won(window.PAYWALL.priceOf('orb-' + id)) : '2,900') + '원</button>' +
             '</div>';
           setTimeout(function () {
             var b = read.querySelector('[data-orb-unlock]');
