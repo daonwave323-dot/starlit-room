@@ -1749,7 +1749,7 @@
   function pushRecent(kind, ko, line) {
     if (!kind || ['today', 'sign', 'elements', 'chart'].indexOf(kind) < 0) return;
     var d = new Date();
-    var bucket = (kind === 'chart') ? 'elements' : kind;
+    var bucket = kind;
     var key = S.dateKey(d) + '|' + bucket;   /* 같은 날 같은 갈래는 한 줄만 */
     var list = recentList().filter(function (x) { return x && x.key !== key; });
     list.unshift({ key: key, kind: bucket, ko: ko || '', line: (line || '').slice(0, 50), at: Date.now() });
@@ -1772,7 +1772,13 @@
     var seen = {};
     list = list.filter(function (o) { if (seen[o.product]) return false; seen[o.product] = 1; return true; });
     var recs = readings();
-    var recent = recentList();
+    var recent = recentList().map(function (x) {
+      /* 예전에 '연금술' 칸에 함께 담기던 내 차트 기록을 제 칸으로 옮겨 읽습니다 */
+      if (x && x.kind === 'elements' && String(x.ko || '').indexOf('차트') >= 0) {
+        var c = {}; for (var k in x) c[k] = x[k]; c.kind = 'chart'; return c;
+      }
+      return x;
+    });
     var total = list.length + recs.length + recent.length;
 
     document.getElementById('top').innerHTML = '<div class="st-top-in">' +
@@ -1835,7 +1841,8 @@
       { id: 'today', ko: '오늘의 운세', btn: '오늘의 운세 열기', axis: 'today' },
       { id: 'tarot', ko: '지난 타로', btn: '타로 열기', axis: 'tarot' },
       { id: 'sign', ko: '별자리', btn: '별자리 열기', axis: 'sign' },
-      { id: 'elements', ko: '연금술 · 내 차트', btn: '연금술 열기', axis: 'elements' },
+      { id: 'chart', ko: '내 차트', btn: '내 차트 열기', axis: 'chart' },
+      { id: 'elements', ko: '연금술', btn: '연금술 열기', axis: 'elements' },
       { id: 'paid', ko: '산 풀이', btn: '종합 리포트 보기', axis: 'full' }
     ];
     SEC.forEach(function (s) {
