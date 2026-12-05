@@ -41,20 +41,20 @@
      mx·my = 세로 그림(9:16) — A안 사슬을 거는 지점(처마) */
   var NODES = [
     { id: 'astro',   ko: '점성술의 방', sub: '내 차트 · 별자리', icon: 'star',  href: '#/room/astro',
-      dx: 14.0, dy: 19.0, mx: 15.6, my: 12.2 },
+      dx: 14.0, dy: 19.0, mx: 15.9, my: 16.9, rot: -2.5, fs: 8 },
     { id: 'tarot',   ko: '타로의 방',   sub: '한 장 · 세 장',     icon: 'card',  href: '#/room/tarot',
-      dx: 83.4, dy: 34.6, mx: 84.6, my: 20.4 },
+      dx: 83.4, dy: 34.6, mx: 81.0, my: 23.3, rot: -2.5, fs: 9.5 },
     { id: 'dream',   ko: '해몽의 방',   sub: '간밤의 꿈',         icon: 'moon',  href: '#/room/dream',
-      dx: 86.2, dy: 63.4, mx: 74.4, my: 52.0 },
+      dx: 86.2, dy: 63.4, mx: 70.4, my: 52.9, rot: 2.0,  fs: 8.5 },
     { id: 'alchemy', ko: '연금술의 방', sub: '네 원소의 균형',    icon: 'flask', href: '#/room/alchemy',
-      dx: 11.8, dy: 63.6, mx: 24.0, my: 49.0 },
+      dx: 11.8, dy: 63.6, mx: 29.2, my: 53.2, rot: -2.0, fs: 8.5 },
     { id: 'shelf',   ko: '별빛 서재',   icon: 'book', href: '#/unified', main: true,
-      dx: 50.9, dy: 47.6, mx: 50.5, my: 30.2 }
+      dx: 50.9, dy: 47.6, mx: 50.2, my: 36.6, rot: -1.5, fs: 10 }
   ];
 
   function nodeHTML(n) {
     return '<a class="vlg-n' + (n.main ? ' vlg-n-main' : '') + '" href="' + n.href + '" data-vlg="' + n.id + '"' +
-      ' style="--dx:' + n.dx + '%;--dy:' + n.dy + '%;--mx:' + n.mx + '%;--my:' + n.my + '%">' +
+      ' style="--dx:' + n.dx + '%;--dy:' + n.dy + '%;--mx:' + n.mx + '%;--my:' + n.my + '%;--rot:' + (n.rot||0) + 'deg;--fs:' + ((n.fs||10) * 0.52) + 'vw">' +
       '<span class="vlg-hang" aria-hidden="true"><b></b><i></i></span>' +
       '<span class="vlg-plate">' +
         '<svg class="vlg-i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"' +
