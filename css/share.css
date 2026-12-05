@@ -1,4 +1,4 @@
-/* 달빛서재 · 공유 카드 시트 (2026-12-02) */
+/* 달빛 서재 · 공유 카드 시트 (2026-12-02) */
 .sh{position:fixed;inset:0;z-index:170;display:none}
 .sh.on{display:block}
 .sh-bg{position:absolute;inset:0;background:rgba(22,30,24,.62)}

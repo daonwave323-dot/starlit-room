@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""달빛서재 · 꿈해몽 정적 페이지 생성기 (2026-12-04)
+"""달빛 서재 · 꿈해몽 정적 페이지 생성기 (2026-12-04)
    ─────────────────────────────────────────────────────────────
    #/dream 해시 라우트는 크롤러가 개별 소재를 색인하지 못합니다.
    그래서 148개 소재를 /dream/<id>.html 한 장씩, 갈래 7장과 /dream/ 인덱스 1장을
@@ -35,7 +35,7 @@ def read_cfg():
     url = pick('url')
     if not url.endswith('/'):
         url += '/'
-    return {'name': pick('name') or '달빛서재', 'url': url}
+    return {'name': pick('name') or '달빛 서재', 'url': url}
 
 
 CFG = read_cfg()
@@ -189,7 +189,7 @@ def cat_chips(cur=None):
 def app_cta():
     return (f'<a class="btn dp-act" href="{APP}">내 꿈으로 찾기 — 꿈해몽 {len(ITEMS)}가지</a>\n'
             '<p class="dp-under">꿈에 나온 것 하나를 적으면 가까운 셋을 보여 줍니다. '
-            '달빛서재에서 무료로 봅니다.</p>')
+            '달빛 서재에서 무료로 봅니다.</p>')
 
 
 # ── 소재 한 장 ────────────────────────────────────────────────

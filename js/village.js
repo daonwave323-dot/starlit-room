@@ -70,11 +70,11 @@
       '<div class="vlg-world">' +
         '<picture class="vlg-pic">' +
           '<source media="(max-aspect-ratio: 1/1)" srcset="' + TALL + '">' +
-          '<img src="' + WIDE + '" alt="달빛서재의 마을 — 밤하늘 아래 관측탑과 서재, 네 채의 방" decoding="async">' +
+          '<img src="' + WIDE + '" alt="달빛 서재의 마을 — 밤하늘 아래 관측탑과 서재, 네 채의 방" decoding="async">' +
         '</picture>' +
         '<div class="vlg-ns">' + NODES.map(nodeHTML).join('') + '</div>' +
       '</div>' +
-      '<h1 class="vlg-t">달빛서재의 마을</h1>' +
+      '<h1 class="vlg-t">달빛 서재의 마을</h1>' +
       '<p class="vlg-hint">방을 누르면 들어갑니다</p>' +
     '</div>';
   }
@@ -139,7 +139,7 @@
     if (bar) { bar.hidden = true; bar.innerHTML = ''; }
 
     main.innerHTML = stageHTML();
-    document.title = '달빛서재의 마을';
+    document.title = '달빛 서재의 마을';
     fitStage();
     requestAnimationFrame(fitStage);
     window.removeEventListener('resize', onResize);

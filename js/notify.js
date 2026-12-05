@@ -1,4 +1,4 @@
-/* 달빛서재 · 오늘의 한 줄 + 알림 (2026-12-02)
+/* 달빛 서재 · 오늘의 한 줄 + 알림 (2026-12-02)
    정적 페이지라 앱이 꺼져 있을 때 밀어 주는 푸시는 없습니다.
    대신 ① 브라우저 알림 권한을 받아, 이 화면을 열었을 때 그날 첫 방문이면 알림을 띄웁니다.
         ② 권한이 없으면 대문 맨 위 '오늘의 운세' 카드로 다시 오게 합니다. */
@@ -41,7 +41,7 @@
     if (!supported() || Notification.permission !== 'granted' || !s.on) return false;
     if (!force && s.last === today()) return false;
     try {
-      new Notification('달빛서재 · 오늘의 운세', { body: line(), icon: 'static/luna/avatar-128.png', tag: 'starlit-daily' });
+      new Notification('달빛 서재 · 오늘의 운세', { body: line(), icon: 'static/luna/avatar-128.png', tag: 'starlit-daily' });
       s.last = today(); write(s);
       return true;
     } catch (e) { return false; }

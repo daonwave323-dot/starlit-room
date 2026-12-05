@@ -1,4 +1,4 @@
-/* 달빛서재 · 공유 카드 (2026-12-02)
+/* 달빛 서재 · 공유 카드 (2026-12-02)
    SNS에 계속 올릴 수 있는 카드 한 벌을 캔버스로 그립니다.
    - 규격 셋: 피드 4:5(1080×1350) · 스토리 9:16(1080×1920) · 정사각 1:1(1080×1080)
    - 종류 넷: 오늘의 운세 · 궁합 · 별자리 · 타로 (data.type 으로 자동)
@@ -84,7 +84,7 @@
   function header(ctx, W, data) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#1E3A31'; ctx.font = '700 40px ' + SERIF;
-    ctx.fillText('달빛서재', 84, 128);
+    ctx.fillText('달빛 서재', 84, 128);
     ctx.fillStyle = '#8C6B22'; ctx.font = '600 22px ' + SANS;
     ctx.fillText((data.kind || '오늘의 카드'), 84, 168);
     ctx.textAlign = 'right';
@@ -100,7 +100,7 @@
     ctx.beginPath(); ctx.moveTo(84, H - 176); ctx.lineTo(W - 84, H - 176); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = '#2F5445'; ctx.font = '700 26px ' + SANS;
-    ctx.fillText('달빛서재' + (noSite ? '' : ' · ' + SITE), 84, H - 118);
+    ctx.fillText('달빛 서재' + (noSite ? '' : ' · ' + SITE), 84, H - 118);
     ctx.fillStyle = '#8C9A93'; ctx.font = '400 21px ' + SANS;
     ctx.fillText('참고용입니다 · 결정은 언제나 당신의 몫', 84, H - 78);
     ctx.textAlign = 'right';
@@ -359,7 +359,7 @@
   function headCompact(ctx, W, x, y, data) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#1E3A31'; ctx.font = '700 38px ' + SERIF;
-    ctx.fillText('달빛서재', x, y);
+    ctx.fillText('달빛 서재', x, y);
     ctx.fillStyle = '#8C6B22'; ctx.font = '600 18px ' + SANS;
     ctx.fillText((data && data.kind) || '출생차트', x, y + 30);
     ctx.textAlign = 'right';
@@ -375,7 +375,7 @@
     ctx.beginPath(); ctx.moveTo(x, H - 84); ctx.lineTo(W - x, H - 84); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = '#2F5445'; ctx.font = '700 24px ' + SANS;
-    ctx.fillText('달빛서재' + (SITE ? ' · ' + SITE : ''), x, H - 46);
+    ctx.fillText('달빛 서재' + (SITE ? ' · ' + SITE : ''), x, H - 46);
     ctx.textAlign = 'right';
     ctx.fillStyle = '#8C9A93'; ctx.font = '400 18px ' + SANS;
     ctx.fillText('참고용입니다 · 결정은 언제나 당신의 몫', W - x, H - 46);
@@ -410,7 +410,7 @@
       ctx.beginPath(); ctx.moveTo(52, H - 66); ctx.lineTo(W - 52, H - 66); ctx.stroke();
       ctx.textAlign = 'left';
       ctx.fillStyle = '#2F5445'; ctx.font = '700 18px ' + SANS;
-      ctx.fillText('달빛서재' + (SITE ? ' · ' + SITE : ''), 52, H - 38);
+      ctx.fillText('달빛 서재' + (SITE ? ' · ' + SITE : ''), 52, H - 38);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#8C6B22'; ctx.font = '600 17px ' + SANS;
       ctx.fillText('참고용입니다 · 결정은 언제나 당신의 몫', W - 52, H - 38);
@@ -555,7 +555,7 @@
 
   /* ---------- 문구 ---------- */
   function hashtags(data) {
-    var base = ['#달빛서재', '#루나의서재'];
+    var base = ['#달빛 서재', '#루나의서재'];
     if (data.type === 'chart') return base.concat(['#출생차트', '#점성술', '#별자리']).slice(0, 5);
     if (data.type === 'love') return base.concat(['#궁합', '#우리사이', '#별자리궁합']).slice(0, 5);
     if (data.type === 'sign') return base.concat(['#별자리', '#오늘의운세', '#성격']).slice(0, 5);
@@ -696,7 +696,7 @@
   function nameOf(fmt) {
     var d = state.data || {};
     var tag = d.type || 'card';
-    return '달빛서재-' + tag + '-' + fmt + '-' + new Date().toISOString().slice(0, 10) + '.png';
+    return '달빛 서재-' + tag + '-' + fmt + '-' + new Date().toISOString().slice(0, 10) + '.png';
   }
   function dl(blob, name) {
     var url = URL.createObjectURL(blob);
@@ -737,7 +737,7 @@
       var f = null;
       try { f = new File([blob], nameOf(state.fmt), { type: 'image/png' }); } catch (e) { f = null; }
       if (f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share) {
-        navigator.share({ files: [f], title: '달빛서재', text: caption(state.data) }).catch(function () {
+        navigator.share({ files: [f], title: '달빛 서재', text: caption(state.data) }).catch(function () {
           dl(blob, nameOf(state.fmt)); msg('공유 창이 닫혀 이미지로 저장했습니다.');
         });
       } else {
