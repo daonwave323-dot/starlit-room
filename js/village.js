@@ -41,7 +41,7 @@
      mx·my = 세로 그림(9:16) — A안 사슬을 거는 지점(처마) */
   var NODES = [
     { id: 'astro',   ko: '점성술의 방', sub: '내 차트 · 별자리', icon: 'star',  href: '#/room/astro',
-      dx: 14.0, dy: 19.0, mx: 27.6, my: 16.5, rot: -3.0, fs: 8 },
+      dx: 14.0, dy: 19.0, mx: 22.4, my: 16.8, rot: -3.0, fs: 8 },
     { id: 'tarot',   ko: '타로의 방',   sub: '한 장 · 세 장',     icon: 'card',  href: '#/room/tarot',
       dx: 83.4, dy: 34.6, mx: 80.6, my: 23.3, rot: -2.5, fs: 9.5 },
     { id: 'dream',   ko: '해몽의 방',   sub: '간밤의 꿈',         icon: 'moon',  href: '#/room/dream',
