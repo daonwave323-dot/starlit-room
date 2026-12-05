@@ -1,5 +1,5 @@
 /* 달빛서재 — 설치형 앱(PWA) 최소 서비스 워커 */
-const CACHE = 'starlit-v1';
+const CACHE = 'dalbit-v1';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
 });
