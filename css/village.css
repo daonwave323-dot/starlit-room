@@ -1,7 +1,16 @@
 /* =========================================================
-   별빛 서재 · 마을 (2026-12-06 · 라이브)
-   그림 한 장을 화면 가득 덮고, 그 위에 방 이름패 다섯 개.
-   색·서체는 css/app.css 변수를 그대로 — 그라데이션·글로우·그림자 없음.
+   별빛 서재 · 마을 (2026-12-06)
+   그림 한 장을 화면 가득 덮고, 그 위에 방 간판 다섯 개.
+   색은 그림의 야간 팔레트(청회색·촛불 금빛) 안에서만 씁니다.
+
+   ── 간판 2안 (2026-12-06 · 기기별로 갈라 씀) ────────────────
+   · B안 — 청동·석재 명판 (이 파일의 기본값 / 가로 그림 / 넓은 화면)
+       문 옆 벽이나 상인방에 박힌 판. 테두리 홈, 옆 못 장식, 새긴 글자.
+       좌표(--dx·--dy) = 명판의 중심.
+   · A안 — 처마에 매단 나무 간판 (아래 @media (max-aspect-ratio:1/1) / 세로 그림 / 좁은 화면)
+       사슬 두 줄로 처마에 매달린 나무 판. 금박 테두리·못·모서리 장식, 금박 글자.
+       좌표(--mx·--my) = 사슬을 거는 지점(처마). 간판은 그 52px 아래에 매달립니다.
+   그림이 바뀌는 지점(1:1)에서 간판도 함께 바뀝니다 — 노드·이동 경로는 한 벌 그대로.
    ========================================================= */
 
 /* 마을에 있는 동안은 앱 머리글·하단 탭을 감춥니다(지도로 돌아가면 복귀) */
@@ -14,7 +23,7 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
 
 .vlg{position:fixed;inset:0;overflow:hidden;background:#0B1220;touch-action:manipulation}
 .vlg a{text-decoration:none;-webkit-tap-highlight-color:transparent}
-.vlg :focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.vlg :focus-visible{outline:2px solid var(--cream);outline-offset:4px}
 
 /* 그림 — 화면 비율에 맞춰 덮습니다(잘리되 늘어나지 않음).
    노드 좌표가 그림 좌표와 같아야 하므로, 그림과 노드를 같은 상자(.vlg-world)에 둡니다. */
@@ -26,29 +35,76 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
 .vlg-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .vlg-ns{position:absolute;inset:0}
 
-/* 방 이름패 — 그림 위에 얹는 눌리는 자리(높이 44 이상) */
+/* ---------- 간판 공통 자리 ---------- */
 .vlg-n{position:absolute;transform:translate(-50%,-50%);
-  left:clamp(78px,var(--dx),calc(100% - 78px));top:var(--dy);
-  display:inline-flex;align-items:center;gap:7px;
-  min-height:44px;padding:0 14px 0 11px;
-  border:1px solid rgba(201,183,138,.95);border-radius:999px;
-  background:#FFFDF8;color:var(--deep);
-  font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
-  transition:background .14s ease}
-.vlg-n:hover{background:#F4E4BE}
-.vlg-n:active{background:var(--cream2)}
-.vlg-i{flex:0 0 auto;color:var(--gold-d)}
-.vlg-l{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
-.vlg-l b{font-family:var(--serif);font-size:14px;font-weight:700}
-.vlg-l i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--gold-d);line-height:1.2}
+  left:clamp(74px,var(--dx),calc(100% - 74px));top:var(--dy);
+  display:inline-flex;white-space:nowrap;line-height:1}
+.vlg-plate{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:filter .16s ease, box-shadow .16s ease}
+.vlg-l{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.vlg-i{flex:0 0 auto}
 
-/* 서재 — 네 방의 현관. 가운데 한 곳만 금색으로 채워 눈이 먼저 닿게 */
-.vlg-n-main{min-height:48px;padding:0 17px 0 13px;background:var(--gold-d);border-color:#F4E4BE;color:var(--cream)}
-.vlg-n-main:hover{background:#7A5C1B}
-.vlg-n-main:active{background:#6B5017}
-.vlg-n-main .vlg-i{color:#F4E4BE}
-.vlg-n-main .vlg-l b{font-size:15px;color:var(--cream)}
-.vlg-n-main .vlg-l i{color:#F4E4BE;opacity:.9}
+/* =========================================================
+   B안 · 청동·석재 명판 — 문 옆 벽·상인방에 박힌 판
+   ========================================================= */
+.vlg-hang{display:none}
+
+.vlg-plate{min-height:44px;padding:6px 20px 7px 17px;
+  border:2px solid #8C7139;border-radius:2px;
+  background:
+    linear-gradient(180deg,rgba(255,226,170,.16) 0%,rgba(255,226,170,.02) 40%,rgba(0,0,0,.32) 100%),
+    repeating-linear-gradient(46deg,rgba(255,255,255,.028) 0 2px,rgba(0,0,0,.065) 2px 5px),
+    linear-gradient(164deg,#46443A 0%,#33322B 55%,#26251E 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.72),
+    inset 0 0 0 2px rgba(255,222,160,.20),
+    inset 0 3px 6px rgba(0,0,0,.55),
+    inset 0 -1px 0 rgba(255,226,170,.16),
+    0 1px 0 rgba(0,0,0,.9),
+    0 3px 7px rgba(0,0,0,.55),
+    0 12px 24px -12px rgba(0,0,0,.9),
+    0 0 20px -6px rgba(255,170,70,.22)}
+/* 판 안의 새김 홈 + 좌우 못 */
+.vlg-plate::before{content:"";position:absolute;inset:5px;border:1px solid rgba(0,0,0,.55);border-radius:1px;
+  box-shadow:inset 0 1px 0 rgba(255,235,195,.10),0 1px 0 rgba(255,235,195,.08);pointer-events:none}
+.vlg-plate::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle 2.6px at 9px 50%,#F2DCA6 0 42%,#7E6229 66%,rgba(0,0,0,0) 100%),
+    radial-gradient(circle 2.6px at calc(100% - 9px) 50%,#F2DCA6 0 42%,#7E6229 66%,rgba(0,0,0,0) 100%)}
+
+/* 새긴 글자 — 돌에 파인 느낌으로 위는 그늘, 아래는 빛 */
+.vlg-l i{display:none}
+.vlg-l b{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.12em;
+  color:#E6D2A4;
+  text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(255,244,215,.20)}
+.vlg-i{width:14px;height:14px;color:#C4A874;
+  filter:drop-shadow(0 -1px 0 rgba(0,0,0,.75)) drop-shadow(0 1px 0 rgba(255,240,205,.14))}
+
+.vlg-n:hover .vlg-plate{border-color:#B08F4C;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.72),inset 0 0 0 2px rgba(255,222,160,.28),
+    inset 0 3px 6px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,226,170,.2),
+    0 1px 0 rgba(0,0,0,.9),0 3px 7px rgba(0,0,0,.55),0 12px 26px -12px rgba(0,0,0,.9),
+    0 0 26px -4px rgba(255,180,80,.4)}
+.vlg-n:active .vlg-plate{filter:brightness(1.2)}
+
+/* 가운데 성당 — 별빛 서재. 청동에 금을 입힌 판 하나만 밝게 */
+.vlg-n-main .vlg-plate{min-height:48px;padding:6px 24px 7px 20px;border-color:#C09A50;
+  background:
+    linear-gradient(180deg,rgba(255,224,160,.24) 0%,rgba(255,214,140,.05) 46%,rgba(0,0,0,.34) 100%),
+    repeating-linear-gradient(46deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.055) 2px 5px),
+    linear-gradient(164deg,#5E4728 0%,#45351F 58%,#332714 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.6),
+    inset 0 0 0 2px rgba(255,226,170,.30),
+    inset 0 3px 6px rgba(0,0,0,.5),
+    inset 0 -1px 0 rgba(255,226,170,.22),
+    0 1px 0 rgba(0,0,0,.9),
+    0 4px 9px rgba(0,0,0,.55),
+    0 14px 28px -14px rgba(0,0,0,.9),
+    0 0 30px -6px rgba(255,175,70,.5)}
+.vlg-n-main .vlg-l b{font-size:15.5px;letter-spacing:.16em;color:#F8E7BC;
+  text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,248,220,.26)}
+.vlg-n-main .vlg-i{width:15px;height:15px;color:#F0D194}
 
 /* 위 — 마을 이름 · 지도로 */
 .vlg-t{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 21px);transform:translateX(-50%);
@@ -57,30 +113,115 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
 .vlg-back{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:4;
   display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;
   border:1px solid rgba(201,183,138,.9);border-radius:999px;
-  background:rgba(251,243,220,.94);color:var(--deep);font-size:12.5px;font-weight:800}
+  background:rgba(251,243,220,.94);color:var(--deep);font-size:13.5px;font-weight:800}
 .vlg-back:active{background:var(--cream2)}
 
 /* 아래 — 한 줄 안내 */
 .vlg-hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);
-  z-index:3;padding:7px 15px;border-radius:999px;background:rgba(18,29,24,.6);
-  color:rgba(251,243,220,.9);font-size:11.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  z-index:3;padding:8px 16px;border-radius:999px;background:rgba(12,20,30,.66);
+  color:rgba(251,243,220,.94);font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 
-/* 세로 화면 — 세로 그림(9:16)으로 바꾸고 좌표도 세로 그림 기준으로 */
+@media (min-width:700px){
+  .vlg-plate{min-height:46px;padding:6px 22px 7px 19px}
+  .vlg-l b{font-size:14.5px}
+  .vlg-n-main .vlg-l b{font-size:16.5px}
+  .vlg-i{width:15px;height:15px}
+  .vlg-back{font-size:14px}
+  .vlg-hint{font-size:13.5px}
+}
+
+/* =========================================================
+   A안 · 처마에 매단 나무 간판 — 세로 그림(1:1 이하)에서만
+   좌표는 사슬을 거는 지점. 간판은 그 52px 아래(사슬 30 + 판 높이 반 23).
+   ========================================================= */
+@media (max-aspect-ratio:1/1){
+
+  .vlg-n{left:clamp(72px,var(--mx),calc(100% - 72px));top:calc(var(--my) + 52px)}
+  .vlg-l{align-items:flex-start}
+  .vlg-l i{display:block}
+
+  /* 사슬 두 줄 — 위 한 점에서 판의 위 모서리 양쪽으로 벌어집니다 */
+  .vlg-hang{display:block;position:absolute;left:50%;bottom:100%;width:0;height:0;z-index:1}
+  .vlg-hang::before,.vlg-hang::after{content:"";position:absolute;left:0;top:-30px;width:2.5px;height:34px;
+    border-radius:1px;transform-origin:top center;
+    background:repeating-linear-gradient(180deg,#33260F 0 1px,#D9BC80 1px 3px,#8A6F3E 3px 4px,#2A1F12 4px 5px);
+    box-shadow:0 0 1px rgba(0,0,0,.9)}
+  .vlg-hang::before{transform:rotate(35deg)}
+  .vlg-hang::after{transform:rotate(-35deg)}
+  /* 사슬이 만나는 고리 — 화면 밖으로 밀린 간판은 놋쇠 팔로 벽까지 이어집니다 */
+  .vlg-hang b{position:absolute;top:-31px;height:3px;left:calc(-1 * var(--arm,0px));right:0;
+    border-radius:2px;background:linear-gradient(180deg,#D9BC80 0%,#8A6F3E 55%,#4A3A20 100%);
+    box-shadow:0 1px 0 rgba(0,0,0,.75)}
+  .vlg-hang i{position:absolute;left:calc(-1 * var(--arm,0px) - 3.5px);top:-34px;width:7px;height:7px;
+    border-radius:50%;border:1px solid #D3B478;background:#2A1D12;box-shadow:0 0 7px rgba(255,190,90,.55)}
+
+  /* 나무 판 — 결이 살아 있는 어두운 목재 + 촛불빛 */
+  .vlg-plate{min-height:46px;padding:5px 15px 6px 12px;border:1px solid #C7A365;border-radius:2px;
+    background:
+      linear-gradient(180deg,rgba(255,214,150,.16) 0%,rgba(255,214,150,0) 38%,rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(91deg,rgba(255,224,170,.04) 0 1px,rgba(0,0,0,.13) 1px 2px,rgba(0,0,0,0) 2px 9px),
+      linear-gradient(168deg,#4B3724 0%,#3A2A1B 55%,#2B1F14 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,232,180,.30),
+      inset 0 -10px 16px -12px rgba(0,0,0,.95),
+      0 3px 8px -2px rgba(0,0,0,.60),
+      0 0 26px -6px rgba(255,166,60,.30)}
+  /* 금박 테두리 한 줄 + 모서리 못 네 개 */
+  .vlg-plate::before{content:"";position:absolute;inset:4px;border:1px solid rgba(214,176,104,.55);border-radius:1px;
+    pointer-events:none;
+    background:
+      radial-gradient(circle 2px at 0 0,#EFD08C 60%,rgba(0,0,0,0) 62%),
+      radial-gradient(circle 2px at 100% 0,#EFD08C 60%,rgba(0,0,0,0) 62%),
+      radial-gradient(circle 2px at 0 100%,#EFD08C 60%,rgba(0,0,0,0) 62%),
+      radial-gradient(circle 2px at 100% 100%,#EFD08C 60%,rgba(0,0,0,0) 62%)}
+  /* 사슬이 닿는 자리의 놋쇠 장식 */
+  .vlg-plate::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;pointer-events:none;
+    transform:translateX(-50%) rotate(45deg);border-radius:1px;
+    background:linear-gradient(135deg,#F3D89B 0%,#C29C50 55%,#8A6A2A 100%);
+    box-shadow:0 0 0 1px #5B4522,0 0 10px -1px rgba(255,190,90,.55)}
+
+  /* 금박 글자 */
+  .vlg-l b{font-family:var(--serif);font-size:14.5px;font-weight:700;letter-spacing:.06em;
+    color:#F6DFAE;
+    background:linear-gradient(180deg,#FFF8E0 0%,#F3D694 38%,#D8B25C 72%,#EBD79F 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+  .vlg-l i{font-style:normal;margin-top:3px;font-family:var(--serif);font-size:11px;font-weight:400;
+    letter-spacing:.10em;color:#DDBF84;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+  .vlg-i{width:16px;height:16px;color:#DFBE7C;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+
+  .vlg-n:hover .vlg-plate{border-color:#E4C580;
+    box-shadow:inset 0 1px 0 rgba(255,232,180,.34),inset 0 -10px 16px -12px rgba(0,0,0,.95),
+      0 3px 8px -2px rgba(0,0,0,.6),0 0 34px -4px rgba(255,176,70,.46)}
+  .vlg-n:active .vlg-plate{filter:brightness(1.16)}
+
+  /* 별빛 서재 — 성당 현관 위, 가장 밝은 금박 간판 */
+  .vlg-n-main .vlg-plate{min-height:50px;padding:5px 18px 6px 15px;border-color:#EBD08A;
+    background:
+      linear-gradient(180deg,rgba(255,220,160,.22) 0%,rgba(255,214,150,.03) 40%,rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(91deg,rgba(255,224,170,.06) 0 1px,rgba(0,0,0,.16) 1px 2px,rgba(0,0,0,0) 2px 7px),
+      linear-gradient(168deg,#5A4227 0%,#412F1C 55%,#2E2115 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,238,195,.34),
+      inset 0 -10px 16px -12px rgba(0,0,0,.95),
+      0 3px 9px -2px rgba(0,0,0,.6),
+      0 0 34px -3px rgba(255,180,70,.50)}
+  .vlg-n-main .vlg-l b{font-size:16px;letter-spacing:.10em}
+  .vlg-n-main .vlg-i{width:17px;height:17px;color:#F0D79B}
+
+  /* 좁은 화면 안내 글자 — 손에 들고 읽는 크기 */
+  .vlg-back{font-size:14px}
+  .vlg-hint{font-size:14px;padding:9px 17px}
+  .vlg-t{top:calc(env(safe-area-inset-top) + 23px);font-size:12px;letter-spacing:.14em}
+}
+
+/* 세로 화면 — 세로 그림(9:16)으로 바꿉니다 */
 @media (max-aspect-ratio:1/1){
   .vlg-world{width:max(100vw,calc(100vh * 9 / 16));
     width:max(100vw,calc(100dvh * 9 / 16));
     aspect-ratio:9/16}
-  .vlg-n{left:clamp(70px,var(--mx),calc(100% - 70px));top:var(--my)}
-  .vlg-t{top:calc(env(safe-area-inset-top) + 23px);font-size:12px;letter-spacing:.14em}
-}
-
-@media (min-width:700px){
-  .vlg-n{min-height:46px;padding:0 16px 0 12px;font-size:13.5px}
-  .vlg-l b{font-size:15px}
-  .vlg-n-main{min-height:50px}
-  .vlg-n-main .vlg-l b{font-size:16px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .vlg-n{transition:none}
+  .vlg-plate{transition:none}
 }
