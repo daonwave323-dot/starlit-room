@@ -19,7 +19,9 @@
     try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) {}
   }
   function signedIn() { var s = session(); return !!(s && s.name); }
-  function needed() { return on() && !signedIn(); }
+  /* 2026-12-05 (윤창 님 지시) — 카카오·구글 키가 등록되기 전에는 로그인 단계를 끼우지 않습니다.
+     키를 넣고 window.SSO_READY = true 를 켜면 그때부터 결제 앞에 로그인이 붙습니다. */
+  function needed() { return on() && window.SSO_READY === true && !signedIn(); }
 
   var PROVIDERS = [
     { key: 'kakao', ko: '카카오로 시작하기', mark: 'K', color: '#F5E1A4', ink: '#3A2A1E' },
