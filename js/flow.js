@@ -2149,7 +2149,10 @@
     fromHash();
   });
 
-  if (!fromHash()) home();
+  if (!fromHash()) {
+    if (window.STARLIT_VILLAGE) { window.STARLIT_VILLAGE.mount(); }
+    else { home(); }
+  }
 
   /* 화면 껍데기(탭·드로어)가 부르는 손잡이 — 한 곳에만 둡니다 */
   window.STARLIT_FLOW = {
