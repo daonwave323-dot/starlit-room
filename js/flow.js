@@ -639,15 +639,16 @@
         '</div>' +
         '</div>' +
         '</div>' +
-        '<p class="orb-hint" data-orb-hint>위에서 고민을 고르고, 수정구를 문질러 보세요. 몇 번이든 괜찮아요.</p>';
+        '<p class="orb-hint" data-orb-hint>아래에서 고민을 고르고, 수정구를 문질러 보세요. 몇 번이든 괜찮아요.</p>';
 
-      var body = pick + scene +
+      /* 2026-12-05 (윤창 님 지시) — 수정구 그림을 맨 위로 올리고, 위쪽 여백을 줄입니다. */
+      var body = '<div class="orb-page">' + scene + pick +
         '<div class="op-read" data-op-read>' +
         freeBody + lockPart +
         '<div class="op-foot">' + shareBtn({ type: 'tarot', kind: '오늘의 운세', cards: [], line: d.line, sub: d.band, art: null }) +
         '<button class="op-again" type="button" data-orb-replay>수정구 다시 문지르기</button>' +
         '<a class="op-again" href="#/today/daily" style="display:block;text-align:center;text-decoration:none">오늘의 운세 여섯 항목 보기</a></div>' +
-        '</div>';
+        '</div></div>';
 
       return [pageStep({
         k: '', body: body,

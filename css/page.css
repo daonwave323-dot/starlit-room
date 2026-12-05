@@ -631,3 +631,9 @@ body.onepage .st-main{padding-bottom:44px}
 .orb-pop-x{flex:1}
 
 .orb-pop-tip{margin:8px 0 0;font-size:9.5px;line-height:1.55;color:#8E8676}
+
+/* 2026-12-05 (윤창 님 지시) — 수정구 화면은 그림이 맨 위, 상단 여백을 줄입니다 */
+.orb-page{margin-top:-14px}
+.orb-page .orb-scene{margin:0 0 12px}
+.orb-page .orb-hint{margin:8px 0 10px}
+@media (max-width:430px){ .orb-page{margin-top:-12px} }
