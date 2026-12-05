@@ -75,11 +75,6 @@
         '<div class="vlg-ns">' + NODES.map(nodeHTML).join('') + '</div>' +
       '</div>' +
       '<h1 class="vlg-t">별빛서재의 마을</h1>' +
-      '<a class="vlg-back" href="#/map">' +
-        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"' +
-        ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M10 6l-6 6 6 6"/><path d="M4 12h16"/></svg>' +
-        '<span>지도로</span></a>' +
       '<p class="vlg-hint">방을 누르면 들어갑니다</p>' +
     '</div>';
   }
