@@ -251,7 +251,7 @@
     var d = F.dayScore(new Date(), sid);
     return '<button class="home-orb" type="button" data-axis="today" data-sub="me" aria-label="수정구 열기">' +
       '<div class="ho-img"><img src="assets/img/poses/orb-peek.jpg" alt="수정구에 손을 얹은 루나"></div>' +
-      '<div class="ho-say"><p class="k">루나</p>' +
+      '<div class="ho-say"><p class="k">루나의 수정구</p>' +
       '<p class="t">' + S.esc(d.line) + '</p>' +
       '<div class="ho-score"><b>' + d.score + '</b><i>°</i><span>' + S.esc(d.band) + '</span></div>' +
       '<p class="s">매일 수정구를 문질러 보세요. 그러면 오늘의 온도를 알 수 있습니다.</p></div>' +
@@ -616,14 +616,15 @@
         '</div>' +
         '</div>';
 
-      var scene = '<div class="orb-scene' + (doneBefore ? ' done' : '') + '" data-orb>' +
+      /* 2026-12-05 (윤창 님 지시) — 하루 한 번 제한을 없앴습니다. 갈래마다, 문지를 때마다 새로 뽑힙니다. */
+      var scene = '<div class="orb-scene" data-orb>' +
         '<div class="orb-stage">' +
         '<img class="orb-art" src="assets/img/poses/orb-peek.jpg" alt="수정구에 손을 얹은 루나">' +
         '<img class="orb-alt" src="assets/img/poses/orb-surprise.jpg" alt="" aria-hidden="true">' +
         '<span class="orb-ball"><i class="orb-swirl"></i></span>' +
         '<span class="orb-glow"></span>' +
         '<span class="orb-flash"></span>' +
-        (doneBefore ? '' : '<button class="orb-hit" type="button" data-orb-hit aria-label="수정구를 문질러 주세요"></button>') +
+        '<button class="orb-hit" type="button" data-orb-hit aria-label="수정구를 문질러 주세요"></button>' +
         '</div>' +
         '<div class="orb-pop" data-orb-pop role="dialog" aria-label="수정구의 답">' +
         '<p class="orb-pop-k" data-orb-pop-k>수정구의 답</p>' +
@@ -638,13 +639,14 @@
         '</div>' +
         '</div>' +
         '</div>' +
-        '<p class="orb-hint" data-orb-hint>' + (doneBefore ? '<b>하루에 한 번</b>, 고민을 고르고 수정구를 문질러 보세요.' : '위에서 고민을 고르고, 수정구를 문질러 보세요') + '</p>';
+        '<p class="orb-hint" data-orb-hint>위에서 고민을 고르고, 수정구를 문질러 보세요. 몇 번이든 괜찮아요.</p>';
 
-      var body = (doneBefore ? '' : pick) + scene +
-        '<div class="op-read' + (doneBefore ? ' on' : '') + '" data-op-read>' +
+      var body = pick + scene +
+        '<div class="op-read" data-op-read>' +
         freeBody + lockPart +
         '<div class="op-foot">' + shareBtn({ type: 'tarot', kind: '오늘의 운세', cards: [], line: d.line, sub: d.band, art: null }) +
-        '<button class="op-again" type="button" data-orb-replay>수정구 다시 문지르기</button></div>' +
+        '<button class="op-again" type="button" data-orb-replay>수정구 다시 문지르기</button>' +
+        '<a class="op-again" href="#/today/daily" style="display:block;text-align:center;text-decoration:none">오늘의 운세 여섯 항목 보기</a></div>' +
         '</div>';
 
       return [pageStep({
@@ -1814,7 +1816,8 @@
 
   function builderOf(axis, sub) {
     if (axis === 'today') {
-      if (sub === 'me') return makeToday();
+      /* 2026-12-05 (윤창 님 지시) — 대표 화면은 수정구, 열두 별자리 운세는 #/today/daily */
+      if (!sub || sub === 'me') return makeToday();
       var dsub = (sub && S.SIGNS.indexOf(sub) >= 0) ? sub : null;
       return function () {
         return (window.DAILY ? window.DAILY.make(rebuild, dsub) : makeToday()());

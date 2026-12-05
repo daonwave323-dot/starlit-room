@@ -7,7 +7,7 @@
    값은 이 파일에서만 고칩니다. */
 window.CATALOG = {
   categories: [
-    { id: 'today', ko: '오늘의 운세', sub: '오늘 하늘을 내 자리로', art: 'assets/img/poses/lantern.jpg', tone: 'warm' },
+    { id: 'today', ko: '루나의 수정구', sub: '고민을 고르고 수정구를 문질러 보세요', art: 'assets/img/poses/lantern.jpg', tone: 'warm' },
     { id: 'tarot', ko: '타로', sub: '78장에서 한 장 또는 세 장', art: 'assets/img/poses/card-fan.jpg', tone: 'deep' },
     { id: 'sign', ko: '별자리', sub: '12별자리 해설과 올해', art: 'assets/img/poses/skymap.jpg', tone: 'night' },
     { id: 'saju', ko: '내 차트', sub: '사주와 출생차트', art: 'assets/img/poses/staff.jpg', tone: 'warm' },

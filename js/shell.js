@@ -58,7 +58,7 @@
   /* ── 하단 탭 ────────────────────────────────────────────── */
   var TABS = [
     { id: 'home', ko: '홈', ic: 'home' },
-    { id: 'today', ko: '오늘의 운세', ic: 'today' },
+    { id: 'today', ko: '수정구', ic: 'today' },
     { id: 'tarot', ko: '타로', ic: 'tarot' },
     { id: 'library', ko: '보관함', ic: 'library' }
   ];
