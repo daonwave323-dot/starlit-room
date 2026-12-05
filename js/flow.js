@@ -1041,6 +1041,7 @@
       }) +
         (function () {
           /* 2026-12-05 — 오늘 온도는 수정구에서 이리로 옮겨 온 한 덩어리입니다 */
+          var ch = ctx.chart;
           var dsid = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].sign : 'aquarius';
           var dd = F.dayScore(new Date(), dsid);
           return scoreVisual(dd.score, dd.band, dd.line, '오늘의 결');
