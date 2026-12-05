@@ -138,7 +138,7 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
 
   .vlg-n{left:clamp(64px,var(--mx),calc(100% - 64px));top:calc(var(--my) + 24px)}
   .vlg-l{align-items:flex-start}
-  .vlg-l i{display:block}
+  .vlg-l i{display:none}  /* 밑에 붙던 부가 설명은 빼고 방 이름만 */
 
   /* 판은 건물 벽에 쇠 거치대로 붙인 낡은 나무판 — 위쪽 중앙에서 벽으로 이어집니다 */
   .vlg-hang{display:block;position:absolute;left:50%;bottom:100%;width:0;height:0;z-index:-1}
@@ -149,7 +149,7 @@ body.st-village .st-main > .st-scr{padding:0;max-width:none;margin:0}
     background:radial-gradient(circle at 35% 30%,#6E5A34,#150F08 70%);
     box-shadow:0 0 3px rgba(0,0,0,.9)}
   /* 나무 판 — 결이 살아 있는 어두운 목재 + 촛불빛 */
-  .vlg-plate{min-height:38px;padding:4px 13px 5px 11px;border:1px solid rgba(126,96,54,.55);
+  .vlg-plate{min-height:34px;padding:4px 13px 4px 10px;border:1px solid rgba(126,96,54,.55);
     border-radius:1px;filter:saturate(.88);transform:rotate(-.7deg);
     /* 옛 목판 — 오래 비바람 맞은 결, 못 자국, 촛불에 살짝 비친 면 */
     background:
