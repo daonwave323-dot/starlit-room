@@ -1,4 +1,4 @@
-/* 별빛서재 · 궁합 — 종합 리포트(19,900)에 포함. 앞은 무료, 정밀과 12개월은 잠금
+/* 달빛서재 · 궁합 — 종합 리포트(19,900)에 포함. 앞은 무료, 정밀과 12개월은 잠금
    계산: engine/astro.js, 문장: data/synastry/synastry.js (window.SYN) */
 (function () {
   'use strict';

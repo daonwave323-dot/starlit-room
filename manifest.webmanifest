@@ -1,6 +1,6 @@
 {
-  "name": "별빛서재",
-  "short_name": "별빛서재",
+  "name": "달빛서재",
+  "short_name": "달빛서재",
   "description": "점성술과 타로. 내 차트와 오늘의 하늘을 한 페이지에서 읽습니다.",
   "lang": "ko",
   "start_url": "./",

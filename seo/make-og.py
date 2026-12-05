@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""별빛서재 · OG 카드(1200×675) 생성기  (2026-12-04)
+"""달빛서재 · OG 카드(1200×675) 생성기  (2026-12-04)
    X·카카오톡 등에 링크를 붙일 때 뜨는 미리보기 그림을 만듭니다.
    주소는 그림에 넣지 않습니다(주소가 바뀌어도 그림은 그대로 씁니다).
    실행: python3 seo/make-og.py
@@ -52,7 +52,7 @@ def draw_text(d, xy, text, f, fill, stroke=1):
     d.text(xy, text, font=f, fill=fill, stroke_width=stroke, stroke_fill=fill)
 
 
-def card(kind, title, sub, img_path, out_name, kicker='별빛서재'):
+def card(kind, title, sub, img_path, out_name, kicker='달빛서재'):
     im = Image.new('RGB', (W, H), CREAM)
     d = ImageDraw.Draw(im)
     # 이중 괘선
@@ -93,7 +93,7 @@ def card(kind, title, sub, img_path, out_name, kicker='별빛서재'):
 
     # 아래 한 줄
     d.line([(x, H - 96), (W - 66, H - 96)], fill=GOLD, width=2)
-    d.text((x, H - 72), '별빛서재 · STARLIT ROOM', font=font(F_SANS, 22), fill=(47, 84, 69))
+    d.text((x, H - 72), '달빛서재 · STARLIT ROOM', font=font(F_SANS, 22), fill=(47, 84, 69))
 
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, out_name)
@@ -108,7 +108,7 @@ def main():
          CARD_FAN, 'og-tarot.png')
     card('종합 리포트', '한 권으로', '오늘·별자리·차트를 겹쳐 읽은 한 권과 PDF 소장본.',
          WITCH, 'og-full.png')
-    card('오늘의 운세와 타로', '별빛서재', '하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 몇 줄 먼저 읽어 보세요.',
+    card('오늘의 운세와 타로', '달빛서재', '하나를 고르면 그 이야기가 한 페이지에 이어집니다. 무료로 몇 줄 먼저 읽어 보세요.',
          WITCH, 'og-home.png')
     card('별자리 이야기', '열두 별자리', '성격과 관계, 오늘 할 한 가지. 무료로 읽고 오늘의 운세와 궁합으로 이어집니다.',
          os.path.join(ROOT, 'assets/img/wheel-ornate.webp'), 'og-zodiac.png')

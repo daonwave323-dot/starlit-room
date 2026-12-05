@@ -1,5 +1,5 @@
 /* =========================================================
-   별빛 서재 · 통합 뽑기 (라이브, 2026-12-06)
+   달빛 서재 · 통합 뽑기 (라이브, 2026-12-06)
    서재는 방이 아니라 현관입니다 — 네 방이 낸 답을 한자리에 놓습니다.
    새로 점치지 않습니다. 이 기기에 남은 네 방의 답(보관함 기록)을 그대로 모아
    네 칸에 놓고, 마지막에 서재의 한 줄로 이어 붙입니다.
@@ -122,19 +122,28 @@
       chartStrip() +
       '<ul class="uni-cells">' + cells.map(cell).join('') + '</ul>' +
       close +
-      '<div class="op-foot"><button type="button" class="uni-home" data-uni-home>서재 지도로 돌아가기</button>' +
+      '<div class="op-foot"><button type="button" class="uni-home" data-uni-home>마을로 돌아가기</button>' +
       '<button type="button" class="uni-home" data-uni-lib>보관함 열기</button></div>' +
     '</div></div>';
 
-    main.addEventListener('click', function (e) {
-      if (e.target.closest('[data-uni-back]') || e.target.closest('[data-uni-home]')) {
-        if (window.STARLIT_FLOW) window.STARLIT_FLOW.home();
-        return;
-      }
-      if (e.target.closest('[data-uni-lib]')) {
-        if (window.STARLIT_FLOW) window.STARLIT_FLOW.library();
-      }
-    });
+    /* 뒤로·돌아가기는 상단 바(#top)에 있어서 main에 건 핸들러가 닿지 않았다.
+       문서 전체에 한 번만 걸어 두고, 서재 화면일 때만 반응한다. */
+    if (!window.__uniNavBound) {
+      window.__uniNavBound = true;
+      document.addEventListener('click', function (e) {
+        var here = document.querySelector('.uni-t');
+        if (!here) return;
+        if (e.target.closest('[data-uni-back]') || e.target.closest('[data-uni-home]')) {
+          e.preventDefault();
+          location.hash = '#/village';
+          return;
+        }
+        if (e.target.closest('[data-uni-lib]')) {
+          e.preventDefault();
+          if (window.STARLIT_FLOW) window.STARLIT_FLOW.library();
+        }
+      }, true);
+    }
 
     window.scrollTo(0, 0);
     if (window.SHELL) window.SHELL.sync();
