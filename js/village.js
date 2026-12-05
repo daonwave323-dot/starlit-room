@@ -45,7 +45,7 @@
     { id: 'tarot',   ko: '타로의 방',   sub: '한 장 · 세 장',     icon: 'card',  href: '#/room/tarot',
       dx: 83.4, dy: 34.6, mx: 80.6, my: 23.3, rot: -2.5, fs: 9.5 },
     { id: 'dream',   ko: '해몽의 방',   sub: '간밤의 꿈',         icon: 'moon',  href: '#/room/dream',
-      dx: 86.2, dy: 63.4, mx: 70.6, my: 52.6, rot: 2.0,  fs: 8.5 },
+      dx: 86.2, dy: 63.4, mx: 73.2, my: 59.6, rot: 1.5,  fs: 8.5 },
     { id: 'alchemy', ko: '연금술의 방', sub: '네 원소의 균형',    icon: 'flask', href: '#/room/alchemy',
       dx: 11.8, dy: 63.6, mx: 29.2, my: 52.9, rot: -2.0, fs: 8.5 },
     { id: 'shelf',   ko: '별빛 서재',   icon: 'book', href: '#/unified', main: true,
