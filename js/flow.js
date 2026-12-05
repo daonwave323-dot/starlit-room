@@ -642,9 +642,10 @@
         '<p class="orb-hint" data-orb-hint>아래에서 고민을 고르고, 수정구를 문질러 보세요. 몇 번이든 괜찮아요.</p>';
 
       /* 2026-12-05 (윤창 님 지시) — 수정구 그림을 맨 위로 올리고, 위쪽 여백을 줄입니다. */
+      /* 2026-12-05 (윤창 님 지시) — 무료로는 고른 고민의 답 하나만 보입니다.
+         오늘의 온도·달력·운세 항목은 수정구와 상관없으므로 이 화면에서 뺐습니다. */
       var body = '<div class="orb-page">' + scene + pick +
-        '<div class="op-read" data-op-read>' +
-        freeBody + lockPart +
+        '<div class="op-read" data-op-read></div>' +
         '<div class="op-foot">' + shareBtn({ type: 'tarot', kind: '오늘의 운세', cards: [], line: d.line, sub: d.band, art: null }) +
         '<button class="op-again" type="button" data-orb-replay>수정구 다시 문지르기</button>' +
         '<a class="op-again" href="#/today/daily" style="display:block;text-align:center;text-decoration:none">오늘의 운세 여섯 항목 보기</a></div>' +
@@ -748,6 +749,44 @@
     var glow = scene.querySelector('.orb-glow');
     var e = 0, dragging = false, lastX = 0, lastY = 0, fired = false;
 
+    /* 고른 고민의 답 하나만 그립니다. 아래층(전문)은 결제 뒤에 열립니다. */
+    function renderRead(id, ans, t) {
+      if (!read) return;
+      var sec = (ans && ans.sec) || [];
+      var ev = (ans && ans.ev) || [];
+      var head = '<div class="orb-card">' +
+        '<p class="oc-k">' + S.esc((t && t.ko) || '오늘의 고민') + '</p>' +
+        '<p class="oc-q">' + S.esc((t && t.q) || (ans && ans.t) || '') + '</p>' +
+        '<div class="oc-a">' + S.esc((ans && (ans.s || ans.a)) || '') + '</div>' +
+        (ev.length ? '<div class="oc-ev">' + ev.map(function (v) { return '<span class="ope">' + S.esc(v) + '</span>'; }).join('') + '</div>' : '') +
+        ((ans && ans.basis) ? '<p class="oc-basis">' + S.esc(ans.basis) + '</p>' : '') +
+        '</div>';
+      var deeper = '';
+      if (sec.length) {
+        var paidNow = !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('today'));
+        if (paidNow) {
+          deeper = sec.map(function (x) {
+            return '<div class="orb-card"><p class="oc-k">' + S.esc(x.k || '') + '</p>' +
+              '<div class="oc-a">' + S.esc(x.a || x.t || '') + '</div></div>';
+          }).join('');
+        } else {
+          deeper = '<div class="orb-lock">' +
+            '<p class="ol-k">이어지는 풀이 ' + sec.length + '단</p>' +
+            '<p class="ol-t">' + S.esc(sec[0].k || '자세한 풀이') + '부터 이어집니다.</p>' +
+            '<button class="ol-btn" type="button" data-orb-unlock>전문 풀이 보기 · 2,900원</button>' +
+            '</div>';
+          setTimeout(function () {
+            var b = read.querySelector('[data-orb-unlock]');
+            if (b) b.addEventListener('click', function () {
+              if (window.PAYWALL) window.PAYWALL.open('today');
+            });
+          }, 0);
+        }
+      }
+      read.innerHTML = head + deeper;
+      read.classList.add('on');
+    }
+
     function paint() {
       var v = Math.min(1, e);
       scene.style.setProperty('--e', v.toFixed(3));
@@ -778,6 +817,7 @@
               }).join('');
             }
             if (popBasis) popBasis.textContent = ans.basis || '';
+            renderRead(chosen, ans, t);
             try {
               localStorage.setItem('starlit.orb.last', JSON.stringify({
                 at: new Date().toISOString(), topic: chosen, q: t ? t.q : ans.t,
