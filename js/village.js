@@ -74,7 +74,7 @@
         '</picture>' +
         '<div class="vlg-ns">' + NODES.map(nodeHTML).join('') + '</div>' +
       '</div>' +
-      '<h1 class="vlg-t">달빛 서재의 마을</h1>' +
+      '<h1 class="vlg-t">달빛 서재</h1>' +
       '<p class="vlg-hint">방을 누르면 들어갑니다</p>' +
     '</div>';
   }
@@ -139,7 +139,7 @@
     if (bar) { bar.hidden = true; bar.innerHTML = ''; }
 
     main.innerHTML = stageHTML();
-    document.title = '달빛 서재의 마을';
+    document.title = '달빛 서재';
     fitStage();
     requestAnimationFrame(fitStage);
     window.removeEventListener('resize', onResize);
