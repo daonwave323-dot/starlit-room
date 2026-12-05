@@ -73,7 +73,7 @@
       '<main class="stage" id="stStage">' +
         '<div class="bg"><img id="stRoomImg" src="' + R.img + '" alt="" decoding="async"></div>' +
         '<div class="top">' +
-          '<button class="out" id="stOut" type="button" aria-label="밖으로 나가기 — 서재 지도로 돌아갑니다">' +
+          '<button class="out" id="stOut" type="button" aria-label="밖으로 나가기 — 마을로 돌아갑니다">' +
             '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"' +
             ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<path d="M6.5 20V9L12 5l5.5 4v11"/><path d="M10 20v-5.4h4V20"/><path d="M3.6 20h16.8"/></svg>' +
@@ -338,7 +338,7 @@
       if (!on) info.scrollTop = 0;
     });
 
-    /* ── 밖으로 나가기 — 어두워진 뒤 지도로 ──────────────── */
+    /* ── 밖으로 나가기 — 어두워진 뒤 마을로 ──────────────── */
     $('#stOut').addEventListener('click', function () {
       clearTimers();
       if (isReduce) { leave(); return; }
@@ -348,7 +348,9 @@
     });
     function leave() {
       document.body.classList.remove('st-room');
-      if (window.STARLIT_FLOW) window.STARLIT_FLOW.home();
+      /* 밖으로 나가면 마을 밤 그림으로 돌아갑니다(지도 아님) */
+      if (location.hash !== '#/village') location.hash = '#/village';
+      else if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.mount();
     }
   }
 
