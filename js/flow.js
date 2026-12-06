@@ -365,15 +365,16 @@
     document.getElementById('top').innerHTML = '<div class="st-top-in" style="grid-template-columns:1fr auto">' +
       '<span class="st-name" style="text-align:left;padding-left:8px">별빛 서재 · STARLIT ROOM</span>' +
       (window.SHELL ? window.SHELL.menuBtn() : '') + '</div>';
-    /* 홈은 지도 D2안입니다 — 가운데 서재 + 둘레의 네 방 (2026-12-06) */
-    main.innerHTML = '<div class="st-scr"><div id="mapHost"></div>' +
-      '<p class="st-note" style="margin-top:14px">지금은 결제 없이 모든 풀이를 열어 볼 수 있습니다. 결제를 연결하면 표시된 값으로 열립니다.</p>' +
-      '</div>';
-    var host = document.getElementById('mapHost');
-    if (window.STARLIT_MAP) window.STARLIT_MAP.mount(host, { base: location.pathname + location.search });
     var bar = document.getElementById('bar');
     bar.innerHTML = '';
     bar.hidden = true;
+    /* 대문은 마을 노드판입니다 — 밤 마을 그림 위에 방 이름표(노드) 다섯.
+       2026-12-06 사용자 결정: 지도 D안이 아니라 '마을 그림 → 노드 → 방' 순서입니다. */
+    if (window.STARLIT_VILLAGE) { window.STARLIT_VILLAGE.mount(); return; }
+    /* 마을 모듈이 없을 때만 옛 지도 판으로 물러섭니다 */
+    main.innerHTML = '<div class="st-scr"><div id="mapHost"></div></div>';
+    var host = document.getElementById('mapHost');
+    if (window.STARLIT_MAP) window.STARLIT_MAP.mount(host, { base: location.pathname + location.search });
     window.scrollTo(0, 0);
     if (window.SHELL) window.SHELL.sync();
   }
@@ -2156,6 +2157,14 @@
       if (window.STARLIT_UNIFIED) window.STARLIT_UNIFIED.mount();
       return true;
     }
+    if (parts[0] === 'oracle3') {
+      if (window.STARLIT_ORACLE3) window.STARLIT_ORACLE3.mount();
+      return true;
+    }
+    if (parts[0] === 'verse') {
+      if (window.STARLIT_VERSE) window.STARLIT_VERSE.mount();
+      return true;
+    }
     if (['today', 'tarot', 'sign', 'chart', 'full', 'love', 'sky', 'celebs', 'elements', 'dream'].indexOf(parts[0]) < 0) return false;
     openAxis(parts[0], parts[1] || null);
     return true;
@@ -2166,10 +2175,7 @@
     fromHash();
   });
 
-  if (!fromHash()) {
-    if (window.STARLIT_VILLAGE) { window.STARLIT_VILLAGE.mount(); }
-    else { home(); }
-  }
+  if (!fromHash()) home();
 
   /* 화면 껍데기(탭·드로어)가 부르는 손잡이 — 한 곳에만 둡니다 */
   window.STARLIT_FLOW = {

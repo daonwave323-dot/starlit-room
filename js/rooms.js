@@ -22,9 +22,15 @@ window.STARLIT_ROOMS = {
     introFree: '무료 꿈해몽',
     introRest: '어젯밤 꿈 한 줄로 풀이까지',
     greeting: [
-      '왔구나. 누우면 된다. 어젯밤 꿈이 아직 발끝에 매달려 있지 않느냐.',
-      '어젯밤 꿈을 한 줄로 적어 보라. 이야기는 끝까지 들어 다오.'
+      '왔구나. 신발은 문가에 두고 오너라.',
+      '어젯밤 꿈이 아직 발끝에 매달려 있지 않느냐.',
+      '한 줄이면 된다 — 이야기는 끝까지 들어 다오.'
     ],
+    face: {
+      meet: 'assets/img/faces/dream-meet.jpg',
+      listen: 'assets/img/faces/dream-listen.jpg',
+      surprise: 'assets/img/faces/dream-surprise.jpg'
+    },
     startLabel: '시작하기',
     input: {
       kind: 'text',
@@ -34,6 +40,7 @@ window.STARLIT_ROOMS = {
       cta: '바드에게 들려주기'
     },
     result: '풀이는 다음 단계에서 이어집니다.',
+    react: '…그 꿈이었나. 잠깐, 이야기를 이리 가져오라.',
     infoHead: '해몽의 방 — 바드, 류트를 든 음유시인',
     infoRows: [
       ['무료', '인사 · 꿈을 그대로 되짚기 · 꿈에서 가까운 셋 · 셋의 해설과 오늘 할 한 가지'],
@@ -57,9 +64,15 @@ window.STARLIT_ROOMS = {
     introFree: '무료 별자리',
     introRest: '생년월일시와 태어난 곳으로 오늘의 흐름까지',
     greeting: [
-      '어서 오세요. 앉으실래요? 차는… 아, 차는 조금 있다가 드릴게요.',
-      '태어난 날과 시각, 도시를 알려 주세요.'
+      '어서 오세요. 오늘은 별이 유난히 가까운 밤이네요.',
+      '앉으시면 차를 데워 올릴게요.',
+      '그사이 태어난 날과 시각, 도시를 알려 주세요.'
     ],
+    face: {
+      meet: 'assets/img/faces/astro-meet.jpg',
+      listen: 'assets/img/faces/astro-listen.jpg',
+      surprise: 'assets/img/faces/astro-surprise.jpg'
+    },
     startLabel: '시작하기',
     input: {
       kind: 'birth',
@@ -70,6 +83,7 @@ window.STARLIT_ROOMS = {
       cta: '차트 펼치기'
     },
     result: '풀이는 다음 단계에서 이어집니다.',
+    react: '잠깐 — 이 배치, 오늘 별과 맞물리는군요. 차트를 펼쳐 볼게요.',
     infoHead: '점성술의 방 — 루나, 수정구를 두 손으로 감싸고 앉은 누나',
     infoRows: [
       ['무료', '별자리 네 갈래 질문 — 나는 어떤 사람인가 · 오늘 나에게 무슨 일이 · 이번 달은 · 우리는 어울리나'],
@@ -93,9 +107,15 @@ window.STARLIT_ROOMS = {
     introFree: '무료 타로',
     introRest: '카드 한 장으로 앞일 한 가지',
     greeting: [
-      '앉아라. 차는 없어도 별은 있다. 뭘 묻고 왔나.',
-      '묻고 싶은 것을 카드 앞에 놓아라.'
+      '앉아라. 차는 없어도 별은 있다.',
+      '그 낯으로 온 걸 보니, 물어볼 게 하나 있구나.',
+      '카드 앞에 놓아라. 나머지는 카드가 말한다.'
     ],
+    face: {
+      meet: 'assets/img/faces/tarot-meet.jpg',
+      listen: 'assets/img/faces/tarot-listen.jpg',
+      surprise: 'assets/img/faces/tarot-surprise.jpg'
+    },
     startLabel: '시작하기',
     input: {
       kind: 'tarot',
@@ -132,6 +152,7 @@ window.STARLIT_ROOMS = {
       ]
     },
     result: '풀이는 다음 단계에서 이어집니다.',
+    react: '음, 카드가 답을 골랐구나. 펼쳐 보자.',
     infoHead: '타로의 방 — 미라, 카드를 오래 만져 온 할매',
     infoRows: [
       ['무료', '카드 앞면 · 무료 세 줄 (탑·별·달은 신탁시 1·2행도)'],
@@ -155,9 +176,15 @@ window.STARLIT_ROOMS = {
     introFree: '무료 원소 진단',
     introRest: '지금 마음에 걸리는 것 한 줄',
     greeting: [
-      '왔나. 손은 씻고 와라. 여기, 만지면 안 되는 게 있다.',
-      '생년월일. 그것부터.'
+      '왔나. 손은 씻고 와라.',
+      '여기 있는 건 만지지 마라 — 셋 다 비싸다.',
+      '생년월일. 그것부터 대라.'
     ],
+    face: {
+      meet: 'assets/img/faces/alchemy-meet.jpg',
+      listen: 'assets/img/faces/alchemy-listen.jpg',
+      surprise: 'assets/img/faces/alchemy-surprise.jpg'
+    },
     startLabel: '시작하기',
     input: {
       kind: 'birth',
@@ -168,6 +195,7 @@ window.STARLIT_ROOMS = {
       cta: '솔에게 맡기기'
     },
     result: '진단은 다음 단계에서 이어집니다.',
+    react: '흠, 이 수치면… 잠깐 기다려라. 저울을 보자.',
     infoHead: '연금술의 방 — 솔, 플라스크를 눈높이로 드는 노인',
     infoRows: [
       ['무료', '원소 비율 · 가장 얇은 원소 · 오늘의 루틴'],

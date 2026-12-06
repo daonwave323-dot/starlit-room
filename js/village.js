@@ -124,6 +124,7 @@
   }
 
   function mount() {
+    window.__gate = 'village';   /* 마을에서 방에 들어갔는지 기억 — 나가면 마을(대문)로 돌아갑니다 */
     var main = document.getElementById('main');
     if (!main) return;
 

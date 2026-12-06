@@ -5,6 +5,8 @@
    네 칸에 놓고, 마지막에 서재의 한 줄로 이어 붙입니다.
      점성술 → #/chart 결과 기록 · 타로 → 뽑은 카드 기록
      해몽   → 마지막 꿈 기록   · 연금술 → 원소 진단 기록
+   칸마다 앞부분(한 마디)은 무료, 그 아래 풀이는 유료 — 경계만 표시하고
+   결제 전에는 유료 본문을 화면에 싣지 않습니다.
    ========================================================= */
 (function () {
   'use strict';
@@ -57,14 +59,20 @@
   }
 
   function cell(opt) {
-    var body = opt.line
-      ? '<p class="uni-cell-line">' + esc(opt.line) + '</p>'
-      : '<p class="uni-cell-empty">이 방에서는 아직 답을 받지 않았습니다.</p>';
-    return '<li class="uni-cell' + (opt.line ? '' : ' empty') + '">' +
-      '<p class="uni-cell-k">' + esc(opt.room) + ' <i>' + esc(opt.keeper) + '</i></p>' +
+    var empty = !opt.front;
+    var body = empty
+      ? '<p class="uni-cell-empty">이 방에서는 아직 답을 받지 않았습니다.</p>'
+      : '<p class="uni-cell-line lead">' + esc(opt.front) + '</p>' +
+        '<div class="free-line" role="note"><span>여기까지 무료</span><b>아래부터 유료 · 풀이</b></div>';
+    return '<li class="uni-cell' + (empty ? ' empty' : '') + '">' +
+      '<div class="uni-cell-h">' +
+        '<img class="uni-face" src="' + opt.face + '" alt="' + esc(opt.keeper) + ' 얼굴" decoding="async">' +
+        '<div><p class="uni-cell-k">' + esc(opt.room) + ' <i>' + esc(opt.keeper) + '</i></p>' +
+          '<p class="uni-cell-sub">' + esc(opt.sub || '') + '</p></div>' +
+      '</div>' +
       body +
       '<p class="uni-cell-f"><span>' + esc(opt.at || '') + '</span>' +
-        '<a href="' + opt.href + '">' + (opt.line ? '다시 보기' : '이 방으로') + ' ›</a></p>' +
+        '<a href="' + opt.href + '">' + (empty ? '이 방으로' : '다시 보기') + ' ›</a></p>' +
       '</li>';
   }
 
@@ -90,23 +98,27 @@
     var dr = (window.DREAM && window.DREAM.last) ? window.DREAM.last() : null;
 
     var cells = [
-      { room: '점성술의 방', keeper: '루나', href: '#/room/astro',
-        line: ch ? ch.line : '', at: ch ? dateKo(ch.at) : '' },
-      { room: '타로의 방', keeper: '미라', href: '#/room/tarot',
-        line: rd ? (rd.line || '') : '', at: rd ? dateKo(rd.at) : '' },
-      { room: '해몽의 방', keeper: '바드', href: '#/room/dream',
-        line: dr ? (dr.name ? dr.name + ' — ' + dr.text : dr.text) : '', at: dr ? dateKo(dr.at) : '' },
-      { room: '연금술의 방', keeper: '솔', href: '#/room/alchemy',
-        line: el ? el.line : '', at: el ? dateKo(el.at) : '' }
+      { room: '점성술의 방', keeper: '루나', href: '#/room/astro', face: 'assets/img/faces/portrait-luna.jpg',
+        sub: ch ? '지금 놓인 차트' : '',
+        front: ch ? ch.line : '', at: ch ? dateKo(ch.at) : '' },
+      { room: '타로의 방', keeper: '미라', href: '#/room/tarot', face: 'assets/img/faces/portrait-mira.jpg',
+        sub: rd ? '최근 뽑은 카드' : '',
+        front: rd ? (rd.line || '') : '', at: rd ? dateKo(rd.at) : '' },
+      { room: '해몽의 방', keeper: '바드', href: '#/room/dream', face: 'assets/img/faces/portrait-bard.jpg',
+        sub: dr ? '지난 꿈' : '',
+        front: dr ? (dr.name ? dr.name + ' — ' + dr.text : dr.text) : '', at: dr ? dateKo(dr.at) : '' },
+      { room: '연금술의 방', keeper: '솔', href: '#/room/alchemy', face: 'assets/img/faces/portrait-sol.jpg',
+        sub: el ? '원소 진단' : '',
+        front: el ? el.line : '', at: el ? dateKo(el.at) : '' }
     ];
-    var filled = cells.filter(function (c) { return c.line; }).length;
-    var missing = cells.filter(function (c) { return !c.line; }).map(function (c) { return c.room; });
+    var filled = cells.filter(function (c) { return c.front; }).length;
+    var missing = cells.filter(function (c) { return !c.front; }).map(function (c) { return c.room; });
 
     var close = '';
     if (filled === 4) {
       close = '<div class="uni-close"><p class="uni-close-k">서재의 한 줄</p>' +
         '<p class="uni-close-l">네 방이 남긴 말을 그대로 이어 놓으면 — ' +
-        cells.map(function (c) { return esc(c.line); }).join(' / ') + '</p>' +
+        cells.map(function (c) { return esc(c.front); }).join(' / ') + '</p>' +
         '<p class="uni-close-n">서재는 여기에 새 점을 더하지 않았습니다. 네 방이 한 말만 모았습니다.</p></div>';
     } else {
       close = '<div class="uni-close"><p class="uni-close-k">서재의 한 줄</p>' +

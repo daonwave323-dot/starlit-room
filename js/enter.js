@@ -83,11 +83,16 @@
         '<p class="intro"><span class="in"><em id="stIntroFree"></em> · <span id="stIntroRest"></span></span></p>' +
         '<div class="dock">' +
           '<div class="info" id="stInfo" aria-label="방 소개"><div class="body">' +
-            '<h2 id="stInfoHead"></h2><dl id="stInfoRows"></dl>' +
+            '<h2 id="stInfoHead"></h2>' +
+            '<div class="face3" id="stFace3" aria-label="표정 세 가지"></div>' +
+            '<dl id="stInfoRows"></dl>' +
             '<p class="gex" id="stInfoFoot"></p></div></div>' +
           '<div class="dialog panel" id="stDialog">' +
             '<div class="dhead">' +
-              '<span class="name" id="stNameTag"></span>' +
+              '<span class="who">' +
+                '<img class="face" id="stFace" src="" alt="" decoding="async" aria-hidden="true">' +
+                '<span class="name" id="stNameTag"></span>' +
+              '</span>' +
               '<button class="tw" id="stTw" type="button" aria-expanded="true" aria-controls="stDbody" aria-label="대사 접기">' +
                 '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"' +
                 ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>' +
@@ -130,6 +135,16 @@
     $('#stIntroFree').textContent = R.introFree;
     $('#stIntroRest').textContent = R.introRest;
     $('#stNameTag').textContent = R.nameTag;
+    /* 표정 — 맞이/듣기/놀람. 얼굴은 방 그림에서 잘라낸 같은 얼굴입니다(다시 그리지 않음). */
+    var faceEl = $('#stFace');
+    var FACE = R.face || {};
+    function mood(m) {
+      if (!faceEl) return;
+      var src = FACE[m] || FACE.meet;
+      if (src && faceEl.getAttribute('src') !== src) faceEl.setAttribute('src', src);
+      stage.setAttribute('data-mood', m);
+    }
+    mood('meet');
     $('#stItab').textContent = R.input.tab;
     $('#stCta').textContent = R.input.cta;
     start.textContent = R.startLabel;
@@ -139,6 +154,15 @@
       return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
     }).join('');
     $('#stInfoFoot').textContent = R.infoFoot;
+    /* 표정 세 가지 — 방 안에서 언제 어떤 얼굴이 되는지 한눈에 */
+    var f3 = $('#stFace3');
+    if (f3) {
+      var MOODKO = [['meet', '맞이'], ['listen', '듣기'], ['surprise', '놀람']];
+      f3.innerHTML = MOODKO.map(function (m) {
+        var src = FACE[m[0]] || FACE.meet || '';
+        return '<figure><img src="' + src + '" alt="' + m[1] + ' 표정"><figcaption>' + m[1] + '</figcaption></figure>';
+      }).join('');
+    }
     $('#stGreetSr').textContent = R.greeting.join(' ');
     result.textContent = R.result;
     say.innerHTML = R.greeting.map(function (t) {
@@ -182,11 +206,15 @@
       tw.setAttribute('aria-expanded', open ? 'true' : 'false');
       tw.setAttribute('aria-label', open ? '대사 접기' : '대사 펼치기');
     }
-    tw.addEventListener('click', function () { setOpen(dbody.hidden); });
+    tw.addEventListener('click', function () {
+      setOpen(dbody.hidden);
+      if (!dbody.hidden) mood('meet');
+    });
     start.addEventListener('click', function () {
       skipTyping();
       setOpen(false);
       ipanel.hidden = false;
+      mood('listen');
       if (R.shift) {
         stage.style.setProperty('--sy', '-' + R.shift + '%');
         stage.classList.add('shift');
@@ -309,23 +337,32 @@
         return;
       }
       if (!window.STARLIT_FLOW) { result.textContent = R.result; return; }
+      /* 주인이 한 번 놀란 표정과 한 마디 — 그다음 풀이 화면으로 */
+      result.textContent = R.react || R.result;
+      mood('surprise');
 
+      /* 제출하면 주인이 한 번 놀란 표정을 짓고, 그다음 풀이 화면으로 넘어갑니다. */
+      var go = function (fn) { later(fn, isReduce ? 0 : 480); };
       if (IN.kind === 'text') {
         var txt = $('#stMain').value.trim();
-        window.DREAM.pending = txt;
-        window.STARLIT_FLOW.openAxis('dream');
+        go(function () {
+          window.DREAM.pending = txt;
+          window.STARLIT_FLOW.openAxis('dream');
+        });
         return;
       }
       if (IN.kind === 'birth') {
         saveBirth(IN.nameField);
-        window.STARLIT_FLOW.openAxis(id === 'alchemy' ? 'elements' : 'chart');
+        go(function () { window.STARLIT_FLOW.openAxis(id === 'alchemy' ? 'elements' : 'chart'); });
         return;
       }
       if (IN.kind === 'tarot') {
         if ($('#stBirth').value) saveBirth(false);
         var direct = $('#stArea').value.trim();
         var q = direct || ($('#stQ') ? $('#stQ').value : '');
-        window.STARLIT_FLOW.openTarot({ question: q, topic: TOPIC_MAP[+$('#stTopic').value] || 'love' });
+        go(function () {
+          window.STARLIT_FLOW.openTarot({ question: q, topic: TOPIC_MAP[+$('#stTopic').value] || 'love' });
+        });
         return;
       }
     });
@@ -348,8 +385,12 @@
     });
     function leave() {
       document.body.classList.remove('st-room');
-      /* 밖으로 나가면 마을 밤 그림으로 돌아갑니다(지도 아님) */
-      if (location.hash !== '#/village') location.hash = '#/village';
+      /* 들어온 대문으로 돌아갑니다 — 지도에서 들어왔으면 지도로, 마을에서 들어왔으면 마을로.
+         (미리보기: 지도 D안과 마을 노드판을 둘 다 시험하기 위해) */
+      var gate = window.__gate === 'map' ? '#/map' : '#/village';
+      if (gate === '#/map') document.title = '별빛서재 — 오늘의 운세와 타로';
+      if (location.hash !== gate) location.hash = gate;
+      else if (gate === '#/map' && window.STARLIT_FLOW) window.STARLIT_FLOW.home();
       else if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.mount();
     }
   }

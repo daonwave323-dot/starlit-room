@@ -1,10 +1,13 @@
 # 별빛 서재 — 한 페이지 구조 (2026-12-06 갱신)
 
-> **2026-12-06 — 대문이 지도가 됐습니다.** 아래 '대문 일곱 칸' 설명은 12-03 판이고,
-> 지금 대문은 가운데 서재 + 둘레 네 방의 지도입니다(`js/map.js` · `css/map.css`).
-> 방을 누르면 입장 화면(`#/room/{astro|tarot|dream|alchemy}`, `js/enter.js` · `css/enter.css`)이 열리고,
-> 그 방의 입력이 실제 풀이로 이어집니다. 가운데 서재는 `#/unified`(통합 뽑기) · `#/library` · `#/today` · `#/full`로 보냅니다.
+> **2026-12-06 — 대문이 마을 노드판이 됐습니다.** 아래 '대문 일곱 칸' 설명은 12-03 판입니다.
+> 지금 대문(`#/`)은 밤 마을 그림 위에 방 이름표(노드) 다섯을 얹은 판입니다
+> (`js/village.js` · `css/village.css` · 그림 `static/village/village-wide.webp`·`village-tall.webp`).
+> 노드를 누르면 입장 화면(`#/room/{astro|tarot|dream|alchemy}`, `js/enter.js` · `css/enter.css` · `css/rooms.css`)이 열리고,
+> 그 방의 입력이 실제 풀이로 이어집니다. 가운데 '별빛 서재' 노드는 `#/unified`(통합 뽑기) — 거기서 `#/library` · `#/today` · `#/full`로 이어집니다.
+> 지도 판(`js/map.js`)은 대문에서 빠졌고 `#/map`도 마을로 열립니다(2026-12-06 사용자 결정).
 > 오라클 55장은 `#/oracle`(`js/oracle.js` · `data/oracle.js` · `static/oracle/`), 한 장 1,900원입니다.
+> 오라클 한 장/세 장 화면·신탁시 화면은 `#/oracle3` · `#/verse`(`js/oracle3.js` · `js/verse.js` · `css/rooms.css`)이고, 가격은 아직 없습니다.
 > 잠금 스위치는 지금 `PAYWALL_ON = true` · `PAYWALL_READY = true`(결제창에서 바로 열리는 시험 모드)입니다 — `js/config.js`.
 > 12-06 검수 기록: `docs/verify-shots/probe.json`(375·1280, 콘솔 오류 0 · 가로 스크롤 0 · 이미지 깨짐 0).
 

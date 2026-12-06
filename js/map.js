@@ -330,6 +330,7 @@
 
   function mount(host, opts) {
     if (!host) return;
+    window.__gate = 'map';   /* 지도에서 방에 들어갔는지 기억 — 나가면 지도로 돌아갑니다 */
     opts = opts || {};
     var base = opts.base || '';
     BASE = base;

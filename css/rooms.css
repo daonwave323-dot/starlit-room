@@ -1,0 +1,139 @@
+/* =========================================================
+   별빛 서재 · 방 화면 꾸밈 (라이브, 2026-12-06)
+   - 네 방 입장: 이름표 옆 얼굴 표식 + 맞이/듣기/놀람 세 상태
+   - 통합 뽑기: 네 칸 얼굴 그림 · 칸 이름 아래 한 줄 · 무료/유료 경계 위치
+   - 무료 경계 표: 가로줄 대신 '여기까지 무료' — 시(4행)가 끊기지 않게
+   - 타로 신탁시: 2·3행 사이, 풀이 앞 가로 구분선 제거
+   - 신탁시 화면 · 오라클 한 장/세 장 화면
+   딥그린 팔레트만 씁니다. 그라데이션·글로우·그림자 없음.
+   ========================================================= */
+
+/* ── 네 방 입장 · 이름표 옆 얼굴 ─────────────────────────── */
+.stage .dhead{align-items:center}
+.stage .who{display:flex;align-items:center;gap:8px;min-width:0}
+.stage .face{flex:0 0 auto;width:34px;height:34px;border-radius:50%;object-fit:cover;
+  border:1px solid rgba(201,183,138,.75);background:var(--panel);
+  transition:transform .22s ease,border-color .22s ease}
+.stage[data-mood="listen"] .face{border-color:var(--gold);box-shadow:none;filter:saturate(1.02);transform:scale(1.04)}
+.stage[data-mood="surprise"] .face{border-color:var(--cream)}
+.stage[data-mood="surprise"] .dialog{border-color:rgba(251,243,220,.7)}
+.stage[data-mood="surprise"] .face{animation:roomStartle .5s ease}
+@keyframes roomStartle{
+  0%{transform:scale(1)}35%{transform:scale(1.14)}70%{transform:scale(.97)}100%{transform:scale(1)}
+}
+/* 방 알아보기 안의 표정 세 가지 */
+.stage .face3{display:flex;gap:8px;margin-top:10px}
+.stage .face3 figure{flex:1 1 0;min-width:0;margin:0;text-align:center}
+.stage .face3 img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;
+  border:1px solid rgba(201,183,138,.5);background:var(--page)}
+.stage .face3 figcaption{margin-top:4px;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--gold)}
+
+@media (prefers-reduced-motion: reduce){
+  .stage .face{transition:none;animation:none !important}
+}
+
+/* ── 통합 뽑기 · 얼굴 표식 ──────────────────────────────── */
+.uni-cell-h{display:flex;align-items:center;gap:10px}
+.uni-face{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 42%;
+  border:1px solid rgba(201,183,138,.8);background:var(--panel)}
+.uni-cell-k{margin:0}
+.uni-cell-sub{margin-top:2px;font-size:10.5px;font-weight:700;color:var(--sage);letter-spacing:.02em}
+.uni-cell-line{margin-top:8px}
+.uni-cell-line.lead{font-size:13.2px}
+
+/* ── 무료 경계 ──────────────────────────────────────────── */
+/* 시(4행) 안의 무료 경계 — 가로줄을 긋지 않고 2행 끝에 작은 표만 답니다.
+   네 줄이 한 덩어리로 읽히게 하려는 것입니다. */
+.free-tag{display:inline-block;margin-left:7px;padding:1px 7px;border:1px solid rgba(201,183,138,.55);
+  border-radius:99px;font-family:var(--sans);font-size:9px;font-weight:800;color:var(--gold);
+  vertical-align:2px;letter-spacing:.02em;white-space:nowrap}
+.free-note{margin-top:9px !important;font-family:var(--sans) !important;font-size:10px !important;
+  line-height:1.6 !important;color:var(--sage) !important;letter-spacing:0 !important}
+
+/* 경계 위치 — 결제 전에는 이 선 아래 문장을 화면에 싣지 않습니다. */
+.free-line{display:flex;align-items:center;gap:7px;margin:11px 0 0;
+  font-size:9.5px;font-weight:800;letter-spacing:.02em;color:var(--gold)}
+.free-line:before,.free-line:after{content:"";flex:1;border-top:1px dashed rgba(201,183,138,.55);height:0}
+.free-line b{white-space:nowrap;color:var(--sage);font-weight:700}
+.free-line span{white-space:nowrap;padding:2px 7px;border-radius:99px;background:var(--cream);color:#18352B}
+.uni-close-l .free-line{margin-top:12px}
+
+/* ── 타로 신탁시 · 가로 구분선 제거(네 줄 한 덩어리) ───── */
+.tp-verse-l.mod{margin-top:0;padding-top:0;border-top:0}
+.tp-verse-read{margin-top:10px;padding-top:0;border-top:0}
+.tp-verse-l{line-height:2.1}
+.tp-verse-l br{line-height:2.1}
+.tp-verse .free-line{margin-top:4px;margin-bottom:6px}
+
+/* ── 신탁시 화면 ────────────────────────────────────────── */
+.vs{padding:2px 0 10px}
+.vs-k{font-size:9.5px;letter-spacing:.28em;color:var(--gold)}
+.vs-t{margin-top:6px;font-family:var(--serif);font-size:25px;line-height:1.3;color:var(--ink);font-weight:700}
+.vs-lead{margin-top:7px;font-size:12.5px;line-height:1.7;color:var(--sage)}
+.vs-card{margin:16px auto 0;width:min(230px,58vw);aspect-ratio:2/3;border:1px solid rgba(201,183,138,.7);
+  border-radius:12px;overflow:hidden;background:var(--panel)}
+.vs-card img{display:block;width:100%;height:100%;object-fit:cover}
+.vs-head{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vs-name{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.vs-name small{font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--gold);margin-left:6px}
+.vs-free{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);white-space:nowrap}
+.vs-verse{margin-top:12px;padding:16px 17px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:var(--panel)}
+.vs-verse p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:2.15;letter-spacing:-.01em;color:var(--ink)}
+.vs-verse p + p{margin-top:0}
+
+/* ── 오라클 한 장 / 세 장 ───────────────────────────────── */
+.o3{padding:2px 0 10px}
+.o3-k{font-size:9.5px;letter-spacing:.28em;color:var(--gold)}
+.o3-t{margin-top:6px;font-family:var(--serif);font-size:25px;line-height:1.3;color:var(--ink);font-weight:700}
+.o3-t em{font-style:normal;color:var(--gold)}
+.o3-lead{margin-top:7px;font-size:12.5px;line-height:1.7;color:var(--sage)}
+.o3-who{margin-top:12px;display:flex;align-items:center;gap:9px;padding:9px 12px;
+  border:1px solid rgba(201,183,138,.4);border-radius:12px;background:var(--panel)}
+.o3-who img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,183,138,.7)}
+.o3-who b{font-family:var(--serif);font-size:12.5px;color:var(--ink);font-weight:700}
+.o3-who span{display:block;font-size:10.5px;color:var(--sage);line-height:1.45}
+.o3-modes{display:flex;gap:6px;margin-top:14px}
+.o3-mode{flex:1 1 0;min-height:40px;border:1px solid rgba(201,183,138,.5);border-radius:999px;
+  background:transparent;color:var(--ink);font-size:12.5px;font-weight:800}
+.o3-mode[aria-pressed="true"]{background:var(--cream);color:#18352B;border-color:var(--cream)}
+.o3-q{margin-top:12px;padding:11px 13px;border:1px solid rgba(201,183,138,.4);border-radius:12px;background:var(--panel)}
+.o3-q p{font-size:12px;line-height:1.65;color:var(--ink)}
+.o3-q small{display:block;margin-top:3px;font-size:10.5px;color:var(--sage)}
+.o3-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.o3-chip{min-height:30px;padding:0 11px;border:1px solid rgba(201,183,138,.5);border-radius:999px;
+  background:transparent;color:var(--sage);font-size:11px;font-weight:700}
+.o3-chip[aria-pressed="true"]{border-color:var(--cream);color:var(--ink);background:var(--panel-2)}
+
+.o3-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.o3-slot{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.o3-seat{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
+.o3-card{position:relative;width:100%;aspect-ratio:2/3;border:1px solid rgba(201,183,138,.7);
+  border-radius:8px;overflow:hidden;background:#1B2A22}
+.o3-card img{display:block;width:100%;height:100%;object-fit:cover}
+.o3-card.back img{object-fit:cover;opacity:.92}
+.o3-cname{font-family:var(--serif);font-size:12px;line-height:1.35;color:var(--ink);text-align:center}
+.o3-cname i{display:block;font-style:normal;font-family:var(--sans);font-size:9.5px;color:var(--sage);margin-top:2px}
+
+.o3-poem{margin-top:18px;padding:17px 17px 18px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:var(--panel)}
+.o3-poem-k{font-size:9.5px;letter-spacing:.2em;color:var(--gold);font-weight:800}
+.o3-poem p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:2.2;letter-spacing:-.01em;color:var(--ink)}
+.o3-poem .free-line{margin:12px 0 2px}
+.o3-seats{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.o3-seatrow{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;
+  padding:10px 12px;border:1px solid rgba(201,183,138,.35);border-radius:11px;background:var(--panel)}
+.o3-seatrow b{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--gold);padding-top:2px}
+.o3-seatrow p{font-size:12.5px;line-height:1.7;color:var(--ink)}
+.o3-seatrow i{display:block;font-style:normal;font-family:var(--serif);font-size:14px;color:var(--ink);margin-bottom:2px}
+.o3-read{margin-top:14px;padding:14px 15px;border:1px solid rgba(201,183,138,.35);border-radius:14px;background:var(--panel)}
+.o3-read-k{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.o3-read-k img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,183,138,.6)}
+.o3-read p{margin-top:7px;font-size:13px;line-height:1.95;color:var(--ink)}
+.o3-note{margin-top:12px;font-size:10.5px;line-height:1.65;color:var(--sage)}
+.o3-btn{margin-top:16px;width:100%;min-height:50px;border-radius:11px;background:var(--gold);color:#142D24;
+  font-size:15px;font-weight:800}
+.o3-btn.sub{margin-top:8px;background:transparent;color:var(--ink);border:1px solid rgba(201,183,138,.6);min-height:44px;font-size:13px}
+
+@media (min-width:700px){
+  .o3-spread{gap:12px}
+  .o3-card{max-width:230px;margin:0 auto}
+}
