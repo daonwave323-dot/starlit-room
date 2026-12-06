@@ -4,7 +4,7 @@
    아르카나 표기는 여기 CSS와 HTML 글자로 그립니다.
    .tcard.lg  한 장 결과 · .tcard.md  오늘의 카드 · .tcard.sm  세 장 배열
    ========================================================= */
-.tcard{position:relative;display:block;width:100%;margin:0 auto;text-align:center;
+.tcard{--gold-d:#8C6B22;position:relative;display:block;width:100%;margin:0 auto;text-align:center;
   background:linear-gradient(180deg,#FFFDF6 0%,#FBF3DF 62%,#F4E8CD 100%);
   border:1px solid var(--gold);border-radius:9px;padding:7.5% 7.5% 7%;font-size:12px;line-height:1.24;
   box-shadow:inset 0 0 0 2px #FCF5E2, inset 0 0 0 3px #DCC79B, 0 16px 30px -24px rgba(60,40,10,.9)}
@@ -14,7 +14,7 @@
 .tcard .tc-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .tcard.rev .tc-art img{transform:rotate(180deg)}
 .tcard .tc-kw{display:block;margin-top:7%;font-family:var(--serif);font-size:.95em;line-height:1.45;
-  letter-spacing:.01em;color:#7B6B3E;word-break:keep-all}
+  letter-spacing:.01em;color:#6E5D33;word-break:keep-all}
 .tcard .tc-name{display:block;margin-top:3.5%;font-family:var(--serif);font-weight:700;font-size:2em;
   line-height:1.16;letter-spacing:-.02em;color:var(--deep);word-break:keep-all}
 .tcard .tc-en{display:block;margin-top:3%;font-size:.8em;letter-spacing:.13em;color:#8C6B22;text-transform:uppercase}
@@ -22,7 +22,7 @@
   background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .tcard .tc-rule::after{content:'';position:absolute;left:50%;top:-2px;width:5px;height:5px;
   transform:translateX(-50%) rotate(45deg);background:#F8EFDA;border:1px solid var(--gold-d)}
-.tcard .tc-suit{display:block;margin-top:4.5%;font-size:.8em;letter-spacing:.05em;color:#7C8A72}
+.tcard .tc-suit{display:block;margin-top:4.5%;font-size:.8em;letter-spacing:.05em;color:#5F6E56}
 .tcard .tc-dir{position:absolute;top:6px;right:6px;z-index:2;font-size:.72em;font-weight:800;letter-spacing:.04em;
   color:#8E4A32;background:#FBEEDF;border:1px solid #E3C7A9;border-radius:99px;padding:1px 6px}
 
@@ -40,7 +40,7 @@
 .tcards3 .pos{display:block;text-align:center;font-size:9.4px;font-weight:800;letter-spacing:.05em;
   color:var(--gold-d);padding-bottom:5px;white-space:nowrap}
 .tcards3 .dir{display:block;text-align:center;margin-top:5px;font-size:8.8px;letter-spacing:.02em;color:var(--silver2)}
-.tcards3 .line{display:-webkit-box;margin-top:4px;font-size:9.2px;line-height:1.55;color:#4F5C4A;word-break:keep-all;
+.tcards3 .line{display:-webkit-box;margin-top:4px;font-size:9.2px;line-height:1.55;color:#C2D1C7;word-break:keep-all;
   -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 /* 잠금 화면 — 그림과 이름은 보이고 해설만 잠깁니다 */
@@ -56,20 +56,21 @@
 /* 한 장 — 카드 아래 결과 문장 */
 .tcard-wrap{display:flex;flex-direction:column;align-items:center}
 .tcard-wrap .dir{margin-top:9px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-d)}
-.tcard-wrap .line{margin-top:8px;text-align:center;font-size:12.5px;line-height:1.8;color:#333b32;word-break:keep-all}
+.tcard-wrap .line{margin-top:8px;text-align:center;font-size:12.5px;line-height:1.8;color:#FBF3DC;word-break:keep-all}
 
 /* 조합 해설 */
-.combo{margin-top:14px;border:1px solid #E2D3AE;border-radius:16px;background:#FFFDF8;padding:15px 15px 14px}
+.combo{margin-top:14px;border:1px solid rgba(201,183,138,.40);border-radius:16px;background:#24453A;padding:15px 15px 14px}
 .combo .combo-k{font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--gold-d)}
-.combo .combo-lead{margin-top:8px;font-family:var(--serif);font-size:12.5px;line-height:1.7;color:var(--deep)}
-.combo .combo-para{margin-top:10px;font-size:12.5px;line-height:1.9;color:#333b32}
-.combo .combo-advice{margin-top:12px;padding-top:11px;border-top:1px dashed #DCC79B;font-size:12.5px;
-  line-height:1.8;color:var(--mid);font-weight:700}
+.combo .combo-lead{margin-top:8px;font-family:var(--serif);font-size:12.5px;line-height:1.7;color:var(--ink)}
+.combo .combo-para{margin-top:10px;font-size:12.5px;line-height:1.9;color:#FBF3DC}
+.combo .combo-advice{margin-top:12px;padding-top:11px;border-top:1px dashed rgba(201,183,138,.40);font-size:12.5px;
+  line-height:1.8;color:var(--link);font-weight:700}
 .combo .combo-facts{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
-.combo .combo-facts span{font-size:9px;font-weight:700;letter-spacing:.02em;color:#6E7C62;
-  background:#F1F0E4;border-radius:99px;padding:2px 8px}
+.combo .combo-facts span{font-size:9px;font-weight:700;letter-spacing:.02em;color:#C2D1C7;
+  background:#1E3A31;border-radius:99px;padding:2px 8px}
 
 @media (min-width:600px){
+
   .tcard.lg{max-width:282px;font-size:16.5px}
   .tcard.sm{font-size:9.4px}
   .tcards3{gap:12px}
@@ -77,12 +78,13 @@
 }
 
 /* ── 신탁시 (2026-12-06) — 시가 있는 카드(탑·별·달)만 ───────── */
-.tp-verse{margin-top:16px;padding:16px 15px 15px;border:1px solid var(--gold);border-radius:14px;background:#FFFDF8;text-align:center}
+.tp-verse{margin-top:16px;padding:16px 15px 15px;border:1px solid var(--gold);border-radius:14px;background:#24453A;text-align:center}
 .tp-verse-k{font-size:9.5px;letter-spacing:.2em;color:var(--gold-d);font-weight:800}
-.tp-verse-l{margin-top:11px;font-family:var(--serif);font-size:15px;line-height:2;color:var(--deep);letter-spacing:-.01em}
+.tp-verse-l{margin-top:11px;font-family:var(--serif);font-size:15px;line-height:2;color:var(--ink);letter-spacing:-.01em}
 .tp-verse-l.mod{margin-top:9px;padding-top:9px;border-top:1px solid rgba(201,183,138,.5)}
 .tp-verse-read{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,183,138,.5);text-align:left}
-.tp-verse-read p{font-size:12.5px;line-height:1.85;color:#232920}
+.tp-verse-read p{font-size:12.5px;line-height:1.85;color:#FBF3DC}
 .tp-verse-read p+p{margin-top:2px}
-.tp-verse-more{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--silver2)}
-@media (min-width:700px){.tp-verse-l{font-size:16px}}
+.tp-verse-more{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+@media (min-width:700px){
+.tp-verse-l{font-size:16px}}

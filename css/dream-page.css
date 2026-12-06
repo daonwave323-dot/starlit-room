@@ -11,11 +11,11 @@
 
 .dp-main{max-width:660px}
 .hd-brand{text-decoration:none}
-.hd-brand:hover{color:var(--mid)}
+.hd-brand:hover{color:var(--link)}
 
 /* ── 길잡이 ─────────────────────────────────────────── */
-.dp-crumb{margin:0 0 14px;font-size:11px;line-height:1.6;color:var(--silver2)}
-.dp-crumb a{color:var(--mid)}
+.dp-crumb{margin:0 0 14px;font-size:11px;line-height:1.6;color:var(--muted)}
+.dp-crumb a{color:var(--link)}
 .dp-crumb i{font-style:normal;color:var(--gold-d);margin:0 5px}
 
 .dp-hero h1{font-family:'Starlit Serif',var(--serif);font-size:26px;line-height:1.35}
@@ -23,65 +23,66 @@
 .dp-count{margin-top:6px;font-size:11px;color:var(--gold-d);letter-spacing:.04em}
 
 /* ── 한 소재 ─────────────────────────────────────────── */
-.dp-card{margin-top:18px;background:#FFFDF7;border:1px solid #DCCFA8;border-radius:16px;padding:18px 16px 16px}
-.dp-blk+.dp-blk{margin-top:16px;padding-top:16px;border-top:1px solid #EFE6CE}
+.dp-card{margin-top:18px;background:#24453A;border:1px solid rgba(201,183,138,.40);border-radius:16px;padding:18px 16px 16px}
+.dp-blk+.dp-blk{margin-top:16px;padding-top:16px;border-top:1px solid rgba(201,183,138,.30)}
 .dp-lbl{display:block;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--gold-d)}
-.dp-blk p{margin-top:8px;font-size:15px;line-height:1.95;color:#232920;letter-spacing:-.005em}
+.dp-blk p{margin-top:8px;font-size:15px;line-height:1.95;color:#FBF3DC;letter-spacing:-.005em}
 .dp-om{display:inline-block;margin-right:5px;padding:2px 9px;border-radius:99px;
   font-size:10.5px;font-weight:800;letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
-.dp-om.good{background:#EDF1E6;color:#3D6B33;border:1px solid #C7D3B7}
-.dp-om.care{background:#F7EDE1;color:#8A4A2A;border:1px solid #DEC2A6}
+.dp-om.good{background:#1E3A31;color:#A9D3B0;border:1px solid rgba(201,183,138,.40)}
+.dp-om.care{background:#1E3A31;color:#D9C79E;border:1px solid rgba(201,183,138,.40)}
 .dp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}
-.dp-tags span{padding:2px 9px;border-radius:99px;border:1px solid #DCCFA8;background:#fff;
-  font-size:10.5px;color:var(--leaf)}
+.dp-tags span{padding:2px 9px;border-radius:99px;border:1px solid rgba(201,183,138,.40);background:#24453A;
+  font-size:10.5px;color:var(--sage)}
 
 .dp-act{display:block;margin-top:20px;text-decoration:none}
-.dp-under{margin-top:9px;font-size:11px;line-height:1.7;color:var(--silver2);text-align:center}
+.dp-under{margin-top:9px;font-size:11px;line-height:1.7;color:var(--muted);text-align:center}
 
 /* ── 같은 갈래 · 갈래 고르기 ───────────────────────────── */
 .dp-list{margin-top:10px;border-top:1px solid var(--gold)}
 .dp-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px;
-  padding:11px 2px;border-bottom:1px solid #EDE5CF;color:var(--deep)}
+  padding:11px 2px;border-bottom:1px solid rgba(201,183,138,.30);color:var(--ink)}
 .dp-list b{font-family:'Starlit Serif',var(--serif);font-size:14.5px;font-weight:700;line-height:1.4;
   letter-spacing:-.01em}
-.dp-list em{font-style:normal;font-size:11px;line-height:1.5;color:var(--silver2);
+.dp-list em{font-style:normal;font-size:11px;line-height:1.5;color:var(--muted);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;grid-column:1}
 .dp-list .dp-om{grid-row:1;grid-column:2}
 
 .dp-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .dp-cats a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;
-  border:1px solid var(--gold);border-radius:99px;background:var(--cream);font-size:12px;color:var(--mid)}
-.dp-cats a.on{background:var(--mid);border-color:var(--mid);color:var(--cream);font-weight:700}
+  border:1px solid var(--gold);border-radius:99px;background:var(--panel);font-size:12px;color:var(--link)}
+.dp-cats a.on{background:var(--cream);border-color:var(--cream);color:#18352B;font-weight:700}
 
 /* ── 목록(갈래·전체) ───────────────────────────────────── */
 .dp-rows{margin-top:12px}
 .dp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;
-  padding:12px 2px;border-bottom:1px solid #EDE5CF;color:var(--deep);text-decoration:none}
-.dp-row:active{background:#FBF4E2}
+  padding:12px 2px;border-bottom:1px solid rgba(201,183,138,.30);color:var(--ink);text-decoration:none}
+.dp-row:active{background:#1E3A31}
 .dp-row b{font-family:'Starlit Serif',var(--serif);font-size:15px;font-weight:700;line-height:1.4;
   letter-spacing:-.01em}
-.dp-row span{grid-column:1;font-size:11.5px;line-height:1.6;color:var(--leaf);
+.dp-row span{grid-column:1;font-size:11.5px;line-height:1.6;color:var(--sage);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dp-row .dp-om{grid-row:1;grid-column:2}
 .dp-sec{margin-top:30px;padding-top:18px;border-top:1px solid rgba(201,183,138,.7)}
 .dp-sec-h{display:flex;align-items:baseline;gap:8px}
 .dp-sec-h h2{font-family:'Starlit Serif',var(--serif);font-size:17px}
-.dp-sec-h span{font-size:10.5px;color:var(--silver2)}
-.dp-sec-h a{margin-left:auto;font-size:11px;color:var(--mid);white-space:nowrap}
+.dp-sec-h span{font-size:10.5px;color:var(--muted)}
+.dp-sec-h a{margin-left:auto;font-size:11px;color:var(--link);white-space:nowrap}
 .dp-grp{margin-top:18px}
 
 /* ── 끝 ─────────────────────────────────────────────── */
-.dp-note{margin-top:26px;padding-top:14px;border-top:1px solid var(--silver);
-  font-size:11px;line-height:1.8;color:var(--silver2)}
-.dp-note b{color:var(--leaf);font-weight:700}
-.dp-foot{margin-top:14px;padding-bottom:8px;font-size:11px;line-height:1.9;color:var(--silver2)}
-.dp-foot a{color:var(--mid)}
+.dp-note{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11px;line-height:1.8;color:var(--muted)}
+.dp-note b{color:var(--sage);font-weight:700}
+.dp-foot{margin-top:14px;padding-bottom:8px;font-size:11px;line-height:1.9;color:var(--muted)}
+.dp-foot a{color:var(--link)}
 
 @media (min-width:560px){
+
   .dp-blk p{font-size:15.5px}
   .dp-hero h1{font-size:29px}
 }
 
 /* 갈래 칩 안의 개수 */
-.dp-n{font-style:normal;font-size:10px;color:var(--silver2);margin-left:4px}
-.dp-cats a.on .dp-n{color:#CFE0D6}
+.dp-n{font-style:normal;font-size:10px;color:var(--muted);margin-left:4px}
+.dp-cats a.on .dp-n{color:#18352B}

@@ -146,19 +146,19 @@
     if (document.getElementById('fr-style')) return;
     var css = [
       '.fr-ev{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0;padding:9px 11px;',
-      'border:1px solid var(--line,#E3E2DC);border-radius:10px;background:#FBF8F0;font-size:12px;line-height:1.5;color:#3A352C}',
-      '.fr-ev-k{font-weight:700;color:#8C6A2F;letter-spacing:.02em;margin-right:2px}',
+      'border:1px solid var(--line,rgba(201,183,138,.3));border-radius:10px;background:var(--panel-2,#24453A);font-size:12px;line-height:1.5;color:#FBF3DC}',
+      '.fr-ev-k{font-weight:700;color:#D9C79E;letter-spacing:.02em;margin-right:2px}',
       '.fr-ev-i{white-space:nowrap}',
-      '.fr-ev-d{color:#C9B99A;font-style:normal}',
+      '.fr-ev-d{color:rgba(251,243,220,.6);font-style:normal}',
       '.fr-tag{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}',
-      '.fr-tag span{font-size:11px;letter-spacing:.01em;color:#6C6152;background:#F2EDE1;',
-      'border:1px solid #E6DDC8;border-radius:999px;padding:2px 7px;white-space:nowrap}',
-      '.fr-basis{margin:26px 0 8px;padding-top:12px;border-top:1px dashed var(--line,#E3E2DC);',
-      'font-size:11px;line-height:1.65;color:#7A7266;display:block}',
-      '.fr-basis b{color:#5C5346;margin-right:4px}',
+      '.fr-tag span{font-size:11px;letter-spacing:.01em;color:#C2D1C7;background:#24453A;',
+      'border:1px solid rgba(201,183,138,.3);border-radius:999px;padding:2px 7px;white-space:nowrap}',
+      '.fr-basis{margin:26px 0 8px;padding-top:12px;border-top:1px dashed var(--line,rgba(201,183,138,.3));',
+      'font-size:11px;line-height:1.65;color:rgba(251,243,220,.6);display:block}',
+      '.fr-basis b{color:#C2D1C7;margin-right:4px}',
       '.fr-basis-2{display:block}',
-      '.fr-sum{margin:6px 0 0;font-size:13px;line-height:1.6;color:#5C5346}',
-      '.p.lead{font-weight:600;color:#2A2723}',
+      '.fr-sum{margin:6px 0 0;font-size:13px;line-height:1.6;color:#C2D1C7}',
+      '.p.lead{font-weight:600;color:#FBF3DC}',
       '@media (max-width:430px){.fr-ev{font-size:11.5px;padding:8px 9px}.fr-tag span{font-size:10.5px}}'
     ].join('');
     var st = document.createElement('style');

@@ -3,11 +3,11 @@
 
 /* ---------- 대문 : 네 카드 ---------- */
 .fhome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
-.fcard{display:flex;flex-direction:column;background:linear-gradient(168deg,#FFFDF8 0%,#FCF5E2 60%,#FBF1D8 100%);
-  border:1px solid #DCC49A;border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;
-  box-shadow:0 14px 28px -30px rgba(92,66,24,.55),inset 0 1px 0 #FFFDF8}
+.fcard{display:flex;flex-direction:column;background:linear-gradient(168deg,#24453A 0%,#1E3A31 60%,#1E3A31 100%);
+  border:1px solid rgba(201,183,138,.40);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;
+  box-shadow:0 14px 28px -30px rgba(92,66,24,.55),inset 0 1px 0 rgba(201,183,138,.18)}
 .fcard:active{transform:translateY(1px)}
-.fc-art{display:flex;align-items:flex-end;justify-content:center;height:142px;padding:8px 6px 0;background:#FBF1D8;overflow:hidden}
+.fc-art{display:flex;align-items:flex-end;justify-content:center;height:142px;padding:8px 6px 0;background:#1E3A31;overflow:hidden}
 .fc-art img{height:100%;width:auto;max-width:100%;object-fit:contain;
   -webkit-mask-image:radial-gradient(120% 104% at 50% 58%,#000 40%,rgba(0,0,0,.55) 66%,transparent 88%);
   mask-image:radial-gradient(120% 104% at 50% 58%,#000 40%,rgba(0,0,0,.55) 66%,transparent 88%);
@@ -16,78 +16,78 @@
    파일은 그대로, 배율 값만 바꿉니다. */
 /* 오늘의 운세 카드 그림 배율 — 모자가 잘려 2026-12-04 되돌림 */
 .fc-body{display:flex;flex-direction:column;padding:10px 12px 13px}
-.fc-body b{font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3}
-.fc-sub{display:block;margin-top:5px;font-size:11px;line-height:1.6;color:#5C6B58}
+.fc-body b{font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.fc-sub{display:block;margin-top:5px;font-size:11px;line-height:1.6;color:#C2D1C7}
 .fc-foot{margin-top:auto;padding-top:9px}
 .fc-badge{display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;border-radius:99px;
-  background:#F4E7C6;color:var(--gold-d);font-size:9.5px;font-weight:800;line-height:1.4}
-.home-note{margin-top:14px;font-size:10px;line-height:1.7;color:var(--silver2);text-align:center}
+  background:#1E3A31;color:var(--gold-d);font-size:9.5px;font-weight:800;line-height:1.4}
+.home-note{margin-top:14px;font-size:10px;line-height:1.7;color:var(--muted);text-align:center}
 
 /* ---------- 유료 경계 : 여기까지 무료 · 아래부터 유료 + 가격 ---------- */
 .pw-bound{display:flex;align-items:center;gap:8px;margin:20px 0 0;padding:0;font-size:9.5px;font-weight:800;
   letter-spacing:.02em;color:var(--lock);border:none}
 .pw-bound:before,.pw-bound:after{content:"";flex:1;border-top:1px dashed var(--gold);height:0}
 .pw-bound .b1{white-space:nowrap}
-.pw-bound .b2{white-space:nowrap;color:var(--silver2);font-weight:700}
-.pw-bound .b-p{white-space:nowrap;padding:2px 7px;border-radius:99px;background:var(--deep);color:var(--cream);font-size:9.5px}
+.pw-bound .b2{white-space:nowrap;color:var(--muted);font-weight:700}
+.pw-bound .b-p{white-space:nowrap;padding:2px 7px;border-radius:99px;background:var(--cream);color:#18352B;font-size:9.5px}
 .pw-pb{display:inline-flex;align-items:center;margin-left:4px;padding:1px 7px;border-radius:99px;
-  background:#F4E7C6;color:var(--gold-d);font-size:9.5px;font-weight:800;border:1px solid #E3CE9E}
+  background:#1E3A31;color:var(--gold-d);font-size:9.5px;font-weight:800;border:1px solid rgba(201,183,138,.40)}
 .dt-price{margin-top:8px;font-size:10.5px;color:var(--gold-d);font-weight:700}
-.dt-price b{font-size:13px;color:var(--deep)}
+.dt-price b{font-size:13px;color:var(--ink)}
 
 /* ---------- 이어지는 카드 ---------- */
 .subs{margin-top:26px;padding-top:18px;border-top:1px solid rgba(201,183,138,.7)}
 .subs-h{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
 .subs-h h2{font-size:16px}
 .subs-h span{font-size:10px;color:var(--gold-d)}
-.subcard{border:1px solid #E2D3AE;border-radius:15px;background:#FFFDF7;margin-top:8px;overflow:hidden}
+.subcard{border:1px solid rgba(201,183,138,.40);border-radius:15px;background:#24453A;margin-top:8px;overflow:hidden}
 .subcard.on{border-color:var(--gold)}
 .subhead{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left}
 .subart{width:44px;height:44px;border-radius:11px;object-fit:cover;object-position:50% 30%;flex:0 0 auto;
-  border:1px solid #EADBB6}
+  border:1px solid rgba(201,183,138,.30)}
 .subtx{flex:1;min-width:0}
-.subtx b{display:block;font-family:var(--serif);font-size:14px;color:var(--deep)}
-.subtx i{display:block;margin-top:1px;font-style:normal;font-size:10.5px;line-height:1.5;color:var(--silver2)}
-.subprice{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--gold-d);background:#F4E7C6;
+.subtx b{display:block;font-family:var(--serif);font-size:14px;color:var(--ink)}
+.subtx i{display:block;margin-top:1px;font-style:normal;font-size:10.5px;line-height:1.5;color:var(--muted)}
+.subprice{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--gold-d);background:#1E3A31;
   padding:3px 8px;border-radius:99px;white-space:nowrap}
-.subprice.free{color:#2F5843;background:#E1EFE4}
+.subprice.free{color:#A9D3B0;background:#1E3A31}
 .subarrow{flex:0 0 auto;font-size:15px;color:var(--gold-d);width:18px;text-align:center;transition:transform .2s}
 .subcard.on .subarrow{transform:rotate(45deg)}
-.subbody{padding:2px 12px 14px;border-top:1px dashed #EADBB6}
+.subbody{padding:2px 12px 14px;border-top:1px dashed rgba(201,183,138,.30)}
 .subbody .card{margin-top:12px}
 .subbody .sub-free>:first-child{margin-top:12px}
 
 /* ---------- 오늘의 카드 (오늘의 운세 안) ---------- */
-.tday{margin-top:20px;border:1px solid #E2D3AE;border-radius:16px;background:linear-gradient(170deg,#FFFDF8,#FBF3DE);
+.tday{margin-top:20px;border:1px solid rgba(201,183,138,.40);border-radius:16px;background:linear-gradient(170deg,#24453A,#1E3A31);
   padding:13px 13px 12px}
 .tday-h{display:flex;align-items:baseline;gap:8px}
 .tday-h h2{font-size:15.5px}
 .tday-h span{font-size:10px;color:var(--gold-d)}
 .tday-body{display:flex;gap:12px;margin-top:11px;align-items:center}
-.tday-img{width:88px;height:132px;object-fit:cover;border-radius:8px;border:1px solid #DCC49A;flex:0 0 auto}
+.tday-img{width:88px;height:132px;object-fit:cover;border-radius:8px;border:1px solid rgba(201,183,138,.40);flex:0 0 auto}
 .tday-img.rev{transform:rotate(180deg)}
 .tday-tx{min-width:0}
 .tday-k{font-size:9.5px;letter-spacing:.08em;color:var(--gold-d);font-weight:800}
-.tday-tx b{display:block;margin-top:2px;font-family:var(--serif);font-size:18px;color:var(--deep)}
-.tday-l{margin-top:5px;font-size:11.5px;line-height:1.7;color:#3B4637}
-.tday-go{display:inline-flex;align-items:center;margin-top:10px;font-size:11px;font-weight:700;color:var(--mid)}
+.tday-tx b{display:block;margin-top:2px;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.tday-l{margin-top:5px;font-size:11.5px;line-height:1.7;color:#FBF3DC}
+.tday-go{display:inline-flex;align-items:center;margin-top:10px;font-size:11px;font-weight:700;color:var(--link)}
 
 /* ---------- 타로 방 ---------- */
-.tmodes{display:flex;gap:6px;margin-top:16px;padding:4px;background:#F3E8CB;border-radius:12px}
-.tmodes button{flex:1;min-height:40px;border-radius:9px;font-size:12px;font-weight:800;color:var(--mid)}
-.tmodes button.on{background:var(--deep);color:var(--cream);box-shadow:0 6px 14px -10px rgba(30,58,49,.8)}
+.tmodes{display:flex;gap:6px;margin-top:16px;padding:4px;background:#1E3A31;border-radius:12px}
+.tmodes button{flex:1;min-height:40px;border-radius:9px;font-size:12px;font-weight:800;color:var(--link)}
+.tmodes button.on{background:var(--cream);color:#18352B;box-shadow:0 6px 14px -10px rgba(30,58,49,.8)}
 .tmodes button i{font-style:normal;font-size:9.5px;font-weight:700;opacity:.8;margin-left:3px}
 .troom-top{margin-top:14px}
 .tdeck{display:flex;justify-content:center;align-items:flex-end;gap:4px;padding:6px 0 2px}
-.tback{width:40px;height:60px;padding:0;border-radius:5px;overflow:hidden;border:1px solid #D8C69C;
+.tback{width:40px;height:60px;padding:0;border-radius:5px;overflow:hidden;border:1px solid rgba(201,183,138,.40);
   box-shadow:0 6px 12px -9px rgba(60,40,10,.6);transition:transform .16s}
 .tback:nth-child(odd){transform:translateY(-4px) rotate(-1.5deg)}
 .tback:nth-child(even){transform:translateY(2px) rotate(1.5deg)}
 .tback:active{transform:translateY(-8px)}
 .tback img{width:100%;height:100%;object-fit:cover}
-.thint{margin-top:8px;text-align:center;font-size:11px;color:var(--silver2)}
+.thint{margin-top:8px;text-align:center;font-size:11px;color:var(--muted)}
 
-.tone-card{margin-top:16px;border:1px solid #E2D3AE;border-radius:18px;background:#FFFDF8;padding:14px;
+.tone-card{margin-top:16px;border:1px solid rgba(201,183,138,.40);border-radius:18px;background:#24453A;padding:14px;
   display:flex;gap:14px;align-items:flex-start}
 .tc-imgwrap{width:128px;flex:0 0 auto;border-radius:10px;overflow:hidden;border:1px solid #DCC49A;
   box-shadow:0 10px 22px -18px rgba(60,40,10,.7)}
@@ -96,33 +96,34 @@
 .tc-tx{min-width:0}
 .tc-k{font-size:9.5px;letter-spacing:.08em;color:var(--gold-d);font-weight:800}
 .tc-tx h2{margin-top:3px;font-size:20px}
-.tc-kw{margin-top:2px;font-size:10px;color:var(--silver2)}
-.tc-line{margin-top:8px;font-size:12px;line-height:1.8;color:#3B4637}
+.tc-kw{margin-top:2px;font-size:10px;color:var(--muted)}
+.tc-line{margin-top:8px;font-size:12px;line-height:1.8;color:#FBF3DC}
 
 .tthree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.t3{background:#FFFDF8;border:1px solid #E2D3AE;border-radius:12px;padding:8px 7px 10px;text-align:center}
+.t3{background:#24453A;border:1px solid rgba(201,183,138,.40);border-radius:12px;padding:8px 7px 10px;text-align:center}
 .t3-pos{font-size:9px;font-weight:800;color:var(--gold-d);letter-spacing:.04em}
 .t3-imgwrap{margin-top:6px;border-radius:6px;overflow:hidden;border:1px solid #DCC49A}
 .t3-imgwrap img{display:block;width:100%}
 .t3-imgwrap.rev img{transform:rotate(180deg)}
-.t3-name{display:block;margin-top:6px;font-family:var(--serif);font-size:11.5px;color:var(--deep);line-height:1.3}
-.t3-dir{display:block;font-size:8.5px;color:var(--silver2)}
-.t3-line{margin-top:5px;font-size:9.5px;line-height:1.6;color:#4B5646;text-align:left}
-.t3-flow{margin-top:12px;font-size:11.5px;line-height:1.75;color:#3B4637;text-align:center}
+.t3-name{display:block;margin-top:6px;font-family:var(--serif);font-size:11.5px;color:var(--ink);line-height:1.3}
+.t3-dir{display:block;font-size:8.5px;color:var(--muted)}
+.t3-line{margin-top:5px;font-size:9.5px;line-height:1.6;color:#C2D1C7;text-align:left}
+.t3-flow{margin-top:12px;font-size:11.5px;line-height:1.75;color:#FBF3DC;text-align:center}
 .tshare{display:flex;gap:8px;margin-top:14px}
 .tshare .btn{margin-top:0;flex:1}
 .tinfo{margin-top:26px;padding-top:16px;border-top:1px solid rgba(201,183,138,.7)}
 .tinfo h2{font-size:15px}
 .tinfo .rows{margin-top:8px}
-.t3deep{margin-top:16px;padding-top:12px;border-top:1px dashed #EADBB6}
+.t3deep{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(201,183,138,.30)}
 .t3deep h3 em{font-style:normal;font-size:10px;color:var(--gold-d);font-weight:700}
 
 /* ---------- 하단 고지 3종 ---------- */
-.notice{margin-top:30px;padding-top:14px;border-top:1px solid var(--silver);text-align:center}
-.notice p{font-size:9.8px;line-height:1.75;color:var(--silver2)}
+.notice{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.notice p{font-size:9.8px;line-height:1.75;color:var(--muted)}
 .notice p + p{margin-top:3px}
 
 @media (min-width:600px){
+
   .fc-art{height:200px}
   .tdeck .tback{width:54px;height:80px}
 }
@@ -133,6 +134,6 @@
 
 /* 보관함 짧은 블록 */
 .home-blocks{margin-top:16px;display:grid;gap:8px}
-.hblock{display:block;border:1px solid #E2D3AE;border-radius:13px;background:#FFFDF7;padding:11px 13px;color:inherit}
-.hblock b{display:block;font-family:var(--serif);font-size:13px;color:var(--deep)}
-.hblock span{display:block;margin-top:2px;font-size:10.5px;color:var(--silver2)}
+.hblock{display:block;border:1px solid rgba(201,183,138,.40);border-radius:13px;background:#24453A;padding:11px 13px;color:inherit}
+.hblock b{display:block;font-family:var(--serif);font-size:13px;color:var(--ink)}
+.hblock span{display:block;margin-top:2px;font-size:10.5px;color:var(--muted)}

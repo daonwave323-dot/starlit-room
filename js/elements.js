@@ -211,7 +211,7 @@
   /* ── 4. 그림(판화풍 원소 기호) ─────────────────────────────
      고전 연금술 기호를 얇은 선으로만 그립니다. 채움·그라데이션 없음. */
   function glyphSVG(el, size) {
-    var sz = size || 22, INK = '#2A2723';
+    var sz = size || 22, INK = '#C9B78A';
     var o = '<svg class="el-glyph" viewBox="0 0 24 24" width="' + sz + '" height="' + sz +
       '" aria-hidden="true" focusable="false" fill="none" stroke="' + INK + '" stroke-width="1.1" stroke-linejoin="round">';
     if (el === '불') {

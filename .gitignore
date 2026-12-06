@@ -29,3 +29,6 @@ assets/img/zodiac/_*.png
 
 # 이번 검수 캡처 (375·1280) — 로컬에만 두고 저장소에는 넣지 않습니다
 docs/verify-shots/
+
+# 이번 색감 개편 검수 도구 (로컬만)
+.theme/

@@ -13,7 +13,9 @@
 /* 판을 크게 — 375 폭에서는 양쪽 18px 여백만 남기고 꽉 채웁니다.
    세로로 길어지면 스크롤됩니다(가로 스크롤은 없음). */
 .mp-frame{margin:12px auto 0;max-width:600px}
-.mp-svg{display:block;width:100%;height:auto;margin:0 auto;-webkit-tap-highlight-color:transparent}
+.mp-svg{display:block;width:100%;height:auto;margin:0 auto;-webkit-tap-highlight-color:transparent;
+  /* 지도는 크림 종이 한 장 — 이 판 안에서만 원래 종이 팔레트를 씁니다(딥그린 바탕 위의 도면). */
+  --ink:#2A2723;--cream:#FBF3DC;--deep:#1E3A31;--leaf:#4E6E5C;--gold-d:#8C6B22;--mid:#2F5445;--line:#E3E2DC}
 
 /* 종이 · 테두리 */
 .mp-paper{fill:var(--cream);stroke:var(--gold);stroke-width:1}
@@ -57,24 +59,24 @@
 /* 지도 아래 — 보관함 · 준비 중 칸 (지도 밖 HTML: 글자가 줄어들지 않게) */
 .mp-below{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
 .mp-lib{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;
-  border:1px solid var(--gold-d);border-radius:999px;background:#FFFDF8;color:var(--deep);
+  border:1px solid var(--gold-d);border-radius:999px;background:#24453A;color:var(--ink);
   font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.mp-lib:active{background:var(--cream2)}
-.mp-libic{flex:0 0 auto;color:var(--deep)}
+.mp-lib:active{background:var(--panel-2)}
+.mp-libic{flex:0 0 auto;color:var(--ink)}
 .mp-libar{color:var(--gold-d);font-size:15px;font-weight:800}
 .mp-soons{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;width:100%;max-width:372px}
 .mp-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  min-height:52px;padding:5px 4px;border:1px dashed #A79C85;border-radius:14px;
-  line-height:1.2;color:#6F6A5A;white-space:nowrap;background:none}
-.mp-soon b{font-size:12.5px;font-weight:700;color:#6F6A5A}
-.mp-soon i{font-style:normal;font-size:10px;letter-spacing:.04em;color:#9A937F}
-.mp-soon:active{background:var(--cream2)}
+  min-height:52px;padding:5px 4px;border:1px dashed rgba(201,183,138,.5);border-radius:14px;
+  line-height:1.2;color:#C2D1C7;white-space:nowrap;background:none}
+.mp-soon b{font-size:12.5px;font-weight:700;color:#C2D1C7}
+.mp-soon i{font-style:normal;font-size:10px;letter-spacing:.04em;color:#B0B4A2}
+.mp-soon:active{background:var(--panel-2)}
 
 /* 안내 한 줄 — 하단 탭 위에 잠깐 떠 있습니다 */
 .mp-toast{position:fixed;left:50%;bottom:calc(var(--shtab-h) + env(safe-area-inset-bottom) + 12px);
   transform:translateX(-50%) translateY(6px);opacity:0;pointer-events:none;z-index:80;
   max-width:calc(100vw - 40px);padding:10px 16px;border:1px solid var(--gold);border-radius:12px;
-  background:var(--cream);color:var(--deep);font-size:12px;line-height:1.5;text-align:center;
+  background:var(--panel);color:var(--ink);font-size:12px;line-height:1.5;text-align:center;
   transition:opacity .18s ease,transform .18s ease}
 .mp-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -84,27 +86,28 @@ html.mp-lock{overflow:hidden}
 .mp-sheet[hidden]{display:none}
 .mp-sheet-bg{position:absolute;inset:0;background:rgba(27,42,34,.58)}
 .mp-sheet-card{position:relative;width:100%;max-width:520px;max-height:92dvh;overflow:auto;
-  background:var(--cream);border:1px solid var(--gold);border-bottom:none;
+  background:var(--panel);border:1px solid var(--gold);border-bottom:none;
   border-radius:20px 20px 0 0}
 .mp-sheet-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:54dvh;overflow:hidden;
   background:#1B2A22;border-radius:19px 19px 0 0}
 .mp-sheet-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .mp-sheet-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;background:rgba(251,243,220,.94);
-  color:var(--deep);border:1px solid var(--gold)}
+  display:flex;align-items:center;justify-content:center;background:rgba(30,58,49,.94);
+  color:var(--ink);border:1px solid var(--gold)}
 .mp-sheet-body{padding:16px 20px calc(20px + env(safe-area-inset-bottom))}
 .mp-sheet-kick{font-size:10px;letter-spacing:.2em;color:var(--gold-d);font-weight:800}
-.mp-sheet-title{margin-top:4px;font-family:var(--serif);font-size:23px;line-height:1.3;color:var(--deep)}
+.mp-sheet-title{margin-top:4px;font-family:var(--serif);font-size:23px;line-height:1.3;color:var(--ink)}
 .mp-sheet-keeper{margin-top:6px;font-size:13.5px;color:var(--ink)}
 .mp-sheet-keeper b{font-family:var(--serif);font-size:16px;color:var(--gold-d)}
-.mp-sheet-keeper span{color:#7A7A66}
-.mp-sheet-sub{margin-top:2px;font-size:12.5px;color:var(--leaf)}
+.mp-sheet-keeper span{color:#C2D1C7}
+.mp-sheet-sub{margin-top:2px;font-size:12.5px;color:var(--sage)}
 .mp-sheet-go{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:50px;border-radius:999px;background:var(--mid);color:var(--cream);
+  min-height:50px;border-radius:999px;background:var(--cream);color:#18352B;
   font-size:15px;font-weight:800;letter-spacing:.01em}
-.mp-sheet-go:active{background:var(--deep)}
+.mp-sheet-go:active{background:#EDE0BE}
 
 @media (min-width:700px){
+
   /* 데스크톱은 한 화면에 지도가 다 들어오게 높이로 줄입니다(폭은 비율대로 따라 줄어듦) */
   .mp-svg{max-height:calc(100dvh - 396px)}
   .mp-sheet{align-items:center}
@@ -115,14 +118,14 @@ html.mp-lock{overflow:hidden}
 /* ── 서재 문 패널 — 통합 뽑기 · 보관함 · 오늘의 문 ─────────── */
 .mp-shelf{max-width:520px}
 .mp-shelf .mp-sheet-body{padding-top:18px}
-.mp-shelf-lead{font-size:12.5px;line-height:1.7;color:var(--leaf);margin-top:6px}
+.mp-shelf-lead{font-size:12.5px;line-height:1.7;color:var(--sage);margin-top:6px}
 .mp-shelf-list{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
 .mp-shelf-list li{margin:0}
 .mp-shelf-list a{display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:58px;padding:10px 14px;border:1px solid var(--gold);border-radius:14px;
-  background:#FFFDF8;color:var(--deep)}
-.mp-shelf-list a:active{background:var(--cream2)}
+  background:#24453A;color:var(--ink)}
+.mp-shelf-list a:active{background:var(--panel-2)}
 .mp-shelf-list b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.4}
-.mp-shelf-list i{display:block;font-style:normal;font-size:11.5px;color:var(--leaf);line-height:1.5}
+.mp-shelf-list i{display:block;font-style:normal;font-size:11.5px;color:var(--sage);line-height:1.5}
 .mp-shelf-ar{flex:0 0 auto;color:var(--gold-d);font-size:18px;font-weight:800}
-.mp-shelf-foot{margin-top:12px;font-size:11px;line-height:1.65;color:#7A7A66}
+.mp-shelf-foot{margin-top:12px;font-size:11px;line-height:1.65;color:#C2D1C7}

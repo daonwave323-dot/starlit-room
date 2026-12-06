@@ -106,7 +106,7 @@
   }
 
   /* ---------- 결제 ---------- */
-  var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#8E4A32" stroke-width="2"/><rect x="4.5" y="11" width="15" height="10" fill="none" stroke="#8E4A32" stroke-width="2"/></svg>';
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#E2A88C" stroke-width="2"/><rect x="4.5" y="11" width="15" height="10" fill="none" stroke="#E2A88C" stroke-width="2"/></svg>';
   function payRow(p, note) {
     var open = !paywallOn();
     return '<div class="op-pay' + (open ? ' open' : '') + '">' +
@@ -449,7 +449,7 @@
       (isMine ? '' : '<p class="op-consent">상대방에게 알리고 동의를 받은 뒤 입력해 주세요.</p>') +
       (isMine ? '' : '<div class="frow"><span class="lbl">상대를 부르는 이름</span>' +
         '<input type="text" data-pname placeholder="예: 미선" style="width:100%;margin-top:6px;padding:10px 12px;' +
-        'border:1px solid var(--gold);border-radius:11px;background:#FFFDF8"></div><div style="margin-top:12px"></div>') +
+        'border:1px solid var(--gold);border-radius:11px;background:var(--panel,#1E3A31);color:var(--ink,#FBF3DC)"></div><div style="margin-top:12px"></div>') +
       S.birthFormHTML({ submit: isMine ? '내 정보 저장' : '상대 저장하고 보기' }) + '</div>';
   }
 
