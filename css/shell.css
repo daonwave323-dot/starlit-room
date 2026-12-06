@@ -250,10 +250,10 @@ body.shd-open,body.shs-open{overflow:hidden}
 @media print{
 
   @page{size:A4;margin:20mm 18mm 18mm}
-  body.sh-printing{background:#24453A}
+  body.sh-printing{background:#fff}
   body.sh-printing>*{display:none !important}
   body.sh-printing>#sh-print{display:block !important}
-  #sh-print{color:#FBF3DC}
+  #sh-print{color:#1C2018}
   .shp{font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif;font-size:12pt;line-height:1.75}
   .shp-cover{height:225mm;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;page-break-after:always;border:1px solid #C9B78A;padding:18mm 12mm}
