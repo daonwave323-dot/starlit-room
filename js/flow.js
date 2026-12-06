@@ -1145,7 +1145,7 @@
     today: ['오늘 하루가 유난히 무거웠다면', '오늘 조심할 것을 미리 알고 싶다면', '하루를 정리하고 잠들고 싶다면']
   };
 
-  var TAROT_N = 40;
+  var TAROT_N = 12;
   var pendingTopic = null;
   var pendingQuestion = null;   /* 방 입장 화면이 들고 온 질문 한 줄 */
   var restoreTarot = null;
@@ -1214,14 +1214,15 @@
     /* 탁자 위에 일자로 쭉 펼친 자리 — 카드 한 벌을 왼쪽에서 오른쪽으로 겹쳐 펼칩니다.
        한쪽 끝으로 갈수록 조금씩 기울여, 손으로 펼친 카드처럼 보이게 합니다. */
     function scatter(n) {
-      var pts = [], i, span = 94, left = 3;
+      var pts = [], i, left = 9, span = 82;
       for (i = 0; i < n; i++) {
         var t = n > 1 ? i / (n - 1) : 0.5;
+        var arc = Math.sin(t * Math.PI);
         pts.push({
           x: left + t * span,
-          y: 68 + Math.sin((t - 0.5) * Math.PI) * 9,
-          rot: -26 + t * 52,
-          dl: Math.round(i * 16),
+          y: 52 - arc * 8,
+          rot: -9 + t * 18,
+          dl: Math.round(i * 34),
           dx: 0,
           z: 10 + i
         });
@@ -1250,13 +1251,38 @@
       return h;
     }
 
+    /* 아직 펼치지 않은 카드 뭉치 — 왼쪽에 겹쳐 둡니다. 여기서 한 장씩 날아가 펼쳐집니다. */
+    function pileHTML() {
+      if (done()) return '';
+      var h = '<div class="tp-pile" aria-hidden="true">';
+      for (var i = 0; i < 5; i++) h += '<i style="--k:' + i + '"></i>';
+      return h + '</div>';
+    }
+
+    /* 카드가 뭉치에서 한 장씩 날아와 자리를 잡도록 출발점을 잽니다. */
+    function dealFrom(root) {
+      var deck = root.querySelector ? root.querySelector('[data-tp-deck]') : null;
+      if (!deck) return;
+      var pile = deck.querySelector('.tp-pile');
+      if (!pile) return;
+      var pr = pile.getBoundingClientRect();
+      var px = pr.left + pr.width / 2, py = pr.top + pr.height / 2;
+      Array.prototype.forEach.call(deck.querySelectorAll('.tp-slot'), function (el) {
+        var r = el.getBoundingClientRect();
+        var dx = px - (r.left + r.width / 2);
+        var dy = py - (r.top + r.height / 2);
+        el.style.setProperty('--sx', Math.round(dx) + 'px');
+        el.style.setProperty('--sy', Math.round(dy) + 'px');
+      });
+    }
+
     function ctHTML() {
       if (done()) return '다 놓였습니다';
       if (st.mode === 'three') {
         var no = st.picks.length + 1;
-        return '<b>' + no + '</b>/3 · ' + (no >= 3 ? '마지막 카드' : '카드를 탭하세요');
+        return '<b>' + no + '</b>/3 · ' + (no >= 3 ? '마지막 카드' : '카드를 집어 보렴');
       }
-      return '카드를 <b>1</b>장 탭하세요';
+      return '카드를 <b>1</b>장 집어 보렴';
     }
 
     function topicObj() {
@@ -1281,9 +1307,9 @@
         '<div class="tp-photo"><img class="art" src="assets/img/poses/mira-table.jpg" alt="탁자에 앉아 카드를 펼쳐 놓은 미라"></div>' +
         '<div class="tp-scrim"></div>' +
         '<div class="tp-head"><p class="k">타로 · ' + S.esc(topicKo()) + '</p>' +
-        '<h1>' + (done() ? '카드가 놓였습니다' : '펼쳐 둔 카드에서 고르세요') + '</h1>' +
-        '<p class="s">' + (done() ? '아래로 내려 읽으세요' : '마음이 가는 카드를 탭하면 그 자리에서 뒤집힙니다') + '</p></div>' +
-        '<div class="tp-deck" data-tp-deck>' + slotsHTML() + '</div>' +
+        '<h1>' + (done() ? '카드가 놓였구나' : '어서 오렴. 앞일이 궁금해 왔느냐') + '</h1>' +
+        '<p class="s">' + (done() ? '아래로 내려 읽어 보렴' : '카드를 한 장 집어 보렴') + '</p></div>' +
+        '<div class="tp-deck" data-tp-deck>' + pileHTML() + slotsHTML() + '</div>' +
         '<div class="tp-bar">' +
         '<span class="ct" data-tp-ct>' + ctHTML() + '</span>' +
         '<button class="tp-mix" type="button" data-tp-shuffle aria-label="카드를 다시 펼치기"' + (done() ? ' disabled' : '') + '>' +
@@ -1441,7 +1467,7 @@
         pendingSel = null; rebuild();
       });
       var h = document.querySelector('.tp-head h1');
-      if (h) h.textContent = '카드가 놓였습니다';
+      if (h) h.textContent = '카드가 놓였구나';
       if (box) {
         var y = box.getBoundingClientRect().top + (window.pageYOffset || 0) - 52;
         try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
@@ -1474,6 +1500,7 @@
         });
       });
       var deck = host.querySelector('[data-tp-deck]');
+      try { dealFrom(host); } catch (e6) {}
       if (deck) deck.addEventListener('click', function (e) {
         var b = e.target.closest('[data-tp-i]');
         if (!b || b.disabled) return;
@@ -1485,7 +1512,7 @@
         if (done()) return;
         st.out = null;
         dealt();
-        if (deck) deck.innerHTML = slotsHTML();
+        if (deck) { deck.innerHTML = pileHTML() + slotsHTML(); dealFrom(host); }
         var ct = host.querySelector('[data-tp-ct]');
         if (ct) ct.innerHTML = ctHTML();
         mix.classList.add('mix-on');
