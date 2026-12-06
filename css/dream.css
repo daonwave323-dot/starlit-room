@@ -32,6 +32,10 @@
 .dm-card{background:var(--dm-paper);border:1px solid var(--dm-line);border-radius:14px;padding:14px;margin-top:4px}
 .dm-card-k{font-size:10px;letter-spacing:.14em;color:var(--gold-d);font-weight:800}
 .dm-card-t{margin-top:5px;font-family:var(--serif);font-size:18px;line-height:1.4;color:var(--ink);letter-spacing:-.02em}
+/* 무료 경계 — 앞 두 문장만. 그 아래는 목차 칸(op-cut)이 이어집니다 (2026-12-06) */
+.dm-free{margin-top:9px;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.dm-lk{display:inline-block;margin-top:9px;padding:1px 8px;border-radius:99px;
+  border:1px solid rgba(201,183,138,.55);font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.02em}
 .dm-body{margin-top:9px}
 .dm-sym{font-size:13.5px;line-height:1.85;color:var(--ink)}
 .dm-ow{margin-top:10px;font-size:13px;line-height:1.8;color:var(--ink)}

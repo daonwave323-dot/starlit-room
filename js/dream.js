@@ -1,8 +1,9 @@
-/* 별빛 서재 · 꿈해몽 (2026-12-04 · 새 틀)
+/* 별빛 서재 · 꿈해몽 (2026-12-06 · 무료 경계 통일)
    ─────────────────────────────────────────────────────────────
    · data/dreams.js 의 148가지를 그립니다. AI 호출 없음 — 문자열만 씁니다.
    · 꿈을 적으면 태그 일치 점수로 가까운 셋을 고릅니다(원가 0).
-   · 꿈해몽은 전부 무료입니다. 결제·잠금과 무관하게 열립니다.
+   · 무료는 첫 소재의 앞 두 문장까지. 그 아래는 목차·분량만 싣고 유료 본문은 화면에 넣지 않습니다
+     (2026-12-06 무아 님 지시 — “그 꿈의 몽도” 한두 줄만 풀고 유료).
    · 화면 틀은 flow.js의 한 페이지(op-page) 안에 들어갑니다.
 */
 (function () {
@@ -190,6 +191,63 @@
         : '') +
       '</div>';
   }
+  /* ── 무료 경계 ────────────────────────────────────────────
+     원문은 그대로 두고 앞의 두 문장만 꺼냅니다(다시 쓰지 않음).
+     그 아래는 목차와 분량만 — 유료 본문은 화면에 싣지 않습니다. */
+  function sentences(s, n) {
+    var t = String(s || '').trim();
+    if (!t) return '';
+    var out = [], buf = '';
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      buf += ch;
+      if (ch === '.' || ch === '?' || ch === '!') {
+        var nx = t.charAt(i + 1);
+        if (!nx || nx === ' ') {
+          out.push(buf.trim()); buf = '';
+          if (out.length >= n) break;
+        }
+      }
+    }
+    if (out.length < n && buf.trim()) out.push(buf.trim());
+    return out.join(' ');
+  }
+  function freeOf(it) {
+    var t = String(it.symbol || '').trim();
+    var one = sentences(t, 1);
+    if (!one) return '';
+    if (one.length >= 70) return one;          /* 한 문장이 이미 길면 거기서 끝 */
+    var two = sentences(t, 2);
+    return two.length <= 110 ? two : one;     /* 두 문장을 넘나 두 문장까지 */
+  }
+  function charsOf(it) {
+    return String(it.symbol || '').length + String(it.omenWhy || '').length + String(it.advice || '').length;
+  }
+  function round10(n) { return n < 100 ? n : Math.round(n / 10) * 10; }
+  /* list: [{item}] — 첫 항목의 앞 두 문장은 이미 보여 준 것으로 치고 뺍니다. */
+  function cutBlock(list, firstFree) {
+    var CUT = window.STARLIT_CUT;
+    if (!CUT) return '';
+    var rest = 0, toc = [];
+    list.forEach(function (r, i) {
+      var it = r.item;
+      var left = charsOf(it) - (firstFree && i === 0 ? freeOf(it).length : 0);
+      if (left < 0) left = 0;
+      rest += left;
+      var label = it.title.indexOf(it.name) === 0 ? it.title : it.name + ' — ' + it.title;
+      toc.push({ t: label, c: '약 ' + round10(left) + '자' });
+    });
+    toc.push({ t: '흐름 읽기', s: '좋은 흐름 · 주의할 흐름과 그 까닭' });
+    toc.push({ t: '오늘 할 한 가지' });
+    toc.push({ t: '꿈에 나온 낱말', s: '다음 꿈에서 찾을 단서' });
+    return CUT.html({
+      line: ['여기까지가 문 밖에서 보이는 것이다.',
+        '문 안쪽은 네가 앉아야 열린다. 아래부터는 삯을 받는다.'],
+      toc: toc,
+      meta: list.length + '가지 · 약 ' + round10(rest) + '자',
+      foot: '결제 수단을 붙이면 이 자리에서 열립니다. 지금은 목차까지만 보입니다.'
+    });
+  }
   function fill3(list) {
     if (list.length >= 3 || !list.length) return list;
     var have = {};
@@ -202,14 +260,20 @@
     }
     return list;
   }
-  function cardHTML(it, hits, eased) {
+  function cardHTML(it, hits, eased, opt) {
+    opt = opt || {};
     var why = (hits && hits.length)
       ? '<p class="dm-why">이 꿈을 고른 낱말 — <b>' + hits.slice(0, 5).map(esc).join(' · ') + '</b></p>'
       : (eased ? '<p class="dm-why">같은 갈래에서 함께 놓아 둔 소재예요.</p>' : '');
+    var body = opt.open
+      ? bodyHTML(it)
+      : (opt.free === false
+        ? '<p class="dm-lk">아래부터 유료</p>'
+        : '<p class="dm-free">' + esc(freeOf(it)) + '</p>');
     return '<article class="dm-card" id="dm-' + esc(it.id) + '">' +
       '<p class="dm-card-k">' + esc((CATS.filter(function (c) { return c.id === it.cat; })[0] || {}).name || '꿈') +
       ' · ' + esc(it.name) + '</p>' +
-      '<h3 class="dm-card-t">' + esc(it.title) + '</h3>' + bodyHTML(it) + why + '</article>';
+      '<h3 class="dm-card-t">' + esc(it.title) + '</h3>' + body + why + '</article>';
   }
 
   function resultHTML(list, text) {
@@ -221,8 +285,9 @@
     return '<div class="dm-res-head"><b>가까운 셋</b>' +
       '<span>' + ITEMS.length + '가지 가운데 골랐어요 · 점수 순</span></div>' +
       list.map(function (r, i) {
-        return '<div class="dm-rank">' + (i + 1) + '</div>' + cardHTML(r.item, r.hits, r.eased);
-      }).join('');
+        return '<div class="dm-rank">' + (i + 1) + '</div>' +
+          cardHTML(r.item, i === 0 ? r.hits : [], r.eased, { free: i === 0 });
+      }).join('') + cutBlock(list, true);
   }
 
   function indexHTML() {
@@ -248,7 +313,7 @@
     var total = ITEMS.length;
     return '<div class="op-page dm">' +
       '<p class="dm-lead">간밤에 본 것을 떠올려 적어 보세요. 적어 주신 글에서 낱말만 뽑아 ' +
-        '<b>' + total + '가지</b> 가운데 가까운 셋을 골라 드려요. <b>전부 무료입니다.</b></p>' +
+        '<b>' + total + '가지</b> 가운데 가까운 셋을 골라 드려요. 첫 소재는 앞의 두 문장까지, 그 아래는 목차만 보입니다.</p>' +
 
       '<form class="dm-form" data-dm-form>' +
         '<label class="dm-k" for="dmText">꿈에 나온 것</label>' +
@@ -388,7 +453,7 @@
       var it = byId[id];
       if (!it) return;
       pick.innerHTML = '<button type="button" class="dm-close" data-dm-close aria-label="닫기">✕</button>' +
-        cardHTML(it, []);
+        cardHTML(it, [], false, { free: true }) + cutBlock([{ item: it }], true);
       pick.hidden = false;
       var barEl = host.querySelector('.dm-bar');
       var gap = barEl ? (barEl.getBoundingClientRect().bottom + 8) : 104;

@@ -289,6 +289,14 @@
       } catch (e) {}
     }
     renderFields();
+    /* 입력칸 아래 주인의 안내 한 마디 — 값은 rooms.js 의 input.guide (2026-12-06) */
+    var cta = $('#stCta');
+    if (IN.guide && cta && cta.parentNode) {
+      var ih = document.createElement('p');
+      ih.className = 'ihint';
+      ih.textContent = IN.guide;
+      cta.parentNode.insertBefore(ih, cta);
+    }
 
     function firstEmpty() {
       if (IN.kind === 'text') {

@@ -1,19 +1,18 @@
-/* 별빛 서재 · 무료 '원소 균형 진단' (2026-12-04 · 라이브판)
+/* 별빛 서재 · '원소 균형 진단' (2026-12-06 · 무료 경계 통일)
    ─────────────────────────────────────────────────────────────
    출생차트(engine/astro.js)의 행성 황경 → 12궁 → 네 원소 집계.
    새 데이터도 외부 라이브러리도 쓰지 않습니다. 이미 계산된 sign에서만 나옵니다.
 
    이 파일이 맡는 것
      ① 계산(원소 집계·퍼센트·상태)
-     ② 진단 화면(무료)
+     ② 진단 화면 — 무료는 비율과 한 문장까지. 그 아래는 목차·분량만 (2026-12-06 무아 님 지시)
      ③ '연금술이란' 설명부 — 마녀 연금술사 그림을 배경으로 깔아 둔 자리
-     ④ 무료/프리미엄 경계를 밝히는 블록 (premiumNoteHTML)
+     ④ 무료/유료 경계를 밝히는 블록 (premiumNoteHTML)
      ⑤ 종합 리포트 안의 선택 항목 '연금술 단계 해석 추가 +4,900원' (optionHTML·toggleAddon)
      ⑥ 대문 '무료로 보기' 줄 한 칸 (entryHTML)
 
    붙는 곳: js/flow.js 의 builderOf('elements') · home() 의 entryHTML() 호출 ·
    makeFull() 의 optionHTML() 호출. 화면 배치는 그 세 줄로만 옮깁니다.
-   로그인·결제 잠금과 무관하게 열립니다(PAYWALL_ON을 보지 않음).
 */
 (function () {
   'use strict';
@@ -316,18 +315,16 @@
       '</div></div>';
   }
 
-  /* ④ 무료/유료 경계 — 무료를 깎아 보이게 쓰지 않습니다. */
+  /* ④ 무료/유료 경계 — 무료를 깎아 보이게 쓰지 않습니다. 무료는 비율과 첫 문장까지. */
   function premiumNoteHTML() {
     return '<div class="el-prem">' +
       '<p class="el-k">여기까지가 무료</p>' +
       '<ul class="el-free-list">' +
         '<li><b>네 원소의 비율</b> — 불·물·공기·흙 퍼센트와 점수</li>' +
-        '<li><b>가장 덜 쓰는 원소</b> — 그 상태에 맞춘 세 문장</li>' +
-        '<li><b>타로 수트 한 장</b> — 그 원소의 수트에서 한 장</li>' +
-        '<li><b>연금술 일곱 단계</b> — 위 표의 이름과 뜻</li>' +
+        '<li><b>가장 얇은 원소 한 문장</b> — 어느 원소를 덜 꺼내 쓰는지</li>' +
       '</ul>' +
-      '<p class="el-p">프리미엄(종합 리포트)에서는 일곱 단계 가운데 지금 어디에 머물러 있는지를 원소 구성과 겹쳐 읽습니다. 같은 재료를 더 길게 놓고 보는 쪽이지, 위의 무료 부분을 줄여 놓은 것이 아닙니다.</p>' +
-      '<p class="el-note">무료 부분만으로도 오늘 쓸 수 있게 썼습니다. 더 읽을 것이 필요할 때만 이어 가세요.</p>' +
+      '<p class="el-p">그 아래는 목차까지만 보입니다 — 가장 얇은 원소의 세 문장, 오늘의 루틴, 원소로 읽는 나, 일곱 단계 가운데 지금 머문 자리, 인장 한 장.</p>' +
+      '<p class="el-note">값은 아직 비어 있습니다. 지금은 원소 해석이 종합 리포트(19,900원) 안 선택 항목 4,900원으로만 있습니다.</p>' +
       '</div>';
   }
 
@@ -388,7 +385,7 @@
           '<b>원소 균형 진단</b>' +
           '<em class="ee-go">열기 ›</em>' +
         '</span>' +
-        '<span class="ee-sub">네 원소 비율과 부족한 원소까지 무료</span>' +
+        '<span class="ee-sub">네 원소 비율과 얇은 원소까지</span>' +
       '</button></div>';
   }
 
@@ -570,9 +567,35 @@
         '<h2 class="el-h2">' + who + josa + tail + ' — ' + pW + '%</h2>' +
         '<p class="el-side">' + el + ' 하나만 더 꺼내 쓰면 균형이 조금 가까워져요.</p>' +
       '</div>' +
-      routineHTML(t) +
       loveHTML(t) +
+      cutHTML(t) +
       '<button class="el-rebirth" type="button" data-el-rebirth>생년월일 바꿔서 다시 보기</button>';
+  }
+
+  /* 무료 경계 — 앞의 한 문장 뒤에서 끊고, 아래는 목차·분량만 (2026-12-06)
+     유료 본문(원소로 읽는 나·일곱 단계·인장)은 이 화면에 싣지 않습니다. */
+  function cutHTML(t) {
+    var CUT = window.STARLIT_CUT;
+    if (!CUT) return '';
+    var el = t.weakest, st = t.state[el];
+    var lines = LINES[el][st] || [];
+    var texts = lines.slice();
+    texts.push(REST[el] || '');
+    (ROUTINE[el] || []).forEach(function (x) { texts.push(x); });
+    STEPS7.forEach(function (s) { texts.push(s.mean); });
+    var total = CUT.chars(texts);
+    return CUT.html({
+      line: ['여기까지. 나머지는 계산이지 이야기가 아니다.', '볼 거면 보겠다고 해라.'],
+      toc: [
+        { t: '가장 얇은 원소 — 세 문장', s: el + '이 얇을 때 무엇이 먼저 무너지는지', c: lines.length + '문장' },
+        { t: '오늘의 루틴', s: '그 원소를 채우는 두 줄', c: (ROUTINE[el] || []).length + '줄' },
+        { t: '원소로 읽는 나', s: '강한 원소 · 어울리는 원소 · 쉬어 가는 법', c: '6문장' },
+        { t: '일곱 단계 가운데 지금 머문 자리', s: '하소에서 응고까지', c: '7단계' },
+        { t: '인장 한 장', s: '덜 꺼내 쓰는 재료를 붙드는 표식', c: '1장' }
+      ],
+      meta: '5항목 · 약 ' + Math.round(total / 100) * 100 + '자',
+      foot: '값은 아직 비어 있습니다 — 원소 해석은 종합 리포트(19,900원) 안 선택 항목 4,900원으로만 있습니다. 결제를 붙이면 이 자리에서 열립니다.'
+    });
   }
 
   /* 유료(종합 리포트) 안으로 옮긴 원소 해석 — 무료에서는 위 비율·한 줄만 보입니다. */
@@ -625,7 +648,7 @@
     var b = S.birth();
     if (!b || forceForm) {
       return [{
-        id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
+        id: 'page', k: '원소 진단', t: '원소 균형 진단', hideNext: true,
         html: formHTML(''),
         wire: function (host) {
           S.wireBirthForm(host, function () { forceForm = false; if (rebuildFn) rebuildFn(); });
@@ -636,7 +659,7 @@
     var t = ch ? tally(ch) : null;
     if (!t) {
       return [{
-        id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
+        id: 'page', k: '원소 진단', t: '원소 균형 진단', hideNext: true,
         html: (window.FRAME ? window.FRAME.bar({ birth: b }) : '') + formHTML('출생 정보로 차트를 계산하지 못했어요. 생년월일을 다시 확인해 주세요.'),
         wire: function (host) {
           S.wireBirthForm(host, function () { if (rebuildFn) rebuildFn(); });
@@ -647,7 +670,7 @@
     var fctx = { birth: b, chart: ch };
     var fr = window.FRAME;
     return [{
-      id: 'page', k: '무료 진단', t: '원소 균형 진단', hideNext: true,
+      id: 'page', k: '원소 진단', t: '원소 균형 진단', hideNext: true,
       html: '<div class="op-page">' + (fr ? fr.bar(fctx) : '') + resultHTML(b, t) +
         (fr ? fr.basis(fctx) : '') + noticeHTML(),
       wire: function (host) {

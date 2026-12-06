@@ -107,10 +107,10 @@
 
   /* ---------- 결제 ---------- */
   var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#E2A88C" stroke-width="2"/><rect x="4.5" y="11" width="15" height="10" fill="none" stroke="#E2A88C" stroke-width="2"/></svg>';
-  function payRow(p, note) {
+  function payRow(p, note, kText) {
     var open = !paywallOn();
     return '<div class="op-pay' + (open ? ' open' : '') + '">' +
-      '<p class="k">' + (open ? '지금은 무료로 열려 있어요' : '여기까지 무료') + '</p>' +
+      '<p class="k">' + S.esc(kText || (open ? '지금은 무료로 열려 있어요' : '여기까지 무료')) + '</p>' +
       '<p class="t">' + S.esc(note || ((p.sub || p.ko) + ' — 결제하면 이 자리에서 바로 열립니다.')) + '</p>' +
       '<button class="op-buy" type="button" data-buy="' + p.id + '">' +
       (open ? '<b>눌러서 열기</b><i>정가 ' + won(p.price) + '원</i>'
@@ -118,21 +118,59 @@
       '<p class="f">' + (open ? '결제 연결 준비 중 · 지금은 전부 무료로 열립니다' : '결제 연결 준비 중 · 기록은 이 브라우저에만 남습니다') + '</p>' +
       '</div>';
   }
+  /* ---------- 무료 경계 (2026-12-06) ----------
+     결과 화면의 무료 본문은 두 문장에서 끊습니다. 그 아래는 목차(항목 이름)와 분량만 싣고,
+     유료 본문은 HTML/DOM에 넣지 않습니다 — 결제 전 본문 노출 금지(무아 님 규칙).
+     네 방(해몽·점성술·타로·연금술)이 모두 이 한 벌을 씁니다. */
+  function itemParas(items) {
+    var n = 0;
+    (items || []).forEach(function (it) { n += (it.paras || []).length; });
+    return n;
+  }
+  function itemChars(items) {
+    var n = 0;
+    (items || []).forEach(function (it) { n += (it.paras || []).join('').length; });
+    return n;
+  }
+  function volText(items) {
+    var c = itemChars(items), p = itemParas(items);
+    var parts = [(items || []).length + '항목'];
+    if (p) parts.push(p + '문장');
+    if (c) parts.push('약 ' + (c < 1000 ? c : S.won(Math.round(c / 100) * 100)) + '자');
+    return parts.join(' · ');
+  }
+  function cutHTML(o) {
+    o = o || {};
+    var toc = o.toc || [];
+    var rows = toc.map(function (r, i) {
+      return '<li><span class="n">' + (i + 1) + '</span>' +
+        '<span class="t">' + S.esc(r.t) + (r.s ? '<em>' + S.esc(r.s) + '</em>' : '') + '</span>' +
+        (r.c ? '<span class="c">' + S.esc(r.c) + '</span>' : '') + '</li>';
+    }).join('');
+    var line = o.line ? (o.line instanceof Array ? o.line : [o.line]) : [];
+    return '<div class="op-cut' + (o.lock ? ' op-lock' : '') + '"' + (o.lock ? ' data-op-lock' : ' data-op-cut') + '>' +
+      '<p class="op-cut-k">' + LOCK_SVG + '아래부터 유료</p>' +
+      line.map(function (t) { return '<p class="op-cut-line">' + S.esc(t) + '</p>'; }).join('') +
+      (rows ? '<ol class="op-toc">' + rows + '</ol>' : '') +
+      (o.meta ? '<p class="op-toc-meta">' + S.esc(o.meta) + '</p>' : '') +
+      (o.foot ? '<p class="op-cut-foot">' + S.esc(o.foot) + '</p>' : '') +
+      (o.after || '') + '</div>';
+  }
   function lockFromItems(p, items, opts) {
     opts = opts || {};
-    opts.beforePay = opts.beforePay || '';
-    var cards = items.slice(0, 6).map(function (it, i) {
-      var body = (it.paras || []).join(' ');
-      return '<div class="op-lcard"><p class="h"><i>' + (i + 1) + '</i>' + S.esc(it.title) + '</p>' +
-        (body ? '<p class="veil" aria-hidden="true">' + S.esc(body.slice(0, 220)) + '</p>' : '') +
-        '<span class="lk">' + LOCK_SVG + '본편에서 열립니다</span></div>';
-    }).join('');
-    return '<div class="op-lock" data-op-lock>' +
-      '<p class="op-lock-k">본편 미리보기</p>' +
-      '<p class="op-lock-t">' + S.esc(opts.note || '아래 ' + items.length + '개 항목이 이어집니다. 결제 전에는 흐리게만 보입니다.') + '</p>' +
-      cards + (items.length > 6 ? '<p class="op-lock-more">' + (items.length - 6) + '개 항목이 더 있습니다.</p>' : '') +
-      opts.beforePay +
-      payRow(p, opts.payNote) + '</div>';
+    var toc = items.slice(0, 6).map(function (it) {
+      var n = (it.paras || []).length;
+      return { t: it.title, c: n ? n + '문장' : '' };
+    });
+    if (items.length > 6) toc.push({ t: '그 밖에 ' + (items.length - 6) + '개 항목', c: '' });
+    return cutHTML({
+      lock: true,
+      line: opts.line || '',
+      toc: toc,
+      meta: volText(items),
+      foot: opts.note || '',
+      after: (opts.beforePay || '') + (p ? payRow(p, opts.payNote, '결제') : '')
+    });
   }
   function paidBlock(cfg) {
     return '<div class="op-paid" data-op-paid>' +
@@ -238,11 +276,11 @@
     { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약은 무료 · 전체는 유료', art: 'assets/img/poses/staff.jpg' },
     /* 2026-12-04 — '오늘의 운세' 카드는 하단 탭과 겹쳐 홈 카드에서 제거 */
     { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수는 무료 · 해설은 유료', art: 'assets/img/poses/thread.jpg' },
-    { id: 'dream', ko: '꿈해몽', sub: '간밤의 꿈을 적으면 가까운 셋', badge: '148가지 전부 무료', art: 'assets/img/poses/scroll.jpg' },
+    { id: 'dream', ko: '꿈해몽', sub: '간밤의 꿈을 적으면 가까운 셋', badge: '첫 두 문장은 무료', art: 'assets/img/poses/scroll.jpg' },
     /* 2026-12-04 — 라이브 다섯 장 뒤에 세 장만 붙입니다. 앞 다섯 장의 순서·문구·art는 그대로입니다. */
     { id: 'sign', ko: '별자리', sub: '열두 별자리, 골라서 보기', badge: '요약은 무료 · 해설은 유료', art: 'assets/img/poses/moon.jpg' },
     { id: 'sky', ko: '이번 주 하늘', sub: '이번 주의 흐름, 요일별로', badge: '전부 무료', art: 'assets/img/poses/skymap.jpg' },
-    { id: 'elements', ko: '연금술', sub: '네 원소의 균형', badge: '전부 무료', art: 'assets/img/luna-cut/alchemy-pout.png' },
+    { id: 'elements', ko: '연금술', sub: '네 원소의 균형', badge: '원소 비율은 무료 · 해설은 유료', art: 'assets/img/luna-cut/alchemy-pout.png' },
   ];
 
   function homeGauge() {
@@ -1013,7 +1051,7 @@
       var ctx = ctxOf();
       var o = safeContent('chart', ctx);
       var items = P ? P.chart(ctx) : [];
-      var lines = previewLines(items, 3);
+      var lines = previewLines(items, 2);
       var visual = cardWith(o.free, '.saju') + cardWith(o.free, 'svg.wheel');
       var paid = paywallOn() && bought(p.id);
       var body = heroHTML({
@@ -1034,9 +1072,10 @@
         '<button type="button" data-axis="love">우리는 어울리나</button>' +
         '</div>' +
         '<div class="op-visual">' + visual + '</div>' +
-        tasteBox('한 줄 요약', lines, '무료') +
+        tasteBox('한 줄 요약', lines, '무료 두 줄') +
         (paid ? paidBlock({ html: catHTML(items) + o.full })
           : lockFromItems(p, items, {
+            line: ['여기까지가 오늘 별이 보여 준 만큼이에요.', '그 아래는 차트를 펼쳐 놓고 이어서 읽어 드릴게요.'],
             note: '아래 ' + items.length + '개 항목과 행성·하우스 표가 이어집니다.',
             payNote: '내 차트 정밀 — 한 번 결제로 끝까지 읽습니다.'
           })) +
@@ -1386,30 +1425,34 @@
         return '<div class="mc"><span class="pos">' + posName(i) + '</span>' + cardFace(pk.card, pk.rev, 'xs') +
           '<span class="dir">' + (pk.rev ? '역방향' : '정방향') + '</span></div>';
       }).join('') + '</div>';
-      var lines = previewLines(st.out.items, 3);
+      var lines = previewLines(st.out.items, 2);
       var paid = paywallOn() && bought(p.id);
       var basic = '';
       if (!isDaily()) {
-        basic = tasteBox('미라가 전하는 말', lines, '무료 세 줄') +
+        basic = tasteBox('미라가 전하는 말', lines, '무료 두 줄') +
           planBox({
             checks: TAROT_CHECKS[st.topic] || TAROT_CHECKS.today,
             inside: one ? ['총운', '이 카드가 말하는 것', '지금 내 자리', '조심할 것', '이번 주에 할 한 가지', '이번 달 흐름']
                         : ['지나온 자리', '지금 자리', '앞으로 자리', '세 장 종합', '이번 달 흐름', '개운법']
           });
       }
-      /* 기본 해설에서 이미 보여 준 두 항목은 잠금 미리보기에서 빼고 나머지만 보여 줍니다 */
-      var restItems = st.out.items.slice(Math.min(2, st.out.items.length));
-      if (!restItems.length) restItems = st.out.items;
       return '<div class="tp-out" data-tp-out>' +
         '<p class="tp-res-k">' + S.esc(topicKo()) + ' · ' + (one ? '한 장' : '세 장') +
           (st.question ? ' · ' + S.esc(st.question) : '') + '</p>' +
         '<p class="tp-res-t">' + head + '</p>' + mini + verseHTML() +
-        (isDaily() ? tasteBox('미라가 전하는 말', lines, '오늘 무료') : '') +
+        (isDaily() ? tasteBox('미라가 전하는 말', lines, '무료 두 줄') : '') +
         (isDaily()
-          ? '<p class="tp-daily-note">오늘의 한 장은 하루 한 번, 자정에 새로 뽑힙니다.</p>' + basic
+          ? '<p class="tp-daily-note">오늘의 한 장은 하루 한 번, 자정에 새로 뽑힙니다.</p>' + basic +
+            (paid ? paidBlock({ html: catHTML(st.out.items) })
+              : lockFromItems(p, st.out.items, {
+                line: ['여기까지. 아래는 카드가 더 말한다.', '들을 거면 앉아라.'],
+                note: '카드별 심화 해설 ' + st.out.items.length + '개 항목과 개운법이 이어집니다.',
+                payNote: '한 장 타로 — 결제하면 바로 열립니다.'
+              }))
           : (paid ? paidBlock({ html: catHTML(st.out.items) })
-            : basic + lockFromItems(p, restItems, {
-              note: '카드별 심화 해설 ' + restItems.length + '개 항목과 개운법이 이어집니다.',
+            : basic + lockFromItems(p, st.out.items, {
+              line: ['여기까지. 아래는 카드가 더 말한다.', '들을 거면 앉아라.'],
+              note: '카드별 심화 해설 ' + st.out.items.length + '개 항목과 개운법이 이어집니다.',
               payNote: (one ? '한 장 타로' : '세 장 타로') + ' — 결제하면 바로 열립니다.'
             }))) +
         (window.STARLIT_ORACLE ? window.STARLIT_ORACLE.linkHTML('타로의 방 · 서재의 어른 한 마디') : '') +
@@ -2196,6 +2239,19 @@
       if (opts.topic) pendingTopic = opts.topic;
       openAxis('tarot');
     }
+  };
+
+  /* 무료 경계 한 벌 — 해몽·연금술도 같은 칸을 씁니다(js/dream.js · js/elements.js).
+     화면 조각만 넘기고, 유료 본문은 넘기지 않습니다. */
+  window.STARLIT_CUT = {
+    html: cutHTML,
+    vol: function (items) { return volText(items || []); },
+    chars: function (texts) {
+      var n = 0;
+      (texts || []).forEach(function (t) { n += String(t || '').length; });
+      return n;
+    },
+    won: won
   };
 
   if (q.get('debug') === '1') window.__ST = { S: S, C: C, P: P, F: F };

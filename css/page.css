@@ -70,6 +70,27 @@ body.onepage .st-main{padding-bottom:44px}
   border-radius:99px;padding:1px 8px}
 .op-lcard .lk svg{width:9px;height:9px}
 
+/* ---------- 무료 경계 칸 : 목차 · 분량 (2026-12-06) ----------
+   결과 화면의 무료 본문은 두 문장까지. 이 칸 아래로는 유료 본문을 싣지 않고
+   항목 이름과 분량만 적습니다. 네 방이 같은 칸을 씁니다. */
+.op-cut{margin-top:20px;padding:13px 14px 12px;border:1px solid rgba(201,183,138,.45);
+  border-radius:16px;background:#24453A}
+.op-cut-k{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:800;
+  letter-spacing:.18em;color:var(--gold-d)}
+.op-cut-k svg{width:10px;height:10px;flex:0 0 auto}
+.op-cut-line{margin-top:6px;font-family:var(--serif);font-size:12.5px;line-height:1.7;color:var(--ink)}
+.op-toc{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(201,183,138,.32)}
+.op-toc li{display:flex;align-items:baseline;gap:7px;padding:4px 0;font-size:11.5px;
+  line-height:1.55;color:#C2D1C7}
+.op-toc .n{flex:0 0 auto;width:11px;font-size:9px;font-weight:800;color:var(--gold-d)}
+.op-toc .t{flex:1 1 auto;min-width:0}
+.op-toc .t em{display:block;margin-top:1px;font-style:normal;font-size:10px;line-height:1.5;color:var(--sage)}
+.op-toc .c{flex:0 0 auto;font-size:9.5px;color:var(--sage);white-space:nowrap}
+.op-toc-meta{margin-top:9px;font-size:9.5px;letter-spacing:.02em;color:var(--sage)}
+.op-cut-foot{margin-top:6px;font-size:9.5px;line-height:1.55;color:rgba(251,243,220,.62)}
+.op-cut .op-pay{margin-top:10px;padding:10px 0 0;border:0;border-top:1px dashed rgba(201,183,138,.32);
+  background:transparent}
+
 /* ---------- 결제 : 작고 조용하게 ---------- */
 .op-pay{margin-top:16px;padding:13px 14px 12px;border:1px solid var(--gold);border-radius:14px;
   background:rgba(30,58,49,.72)}
