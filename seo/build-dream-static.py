@@ -148,8 +148,8 @@ def head(title, desc, url, ogimg, ld, extra=''):
 <script type="application/ld+json">{ld_json(ld)}</script>
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FBF3DC">
-<link rel="icon" href="{REL}static/luna/avatar-64.png">
-<link rel="apple-touch-icon" href="{REL}static/luna/avatar-256.png">
+<link rel="icon" href="{REL}static/luna/icon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{REL}static/luna/icon-180.png">
 <link rel="stylesheet" href="{REL}css/app.css?v={CSS_V}">
 <link rel="stylesheet" href="{REL}css/dream-page.css?v={CSS_V}">{extra}
 </head>
