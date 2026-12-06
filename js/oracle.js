@@ -2,7 +2,7 @@
    별빛 서재 · 오라클 55장 뽑기 (라이브, 2026-12-06)
    · 카드 55장과 뒷면은 static/oracle/ 의 웹용 사본(600×900 webp)
    · 문구는 data/oracle.js (= work/starlit-oracle/오라클-55장-문구.md 그대로)
-   · 한 장 1,900원. PAYWALL_ON = false 인 동안에는 결제 없이 뽑힙니다.
+   · 한 장 2,900원. PAYWALL_ON = false 인 동안에는 결제 없이 뽑힙니다.
    · 화자는 '서재의 어른' — 방 주인 배역과 섞지 않습니다(화자-규칙).
    ========================================================= */
 (function () {
@@ -81,7 +81,7 @@
       '<p class="orc-lead">오라클은 앞일을 정하지 않습니다. 지금 어느 쪽으로 볼지, 무엇을 두고 무엇을 놓을지 — 그 방향만 건넵니다.</p>' +
       '<div class="orc-stage" data-orc-stage>' +
         '<div class="orc-card back" data-orc-card><img src="' + back() + '" alt="오라클 카드 뒷면"></div>' +
-        '<button class="orc-btn" type="button" data-orc-draw>한 장 뽑기 · ' + won(1900) + '원</button>' +
+        '<button class="orc-btn" type="button" data-orc-draw>한 장 뽑기 · ' + won(2900) + '원</button>' +
         '<p class="orc-btn-note">' + (paywallOn() ? (window.PAYWALL_READY === false ? '결제 연결 준비 중입니다. 결제를 연결하면 이 값으로 열립니다.' : '결제 연결 전 시험 모드입니다. 결제창에서 바로 열리고, 기록은 이 브라우저에만 남습니다.') : '지금은 결제 연결 전이라 결제 없이 뽑힙니다.') + '</p>' +
       '</div>' +
       '<div data-orc-out></div>' +
@@ -112,7 +112,7 @@
           '<p class="orc-one"><b>한 가지</b>' + esc(c.one) + '</p></div>' +
         '<div class="orc-talk"><span class="orc-face">서재</span>' +
           '<p>이 카드는 결과를 약속하지 않습니다. 오늘 어디에 눈을 둘지 정하는 표식으로만 쓰세요.</p></div>' +
-        '<p class="orc-btn-note" style="margin-top:12px">' + todayKo() + ' 뽑음 · ' + won(1900) + '원</p>' +
+        '<p class="orc-btn-note" style="margin-top:12px">' + todayKo() + ' 뽑음 · ' + won(2900) + '원</p>' +
         '<div class="orc-stage" style="margin-top:14px"><button class="orc-btn sub" type="button" data-orc-again>한 장 더 뽑기</button></div>' +
       '</section>';
       var recent = read();
@@ -125,7 +125,7 @@
 
     function go(except) {
       if (paywallOn()) {
-        /* 한 장 1,900원 — 라이브 결제 시트를 그대로 씁니다(PAYWALL_READY 시험 모드에서는 바로 열림) */
+        /* 한 장 2,900원 — 라이브 결제 시트를 그대로 씁니다(PAYWALL_READY 시험 모드에서는 바로 열림) */
         if (window.PAYWALL && window.PAYWALL_READY !== false && window.PAYWALL.open) {
           pendingDraw = true;
           window.PAYWALL.open('oracle-one');
@@ -150,7 +150,7 @@
         if (!c) { btn.disabled = false; return; }
         reveal(c);
         btn.disabled = false;
-        btn.textContent = '한 장 더 · ' + won(1900) + '원';
+        btn.textContent = '한 장 더 · ' + won(2900) + '원';
       }, 480);
     }
 

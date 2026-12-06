@@ -116,10 +116,10 @@
     ] },
     { id: 'tarot', ko: '타로', items: [
       { ko: '한 장 타로', axis: 'tarot', val: '2,900' },
-      { ko: '세 장 타로', axis: 'tarot', val: '4,900' }
+      { ko: '세 장 타로', axis: 'tarot', val: '2,900' }
     ] },
     { id: 'alchemy', ko: '연금술', items: [
-      { ko: '원소 균형 진단', axis: 'elements', val: '무료' },
+      { ko: '원소와 단계', axis: 'elements', val: '무료' },
       { ko: '인장', axis: 'full', val: '애드온' }
     ] },
     { id: 'dream', ko: '꿈해몽', items: [
@@ -127,8 +127,8 @@
       { ko: '꿈 소재 148가지', axis: 'dream', val: '무료' }
     ] },
     { id: 'shop', ko: '상품·가격', items: [
-      { ko: '4단 가격 안내', act: 'price', val: '' },
-      { ko: '종합 리포트', axis: 'full', val: '19,900' }
+      { ko: '가격 안내', act: 'price', val: '' },
+      { ko: '종합 리포트', axis: 'full', val: '29,900' }
     ] },
     { id: 'etc', ko: '기타', items: [
       { ko: '이용 안내', href: 'terms.html', val: '' },
@@ -370,10 +370,9 @@
   }
   function openPrice() {
     var rows = [
-      ['2,900', '오늘의 운세 · 내 별자리 · 내 차트 · 궁합 · 유명인 차트 · 날짜별 상세'],
-      ['4,900', '세 장 타로 (한 장 타로는 2,900)'],
+      ['2,900', '단독 풀이 전부 — 오늘의 운세 · 내 별자리 · 내 차트 · 궁합 · 타로 한 장·세 장 · 연금술 · 오라클 · 날짜별 상세'],
       ['9,900', '타고난 성향 심화'],
-      ['19,900', '종합 리포트 + PDF 소장본']
+      ['29,900', '종합 리포트 + PDF 소장본']
     ];
     openSheet('상품·가격',
       '<ul class="shs-price">' + rows.map(function (r) {

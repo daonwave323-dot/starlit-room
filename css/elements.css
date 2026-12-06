@@ -69,7 +69,7 @@
 
 /* ---------- 연금술 화면 맨 위 그림 (2026-12-04) — 틀·배경 없이 원본 비율 그대로 ---------- */
 .el-art{display:block;width:100%;height:min(30vh,250px);object-fit:cover;object-position:50% 8%;
-  margin:0 0 8px;border-radius:0;box-shadow:none;
+  margin:6px 0 8px;border-radius:0;box-shadow:none;
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.82) 0%,#000 4%,#000 72%,rgba(0,0,0,.6) 88%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(180deg,rgba(0,0,0,.82) 0%,#000 4%,#000 72%,rgba(0,0,0,.6) 88%,rgba(0,0,0,0) 100%)}
 
@@ -121,10 +121,10 @@
   text-align:left;border:1px solid var(--cream);border-radius:14px;background:var(--cream);color:#18352B}
 .el-bridge:active{background:#EDE0BE}
 .el-bridge>span{min-width:0}
-.el-bridge b{display:block;font-family:var(--serif);font-size:13px;line-height:1.4;color:#FBF3DC}
-.el-bridge span span{display:block;margin-top:3px;font-size:10.4px;line-height:1.5;color:#D9C79E}
+.el-bridge b{display:block;font-family:var(--serif);font-size:13px;line-height:1.4;color:#18352B}
+.el-bridge span span{display:block;margin-top:3px;font-size:10.4px;line-height:1.5;color:#4E6E5C}
 .el-bridge em{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:800;
-  color:rgba(251,243,220,.62);white-space:nowrap}
+  color:#18352B;white-space:nowrap}
 .el-rebirth{display:block;width:100%;margin-top:12px;padding:9px;font-size:10.6px;color:var(--muted);
   text-decoration:underline;text-underline-offset:3px}
 
@@ -177,3 +177,40 @@
 .el-love-lock{margin-top:10px;padding:13px;border:1px dashed rgba(140,107,34,.5);border-radius:14px;background:#1E3A31}
 .el-love-lock .el-bridge{margin-top:10px}
 .el-love-again{margin-top:6px}
+
+/* ---------- 연금술의 방 · 솔의 단독 풀이 (2026-12-07) ---------- */
+/* 원소를 읽어 주는 문장부 — 막대 아래에 붙습니다. */
+.alc-read .el-h2{margin-top:4px}
+.alc-read .el-p+.el-p{margin-top:8px}
+
+/* 대작업 단계 · 덕목 */
+.el-stage-tag{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.el-stage-tag span{padding:2px 8px;border:1px solid rgba(201,183,138,.55);border-radius:99px;
+  font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--gold-d);background:#24453A}
+
+/* 2,900원 단독 — 결제 줄 */
+.alc-buy{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:13px 14px;
+  text-align:left;border:1px solid var(--cream);border-radius:14px;background:var(--cream);color:#18352B}
+.alc-buy:active{background:#EDE0BE}
+.alc-buy-tx{min-width:0;flex:1 1 auto}
+.alc-buy-tx b{display:block;font-family:var(--serif);font-size:13.5px;line-height:1.4;color:#18352B}
+.alc-buy-tx span{display:block;margin-top:3px;font-size:10.4px;line-height:1.5;color:#4E6E5C;word-break:keep-all}
+.alc-buy em{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:11px;font-weight:800;
+  color:#18352B;white-space:nowrap}
+.alc-buy-note{margin-top:7px;font-size:9.6px;line-height:1.55;color:rgba(251,243,220,.62);text-align:center;word-break:keep-all}
+
+/* 결제 뒤 본문 — op-paid 위에 솔의 머리글 한 줄 */
+.alc-paid .op-paid-k{margin-bottom:2px}
+.alc-paid .plus-sec h2{font-size:16px}
+
+/* 점성술의 방 → 연금술의 방 */
+.alc-cross{display:block;margin-top:20px;padding:13px 14px;border:1px solid var(--gold);border-radius:16px;
+  background:#24453A;text-decoration:none}
+.alc-cross-k{display:block;font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--gold-d)}
+.alc-cross-t{display:block;margin-top:5px;font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink);word-break:keep-all}
+.alc-cross-s{display:block;margin-top:4px;font-size:10.6px;line-height:1.6;color:var(--sage);word-break:keep-all}
+.alc-cross-go{display:block;margin-top:8px;font-size:10.5px;font-weight:800;color:var(--gold-d)}
+
+/* 연금술 → 점성술로 돌아가기 */
+.alc-back{margin-top:14px;text-align:center}
+.alc-back a{font-size:10.6px;color:var(--sage);text-decoration:underline;text-underline-offset:3px}

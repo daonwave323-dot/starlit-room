@@ -25,18 +25,12 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
-  /* 2026-12-05 (윤창 님 지시) — 수정구 갈래 단품은 첫 결제 1,900원, 그다음부터 1,000원씩 올립니다
-     (1,900 → 2,900 → 3,900 …). 다른 상품 가격은 그대로입니다. */
-  function orbPaidCount() {
-    return readOrders().filter(function (o) {
-      return o.status === 'paid' && String(o.product).indexOf('orb-') === 0;
-    }).length;
-  }
+  /* 2026-12-07 (무아 님 확정) — 단독 상품은 모두 2,900원입니다.
+     수정구 갈래 단품도 2,900원으로 같고, 처음이든 두 번째든 값이 오르지 않습니다.
+     옵션으로 붙는 것도 같은 2,900원입니다. 낮은 단은 쓰지 않습니다. */
   function priceOf(id) {
     var p = product(id);
-    if (!p) return 0;
-    if (!id || id.indexOf('orb-') !== 0) return p.price;
-    return 1900 + 1000 * orbPaidCount();
+    return p ? p.price : 0;
   }
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function methodName(k) {
@@ -131,8 +125,8 @@
     state.method = 'kakao';
     modal.querySelector('#pwName').textContent = p.ko;
     modal.querySelector('#pwSub').textContent = p.sub;
-    /* 선택 추가(인장 · 연금술 단계 해석)가 담겨 있으면 금액에 함께 넣어 보여 줍니다. */
-    var addonSum = (window.SEALS ? (window.SEALS.addonFor(id) + window.SEALS.alchemyFor(id)) : 0);
+    /* 인장을 담았으면 금액에 함께 넣어 보여 줍니다. */
+    var addonSum = (window.SEALS ? window.SEALS.addonFor(id) : 0);
     var base = priceOf(id);
     var total = base + addonSum;
     modal.querySelector('#pwAmt').textContent = won(total);
@@ -141,11 +135,10 @@
     if (addLine) {
       if (addonSum) {
         var parts = [won(base) + '원'];
-        if (window.SEALS && window.SEALS.alchemyFor(id)) parts.push('연금술 단계 해석 ' + won(4900) + '원');
         if (window.SEALS && window.SEALS.addonFor(id)) {
           var sealAdd = window.SEALS.addonFor(id);
           var sealNames = window.SEALS.sealLine(id === 'full' ? 'full' : (id === 'chart' ? 'chart' : 'tarot'));
-          parts.push('인장 ' + (window.SEALS.addonKind(id) === 'seal-set' ? '3종 세트 ' : '1장 ') + won(sealAdd) + '원' + (sealNames ? ' (' + sealNames + ')' : ''));
+          parts.push('인장 1장 ' + won(sealAdd) + '원' + (sealNames ? ' (' + sealNames + ')' : ''));
         }
         addLine.hidden = false;
         addLine.textContent = parts.join(' + ') + ' = ' + won(total) + '원';
@@ -198,7 +191,7 @@
     var msg = modal.querySelector('#pwMsg');
     if (!agree.checked) { msg.textContent = '환불 규정 확인에 체크해야 결제할 수 있습니다.'; msg.classList.add('on'); return; }
     pane('doing');
-    modal.querySelector('#pwDoing').textContent = methodName(state.method) + '로 ' + won(priceOf(p.id) + (window.SEALS ? (window.SEALS.addonFor(p.id) + window.SEALS.alchemyFor(p.id)) : 0)) + '원을 확인하고 있습니다.';
+    modal.querySelector('#pwDoing').textContent = methodName(state.method) + '로 ' + won(priceOf(p.id) + (window.SEALS ? window.SEALS.addonFor(p.id) : 0)) + '원을 확인하고 있습니다.';
 
     /* ------------------------------------------------------------------
        TODO: PG(포트원 · 토스페이먼츠) 결제 요청 지점
@@ -213,12 +206,11 @@
   function grant(p) {
     var list = readOrders();
     var addonSeal = window.SEALS ? window.SEALS.addonFor(p.id) : 0;
-    var addonAlchemy = window.SEALS ? window.SEALS.alchemyFor(p.id) : 0;
     var st = (window.SEALS && window.SEALS.state) ? window.SEALS.state() : null;
     var pbase = priceOf(p.id);
     var order = {
       id: 'SL' + Date.now().toString(36).toUpperCase(),
-      product: p.id, name: p.ko, price: pbase + addonSeal + addonAlchemy, base: pbase,
+      product: p.id, name: p.ko, price: pbase + addonSeal, base: pbase,
       method: state.method, methodName: methodName(state.method),
       at: Date.now(), status: 'paid', trial: true
     };
@@ -226,11 +218,8 @@
        실제 제작·전송(PG 결제 확인 → 파일 생성 → 전달)은 아직 붙이지 않았습니다. */
     if (addonSeal && st) {
       order.addons = {
-        seal: { price: addonSeal, name: st.name, intent: st.intent, set: (window.SEALS && window.SEALS.addonKind ? window.SEALS.addonKind(p.id) === 'seal-set' : false) },
-        alchemy: addonAlchemy || 0
+        seal: { price: addonSeal, name: st.name, intent: st.intent, set: false }
       };
-    } else if (addonAlchemy) {
-      order.addons = { alchemy: addonAlchemy };
     }
     list.push(order);
     writeOrders(list);

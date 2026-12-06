@@ -520,7 +520,7 @@
   };
 }());
 
-/* 수정구 갈래별 상품 (2026-12-05 윤창 님 확정) — 첫 갈래 1,900원, 그다음부터 1,000원씩 올라갑니다 (묶음 상품 없음) */
+/* 수정구 갈래별 상품 — 단독은 모두 2,900원입니다(2026-12-07 무아 님 확정). 묶음 상품 없음 */
 (function () {
   var C = window.CATALOG;
   if (!C || !C.products) return;
@@ -530,6 +530,6 @@
     var id = 'orb-' + t.id;
     if (ids[id]) return;
     C.products.push({ id: id, cat: 'today', ko: '수정구 · ' + t.ko, sub: t.q,
-      price: 1900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'today' });
+      price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'today' });
   });
 }());

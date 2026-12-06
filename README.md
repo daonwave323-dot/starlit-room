@@ -6,7 +6,7 @@
 > 노드를 누르면 입장 화면(`#/room/{astro|tarot|dream|alchemy}`, `js/enter.js` · `css/enter.css` · `css/rooms.css`)이 열리고,
 > 그 방의 입력이 실제 풀이로 이어집니다. 가운데 '별빛 서재' 노드는 `#/unified`(통합 뽑기) — 거기서 `#/library` · `#/today` · `#/full`로 이어집니다.
 > 지도 판(`js/map.js`)은 대문에서 빠졌고 `#/map`도 마을로 열립니다(2026-12-06 사용자 결정).
-> 오라클 55장은 `#/oracle`(`js/oracle.js` · `data/oracle.js` · `static/oracle/`), 한 장 1,900원입니다.
+> 오라클 55장은 `#/oracle`(`js/oracle.js` · `data/oracle.js` · `static/oracle/`), 한 장 2,900원입니다.
 > 오라클 한 장/세 장 화면·신탁시 화면은 `#/oracle3` · `#/verse`(`js/oracle3.js` · `js/verse.js` · `css/rooms.css`)이고, 가격은 아직 없습니다.
 > 잠금 스위치는 지금 `PAYWALL_ON = true` · `PAYWALL_READY = true`(결제창에서 바로 열리는 시험 모드)입니다 — `js/config.js`.
 > 12-06 검수 기록: `docs/verify-shots/probe.json`(375·1280, 콘솔 오류 0 · 가로 스크롤 0 · 이미지 깨짐 0).
@@ -57,14 +57,14 @@ window.PAYWALL_READY = false;  // PG 연결 전 — 실제 결제를 받지 않�
 | 항목 | 값 |
 |---|---|
 | 타로 한 장 | 2,900원 |
-| 타로 세 장 | 4,900원 |
+| 타로 세 장 | 2,900원 |
 | 날짜별 상세(달력) | 2,900원 |
 | 내 차트 정밀 | 2,900원 |
 | 별자리 해설 | 2,900원 |
 | 궁합 | 2,900원 |
 | 유명인 차트 (전체) | 2,900원 |
 | 타고난 성향 심화 | 9,900원 |
-| 종합 리포트 | 19,900원 |
+| 종합 리포트 | 29,900원 |
 
 무료: 오늘 온도 · 이번 주 하늘 · 오늘의 한 장 · 30초 질문 · 이달의 길일 달력 · 지난 점 다시 보기 · 유명인 차트 앞 3명.
 

@@ -1097,6 +1097,12 @@
             '</div>';
         })() +
         (window.STARLIT_ORACLE ? window.STARLIT_ORACLE.linkHTML('점성술의 방 · 루나의 오라클 한 장') : '') +
+        /* 점성술의 방 → 연금술의 방 : 이미 넣은 출생 정보를 그대로 넘깁니다(다시 묻지 않음). 2026-12-07 */
+        '<a class="alc-cross" href="#/elements">' +
+          '<span class="alc-cross-k">연금술의 방 · 솔</span>' +
+          '<span class="alc-cross-t">이 차트의 원소를 솔에게 넘기기</span>' +
+          '<span class="alc-cross-s">네 원소 비율 · 대작업 단계 · 타고난 덕목 — 출생 정보는 다시 넣지 않습니다</span>' +
+          '<span class="alc-cross-go">넘기기 ›</span></a>' +
         '<div class="op-foot">' + shareBtn(o.share) + '</div>';
       return [pageStep({
         k: '', body: body,
@@ -1145,7 +1151,7 @@
       if (window.ELEMENTS && window.ELEMENTS.paidHTML) {
         try {
           var pt = window.ELEMENTS.tally(S.birth());
-          if (pt) extra += '<section class="plus-sec">' + window.ELEMENTS.paidHTML(pt, S.birth()) + '</section>';
+          if (pt) extra += '<section class="plus-sec">' + window.ELEMENTS.paidHTML(pt, S.birth(), true) + '</section>';
         } catch (e) { if (window.console) console.warn('[paid elements]', e); }
       }
       /* 인쇄본(양피지 리포트)이 쓸 재료 — 화면과 같은 items·pages 를 넘깁니다. */
@@ -1160,8 +1166,7 @@
           : lockFromItems(f, items, {
             note: '아래 ' + items.length + '개 항목과 세 자리 교차, PDF 소장본이 이어집니다.',
             payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.',
-            beforePay: (window.ELEMENTS ? window.ELEMENTS.optionHTML(f) : '') +
-              (window.SEALS ? window.SEALS.addonHTML('full', { price: f.price, chart: ch }) : '')
+            beforePay: (window.SEALS ? window.SEALS.addonHTML('full', { price: f.price, chart: ch }) : '')
           })) +
         '<div class="op-foot">' + promoBtn(promoFullData(), '결과 카드 공유') + '</div>';
       return [pageStep({
@@ -1693,7 +1698,7 @@
         '<button class="st-fullline" type="button" data-axis="chart">' +
         '<span><b>내 차트로 맞춤 심화</b> — 오늘 하늘을 내 출생차트와 겹쳐 읽기</span><em>2,900원 · 열기 ›</em></button>' +
         '<button class="st-fullline" type="button" data-axis="full">' +
-        '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>19,900원 · 보기 ›</em></button>' +
+        '<span><b>종합 리포트</b> — 오늘 · 별자리 · 차트를 한 권으로</span><em>29,900원 · 보기 ›</em></button>' +
         '<p class="sky-basis">' + S.esc(w.basis) + '</p>' +
         '<p class="sky-note">별자리와 역행, 달의 위상은 실제 천체 계산값입니다. 해설은 그 자리를 읽는 전통적인 방식이며 미래를 확정하지 않습니다.</p>';
       return [pageStep({ k: '', body: body })];
@@ -1988,7 +1993,7 @@
     if (axis === 'love') return '궁합';
     if (axis === 'sky') return '이번 주 하늘';
     if (axis === 'celebs') return '유명인 차트';
-    if (axis === 'elements') return '원소 균형 진단';
+    if (axis === 'elements') return '연금술의 방';
     if (axis === 'dream') return '꿈해몽';
     return '별빛 서재';
   }
