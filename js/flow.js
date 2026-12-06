@@ -1145,7 +1145,7 @@
     today: ['오늘 하루가 유난히 무거웠다면', '오늘 조심할 것을 미리 알고 싶다면', '하루를 정리하고 잠들고 싶다면']
   };
 
-  var TAROT_N = 30;
+  var TAROT_N = 40;
   var pendingTopic = null;
   var pendingQuestion = null;   /* 방 입장 화면이 들고 온 질문 한 줄 */
   var restoreTarot = null;
@@ -1211,30 +1211,21 @@
       st.pos = scatter(rows.length);
     }
 
-    /* 탁자 위에 흩뿌린 자리 — 무작위로 놓되 카드 중심이 다른 장에 가리지 않게 거리를 둡니다 */
+    /* 탁자 위에 일자로 쭉 펼친 자리 — 카드 한 벌을 왼쪽에서 오른쪽으로 겹쳐 펼칩니다.
+       한쪽 끝으로 갈수록 조금씩 기울여, 손으로 펼친 카드처럼 보이게 합니다. */
     function scatter(n) {
-      var pts = [], i, tries;
-      var minDx = 9.2, minDy = 21.6;   /* % — 이보다 가까우면 서로 중심을 가립니다 */
+      var pts = [], i, span = 94, left = 3;
       for (i = 0; i < n; i++) {
-        var got = null;
-        for (tries = 0; tries < 600; tries++) {
-          var relax = tries > 500 ? 0.82 : (tries > 380 ? 0.92 : 1);
-          var x = 8.4 + Math.random() * 83.2, y = 7.5 + Math.random() * 85;
-          var ok = true;
-          for (var k = 0; k < pts.length; k++) {
-            if (Math.abs(x - pts[k].x) < minDx * relax && Math.abs(y - pts[k].y) < minDy * relax) { ok = false; break; }
-          }
-          if (ok) { got = { x: x, y: y }; break; }
-        }
-        if (!got) { got = { x: 8.4 + Math.random() * 83.2, y: 7.5 + Math.random() * 85 }; }
-        got.rot = (Math.random() - 0.5) * 34;
-        got.dl = Math.round(Math.random() * 230);
-        got.dx = Math.round((Math.random() - 0.5) * 44);
-        pts.push(got);
+        var t = n > 1 ? i / (n - 1) : 0.5;
+        pts.push({
+          x: left + t * span,
+          y: 68 + Math.sin((t - 0.5) * Math.PI) * 9,
+          rot: -26 + t * 52,
+          dl: Math.round(i * 16),
+          dx: 0,
+          z: 10 + i
+        });
       }
-      /* 아래쪽 카드가 위에 오도록 — 자기가 가린 카드의 중심까지 덮지 않게 */
-      pts.sort(function (a, b) { return a.y - b.y; });
-      pts.forEach(function (p, idx) { p.z = 10 + Math.round(idx * 0.9); });
       return pts;
     }
 
@@ -1287,16 +1278,15 @@
 
     function sceneHTML() {
       return '<div class="tp-scene">' +
-        '<div class="tp-photo"><img class="art" src="assets/img/poses/mira-cards.jpg" alt="탁자에 앉아 카드를 펼쳐 놓은 미라"></div>' +
-        '<div class="tp-table" aria-hidden="true"></div>' +
+        '<div class="tp-photo"><img class="art" src="assets/img/poses/mira-table.jpg" alt="탁자에 앉아 카드를 펼쳐 놓은 미라"></div>' +
         '<div class="tp-scrim"></div>' +
         '<div class="tp-head"><p class="k">타로 · ' + S.esc(topicKo()) + '</p>' +
-        '<h1>' + (done() ? '카드가 놓였습니다' : '탁자 위에서 고르세요') + '</h1>' +
+        '<h1>' + (done() ? '카드가 놓였습니다' : '펼쳐 둔 카드에서 고르세요') + '</h1>' +
         '<p class="s">' + (done() ? '아래로 내려 읽으세요' : '마음이 가는 카드를 탭하면 그 자리에서 뒤집힙니다') + '</p></div>' +
         '<div class="tp-deck" data-tp-deck>' + slotsHTML() + '</div>' +
         '<div class="tp-bar">' +
         '<span class="ct" data-tp-ct>' + ctHTML() + '</span>' +
-        '<button class="tp-mix" type="button" data-tp-shuffle aria-label="카드를 다시 섞어 흩뿌리기"' + (done() ? ' disabled' : '') + '>' +
+        '<button class="tp-mix" type="button" data-tp-shuffle aria-label="카드를 다시 펼치기"' + (done() ? ' disabled' : '') + '>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5l9 10H20M4 17h3.5l9-10H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.4 4.2 20.5 7l-3.1 2.8M17.4 14.2 20.5 17l-3.1 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<i>섞기</i></button>' +
         '<span class="tp-seg">' +
