@@ -509,7 +509,7 @@
     }).filter(Boolean);
     printDoc({
       title: topic + ' · ' + (r.mode === 'three' ? '세 장 타로' : '한 장 타로'),
-      sub: r.line || '', art: (cards[0] && cards[0].art) || 'assets/img/poses/card-fan.jpg',
+      sub: r.line || '', art: (cards[0] && cards[0].art) || 'assets/img/poses/mira-cards.jpg',
       dateDot: ymdDot(d),
       rows: [['본 날', ymdDot(d)], ['주제', topic], ['카드', cards.length + '장']],
       paras: r.line ? [r.line] : [],

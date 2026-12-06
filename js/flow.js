@@ -234,7 +234,7 @@
 
   /* ---------- 대문 ---------- */
   var AXES = [
-    { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '오늘 한 장은 무료', art: 'assets/img/poses/card-fan.jpg', lead: true },
+    { id: 'tarot', ko: '타로', sub: '주제를 고르고 카드를 뽑아요', badge: '오늘 한 장은 무료', art: 'assets/img/poses/mira-cards.jpg', lead: true },
     { id: 'chart', ko: '내 차트', sub: '빅3와 행성으로 보는 나', badge: '요약은 무료 · 전체는 유료', art: 'assets/img/poses/staff.jpg' },
     /* 2026-12-04 — '오늘의 운세' 카드는 하단 탭과 겹쳐 홈 카드에서 제거 */
     { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', badge: '점수는 무료 · 해설은 유료', art: 'assets/img/poses/thread.jpg' },
@@ -1287,7 +1287,7 @@
 
     function sceneHTML() {
       return '<div class="tp-scene">' +
-        '<div class="tp-photo"><img class="art" src="assets/img/poses/card-fan.jpg" alt="탁자에 앉아 카드를 펼친 미라"></div>' +
+        '<div class="tp-photo"><img class="art" src="assets/img/poses/mira-cards.jpg" alt="탁자에 앉아 카드를 펼쳐 놓은 미라"></div>' +
         '<div class="tp-table" aria-hidden="true"></div>' +
         '<div class="tp-scrim"></div>' +
         '<div class="tp-head"><p class="k">타로 · ' + S.esc(topicKo()) + '</p>' +
@@ -1513,7 +1513,7 @@
     }
 
     return function make() {
-      if (!S.birth() || askBirth) return [birthPage('assets/img/poses/card-fan.jpg', '타로', '카드를 펼치기 전에, 생일 한 번만 넣어 주세요.')];
+      if (!S.birth() || askBirth) return [birthPage('assets/img/poses/mira-cards.jpg', '타로', '카드를 펼치기 전에, 생일 한 번만 넣어 주세요.')];
       if (done() && !st.out) buildOut();
       return [pageStep({ k: '', body: pageBody(), wire: wire, getCfg: getCfg })];
     };

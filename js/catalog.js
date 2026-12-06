@@ -8,7 +8,7 @@
 window.CATALOG = {
   categories: [
     { id: 'today', ko: '루나의 수정구', sub: '고민을 고르고 수정구를 문질러 보세요', art: 'assets/img/poses/lantern.jpg', tone: 'warm' },
-    { id: 'tarot', ko: '타로', sub: '78장에서 한 장 또는 세 장', art: 'assets/img/poses/card-fan.jpg', tone: 'deep' },
+    { id: 'tarot', ko: '타로', sub: '78장에서 한 장 또는 세 장', art: 'assets/img/poses/mira-cards.jpg', tone: 'deep' },
     { id: 'sign', ko: '별자리', sub: '12별자리 해설과 올해', art: 'assets/img/poses/skymap.jpg', tone: 'night' },
     { id: 'saju', ko: '내 차트', sub: '사주와 출생차트', art: 'assets/img/poses/staff.jpg', tone: 'warm' },
     { id: 'love', ko: '궁합', sub: '두 사람의 별을 겹쳐', art: 'assets/img/poses/thread.jpg', tone: 'rose' },
@@ -32,7 +32,7 @@ window.CATALOG = {
     { id: 'tarot-one', cat: 'tarot', ko: '한 장 타로', sub: '한 장으로 오늘을 읽기',
       price: 2900, art: 'assets/img/poses/deck-raise.jpg', needs: 'birth', kind: 'tarot-one' },   /* 인장은 붙이지 않습니다 — 2,900+1,900=4,800 이 세 장(4,900)보다 싸 보이던 문제(2026-12-04 원강 님 확정) */
     { id: 'tarot-three', cat: 'tarot', ko: '세 장 타로', sub: '지나온 것 · 지금 자리 · 앞으로',
-      price: 4900, art: 'assets/img/poses/card-fan.jpg', needs: 'birth', kind: 'tarot-three' },   /* 인장은 9,900·19,900 상품에만(2026-12-06) */
+      price: 4900, art: 'assets/img/poses/mira-cards.jpg', needs: 'birth', kind: 'tarot-three' },   /* 인장은 9,900·19,900 상품에만(2026-12-06) */
 
     /* 2,900 — 항목별 잠금 (2026-12-03) */
     { id: 'calendar', cat: 'today', ko: '날짜별 상세', sub: '이번 달 날짜를 눌러 보는 상세 풀이',
