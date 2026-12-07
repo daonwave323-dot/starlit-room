@@ -35,6 +35,10 @@ window.CATALOG = {
     { id: 'tarot-three', cat: 'tarot', ko: '세 장 타로', sub: '지나온 것 · 지금 자리 · 앞으로',
       price: 2900, art: 'assets/img/poses/mira-cards.jpg', needs: 'birth', kind: 'tarot-three' },
 
+    /* 시인의 방 — 바드가 짓는 시 한 편 2,900 (2026-12-07) */
+    { id: 'poet', cat: 'all', ko: '시 한 편', sub: '바드가 꿈과 마음으로 짓는 시',
+      price: 2900, art: 'static/rooms/dream.jpg', needs: 'none', kind: 'poet' },
+
     /* 2,900 — 항목별 잠금 (2026-12-03) */
     { id: 'calendar', cat: 'today', ko: '날짜별 상세', sub: '이번 달 날짜를 눌러 보는 상세 풀이',
       price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'calendar' },
@@ -45,7 +49,7 @@ window.CATALOG = {
 
     /* 연금술 — 단독 풀이 2,900 (2026-12-07) · 원소 궁합 해설 2,900 (2026-12-04) */
     { id: 'alchemy', cat: 'all', ko: '연금술 단독 풀이', sub: '프리마 마테리아 · 삼원질 · 덕목 · 단계 · 조작법',
-      price: 2900, art: 'assets/img/luna-cut/alchemy-bench.jpg', needs: 'birth', kind: 'alchemy' },
+      price: 2900, art: 'static/rooms/alchemy.jpg', needs: 'birth', kind: 'alchemy' },
     { id: 'elements-love', cat: 'all', ko: '원소 궁합 해설', sub: '두 사람의 원소 비율과 관계 해설',
       price: 2900, art: 'assets/img/poses/two-stars.jpg', needs: 'birth', kind: 'elements-love' },
 

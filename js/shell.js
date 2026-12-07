@@ -82,6 +82,7 @@
     if (p === 'tarot') return 'tarot';
     if (p === 'dream') return '';   /* 꿈해몽은 탭 없는 네 번째 갈래 — 타로 탭을 켜 두지 않습니다 */
     if (p === 'library') return 'library';
+    if (p === 'unified') return 'library';   /* 서재 방 — 보관함 자리가 서재로 이어집니다 */
     return '';
   }
   function paintTabs() {
@@ -98,7 +99,12 @@
     closeDrawer();
     var f = window.STARLIT_FLOW;
     if (id === 'home') { f ? f.home() : (location.hash = ''); return; }
-    if (id === 'library') { f ? f.library() : (location.hash = '#/library'); return; }
+    if (id === 'library') {
+      /* 보관함 자리는 서재 방으로 — 그 안에 '내 책장'이 있습니다 (2026-12-07) */
+      if (window.STARLIT_UNIFIED) { window.STARLIT_UNIFIED.mount(); return; }
+      f ? f.library() : (location.hash = '#/library');
+      return;
+    }
     if (id === 'today') { f ? f.openAxis('today') : (location.hash = '#/today'); return; }
     if (id === 'tarot') { f ? f.openAxis('tarot') : (location.hash = '#/tarot'); return; }
   }
@@ -122,9 +128,10 @@
       { ko: '원소와 단계', axis: 'elements', val: '무료' },
       { ko: '인장', axis: 'full', val: '애드온' }
     ] },
-    { id: 'dream', ko: '꿈해몽', items: [
-      { ko: '꿈에서 가까운 셋 찾기', axis: 'dream', val: '무료' },
-      { ko: '꿈 소재 148가지', axis: 'dream', val: '무료' }
+    { id: 'dream', ko: '시인의 방', items: [
+      { ko: '꿈으로 시 짓기', axis: 'dream', sub: 'dream', val: '2,900' },
+      { ko: '마음으로 시 짓기', axis: 'dream', sub: 'heart', val: '2,900' },
+      { ko: '꿈 소재 148가지', axis: 'dream', sub: 'dict', val: '무료' }
     ] },
     { id: 'shop', ko: '상품·가격', items: [
       { ko: '가격 안내', act: 'price', val: '' },
@@ -176,6 +183,7 @@
       var sub = g.items.map(function (it) {
         var attrs = '';
         if (it.axis) attrs += ' data-axis="' + it.axis + '"';
+        if (it.sub) attrs += ' data-sub="' + it.sub + '"';
         if (it.act) attrs += ' data-act="' + it.act + '"';
         if (it.href) attrs += ' data-href="' + it.href + '"';
         return '<button class="shd-it" type="button"' + attrs + '>' +

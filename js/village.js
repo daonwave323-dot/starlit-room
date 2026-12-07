@@ -6,7 +6,7 @@
    주소: #/village
      점성술의 방 → #/room/astro   (관측탑 — 둥근 별 관측기)
      타로의 방   → #/room/tarot   (언덕 위 집 — 커튼 친 방)
-     해몽의 방   → #/room/dream   (류트가 기대인 돌집 — 음유시인)
+     시인의 방   → #/room/dream   (류트가 기대인 돌집 — 음유시인)
      연금술의 방 → #/room/alchemy (왼쪽 집 — 창가의 증류기)
      별빛 서재   → #/unified      (가운데 성당 — 네 방의 현관)
      '지도로'     → #/map
@@ -44,7 +44,7 @@
       dx: 14.0, dy: 19.0, mx: 22.6, my: 16.9, rot: -4.6, fs: 8 },
     { id: 'tarot',   ko: '타로의 방',   sub: '한 장 · 세 장',     icon: 'card',  href: '#/room/tarot',
       dx: 83.4, dy: 34.6, mx: 80.6, my: 23.4, rot: -1.2, fs: 9.5 },
-    { id: 'dream',   ko: '해몽의 방',   sub: '간밤의 꿈',         icon: 'moon',  href: '#/room/dream',
+    { id: 'dream',   ko: '시인의 방',   sub: '꿈과 마음의 시',     icon: 'moon',  href: '#/room/dream',
       dx: 86.2, dy: 63.4, mx: 73.3, my: 59.5, rot: 2.8,  fs: 8.5 },
     { id: 'alchemy', ko: '연금술의 방', sub: '네 원소의 균형',    icon: 'flask', href: '#/room/alchemy',
       dx: 11.8, dy: 63.6, mx: 29.3, my: 52.9, rot: 1.0, fs: 8.5 },

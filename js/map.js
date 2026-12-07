@@ -33,13 +33,13 @@
 
   var ENTRY = { ko: '서재', sub: '네 방의 현관', cta: '서재 문 열기' };
 
-  /* 방 이름 표기는 '해몽의 방'으로 통일합니다(2026-12-06 원강 님 지시). */
+  /* 방 이름 표기는 '시인의 방'으로 통일합니다(2026-12-07 — 해몽의 방에서 이름을 바꿨습니다). */
   var ROOMS = [
     { id: 'astro',   ko: '점성술의 방', sub: '내 차트 · 별자리',  href: '#/room/astro',
       keeper: '루나', who: '마녀 누나',      dx: -1, dy: -1, pos: '50% 45%' },
     { id: 'tarot',   ko: '타로의 방',   sub: '한 장 · 세 장',     href: '#/room/tarot',
       keeper: '미라', who: '할머니',         dx: 1,  dy: -1, pos: '50% 35%' },
-    { id: 'dream',   ko: '해몽의 방',   sub: '간밤의 꿈 148가지', href: '#/room/dream',
+    { id: 'dream',   ko: '시인의 방',   sub: '꿈과 마음의 시', href: '#/room/dream',
       keeper: '바드', who: '음유시인',       dx: -1, dy: 1,  pos: '50% 45%' },
     { id: 'alchemy', ko: '연금술의 방', sub: '네 원소의 균형',    href: '#/room/alchemy',
       keeper: '솔',   who: '노인 연금술사',  dx: 1,  dy: 1,  pos: '50% 40%' }

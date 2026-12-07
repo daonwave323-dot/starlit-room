@@ -8,7 +8,7 @@
      ③ 방 소개 한 줄 · 대사창(이름표 + 첫 인사) · 금색 '시작하기'
      ④ 시작하기 → 대사창이 접히고 방마다 다른 입력 패널
      ⑤ 제출 → 라이브의 실제 풀이로 이동
-        해몽  → js/dream.js   (꿈 한 줄을 그대로 넘김)
+        시인의 방 → js/poet.js (꿈 한 줄·마음 한 줄을 그대로 넘김)
         점성술 → #/chart        (생년월일·시간·도시를 저장하고 차트로)
         타로  → #/tarot        (질문을 넘겨 카드 뽑기로)
         연금술 → #/elements    (생년월일·시간을 저장하고 원소 진단으로)
@@ -238,6 +238,17 @@
       if (IN.kind === 'text') {
         h = '<div class="fld"><label class="sr-only" for="stMain">' + IN.tab + '</label>' +
           '<textarea id="stMain" rows="3" placeholder="' + S.esc(IN.placeholder) + '"></textarea></div>';
+      } else if (IN.kind === 'poet') {
+        /* 시인의 방 — 첫 화면에서 두 갈래를 고릅니다(2026-12-07). 엔진은 하나, 결과만 갈립니다. */
+        h = '<div class="steps" aria-hidden="true">' +
+            '<span><i>1</i>이야기 적기</span><b>›</b><span><i>2</i>장면과 시</span><b>›</b><span><i>3</i>오늘 할 일</span>' +
+          '</div>' +
+          '<div class="modes" role="radiogroup" aria-label="' + S.esc(IN.tab) + '">' +
+          (IN.modes || []).map(function (m, i) {
+            return '<button class="mode' + (i === 0 ? ' on' : '') + '" type="button" role="radio"' +
+              ' aria-checked="' + (i === 0 ? 'true' : 'false') + '" data-mode="' + m.id + '">' +
+              '<b>' + S.esc(m.ko) + '</b><span>' + S.esc(m.desc) + '</span></button>';
+          }).join('') + '</div>';
       } else if (IN.kind === 'birth') {
         if (IN.nameField) {
           h += field({ id: 'stName', label: '이름 (선택)',
@@ -268,6 +279,17 @@
           el: '<textarea id="stArea" rows="2" placeholder="' + S.esc(IN.areaPh) + '"></textarea>' });
       }
       fields.innerHTML = h;
+      if (IN.kind === 'poet') {
+        [].forEach.call(fields.querySelectorAll('[data-mode]'), function (b) {
+          b.addEventListener('click', function () {
+            [].forEach.call(fields.querySelectorAll('[data-mode]'), function (x) {
+              var on = x === b;
+              x.classList.toggle('on', on);
+              x.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+          });
+        });
+      }
       if (IN.kind === 'tarot') {
         var topic = $('#stTopic'), q = $('#stQ');
         function fillQ() {
@@ -356,6 +378,15 @@
         go(function () {
           window.DREAM.pending = txt;
           window.STARLIT_FLOW.openAxis('dream');
+        });
+        return;
+      }
+      if (IN.kind === 'poet') {
+        var on = fields.querySelector('[data-mode].on');
+        var mv = on ? on.getAttribute('data-mode') : 'dream';
+        go(function () {
+          if (window.POET) { window.POET.state.mode = mv; window.POET.state.result = null; }
+          window.STARLIT_FLOW.openAxis('dream', mv);
         });
         return;
       }
