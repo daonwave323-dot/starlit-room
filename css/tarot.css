@@ -89,3 +89,34 @@
 .tp-verse-go{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--gold);text-decoration:none}
 @media (min-width:700px){
 .tp-verse-l{font-size:16px}}
+
+/* ── 세 장 조합 4행시 (2026-12-08) ────────────────────────────
+   조합시 → 조합 풀어 → 카드 셋의 시·풀이 순서. 390px에서 표·행이 넘치지 않게
+   세 칸은 같은 폭으로 나누고, 표지 글자는 keep-all로 끊어 줍습니다. */
+.tp-v3 .tp-verse-l{line-height:2.05;letter-spacing:-.02em;font-size:14.6px}
+.v3-cap{margin-top:11px;font-size:9.6px;letter-spacing:.02em;color:var(--muted);word-break:keep-all}
+.v3-chain{display:flex;align-items:stretch;justify-content:center;gap:5px;margin-top:8px}
+.v3-chain .v3-c{flex:1 1 0;min-width:0;border:1px solid rgba(201,183,138,.34);border-radius:10px;
+  background:#1E3A31;padding:7px 4px 8px}
+.v3-chain .v3-pos{display:block;font-size:8.4px;font-weight:800;letter-spacing:.03em;color:var(--gold-d);white-space:nowrap}
+.v3-chain b{display:block;margin-top:3px;font-family:var(--serif);font-weight:700;font-size:11.4px;line-height:1.35;
+  color:var(--ink);word-break:keep-all}
+.v3-chain .v3-el{display:block;margin-top:3px;font-size:8.6px;letter-spacing:.04em;color:#C2D1C7}
+.v3-chain .v3-ar{display:flex;align-items:center;font-style:normal;font-size:10px;color:var(--gold)}
+.tp-v3 .v3-read p+p{margin-top:5px}
+.v3-cards{margin-top:14px;display:grid;gap:9px}
+.v3-cards-k{margin:0 0 1px;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.18em;color:var(--gold-d)}
+.v3-card{border:1px solid rgba(201,183,138,.30);border-radius:12px;background:#1E3A31;padding:12px 13px 11px}
+.v3-card .v3c-k{margin:0;font-size:9.4px;font-weight:800;letter-spacing:.05em;color:var(--gold-d);word-break:keep-all}
+.v3-card .v3c-k b{font-family:var(--serif);font-size:11.4px;letter-spacing:0;color:var(--ink)}
+.v3-card .v3c-k em{font-style:normal;font-size:8.6px;font-weight:700;color:#E3C7A9}
+.v3-card .v3c-k small{margin-left:4px;font-size:8.8px;font-weight:700;letter-spacing:.02em;color:#C2D1C7}
+.v3-card .v3c-l{margin-top:8px;text-align:center;font-family:var(--serif);font-size:13.2px;line-height:1.95;
+  color:var(--ink);letter-spacing:-.01em}
+.v3-card .v3c-read{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,183,138,.28)}
+.v3-card .v3c-read p{font-size:12px;line-height:1.8;color:#FBF3DC}
+.v3-card .v3c-read p+p{margin-top:2px}
+@media (min-width:700px){
+.tp-v3 .tp-verse-l{font-size:16px}
+.v3-chain b{font-size:12.4px}
+.v3-card .v3c-l{font-size:14px}}

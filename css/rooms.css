@@ -89,7 +89,7 @@
 .vs-note{margin-top:12px;font-size:10px;line-height:1.6;color:var(--sage)}
 
 /* ── 오라클 한 장 / 세 장 ───────────────────────────────── */
-.o3{padding:2px 0 10px}
+.o3{padding:2px 0 76px}   /* 아래 탭(#shtabs)이 마지막 줄을 가리지 않게 */
 .o3-k{font-size:9.5px;letter-spacing:.28em;color:var(--gold)}
 .o3-t{margin-top:6px;font-family:var(--serif);font-size:25px;line-height:1.3;color:var(--ink);font-weight:700}
 .o3-t em{font-style:normal;color:var(--gold)}
@@ -121,10 +121,12 @@
 .o3-cname{font-family:var(--serif);font-size:12px;line-height:1.35;color:var(--ink);text-align:center}
 .o3-cname i{display:block;font-style:normal;font-family:var(--sans);font-size:9.5px;color:var(--sage);margin-top:2px}
 
-.o3-poem{margin-top:18px;padding:17px 17px 18px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:var(--panel)}
+.o3-poem{margin-top:18px;padding:18px 17px 20px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:var(--panel)}
 .o3-poem-k{font-size:9.5px;letter-spacing:.2em;color:var(--gold);font-weight:800}
-.o3-poem p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:2.2;letter-spacing:-.01em;color:var(--ink)}
-.o3-poem .free-line{margin:12px 0 2px}
+/* 신탁시 — 가로 구분선 없이 한 덩어리, 행간 넉넉히, 금및 크림 */
+.o3-poem p{margin:0;padding:0;font-family:var(--serif);font-size:16px;line-height:2.3;letter-spacing:0;color:#EBD3A2;border:0}
+.o3-poem p:first-of-type{margin-top:9px}
+.o3-poem .free-line,.o3-poem .free-note{margin:12px 0 0;font-family:var(--sans);font-size:10.5px;letter-spacing:0;color:var(--sage)}
 .o3-seats{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .o3-seatrow{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;
   padding:10px 12px;border:1px solid rgba(201,183,138,.35);border-radius:11px;background:var(--panel)}
@@ -134,7 +136,8 @@
 .o3-read{margin-top:14px;padding:14px 15px;border:1px solid rgba(201,183,138,.35);border-radius:14px;background:var(--panel)}
 .o3-read-k{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:800}
 .o3-read-k img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,183,138,.6)}
-.o3-read p{margin-top:7px;font-size:13px;line-height:1.95;color:var(--ink)}
+.o3-read p{margin-top:8px;font-size:13px;line-height:1.95;color:var(--ink)}
+.o3-cut{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(201,183,138,.45);font-size:10.5px;color:var(--sage)}
 .o3-note{margin-top:12px;font-size:10.5px;line-height:1.65;color:var(--sage)}
 .o3-btn{margin-top:16px;width:100%;min-height:50px;border-radius:11px;background:var(--gold);color:#142D24;
   font-size:15px;font-weight:800}
@@ -143,4 +146,6 @@
 @media (min-width:700px){
   .o3-spread{gap:12px}
   .o3-card{max-width:230px;margin:0 auto}
+  .o3-poem{padding:24px 26px 26px}
+  .o3-poem p{font-size:18px;line-height:2.35}
 }

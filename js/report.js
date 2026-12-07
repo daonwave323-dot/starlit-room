@@ -251,6 +251,51 @@
     return a + ',<br>' + b + '.';
   }
 
+  /* ── 루나의 신탁시 — 계산값에서 조립하는 4행시 ──────────────
+     2026-12-08. 타로·오라클과 같은 노스트라다무스식 어법이 점성술 결과에만
+     빠져 있어 새로 붙입니다. 조각은 data/chart-verse.js.
+     무작위 없이 태양·달·상승궁과 원소 두께에서만 조립하므로 같은 사람은 늘 같은 시입니다. */
+  function verseOf(o) {
+    var V = window.CHART_VERSE;
+    if (!V || !o) return null;
+    var sun = V.sun[o.sun], moon = V.moon[o.moon];
+    var strong = V.strong[o.strong], weak = V.weak[o.weak];
+    if (!sun || !moon || !strong || !weak) return null;
+    var asc = o.asc ? V.asc[o.asc] : null;
+    if (o.asc && !asc) return null;
+    var l2 = '달에 ' + moon + ', ' + (asc ? '문에 ' + asc : V.noAsc) + ':';
+    var tpl = asc ? V.read.withAsc : V.read.noAsc;
+    /* 조사 — 원소 이름의 받침에 맞춰 붙입니다 (불·물·흙 → 과/이, 공기 → 와/가) */
+    function hasJong(s) {
+      var ch = String(s).charCodeAt(String(s).length - 1);
+      return ch >= 0xAC00 && ch <= 0xD7A3 ? (ch - 0xAC00) % 28 !== 0 : false;
+    }
+    var sJ = o.strong + (hasJong(o.strong) ? '과' : '와');
+    var wJ = o.weak + (hasJong(o.weak) ? '이' : '가');
+    var read = tpl.split('{sun}').join(o.sunKo || '').split('{strongJ}').join(sJ)
+      .split('{weakJ}').join(wJ).split('{strong}').join(o.strong).split('{weak}').join(o.weak);
+    return { lines: [sun, l2, strong, weak], read: read, asc: !!asc };
+  }
+
+  /* 화면 한 칸 — 결론과 구분선 아래, 출생 차트 휠 위. 네 줄은 한 덩어리. */
+  function chartVerse(ch) {
+    var t = tally(ch);
+    if (!t || !ch || !ch.planets || !ch.planets.length) return '';
+    var sun = ch.planets[0], moon = ch.planets[1];
+    if (!sun || !moon) return '';
+    var ascS = (ch.angles && ch.timeKnown && ch.angles.asc) ? ch.angles.asc.sign : null;
+    var v = verseOf({ sun: sun.sign, moon: moon.sign, asc: ascS, sunKo: sun.signKo,
+      strong: t.strongest, weak: t.weakest });
+    if (!v) return '';
+    return '<figure class="rpt-verse" data-rpt-verse>' +
+        '<p class="rpt-verse-k">루나의 신탁시</p>' +
+        '<div class="rpt-verse-p">' +
+          v.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+        '</div>' +
+        '<figcaption class="rpt-verse-read">' + esc(v.read) + '</figcaption>' +
+      '</figure>';
+  }
+
   /* 원소 비율 — 연금술 방과 같은 셈법(태양·달·상승 2점, 나머지 1점). */
   var WEIGHT = { sun: 2, moon: 2, asc: 2, mercury: 1, venus: 1, mars: 1, jupiter: 1, saturn: 1, uranus: 1, neptune: 1, pluto: 1 };
   function tally(ch) {
@@ -394,7 +439,7 @@
     head: head, verdict: verdict, rule: rule, fig: fig, foot: foot,
     secs: secs, todo: todo,
     wheel: wheel, wheelLegend: wheelLegend, tally: tally, elemBars: elemBars, planets: planets,
-    verdictLine: verdictLine,
+    verdictLine: verdictLine, chartVerse: chartVerse, verseOf: verseOf,
     tarotCards: tarotCards, flow3: flow3, gauge: gauge, flowValue: flowValue, flowWord: flowWord,
     pctText: pctText
   };

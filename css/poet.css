@@ -65,6 +65,8 @@
 .pt-concl{margin-top:14px;font-family:var(--serif);font-size:19px;line-height:1.5;font-weight:700;
   letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
 .pt-sheet .alc-block:first-of-type{margin-top:16px;padding-top:14px;border-top:1px solid rgba(201,183,138,.22)}
+.pt-sheet.pt-empty .alc-block:first-of-type{margin-top:10px;padding-top:0;border-top:0}
+.pt-sheet.pt-empty .alc-head{border-bottom:0;padding-bottom:0}
 
 /* 뼈대 눈금 — 연금술의 대작업 눈금과 같은 부품(au-gauge), 칸만 셋 */
 .pt-spine{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -95,6 +97,8 @@
   color:#FBF3DC;word-break:keep-all;overflow-wrap:break-word}
 .pt-poem p+p{margin-top:2px}
 .pt-ml{margin-top:6px;font-family:var(--serif);font-size:12.8px;line-height:1.9;color:#F4EBD3;word-break:keep-all}
+.pt-lean{margin-top:9px;padding:10px 0 2px;border-top:1px solid rgba(201,183,138,.20);
+  font-family:var(--serif);font-size:14px;line-height:1.85;color:#F4EBD3;word-break:keep-all}
 
 /* 오늘 할 일 — 연금술의 처방 카드와 같은 부품(opc) */
 .pt-today{margin-top:16px;border-color:rgba(201,183,138,.50);background:#16302A;background-image:none}

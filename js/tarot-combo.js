@@ -53,13 +53,24 @@
     if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
     return false; // 영문·기호로 끝나면 받침 없음으로 봅니다.
   }
+  /* 받침 번호 — 8이 ㄹ이면 '으로'가 아니라 '로'를 붙입니다(말로, 칼로). */
+  function jongNo(word) {
+    var t = String(word).replace(/[」』\)\]\}"'”’\s]+$/, '');
+    if (!t) return -1;
+    var ch = t.charAt(t.length - 1), code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28;
+    if (ch >= '0' && ch <= '9') return DIGIT_JONG[ch] ? 8 : -1;  /* 숫자는 '로/으로'만 관여합니다 */
+    return -1;
+  }
   function josa(word, kind) {
     var jong = lastJong(word);
+    if (kind === '으로/로') return word + (jongNo(word) > 0 && jongNo(word) !== 8 ? '으로' : '로');
     if (kind === '이/가') return word + (jong ? '이' : '가');
     if (kind === '은/는') return word + (jong ? '은' : '는');
     if (kind === '을/를') return word + (jong ? '을' : '를');
     if (kind === '과/와') return word + (jong ? '과' : '와');
     if (kind === '으로/로') return word + (jong ? '으로' : '로');
+    if (kind === '이다/다') return word + (jong ? '이다' : '다');
     if (kind === '에') return word + '에';
     return word;
   }
@@ -248,7 +259,7 @@
   }
 
   function flowLine(A, rnd) {
-    var pos = ['지나온 자리', '지금 자리', '앞으로의 자리'];
+    var pos = ['지나온 것', '지금 자리', '앞으로'];  /* 화면이 쓰는 자리 이름과 맞춥니다 */
     var name = A.cards.map(function (c, i) {
       return koOf(c) + (A.revFlags[i] ? ' 역방향' : '');
     });
@@ -297,5 +308,125 @@
     };
   }
 
-  root.TarotCombo = { read: read, analyze: analyze };
+  /* =========================================================
+     세 장 조합 4행시 (2026-12-08 · 무아 님 지시)
+     세 장은 78×78×78이라 미리 다 쓸 수 없습니다. 그래서 카드마다 표지(emblem)와
+     조합용 행(연결·전환)을 data/tarot-verse.js의 TAROT_3VERSE에 두고 규칙으로 엮습니다.
+       1행 지나온 것 — 첫 카드 시의 첫 행 그대로
+       2행 지금 자리 — 둘째 카드 시의 둘째 행(콜론) 그대로, 앞에 연결 행
+       3행 앞으로   — 둘째 카드의 결(원소) 위에 셋째 카드의 표지를 놓는 전환 행
+       4행 신탁      — 셋째 카드 시의 넷째 행 그대로
+     시는 한 글자도 고치지 않고, 조합 풀이는 그 시의 세 자리를 짚은 뒤
+     카드 셋의 풀이에서 한 줄씩 골라 잇습니다(미라 해라체).
+     ========================================================= */
+  var CORE_JOINT = {};  /* 연결 행은 부사라 자리말과 겹치지 않습니다 */
+  var Q_END = /(무엇|어디|누구|얼마나|몇|어느|왜|뭘|뭐|셈인가|인가|있나|하나|하냐|있냐)\s*[.!?]?$/;
+  var IMP_END = /(라|렴|보렴|마라|어라|해라|두어라|하라)\.?$/;
+
+  function seed3(cards) {
+    var seed = 1;
+    cards.forEach(function (c) {
+      var id = String((c && c.id) || '');
+      for (var i = 0; i < id.length; i++) seed = (Math.imul(seed, 16777619) ^ id.charCodeAt(i)) | 0;
+    });
+    return Math.abs(seed) || 1;
+  }
+  function hx(seed, n) {
+    var x = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+    return x % n;
+  }
+  function isQuestion(s) { return Q_END.test(s) || /\?$/.test(s); }
+  function isFragment(s) { return !s || s.length < 6 || /(니까|는데)\.$/.test(s); }
+  function isImperative(s) { return IMP_END.test(s); }
+  function okStatement(s) { return !!s && !isQuestion(s) && !isFragment(s) && !isImperative(s); }
+  /* 두 문장이 세 글자 이상 같은 말을 쓰는지 — 전환 행을 고를 때만 봅니다. */
+  function overlap3(a, b) {
+    a = String(a).replace(/[^\w가-힣]/g, ''); b = String(b).replace(/[^\w가-힣]/g, '');
+    for (var i = 0; i + 3 <= a.length; i++) if (b.indexOf(a.substr(i, 3)) >= 0) return true;
+    return false;
+  }
+  function wordsOf(s) { return String(s || '').split(/\s+/).filter(function (x) { return x.length > 1; }); }
+  function fillC(t, word) {
+    t = t.replace(/\{C\}(이\/가|은\/는|을\/를|과\/와|으로\/로|이다\/다)/g, function (m, k) { return josa(word, k); });
+    return t.split('{C}').join(word);
+  }
+  function fillABC(t, w) {
+    ['A', 'B', 'C'].forEach(function (k) {
+      var re = new RegExp('\\{' + k + '\\}(이\\/가|은\\/는|을\\/를|과\\/와|으로\\/로|이다\\/다)', 'g');
+      t = t.replace(re, function (m, kind) { return josa(w[k], kind); });
+      t = t.split('{' + k + '}').join(w[k]);
+    });
+    return t;
+  }
+
+  function verse(cards, revs) {
+    var D = root.TAROT_3VERSE, TV = root.TAROT_VERSE;
+    if (!D || !TV || !cards || cards.length < 3) return null;
+    var c1 = cards[0], c2 = cards[1], c3 = cards[2];
+    var v1 = TV[c1 && c1.id], v2 = TV[c2 && c2.id], v3 = TV[c3 && c3.id];
+    if (!v1 || !v2 || !v3) return null;
+    var A = D.emblem[c1.id], B = D.emblem[c2.id], C = D.emblem[c3.id];
+    if (!A || !B || !C) return null;
+    var seed = seed3(cards);
+    var w = { A: A, B: B, C: C };
+
+    var l1 = v1.lines[0];
+    var l2 = v2.lines[1];
+    var joint = D.joint[hx(seed, D.joint.length)];
+    if (CORE_JOINT[joint] && l2.indexOf(CORE_JOINT[joint]) >= 0) joint = '이윽고';
+    if (l2.length + joint.length + 1 <= 22) l2 = joint + ' ' + l2;
+    var e2 = elementOf(c2) || '흙';
+    var pool = D.turn[e2] || D.turn['흙'];
+    /* 앞 두 행과 같은 세 글자 말이 겹치면 다른 전환 행을 고릅니다(물 위에 … 물 위에).
+       넷째 행(신탁)과도 겹치지 않는 쪽을 먼저 찾고, 없으면 앞 두 행만 봅니다. */
+    var start = hx(seed >> 3, pool.length), l3 = null;
+    var passes = [l1 + l2 + v3.lines[3], l1 + l2];
+    for (var pi = 0; pi < passes.length && !l3; pi++) {
+      for (var pj = 0; pj < pool.length; pj++) {
+        var cand3 = fillC(pool[(start + pj) % pool.length], C);
+        if (!overlap3(cand3, passes[pi])) { l3 = cand3; break; }
+      }
+    }
+    if (!l3) l3 = fillC(pool[start], C);
+    var l4 = v3.lines[3];
+
+    var out = [fillABC(D.open[hx(seed >> 5, D.open.length)], w)];
+    var emw = { c1: wordsOf(A), c2: wordsOf(B), c3: wordsOf(C) };
+    [{ pos: 'c1', cid: c1.id, ptr: D.ptr1, shift: 7 },
+     { pos: 'c2', cid: c2.id, ptr: D.ptr2, shift: 9 },
+     { pos: 'c3', cid: c3.id, ptr: D.ptr3, shift: 11 }].forEach(function (t) {
+      var rd = (TV[t.cid] || {}).read || [];
+      var idx = (D.pick && D.pick[t.pos]) || [];
+      var cand = [];
+      for (var i = 0; i < idx.length; i++) {
+        var s = rd[idx[i]];
+        if (!s) continue;
+        if (t.pos === 'c3' ? (!isQuestion(s) && !isFragment(s)) : okStatement(s)) cand.push(s);
+      }
+      if (!cand.length) rd.forEach(function (s) { if (okStatement(s)) cand.push(s); });
+      if (!cand.length) cand = [rd[0] || ''];
+      var clean = cand.filter(function (s) {
+        return !emw[t.pos].some(function (x) { return s.indexOf(x) >= 0; });
+      });
+      var pickFrom = clean.length ? clean : cand;
+      var line = pickFrom[hx(seed >> t.shift, pickFrom.length)];
+      var ptrs = t.ptr.filter(function (x) {
+        return !emw[t.pos].some(function (y) { return x.indexOf(y) >= 0; });
+      });
+      if (!ptrs.length) ptrs = t.ptr;
+      out.push(fillABC(ptrs[hx(seed >> 13, ptrs.length)], w) + ' ' + line);
+    });
+
+    return {
+      lines: [l1, l2, l3, l4],
+      read: out,
+      chain: [
+        { pos: '지나온 것', ko: c1.ko, emblem: A, element: elementOf(c1) },
+        { pos: '지금 자리', ko: c2.ko, emblem: B, element: elementOf(c2) },
+        { pos: '앞으로', ko: c3.ko, emblem: C, element: elementOf(c3) }
+      ]
+    };
+  }
+
+  root.TarotCombo = { read: read, analyze: analyze, verse: verse };
 })(typeof window !== 'undefined' ? window : globalThis);

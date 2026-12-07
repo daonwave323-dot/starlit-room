@@ -1,0 +1,159 @@
+/* =========================================================
+   별빛 서재 · 시인의 방 — 'AI에게 새로 짓게 하기' 한 벌 (2026-12-08)
+   색은 기존 팔레트만 — 딥그린 · 크림 · 금. 그라데이션 없음.
+   정해진 시(리포트)는 그대로 두고, AI가 지은 시는 그 아래 한 장으로 겹칩니다.
+   ========================================================= */
+
+/* ---------- 결과 아래 버튼 ---------- */
+.pt-ai-wrap { margin-top: 12px; }
+.pt-ai {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px;
+  padding: 10px 13px; border-radius: 13px; text-align: left;
+  border: 1px solid rgba(201, 183, 138, .58);
+  background: #1B352C; color: var(--ink);
+}
+.pt-ai-k {
+  flex: 0 0 auto; padding: 4px 7px 3px; border-radius: 7px;
+  background: var(--gold); color: #18352B;
+  font-size: 9.5px; font-weight: 900; letter-spacing: .10em;
+}
+.pt-ai-t { display: flex; flex-direction: column; gap: 2px; }
+.pt-ai-t b { font-family: var(--serif); font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; }
+.pt-ai-t i {
+  font-style: normal; font-size: 10px; line-height: 1.45;
+  color: var(--muted); word-break: keep-all;
+}
+.pt-ai:disabled { opacity: .72; }
+.pt-ai.is-busy { border-style: dashed; }
+.pt-ai.is-busy .pt-ai-k { background: transparent; color: var(--gold-d); border: 1px solid rgba(201, 183, 138, .5); }
+
+.pt-ai-note {
+  margin-top: 6px; font-size: 9.5px; line-height: 1.55;
+  color: rgba(251, 243, 220, .52); word-break: keep-all;
+}
+.pt-ai-status {
+  margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+  font-size: 11.5px; line-height: 1.6; word-break: keep-all;
+  border: 1px solid rgba(201, 183, 138, .40); background: rgba(201, 183, 138, .08); color: #EFE4C8;
+}
+.pt-ai-status.is-warn {
+  border-color: rgba(226, 168, 140, .55); background: rgba(226, 168, 140, .10); color: #F0C4AC;
+}
+
+/* ---------- 기다림 — 바드가 류트를 켜는 방 그림 (2026-12-08) ----------
+   AI가 시를 짓는 5~11초 동안, 결과 자리에 방 그림 한 장을 크게 두고
+   흥얼거리는 한 줄이 1.9초마다 바뀝니다. 그림은 static/rooms/dream.jpg 하나.
+   소리 없음 · 반짝임·이모지 없음 · 그라데이션 없음. */
+body.pt-ai-wait .pt-head,
+body.pt-ai-wait .pt-modes,
+body.pt-ai-wait .pt-form,
+body.pt-ai-wait .pt-wait,
+body.pt-ai-wait .pt-fail { display: none; }
+/* 그림 한 장이 화면 한가운데 오도록 (머리·입력칸을 걷은 자리) */
+body.pt-ai-wait .st-main { display: flex; flex-direction: column; }
+body.pt-ai-wait .st-scr {
+  display: flex; flex-direction: column; justify-content: center;
+  flex: 1 1 auto; min-height: 0;
+}
+body.pt-ai-wait .pt-out { margin: auto 0; }
+body.pt-ai-wait .pt-out > .pt-sheet,
+body.pt-ai-wait .pt-out > .pt-foot,
+body.pt-ai-wait .pt-out > .pt-ai-wrap { display: none; }
+
+.pt-ai-stage {
+  width: 100%; max-width: 560px; margin: 0 auto; overflow: hidden;
+  border: 1px solid rgba(201, 183, 138, .45); border-radius: 18px;
+  background: #18352B; box-shadow: 0 18px 44px rgba(0, 0, 0, .38);
+  animation: ptStageIn .34s ease both;
+}
+@keyframes ptStageIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* 그림 — 폰에서는 화면 폭을 거의 채우고, 넓은 화면에서는 카드 폭까지만 */
+.pt-ai-stage-art { margin: 0; background: #0F241C; overflow: hidden; }
+.pt-ai-stage-art img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 5; max-height: 58vh;
+  object-fit: cover; object-position: 50% 57%;
+  transform-origin: 50% 62%;
+  animation: ptBreathe 5.6s ease-in-out infinite;
+}
+@keyframes ptBreathe {
+  0%, 100% { transform: scale(1) }
+  50% { transform: scale(1.02) }
+}
+
+/* 그림 아래 — 흥얼거리는 한 줄 */
+.pt-ai-stage-cap {
+  padding: 14px 16px 15px; text-align: center;
+  border-top: 1px solid rgba(201, 183, 138, .28);
+}
+.pt-ai-stage-k {
+  font-size: 9px; font-weight: 800; letter-spacing: .22em; color: var(--gold-d);
+}
+.pt-ai-stage-line {
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 7px; min-height: 1.7em;
+  font-family: var(--serif); font-size: 16px; line-height: 1.6;
+  color: var(--ink); word-break: keep-all;
+  transition: opacity .26s ease;
+}
+.pt-ai-stage-line.is-out { opacity: 0; }
+.pt-ai-stage-cap .pt-dots { margin: 9px 0 0; }
+.pt-ai-stage-sub {
+  margin-top: 9px; font-size: 10.5px; line-height: 1.6;
+  color: var(--muted); word-break: keep-all;
+}
+.pt-ai-stage-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 600px) {
+  .pt-ai-stage-cap { padding: 16px 20px 17px; }
+  .pt-ai-stage-line { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-ai-stage { animation: none; }
+  .pt-ai-stage-art img { animation: none; }
+  .pt-ai-stage-line { transition: none; }
+}
+
+/* ---------- AI가 지은 시 한 장 ---------- */
+.pt-ai-open > .pt-sheet:not(.pt-ai-sheet) { display: none; }
+.pt-ai-open > .pt-foot,
+.pt-ai-open > .pt-ai-wrap { display: none; }
+
+/* AI 시를 보는 동안에는 입력 화면을 걷어 시 한 편만 남깁니다 */
+body.pt-ai-open .pt-head,
+body.pt-ai-open .pt-modes,
+body.pt-ai-open .pt-form,
+body.pt-ai-open .pt-wait,
+body.pt-ai-open .pt-fail { display: none; }
+body.pt-ai-open .pt-ai-stage { display: none; }
+body.pt-ai-open .pt-out { margin-top: 0; }
+
+.pt-ai-sheet { margin-top: 0; }
+.pt-ai-sheet .alc-head { position: relative; }
+.pt-ai-free {
+  display: inline-block; margin-top: 7px; padding: 3px 8px 2px; border-radius: 99px;
+  border: 1px solid var(--gold); color: var(--gold-d);
+  font-size: 8.6px; font-weight: 800; letter-spacing: .10em;
+}
+.pt-ai-sheet .alc-bh { display: flex; align-items: baseline; gap: 7px; }
+.pt-ai-poem p { color: var(--ink); }
+.pt-ai-min {
+  margin-top: 14px; padding-top: 11px; border-top: 1px solid rgba(201, 183, 138, .20);
+  font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all;
+}
+.pt-ai-tools { display: flex; gap: 8px; margin-top: 12px; }
+.pt-ai-again, .pt-ai-back {
+  flex: 1 1 50%; min-height: 44px; border-radius: 11px;
+  font-size: 12px; font-weight: 800;
+}
+.pt-ai-again { border: 1px solid var(--gold); color: var(--gold-d); background: transparent; }
+.pt-ai-back { border: 1px solid var(--line-2); color: var(--link); background: transparent; }
+
+@media (min-width: 600px) {
+  .pt-ai-t b { font-size: 14.5px; }
+  .pt-ai-sheet .alc-h1 { font-size: 24px; }
+}

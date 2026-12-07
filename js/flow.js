@@ -1085,6 +1085,8 @@
             R.head('점성술의 방 · 루나', '네 별의 지도', stamp) +
             R.verdict(R.verdictLine(ch), subs) +
             R.rule() +
+            /* 2026-12-08 — 결론과 휠 사이에 루나의 신탁시 한 편. 무료로 다 보입니다. */
+            (R.chartVerse ? R.chartVerse(ch) : '') +
             R.fig('출생 차트', '12칸 · 실제 각도', R.wheel(ch) + R.wheelLegend(ch), wheelCap) +
           '</article>';
       } else {
@@ -1487,6 +1489,39 @@
         '</section>';
     }
 
+    /* 세 장 조합 4행시 — 카드 셋을 한 편의 시로 엮고, 그 시에 맞춰 풀이합니다(2026-12-08).
+       한 장 모드와 같이 시·조합 풀이·카드별 풀이 모두 무료이고, 유료는 아래 심화 해설뿐입니다. */
+    function verse3HTML() {
+      if (st.mode !== 'three' || st.picks.length < 3) return '';
+      var TC = window.TarotCombo;
+      var vr = TC && TC.verse ? TC.verse(st.picks.map(function (p) { return p.card; })) : null;
+      if (!vr) return '';
+      var chain = '<p class="v3-cap">1행 지나온 것 · 2행 지금 자리 · 3–4행 앞으로</p>' +
+        '<div class="v3-chain">' + vr.chain.map(function (c, i) {
+        return (i ? '<i class="v3-ar" aria-hidden="true">→</i>' : '') +
+          '<div class="v3-c"><span class="v3-pos">' + S.esc(c.pos) + '</span>' +
+          '<b>' + S.esc(c.emblem) + '</b><span class="v3-el">' + S.esc(c.element || '') + '</span></div>';
+      }).join('') + '</div>';
+      var head = '<section class="tp-verse tp-v3" data-tp-v3>' +
+        '<p class="tp-verse-k">조합 4행시 · 세 장에 붙인 시</p>' +
+        '<p class="tp-verse-l">' + vr.lines.map(S.esc).join('<br>') + '</p>' +
+        chain +
+        '<p class="tp-verse-by">미라의 조합 풀이</p>' +
+        '<div class="tp-verse-read v3-read">' + vr.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div>' +
+        '<p class="tp-verse-free">시와 풀이는 무료입니다. 카드별 심화 해설만 유료입니다.</p>' +
+        '</section>';
+      var cards = '<section class="v3-cards"><p class="v3-cards-k">카드 셋의 시와 풀이</p>' +
+        st.picks.map(function (pk, i) {
+          var v = window.TAROT_VERSE && window.TAROT_VERSE[pk.card.id];
+          if (!v) return '';
+          return '<article class="v3-card"><p class="v3c-k">' + S.esc(posName(i)) + ' · <b>' + S.esc(pk.card.ko) + '</b>' +
+            (pk.rev ? ' <em>역방향</em>' : '') + '<small>· ' + S.esc(vr.chain[i].emblem) + '</small></p>' +
+            '<p class="v3c-l">' + v.lines.map(S.esc).join('<br>') + '</p>' +
+            '<div class="v3c-read">' + v.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div></article>';
+        }).join('') + '</section>';
+      return head + cards;
+    }
+
     function resultHTML() {
       if (!done() || !st.out) return '';
       var one = st.mode === 'one';
@@ -1562,7 +1597,7 @@
         return '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>';
       }
 
-      return '<div class="tp-out" data-tp-out>' + sheet + verseHTML() +
+      return '<div class="tp-out" data-tp-out>' + sheet + verseHTML() + verse3HTML() +
         (isDaily() ? '<p class="tp-daily-note">오늘의 한 장은 하루 한 번, 자정에 새로 뽑힙니다.</p>' : '') +
         basic +
         (paid ? paidBlock({ html: paidBody() })
@@ -2263,6 +2298,7 @@
     if (main && typeof main.__opUnlock === 'function') { main.__opUnlock(); return; }
     rebuild();
   });
+
   /* ---------- 손잡이 ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -2345,7 +2381,8 @@
       if (window.STARLIT_UNIFIED) window.STARLIT_UNIFIED.mount();
       return true;
     }
-    if (parts[0] === 'oracle3') {
+    /* #/oracle3?one=12 · #/oracle3?three=12,23,25 — 물음표 뒤는 화면이 직접 읽습니다 */
+    if (parts[0] === 'oracle3' || parts[0].indexOf('oracle3?') === 0) {
       if (window.STARLIT_ORACLE3) window.STARLIT_ORACLE3.mount();
       return true;
     }

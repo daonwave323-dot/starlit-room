@@ -37,6 +37,16 @@
 .orc-name{margin-top:5px;font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.35}
 .orc-name small{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold-d);margin-left:7px}
 .orc-scene{margin-top:7px;font-size:12px;line-height:1.7;color:var(--muted)}
+/* 신탁시 4행 (2026-12-08) — 가로 구분선 없이 한 덩어리, 금및 크림 */
+.orc-verse{margin-top:16px;padding:16px 16px 17px;border:1px solid rgba(201,183,138,.45);border-radius:14px;background:var(--panel)}
+.orc-verse p{margin:0;font-family:var(--serif);font-size:16px;line-height:2.3;letter-spacing:0;color:#EBD3A2}
+.orc-read{margin-top:12px;padding:14px 15px;border:1px solid rgba(201,183,138,.35);border-radius:14px;background:var(--panel)}
+.orc-read-k{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.orc-read-k img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,183,138,.6)}
+.orc-read p{margin-top:7px;font-size:13px;line-height:1.95;color:var(--ink)}
+@media (min-width:700px){
+  .orc-verse p{font-size:18px}
+}
 .orc-box{margin-top:14px;padding:14px 15px;border:1px solid var(--gold);border-radius:14px;background:#24453A}
 .orc-say{font-family:var(--serif);font-size:14.5px;line-height:1.9;letter-spacing:-.01em;color:#FBF3DC}
 .orc-one{margin-top:11px;padding-top:10px;border-top:1px solid rgba(201,183,138,.5);

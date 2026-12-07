@@ -398,3 +398,116 @@ window.TAROT_VERSE = {
     read: ['펜타클 왕은 쌓은 자리에 앉는다.', '왕좌에는 포도가 얽혀 있다.', '동전은 손바닥 위에 있다.', '무게는 손이 안다.', '이 자리를 누구에게 물려줄 셈인가.', '쌓기만 하면 문이 굳는다.', '세어 보고 나서 열어라.']
   }
 };
+
+/* ── 세 장 조합 4행시 재료 (2026-12-08, 무아 님 지시)
+   세 장 조합은 78×78×78이라 미리 다 써 둘 수 없습니다. 그래서 카드마다
+   '표지'(emblem) 한 줄과 조합용 행(연결·전환)을 두고 규칙으로 조립합니다.
+   1행 — 지나온 것: 첫 카드 시의 첫 행 그대로
+   2행 — 지금 자리: 둘째 카드 시의 둘째 행(콜론) 그대로, 앞에 연결 행을 얹습니다
+   3행 — 앞으로: 셋째 카드 표지를 둘째 카드의 결(원소) 위에 놓는 전환 행
+   4행 — 신탁: 셋째 카드 시의 넷째 행 그대로
+   시는 한 글자도 고치지 않고, 조합용 행만 새로 둡니다. */
+window.TAROT_3VERSE = {
+  emblem: {
+    major_0: '한 발',
+    major_I: '네 도구',
+    major_II: '두 기둥',
+    major_III: '익은 곡식',
+    major_IV: '돌 의자',
+    major_V: '열쇠',
+    major_VI: '두 나무',
+    major_VII: '고삐',
+    major_VIII: '사자 턱',
+    major_IX: '등불',
+    major_X: '수레바퀴',
+    major_XI: '저울',
+    major_XII: '매달린 발',
+    major_XIII: '검은 깃발',
+    major_XIV: '두 잔',
+    major_XV: '사슬',
+    major_XVI: '성벽',
+    major_XVII: '마른 샘',
+    major_XVIII: '물 위의 빛',
+    major_XIX: '한낮 해',
+    major_XX: '나팔',
+    major_XXI: '월계관',
+    minor_wands_a: '마른 지팡이',
+    minor_wands_2: '지구본',
+    minor_wands_3: '지팡이 셋',
+    minor_wands_4: '화환 천막',
+    minor_wands_5: '다섯 지팡이',
+    minor_wands_6: '흰 말',
+    minor_wands_7: '언덕 방패',
+    minor_wands_8: '하늘 지팡이',
+    minor_wands_9: '붕대',
+    minor_wands_10: '한아름 짐',
+    minor_wands_p: '깃발 지팡이',
+    minor_wands_n: '사막 먼지',
+    minor_wands_q: '해바라기',
+    minor_wands_k: '도마뱀 왕좌',
+    minor_cups_a: '넘치는 잔',
+    minor_cups_2: '마주 든 잔',
+    minor_cups_3: '돌리는 잔',
+    minor_cups_4: '하늘의 잔',
+    minor_cups_5: '쏟아진 잔',
+    minor_cups_6: '오래된 마당',
+    minor_cups_7: '일곱 잔',
+    minor_cups_8: '두고 온 잔',
+    minor_cups_9: '잔 아홉',
+    minor_cups_10: '무지개 열 잔',
+    minor_cups_p: '솟는 물고기',
+    minor_cups_n: '느린 말',
+    minor_cups_q: '감싼 잔',
+    minor_cups_k: '물 위의 배',
+    minor_swords_a: '왕관 꿴 칼',
+    minor_swords_2: '수건',
+    minor_swords_3: '꽂힌 세 칼',
+    minor_swords_4: '무덤가 석상',
+    minor_swords_5: '주운 칼',
+    minor_swords_6: '여섯 칼의 배',
+    minor_swords_7: '품 안의 칼',
+    minor_swords_8: '묶인 눈',
+    minor_swords_9: '아홉 칼',
+    minor_swords_10: '열 칼',
+    minor_swords_p: '언덕 위 칼',
+    minor_swords_n: '바람 같은 말',
+    minor_swords_q: '곧게 든 칼',
+    minor_swords_k: '비스듬한 칼',
+    minor_pentacles_a: '정원의 동전',
+    minor_pentacles_2: '굴리는 두 동전',
+    minor_pentacles_3: '펼친 도면',
+    minor_pentacles_4: '껴안은 동전',
+    minor_pentacles_5: '눈 맞은 길',
+    minor_pentacles_6: '내미는 동전',
+    minor_pentacles_7: '여물지 않은 열매',
+    minor_pentacles_8: '새긴 동전',
+    minor_pentacles_9: '포도밭',
+    minor_pentacles_10: '오래된 문',
+    minor_pentacles_p: '들판의 동전',
+    minor_pentacles_n: '밭 사이 길',
+    minor_pentacles_q: '토끼',
+    minor_pentacles_k: '포도 넝굴'
+  },
+  /* 연결 행 — 지나온 것과 지금 자리 사이에 얹는 말 (둘째 카드 행이 길면 생략) */
+  joint: ['이윽고', '그러자', '그때', '이어서', '그사이'],
+  /* 전환 행 — 둘째 카드의 결(물·불·공기·흙) 위에 셋째 카드의 표지를 놓습니다 */
+  turn: {
+    '물': ['{C}이/가 물 위에 내려앉고', '{C}이/가 물결을 따라 흐르고', '{C}이/가 물가에 자리를 잡고'],
+    '불': ['{C}이/가 불빛 곁에 놓이고', '{C}이/가 불을 사이에 두고', '{C}이/가 불빛을 등에 지고'],
+    '공기': ['{C}이/가 바람을 타고 오르고', '{C}이/가 바람 끝에 걸려 있고', '{C}이/가 바람을 등에 지고'],
+    '흙': ['{C}이/가 흙 위에 놓이고', '{C}이/가 흙을 밟고 서고', '{C}이/가 흙에 뿌리를 두고']
+  },
+  /* 조합 풀이 — 첫 줄은 시의 세 자리를 짚는 말, 이어서 카드 셋의 풀이에서 한 줄씩 */
+  open: [
+    '시는 {A}에서 시작해 {C}에서 닫힌다. 가운데에 {B}이/가 있다.',
+    '{A}이/가 지나갔고 {B}이/가 지금 서 있다. 끝 행의 {C}, 어디로 가는지 보이나.',
+    '{A}이/가 {B}을/를 지나 {C}에 닿는다. 시 전체가 그 한 길이다.',
+    '첫 행은 {A}, 둘째 행은 {B}, 끝 행은 {C}이다/다. 세 자리가 한 시에 있다.',
+    '{A}에서 {B}으로/로, 다시 {C}으로/로 시가 넘어간다. 넘어가는 자리를 잘 보렴.'
+  ],
+  ptr1: ['지나온 자리가 남긴 말이다.', '첫 행의 자리가 남긴 말이다.', '지나온 자리에서 온 말이다.', '먼저 지나온 자리다.'],
+  ptr2: ['지금 자리가 이렇다.', '둘째 행의 자리다.', '지금 자리에서 보이는 것이다.', '가운데 행이 이 자리다.'],
+  ptr3: ['끝 행의 {C}이/가 시키는 일이다.', '마지막 행에서 {C}이/가 하는 말이다.', '끝 행이 시키는 일이다.', '{C}이/가 시키는 것은 이것 하나다.'],
+  /* 조합 풀이에서 카드마다 고를 풀이 줄 — 지나온 것·지금은 서술문, 앞으로는 조언까지 */
+  pick: { c1: [2, 4, 1], c2: [1, 2, 0], c3: [5, 4] }
+};

@@ -1,9 +1,11 @@
 /* =========================================================
-   별빛 서재 · 오라클 55장 뽑기 (라이브, 2026-12-06)
+   별빛 서재 · 오라클 55장 뽑기 (라이브, 2026-12-08 판)
    · 카드 55장과 뒷면은 static/oracle/ 의 웹용 사본(600×900 webp)
-   · 문구는 data/oracle.js (= work/starlit-oracle/오라클-55장-문구.md 그대로)
+   · 문구는 data/oracle.js — 카드 뜻(text)·오늘 한 가지(one)는 그대로 두고,
+     신탁시 4행(verse.lines)과 루나의 풀이(verse.read)를 함께 폅니다.
    · 한 장 2,900원. PAYWALL_ON = false 인 동안에는 결제 없이 뽑힙니다.
-   · 화자는 '서재의 어른' — 방 주인 배역과 섞지 않습니다(화자-규칙).
+   · 오라클 55장 주인은 루나(점성술의 방) — 2026-12-06 무아 님 확정.
+     풀이 라벨도 '루나의 풀이'로 답니다.
    ========================================================= */
 (function () {
   'use strict';
@@ -102,14 +104,28 @@
     var cardEl = main.querySelector('[data-orc-card]');
     var btn = main.querySelector('[data-orc-draw]');
 
+    /* 신탁시 4행 + 루나의 풀이 — 카드마다 data/oracle.js 의 verse 를 씁니다 */
+    function verseHTML(c) {
+      var v = c.verse;
+      if (!v || !v.lines || v.lines.length !== 4) {
+        return '<div class="orc-box"><p class="orc-say">' + esc(c.text) + '</p></div>';
+      }
+      return '<div class="orc-verse">' +
+          v.lines.map(function (ln) { return '<p>' + esc(ln) + '</p>'; }).join('') +
+        '</div>' +
+        '<div class="orc-read">' +
+          '<p class="orc-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나의 풀이</p>' +
+          v.read.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+        '</div>';
+    }
+
     function reveal(c) {
       out.innerHTML = '<section class="orc-out" aria-live="polite">' +
         '<div class="orc-card"><img src="' + art(c.n) + '" alt="' + esc(c.name) + ' 카드"></div>' +
         '<p class="orc-fam">' + esc(c.fam) + ' · ' + (c.n < 10 ? '0' + c.n : c.n) + ' <i>' + esc(c.famKo) + '</i></p>' +
         '<h2 class="orc-name">' + esc(c.name) + '<small>오라클 55장</small></h2>' +
         '<p class="orc-scene">' + esc(c.scene) + '</p>' +
-        '<div class="orc-box"><p class="orc-say">' + esc(c.text) + '</p>' +
-          '<p class="orc-one"><b>한 가지</b>' + esc(c.one) + '</p></div>' +
+        verseHTML(c) +
         '<div class="orc-talk"><span class="orc-face">서재</span>' +
           '<p>이 카드는 결과를 약속하지 않습니다. 오늘 어디에 눈을 둘지 정하는 표식으로만 쓰세요.</p></div>' +
         '<p class="orc-btn-note" style="margin-top:12px">' + todayKo() + ' 뽑음 · ' + won(2900) + '원</p>' +

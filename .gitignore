@@ -1,5 +1,12 @@
 # ── 저장소에 넣지 않는 것 (로컬 작업 공간에는 그대로 둔다) ──
 
+# 비밀 키 — 저장소에 넣지 않는다. 제미나이 키는 Supabase secret(GEMINI_API_KEY)으로만 둔다.
+.env
+.env.*
+*.env
+supabase/.env*
+supabase/functions/**/.env*
+
 # 개발용 스크립트·그림 원본·측정 도구 (사이트 운영에 불필요)
 _dev/
 
