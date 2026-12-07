@@ -1,0 +1,173 @@
+/* =========================================================
+   별빛서재 · 결과 리포트 골격 (2026-12-07)
+   점성술의 방(루나)과 타로의 방(미라)이 같은 한 장을 씁니다.
+   ① 이름표·제목 ② 결론 큰 한 줄 ③ 얇은 선 ④ 도식 한 칸
+   ⑤ 항목 섹션(유료) ⑥ 오늘 할 일 ⑦ 다시 보기/나가기
+   색은 기존 팔레트 그대로 — 딥그린 바탕 · 크림 글자 · 금빛 하나.
+   ========================================================= */
+
+/* ---------- 방 그림 : 기존 원본을 위쪽만 ---------- */
+.rpt-hero{display:block;width:calc(100% + 36px);max-width:720px;margin:0 -18px 2px;
+  height:min(19vh,132px);object-fit:cover;object-position:50% 20%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,0) 100%)}
+
+/* ---------- 한 장 ---------- */
+.rpt{margin-top:10px;padding:18px 15px 16px;border:1px solid rgba(201,183,138,.38);
+  border-radius:18px;background:#1B352C}
+.rpt-head{padding-bottom:13px;border-bottom:1px solid rgba(201,183,138,.35)}
+.rpt-k{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.rpt-h1{margin-top:6px;font-family:var(--serif);font-size:22px;line-height:1.3;font-weight:700;
+  color:var(--ink);word-break:keep-all;letter-spacing:-.01em}
+.rpt-stamp{margin-top:6px;font-size:10.4px;line-height:1.65;color:var(--sage);word-break:keep-all}
+
+/* ② 결론 — 큰 한 줄 */
+.rpt-verdict{margin-top:16px}
+.rpt-vk{font-size:8.6px;font-weight:800;letter-spacing:.18em;color:var(--gold-d)}
+.rpt-big{margin-top:6px;font-family:var(--serif);font-size:25px;line-height:1.48;font-weight:700;
+  color:#FFF8E6;word-break:keep-all;letter-spacing:-.02em}
+.rpt-sub{margin-top:10px;font-size:12.4px;line-height:1.85;color:var(--sage);word-break:keep-all}
+.rpt-subs{list-style:none;margin:10px 0 0;padding:0}
+.rpt-subs li{position:relative;padding-left:12px;margin-top:5px;font-size:12.2px;line-height:1.8;
+  color:var(--sage);word-break:keep-all}
+.rpt-subs li:first-child{margin-top:0}
+.rpt-subs li::before{content:'';position:absolute;left:2px;top:.85em;width:4px;height:4px;
+  transform:rotate(45deg);background:var(--gold);opacity:.8}
+
+/* ③ 얇은 구분선 */
+.rpt-rule{height:1px;margin:18px 0 0;background:rgba(201,183,138,.32)}
+
+/* ④ 도식 한 칸 */
+.rpt-fig{margin:16px 0 0}
+.rpt-fighead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rpt-fighead b{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--ink)}
+.rpt-fighead span{font-size:9.2px;font-weight:700;letter-spacing:.06em;color:var(--gold-d);white-space:nowrap}
+.rpt-figbody{margin-top:10px}
+.rpt-cap,.rpt-figcap{margin-top:10px;font-size:9.9px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.rpt-figcap{margin-top:8px}
+
+/* 출생 차트 휠 */
+.rpt-wheel{display:block;width:100%;max-width:392px;height:auto;margin:0 auto}
+@media (min-width:600px){.rpt-wheel{max-width:440px}}
+
+/* 휠 범례 — 세 줄 */
+.rpt-legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0;padding:0}
+.rpt-legend li{display:flex;align-items:baseline;gap:5px;padding:4px 9px;border:1px solid rgba(201,183,138,.32);
+  border-radius:99px;background:#16302A;min-width:0}
+.rpt-lg-k{font-size:10px;color:var(--gold-d);line-height:1}
+.rpt-lg-s{font-size:9px;color:var(--muted)}
+.rpt-legend b{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap}
+
+/* 원소 비율 가로 막대 */
+.rpt-hbs{display:grid;gap:9px}
+.rpt-hb{display:grid;grid-template-columns:58px minmax(0,1fr) 66px;align-items:center;gap:8px}
+.rpt-hb-n{display:flex;align-items:baseline;gap:4px;min-width:0;color:var(--ink)}
+.rpt-hb-n b{font-family:var(--serif);font-size:11.5px;font-weight:700}
+.rpt-hb-n i{font-style:normal;font-size:8.4px;color:var(--sage);white-space:nowrap}
+.rpt-hb-track{position:relative;height:13px;border:1px solid rgba(201,183,138,.30);border-radius:7px;
+  background:#12291F;overflow:hidden}
+.rpt-hb-fill{display:block;height:100%;border-radius:6px;background:#4E6E5C}
+.rpt-hb.top .rpt-hb-fill{background:var(--gold)}
+.rpt-hb-v{font-family:var(--serif);font-size:12px;line-height:1.1;color:var(--ink);text-align:right;white-space:nowrap}
+.rpt-hb-v i{font-style:normal;font-size:8.4px;color:var(--sage);margin-left:1px}
+.rpt-hb-v em{display:block;margin-top:2px;font-style:normal;font-family:inherit;font-size:8.4px;color:var(--muted)}
+.rpt-hb.top .rpt-hb-v{color:var(--gold-d)}
+
+/* 행성 열 개 표 */
+.rpt-pt{width:100%;border-collapse:collapse;table-layout:fixed}
+.rpt-pt thead th{padding:0 0 6px;text-align:left;font-size:8.6px;font-weight:800;letter-spacing:.1em;
+  color:var(--gold-d);border-bottom:1px solid rgba(201,183,138,.35)}
+.rpt-pt thead th:nth-child(1){width:74px}
+.rpt-pt thead th:nth-child(2){width:92px}
+.rpt-pt tbody th,.rpt-pt tbody td{padding:8px 0;vertical-align:top;border-bottom:1px solid rgba(201,183,138,.16);
+  font-size:11px;line-height:1.5;color:var(--ink);text-align:left}
+.rpt-pt tbody tr:last-child th,.rpt-pt tbody tr:last-child td{border-bottom:0}
+.rpt-pt tbody th{font-weight:700;white-space:nowrap}
+.rpt-pt-g{display:inline-block;width:15px;font-size:12px;color:var(--gold-d)}
+.rpt-pt tbody td:nth-child(2) b{display:block;font-family:var(--serif);font-size:11px;font-weight:700}
+.rpt-pt tbody td:nth-child(2) span{display:block;font-size:9px;color:var(--muted)}
+.rpt-pt tbody td:nth-child(3){font-size:10.4px;line-height:1.55;color:var(--sage);word-break:keep-all}
+
+/* 타로 — 뽑힌 카드 */
+.rpt-tcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rpt-tc{min-width:0;text-align:center}
+.rpt-tc-pos{margin-bottom:5px;font-size:9px;font-weight:800;letter-spacing:.05em;color:var(--gold-d)}
+.rpt-tc-img{position:relative;display:block;border:1px solid rgba(201,183,138,.5);border-radius:7px;
+  overflow:hidden;background:#12291F}
+.rpt-tc-img img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.rpt-tc-img.rev img{transform:rotate(180deg)}
+.rpt-tc-img.rev::after{content:'역';position:absolute;top:4px;right:4px;padding:0 4px;border-radius:99px;
+  background:rgba(18,41,31,.86);font-size:8px;font-weight:800;color:var(--gold-d)}
+.rpt-tc-name{margin-top:6px;font-family:var(--serif);font-size:11.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+.rpt-tc-name em{display:block;margin-top:2px;font-style:normal;font-size:8.6px;font-weight:700;color:var(--gold-d)}
+.rpt-tc-line{margin-top:5px;font-size:9.8px;line-height:1.55;color:var(--sage);word-break:keep-all}
+.rpt-tcs.one{grid-template-columns:1fr}
+.rpt-tcs.one .rpt-tc{max-width:196px;margin:0 auto}
+.rpt-tcs.one .rpt-tc-name{font-size:14px}
+.rpt-tcs.one .rpt-tc-line{font-size:11px}
+
+/* 타로 — 흐름과 눈금 */
+.rpt-flow{display:block;width:100%;max-width:300px;height:auto;margin:8px auto 0}
+.rpt-gauge{display:block;width:100%;height:auto;margin:6px auto 0}
+.rpt-gauge-note{margin-top:2px;font-size:9.6px;line-height:1.65;color:var(--muted);text-align:center;word-break:keep-all}
+.rpt-gauge-note b{color:var(--gold-d)}
+
+/* ⑤ 항목 섹션 (유료) */
+.rpt-sec{margin-top:22px;padding-top:17px;border-top:1px solid rgba(201,183,138,.26)}
+.rpt-sec:first-child{margin-top:6px;padding-top:0;border-top:0}
+.rpt-sec h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px}
+.rpt-sec h2 i{flex:0 0 auto;font-style:normal;font-family:var(--serif);font-size:9.6px;font-weight:700;
+  color:var(--gold-d);letter-spacing:.06em}
+.rpt-sec-t{font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all}
+.rpt-sec-s{flex-basis:100%;font-style:normal;font-size:9.8px;line-height:1.55;color:var(--gold-d);word-break:keep-all}
+.rpt-p{margin-top:10px;font-size:12.6px;line-height:1.95;color:#F6EFDA;word-break:keep-all}
+.rpt-p.lead{margin-top:12px}
+.rpt-sec .rpt-fig{margin-top:12px}
+.rpt-sec .rpt-hbs,.rpt-sec .rpt-pt{margin-top:4px}
+.rpt-act{margin-top:11px;padding:9px 11px;border-left:2px solid var(--gold);border-radius:0 10px 10px 0;
+  background:#16302A;font-size:11.2px;line-height:1.65;color:var(--ink);word-break:keep-all}
+.rpt-act b{display:block;margin-bottom:2px;font-size:8.6px;font-weight:800;letter-spacing:.14em;color:var(--gold-d)}
+
+/* ⑥ 오늘 할 일 */
+.rpt-todo{margin-top:22px;padding:13px 14px;border:1px solid var(--gold);border-radius:14px;background:#16302A}
+.rpt-todo-k{font-size:8.6px;font-weight:800;letter-spacing:.18em;color:var(--gold-d)}
+.rpt-todo-t{margin-top:5px;font-family:var(--serif);font-size:14px;line-height:1.75;font-weight:700;
+  color:var(--ink);word-break:keep-all}
+
+/* 유료 뒤반 — 행성·하우스·각도 상세 (js/content.js 가 만든 기존 본문) */
+.rpt-more{margin-top:22px;padding-top:17px;border-top:1px solid rgba(201,183,138,.26)}
+.rpt-more>section+section{margin-top:20px;padding-top:16px;border-top:1px solid rgba(201,183,138,.16)}
+.rpt-more h2{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink)}
+.rpt-more .rows{margin-top:6px}
+.rpt-more .row{padding:8px 0;border-bottom:1px solid rgba(201,183,138,.16)}
+.rpt-more .row .g{color:var(--gold-d)}
+.rpt-more .row .nm{font-size:11.5px}
+.rpt-more .row .tx{font-size:11.5px;line-height:1.75;color:var(--sage)}
+.rpt-more .p{margin-top:8px;font-size:12.4px;line-height:1.9}
+.rpt-more table.t td{color:var(--sage)}
+.rpt-more .btn{margin-top:14px}
+
+/* ⑦ 다시 보기 / 나가기 */
+.rpt-foot{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.rpt-btn{min-height:40px;padding:0 16px;border:1px solid var(--gold);border-radius:99px;background:transparent;
+  font-size:11px;font-weight:800;color:var(--ink)}
+.rpt-btn:active{background:#24453A}
+.rpt-btn.ghost{border-style:dashed;color:var(--gold-d)}
+
+/* 넓은 화면 — 1440px 에서도 720px 한 장 안에서 같은 비율 */
+@media (min-width:600px){
+  .rpt{padding:24px 22px 20px}
+  .rpt-h1{font-size:26px}
+  .rpt-big{font-size:30px}
+  .rpt-sub{font-size:13px}
+  .rpt-sec-t{font-size:17px}
+  .rpt-p{font-size:13.4px}
+  .rpt-tcs{gap:14px}
+  .rpt-tc-name{font-size:13px}
+  .rpt-tc-line{font-size:10.8px}
+  .rpt-tcs.one .rpt-tc{max-width:240px}
+  .rpt-pt thead th:nth-child(1){width:88px}
+  .rpt-pt thead th:nth-child(2){width:108px}
+  .rpt-pt tbody th,.rpt-pt tbody td{font-size:12px}
+  .rpt-pt tbody td:nth-child(3){font-size:11.4px}
+}

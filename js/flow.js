@@ -31,15 +31,17 @@
   function paywallOn() { return !!window.PAYWALL_ON; }
 
   var chartCache = null, chartKey = '';
+  /* 서재 책장에서 꺼낸 차트를 그때 생년월일로 다시 그릴 때만 씁니다 (2026-12-07) */
+  var replayBirth = null;
   function meChart() {
-    var b = S.birth();
+    var b = replayBirth || S.birth();
     if (!b) return null;
     var k = [b.y, b.m, b.d, b.h, b.mi, b.cityKey, b.unknown].join('|');
     if (k !== chartKey) { chartKey = k; try { chartCache = S.chartOf(b); } catch (e) { chartCache = null; } }
     return chartCache;
   }
   function ctxOf() {
-    var b = S.birth();
+    var b = replayBirth || S.birth();
     var c = { birth: b, chart: b ? meChart() : null };
     /* 본문을 만드는 시점에 근거 태그가 쓸 문맥을 먼저 넣어 둡니다. */
     if (window.FRAME && window.FRAME.setCtx) window.FRAME.setCtx(c);
@@ -121,7 +123,7 @@
   /* ---------- 무료 경계 (2026-12-06) ----------
      결과 화면의 무료 본문은 두 문장에서 끊습니다. 그 아래는 목차(항목 이름)와 분량만 싣고,
      유료 본문은 HTML/DOM에 넣지 않습니다 — 결제 전 본문 노출 금지(무아 님 규칙).
-     네 방(해몽·점성술·타로·연금술)이 모두 이 한 벌을 씁니다. */
+     네 방(시인의 방·점성술·타로·연금술)이 모두 이 한 벌을 씁니다. */
   function itemParas(items) {
     var n = 0;
     (items || []).forEach(function (it) { n += (it.paras || []).length; });
@@ -280,7 +282,7 @@
     /* 2026-12-04 — 라이브 다섯 장 뒤에 세 장만 붙입니다. 앞 다섯 장의 순서·문구·art는 그대로입니다. */
     { id: 'sign', ko: '별자리', sub: '열두 별자리, 골라서 보기', badge: '요약은 무료 · 해설은 유료', art: 'assets/img/poses/moon.jpg' },
     { id: 'sky', ko: '이번 주 하늘', sub: '이번 주의 흐름, 요일별로', badge: '전부 무료', art: 'assets/img/poses/skymap.jpg' },
-    { id: 'elements', ko: '연금술', sub: '네 원소의 균형', badge: '원소 비율은 무료 · 해설은 유료', art: 'assets/img/luna-cut/alchemy-pout.png' },
+    { id: 'elements', ko: '연금술', sub: '지금 어느 단계인가', badge: '막대와 단계는 무료 · 다섯 항목은 유료', art: 'static/rooms/alchemy.jpg' },
   ];
 
   function homeGauge() {
@@ -392,6 +394,7 @@
   }
 
   function home() {
+    replayBirth = null;
     flow.axis = null; flow.sub = null; flow.parent = null; flow.steps = []; flow.make = null;
     document.body.classList.remove('onepage');
     document.body.classList.remove('st-room');
@@ -1045,40 +1048,103 @@
 
   function makeChart() {
     return function make() {
-      if (!S.birth() || askBirth) return [birthPage('assets/img/poses/staff.jpg', '내 차트', '사주 네 기둥과 출생차트를 그리려면 생일이 필요합니다.')];
-      var b = S.birth();
+      var vb = replayBirth || S.birth();
+      if (!vb || askBirth) return [birthPage('assets/img/poses/staff.jpg', '내 차트', '사주 네 기둥과 출생차트를 그리려면 생일이 필요합니다.')];
+      var b = vb;
       var p = prod('chart');
       var ctx = ctxOf();
       var o = safeContent('chart', ctx);
       var items = P ? P.chart(ctx) : [];
-      var lines = previewLines(items, 2);
-      var visual = cardWith(o.free, '.saju') + cardWith(o.free, 'svg.wheel');
+      var ch = ctx.chart;
+      var R = window.REPORT;
+      var sun = (ch && ch.planets) ? ch.planets[0] : null;
+      var moon = (ch && ch.planets) ? ch.planets[1] : null;
+      var asc = (ch && ch.angles && ch.timeKnown) ? ch.angles.asc : null;
+      var sunS = sun ? S.signOf(sun.sign) : null;
+      var moonS = moon ? S.signOf(moon.sign) : null;
+      var dd = F.dayScore(new Date(), sun ? sun.sign : 'aquarius');
       var paid = paywallOn() && bought(p.id);
-      var body = heroHTML({
-        art: 'assets/img/poses/staff.jpg', k: '내 차트', t: '내 차트',
-        s: b.y + '. ' + S.pad(b.m) + '. ' + S.pad(b.d) + '. ' + (b.unknown ? '시각 모름 · 정오 기준' : S.pad(b.h) + ':' + S.pad(b.mi)) + ' · ' + (b.city || '서울')
-      }) +
-        (function () {
-          /* 2026-12-05 — 오늘 온도는 수정구에서 이리로 옮겨 온 한 덩어리입니다 */
-          var ch = ctx.chart;
-          var dsid = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].sign : 'aquarius';
-          var dd = F.dayScore(new Date(), dsid);
-          return scoreVisual(dd.score, dd.band, dd.line, '오늘의 결');
-        })() +
+
+      /* 2026-12-07 — 점성술의 방도 연금술의 방과 같은 리포트 한 장으로 씁니다.
+         ② 결론은 태양(겉)과 달(속)에서, ④ 도식은 실제 황경으로 그린 출생차트입니다. */
+      var stamp = b.y + '. ' + S.pad(b.m) + '. ' + S.pad(b.d) + '. · ' +
+        (b.unknown ? '시각 모름 · 정오 기준' : S.pad(b.h) + ':' + S.pad(b.mi)) +
+        ' · ' + (b.city || '서울') + ' · 오늘의 결 ' + dd.score + '° ' + dd.band;
+      var subs = [];
+      if (sunS) subs.push('태양은 ' + sunS.ko + '. ' + sunS.sunOne);
+      if (moonS) subs.push('달은 ' + moonS.ko + '. ' + moonS.moonOne);
+      var wheelCap = '바깥 띠가 열두 별자리, 안쪽 가는 선이 열두 집입니다. 기호는 행성이고 옆의 숫자는 그 별자리 안의 각도입니다. 금빛 테를 두른 두 점이 태양과 달, 왼쪽의 굵은 금빛 선이 상승궁(ASC)입니다.' +
+        (asc ? '' : ' 태어난 시각을 몰라 상승궁과 집은 비워 두었습니다. 별이 놓인 별자리만 봅니다.');
+
+      var free;
+      if (!ch || !ch.planets) {
+        /* 차트를 계산하지 못한 경우 — 예전 화면 그대로 안내만 둡니다. */
+        free = '<div class="op-visual">' + (o.free || '') + '</div>';
+      } else if (R) {
+        free = '<article class="rpt rpt-astro">' +
+            R.head('점성술의 방 · 루나', '네 별의 지도', stamp) +
+            R.verdict(R.verdictLine(ch), subs) +
+            R.rule() +
+            R.fig('출생 차트', '12칸 · 실제 각도', R.wheel(ch) + R.wheelLegend(ch), wheelCap) +
+          '</article>';
+      } else {
+        free = heroHTML({ art: 'assets/img/poses/staff.jpg', k: '내 차트', t: '내 차트', s: stamp }) +
+          cardWith(o.free, 'svg.wheel') + tasteBox('한 줄 요약', previewLines(items, 2), '무료 두 줄');
+      }
+
+      /* 무료 경계 — 항목 이름과 분량만. 유료 본문은 결제 전 HTML에 싣지 않습니다. */
+      function coverHTML() {
+        var toc = [
+          { t: '사원소 비율', s: '네 기운의 두께 — 막대', c: '막대' },
+          { t: '행성 한눈에', s: '열 개의 자리와 한 줄 뜻', c: '표' }
+        ];
+        items.slice(0, 6).forEach(function (it) {
+          toc.push({ t: it.title, c: (it.paras || []).length ? (it.paras || []).length + '문장' : '' });
+        });
+        if (items.length > 6) toc.push({ t: '그 밖에 ' + (items.length - 6) + '개 항목', c: '' });
+        return cutHTML({
+          lock: true,
+          line: ['여기까지가 무료입니다. 별이 놓인 자리까지 그렸습니다.', '아래는 항목별 풀이입니다. 더 볼 사람만 열어 주세요.'],
+          toc: toc,
+          meta: volText(items) + ' · 도식 2개',
+          foot: '사원소 막대와 행성 표, 그리고 ' + items.length + '개 항목이 이어집니다.',
+          after: payRow(p, '내 차트 — 한 번 결제로 끝까지 읽습니다.', '결제')
+        });
+      }
+
+      /* 유료 본문 — 도식 둘 + 항목별 섹션 + 오늘 할 일. */
+      function paidBody() {
+        if (!R) return catHTML(items) + o.full;
+        var t = R.tally(ch);
+        var elLine = '';
+        if (t) {
+          var pcts = ['불', '물', '공기', '흙'].map(function (el, i) { return el + ' ' + R.pctText(t.pct[i]) + '%'; }).join(', ');
+          var thicks = ['불', '물', '공기', '흙'].filter(function (el) { return t.w[el] === t.max; }).join('·');
+          var thins = ['불', '물', '공기', '흙'].filter(function (el) { return t.w[el] === t.min; }).join('·');
+          elLine = pcts + '입니다. 제일 두꺼운 기운은 ' + thicks + ', 제일 얇은 기운은 ' + thins + '입니다.';
+        }
+        var extra = [
+          { t: '사원소 비율', sub: '네 기운의 두께', dh: R.elemBars(ch), lines: elLine ? [elLine] : [] },
+          { t: '행성 한눈에', sub: '별이 놓인 자리', dh: R.planets(ch),
+            lines: ['태양부터 명왕성까지 열 개를 실제 황경에 놓고, 어느 별자리에 있는지 한 줄로 적었습니다.'] }
+        ];
+        return '<article class="rpt rpt-paid">' +
+            R.secs([], 1, extra) +
+            R.secs(items, 3) +
+            (o.full ? '<div class="rpt-more">' + o.full + '</div>' : '') +
+            R.todo(items[0] && items[0].action, '오늘 할 일') +
+          '</article>';
+      }
+
+      var body = '<img class="rpt-hero" src="assets/img/poses/staff.jpg" alt="수정구에 손을 얹고 앉은 루나">' +
+        free +
         '<div class="chart-nav">' +
         '<button type="button" data-cnav="now">나는 어떤 사람인가</button>' +
         '<button type="button" data-axis="today">오늘 나에게 무슨 일이</button>' +
         '<button type="button" data-axis="today">이번 달은</button>' +
         '<button type="button" data-axis="love">우리는 어울리나</button>' +
         '</div>' +
-        '<div class="op-visual">' + visual + '</div>' +
-        tasteBox('한 줄 요약', lines, '무료 두 줄') +
-        (paid ? paidBlock({ html: catHTML(items) + o.full })
-          : lockFromItems(p, items, {
-            line: ['여기까지가 오늘 별이 보여 준 만큼이에요.', '그 아래는 차트를 펼쳐 놓고 이어서 읽어 드릴게요.'],
-            note: '아래 ' + items.length + '개 항목과 행성·하우스 표가 이어집니다.',
-            payNote: '내 차트 정밀 — 한 번 결제로 끝까지 읽습니다.'
-          })) +
+        (paid ? paidBlock({ html: paidBody() }) : coverHTML()) +
         (function () {
           var dp = prod('chart-deep');
           if (!dp) return '';
@@ -1100,13 +1166,14 @@
         /* 점성술의 방 → 연금술의 방 : 이미 넣은 출생 정보를 그대로 넘깁니다(다시 묻지 않음). 2026-12-07 */
         '<a class="alc-cross" href="#/elements">' +
           '<span class="alc-cross-k">연금술의 방 · 솔</span>' +
-          '<span class="alc-cross-t">이 차트의 원소를 솔에게 넘기기</span>' +
-          '<span class="alc-cross-s">네 원소 비율 · 대작업 단계 · 타고난 덕목 — 출생 정보는 다시 넣지 않습니다</span>' +
+          '<span class="alc-cross-t">이 차트를 솔에게 넘기기</span>' +
+          '<span class="alc-cross-s">네 원소 막대와 지금 단계 — 출생 정보는 다시 넣지 않는다</span>' +
           '<span class="alc-cross-go">넘기기 ›</span></a>' +
-        '<div class="op-foot">' + shareBtn(o.share) + '</div>';
+        '<div class="op-foot">' + shareBtn(o.share) + '</div>' +
+        (R ? R.foot() : '');
       return [pageStep({
         k: '', body: body,
-        getCfg: function () { return { product: p, html: catHTML(items) + o.full }; }
+        getCfg: function () { return { product: p, html: paidBody() }; }
       })];
     };
   }
@@ -1221,7 +1288,8 @@
     pendingTopic = null;
     var st = { mode: (restore && restore.mode) || 'one', topic: topic, picks: [], out: null, saved: false,
       table: null, pos: null };
-    if (!restore && pendingQuestion) { st.question = pendingQuestion; pendingQuestion = null; }
+    if (restore && restore.question) { st.question = restore.question; pendingQuestion = null; }
+    else if (!restore && pendingQuestion) { st.question = pendingQuestion; pendingQuestion = null; }
     if (restore && restore.cards && restore.cards.length) {
       restore.cards.forEach(function (c) {
         var card = cardById(c.id);
@@ -1423,43 +1491,86 @@
       if (!done() || !st.out) return '';
       var one = st.mode === 'one';
       var p = pOf();
-      var head = one
-        ? S.esc(st.picks[0].card.ko) + ' <em>' + (st.picks[0].rev ? '역방향' : '정방향') + '</em>'
-        : '세 장이 놓였습니다';
-      var mini = one ? '' : '<div class="tp-mini">' + st.picks.map(function (pk, i) {
-        return '<div class="mc"><span class="pos">' + posName(i) + '</span>' + cardFace(pk.card, pk.rev, 'xs') +
-          '<span class="dir">' + (pk.rev ? '역방향' : '정방향') + '</span></div>';
-      }).join('') + '</div>';
-      var lines = previewLines(st.out.items, 2);
+      var R = window.REPORT;
       var paid = paywallOn() && bought(p.id);
+
+      /* 2026-12-07 — 타로도 점성술·연금술과 같은 리포트 한 장으로 씁니다.
+         ② 결론은 카드의 결(concl)에서, ④ 도식은 실제로 뽑힌 카드 그림과 흐름·눈금입니다. */
+      var headTitle, big, subs = [];
+      if (one) {
+        var c0 = st.picks[0].card, rv0 = !!st.picks[0].rev;
+        var cv = rv0 ? (c0.concl_rev || c0.concl) : c0.concl;
+        headTitle = c0.ko;
+        big = (cv && cv.length) ? cv[0] : conclOf(c0, rv0);
+        if (cv && cv[1]) subs.push(cv[1]);
+      } else {
+        var cm = st.picks[1].card, rvm = !!st.picks[1].rev;
+        var cvm = rvm ? (cm.concl_rev || cm.concl) : cm.concl;
+        headTitle = '세 장의 길';
+        big = (cvm && cvm.length) ? cvm[0] : conclOf(cm, rvm);
+        if (cvm && cvm[1]) subs.push(cvm[1]);
+      }
+
+      var stamp = topicKo() + ' · ' + (one ? '한 장' : '세 장') +
+        (st.question ? ' · ' + st.question : '') + ' · ' + dayKeyStr().replace(/-/g, '.');
+
+      var list = st.picks.map(function (pk, i) {
+        return { art: cardArt(pk.card), ko: pk.card.ko, rev: !!pk.rev,
+          line: (pk.card.kw || pk.card.line || ''), pos: one ? '지금' : posName(i) };
+      });
+      var v = R ? R.flowValue(st.picks) : null;
+      var figInner = '';
+      if (R) {
+        figInner = R.tarotCards(list, one) + (one ? '' : R.flow3()) + R.gauge(v) +
+          (v != null ? '<p class="rpt-gauge-note">불은 나아가는 쪽, 흙은 붙잡는 쪽으로 셉니다 — 지금은 <b>' + R.flowWord(v) + '</b>.</p>' : '');
+      }
+      var cap = one
+        ? '실제로 뽑힌 카드입니다. 눈금은 카드의 원소로 계산한 지금의 흐름입니다.'
+        : '실제로 뽑힌 세 장입니다. 가는 선이 지나온 것에서 지금, 앞으로 이어지는 길이고, 눈금은 카드의 원소로 계산한 지금의 흐름입니다.';
+
+      var sheet = R
+        ? '<article class="rpt rpt-tarot">' +
+            R.head('타로의 방 · 미라', S.esc(headTitle), stamp) +
+            R.verdict(S.esc(big), subs) +
+            R.rule() +
+            R.fig(one ? '뽑힌 카드' : '놓인 카드', one ? '한 장' : '세 장 · 지나온 것 → 지금 → 앞으로', figInner, cap) +
+          '</article>'
+        : '<p class="tp-res-k">' + S.esc(topicKo()) + ' · ' + (one ? '한 장' : '세 장') +
+            (st.question ? ' · ' + S.esc(st.question) : '') + '</p>' +
+          '<p class="tp-res-t">' + S.esc(st.picks[0].card.ko) + ' <em>' + (st.picks[0].rev ? '역방향' : '정방향') + '</em></p>';
+
+      /* 이런 분께 · 이 안에서 보는 것 — 잠금 바로 위에 둡니다. */
       var basic = '';
       if (!isDaily()) {
-        basic = tasteBox('미라가 전하는 말', lines, '무료 두 줄') +
-          planBox({
-            checks: TAROT_CHECKS[st.topic] || TAROT_CHECKS.today,
-            inside: one ? ['총운', '이 카드가 말하는 것', '지금 내 자리', '조심할 것', '이번 주에 할 한 가지', '이번 달 흐름']
-                        : ['지나온 자리', '지금 자리', '앞으로 자리', '세 장 종합', '이번 달 흐름', '개운법']
-          });
+        basic = planBox({
+          checks: TAROT_CHECKS[st.topic] || TAROT_CHECKS.today,
+          inside: one ? ['총운', '이 카드가 말하는 것', '지금 내 자리', '조심할 것', '이번 주에 할 한 가지', '이번 달 흐름']
+                      : ['지나온 자리', '지금 자리', '앞으로 자리', '세 장 종합', '이번 달 흐름', '개운법']
+        });
       }
-      return '<div class="tp-out" data-tp-out>' +
-        '<p class="tp-res-k">' + S.esc(topicKo()) + ' · ' + (one ? '한 장' : '세 장') +
-          (st.question ? ' · ' + S.esc(st.question) : '') + '</p>' +
-        '<p class="tp-res-t">' + head + '</p>' + mini + verseHTML() +
-        (isDaily() ? tasteBox('미라가 전하는 말', lines, '무료 두 줄') : '') +
-        (isDaily()
-          ? '<p class="tp-daily-note">오늘의 한 장은 하루 한 번, 자정에 새로 뽑힙니다.</p>' + basic +
-            (paid ? paidBlock({ html: catHTML(st.out.items) })
-              : lockFromItems(p, st.out.items, {
-                line: ['여기까지. 아래는 카드가 더 말한다.', '들을 거면 앉아라.'],
-                note: '카드별 심화 해설 ' + st.out.items.length + '개 항목과 개운법이 이어집니다.',
-                payNote: '한 장 타로 — 결제하면 바로 열립니다.'
-              }))
-          : (paid ? paidBlock({ html: catHTML(st.out.items) })
-            : basic + lockFromItems(p, st.out.items, {
-              line: ['여기까지. 아래는 카드가 더 말한다.', '들을 거면 앉아라.'],
-              note: '카드별 심화 해설 ' + st.out.items.length + '개 항목과 개운법이 이어집니다.',
-              payNote: (one ? '한 장 타로' : '세 장 타로') + ' — 결제하면 바로 열립니다.'
-            }))) +
+
+      function paidBody() {
+        if (!R) return catHTML(st.out.items);
+        var act = '';
+        st.out.items.forEach(function (it) {
+          if (!act && it.action && /할 한 가지/.test(it.title)) act = it.action;
+        });
+        if (!act) {
+          var last = st.out.items[st.out.items.length - 1] || {};
+          act = last.action || (st.out.items[0] || {}).action || '';
+        }
+        return '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>';
+      }
+
+      return '<div class="tp-out" data-tp-out>' + sheet + verseHTML() +
+        (isDaily() ? '<p class="tp-daily-note">오늘의 한 장은 하루 한 번, 자정에 새로 뽑힙니다.</p>' : '') +
+        basic +
+        (paid ? paidBlock({ html: paidBody() })
+          : lockFromItems(p, st.out.items, {
+            line: ['여기까지. 아래는 카드가 더 말한다.', '들을 거면 앉아라.'],
+            note: '카드별 심화 해설 ' + st.out.items.length + '개 항목과 개운법이 이어집니다.',
+            payNote: (isDaily() ? '한 장 타로' : (one ? '한 장 타로' : '세 장 타로')) + ' — 결제하면 바로 열립니다.'
+          })) +
         (window.STARLIT_ORACLE ? window.STARLIT_ORACLE.linkHTML('타로의 방 · 서재의 어른 한 마디') : '') +
         '<div class="op-foot">' + shareBtn({
           type: 'tarot', kind: (one ? '한 장' : '세 장') + ' 타로',
@@ -1467,7 +1578,8 @@
           line: one ? conclOf(st.picks[0].card, st.picks[0].rev) : st.picks.map(function (pk, i) { return posName(i) + ' ' + pk.card.ko; }).join(' · '),
           sub: topicKo() + ' · 78장 가운데', art: null
         }) +
-        '<button class="op-again" type="button" data-tp-again>다시 뽑기</button></div></div>';
+        '<button class="op-again" type="button" data-tp-again>다시 뽑기</button></div>' +
+        (R ? R.foot() : '') + '</div>';
     }
 
     function pageBody() {
@@ -1507,6 +1619,14 @@
       var host = document.querySelector('[data-tp-out]');
       if (!host) return;
       buildOut();
+      /* 서재 책장에 꽃기 — 이 방에서 방금 본 결과 (2026-12-07) */
+      try {
+        if (window.STARLIT_SHELF) window.STARLIT_SHELF.pinTarot({
+          mode: st.mode, topic: st.topic, topicKo: topicKo(), question: st.question || '',
+          rev: st.picks.length === 1 ? !!st.picks[0].rev : undefined,
+          cards: st.picks.map(function (p) { return { id: p.card.id, ko: p.card.ko, rev: !!p.rev }; })
+        });
+      } catch (eS) {}
       host.outerHTML = resultHTML();
       var box = document.querySelector('[data-tp-out]');
       try { attachReview(document.getElementById('main'), 'tarot'); } catch (e5) {}
@@ -1575,7 +1695,22 @@
 
     function getCfg() {
       if (!done() || !st.out) return null;
-      return { product: pOf(), html: catHTML(st.out.items) };
+      var R = window.REPORT;
+      var html;
+      if (R) {
+        var act = '';
+        st.out.items.forEach(function (it) {
+          if (!act && it.action && /할 한 가지/.test(it.title)) act = it.action;
+        });
+        if (!act) {
+          var last = st.out.items[st.out.items.length - 1] || {};
+          act = last.action || (st.out.items[0] || {}).action || '';
+        }
+        html = '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>';
+      } else {
+        html = catHTML(st.out.items);
+      }
+      return { product: pOf(), html: html };
     }
 
     return function make() {
@@ -1981,7 +2116,14 @@
     if (axis === 'sky') return makeSky();
     if (axis === 'celebs') return makeCelebs();
     if (axis === 'elements') return (window.ELEMENTS ? window.ELEMENTS.steps(rebuild) : makeToday());
-    if (axis === 'dream') return function () { return window.DREAM ? window.DREAM.steps() : makeToday()(); };
+    if (axis === 'dream') {
+      /* 2026-12-07 — 시인의 방. 입구 둘(꿈으로 · 마음으로), 사전은 예전 그대로 따로 엽니다. */
+      if (sub === 'dict') return function () { return window.DREAM ? window.DREAM.steps() : makeToday()(); };
+      return function () {
+        if (window.POET) return window.POET.steps(sub);
+        return window.DREAM ? window.DREAM.steps() : makeToday()();
+      };
+    }
     return makeToday();
   }
   function titleOf(axis, sub) {
@@ -1994,7 +2136,7 @@
     if (axis === 'sky') return '이번 주 하늘';
     if (axis === 'celebs') return '유명인 차트';
     if (axis === 'elements') return '연금술의 방';
-    if (axis === 'dream') return '꿈해몽';
+    if (axis === 'dream') return sub === 'dict' ? '꿈 소재 148가지' : '시인의 방';
     return '별빛 서재';
   }
   function route(axis, sub) {
@@ -2003,6 +2145,7 @@
   }
   function openAxis(axis, sub, opts) {
     opts = opts || {};
+    if (!opts.keepBirth) replayBirth = null;
     if (window.STARLIT_VILLAGE) window.STARLIT_VILLAGE.unmount();
     flow.axis = axis; flow.sub = sub || null; flow.parent = opts.parent || null;
     flow.title = titleOf(axis, sub);
@@ -2024,7 +2167,14 @@
     for (var i = 0; i < flow.steps.length; i++) if (flow.steps[i].id === id) return i;
     return -1;
   }
-  function prev() { home(); }
+  function prev() {
+    /* 서재 책장에서 꺼낸 화면이면 뒤로는 서재로 돌아갑니다 (2026-12-07) */
+    if (flow.parent === 'shelf' && window.STARLIT_UNIFIED && window.STARLIT_UNIFIED.mount) {
+      window.STARLIT_UNIFIED.mount();
+      return;
+    }
+    home();
+  }
 
   /* 결과 화면 아래에 후기 칸을 붙입니다 — render()와 타로 결과(showResult)가 함께 씁니다.
      로그인 전이면 js/reviews.js 가 잠금 안내만 그립니다. */
@@ -2065,6 +2215,8 @@
     bar.hidden = true;
     bar.innerHTML = '';
     try { if (st.wire) st.wire(main); } catch (e) { if (window.console) console.warn('[wire]', e); }
+    /* 서재 책장 — 결과 화면이 그려지면 그 자리에서 꽂습니다 (2026-12-07) */
+    try { if (window.STARLIT_SHELF) window.STARLIT_SHELF.onAxis(flow.axis, main); } catch (eShelf) {}
     /* 후기 칸 · 본 기록 — 풀이 결과 화면에만 붙입니다(폼·목록 화면은 뺍니다).
        로그인 전에는 잠금 안내만 보이고, 지어낸 후기·수치는 쓰지 않습니다(js/reviews.js). */
     try {
@@ -2229,6 +2381,44 @@
   window.STARLIT_FLOW = {
     home: home, openAxis: openAxis, library: renderLibrary, rebuild: rebuild,
     openBirth: function () { askBirth = true; openAxis('chart'); },
+    /* 서재 책장에서 꺼낸 결과를 그때 화면으로 다시 엽니다 (2026-12-07) */
+    openSaved: function (e) {
+      if (!e) return;
+      var k = e.kind || e.room;
+      var inp = e.input || {};
+      if (k === 'tarot') {
+        restoreTarot = { id: e.id || '', at: e.at || Date.now(), mode: inp.mode || 'one',
+          topic: inp.topic || 'love', cards: inp.cards || [], line: '', question: inp.question || '' };
+        openAxis('tarot', null, { parent: 'shelf' });
+        return;
+      }
+      if (k === 'dream') {
+        if (window.DREAM) window.DREAM.pending = inp.text || '';
+        /* 2026-12-07 부터 #/dream 은 시인의 방입니다 — 꿈 사전은 #/dream/dict */
+        openAxis('dream', 'dict', { parent: 'shelf' });
+        return;
+      }
+      if (k === 'poem') {
+        var P = window.POET;
+        var pm = inp.mode || 'heart';
+        if (P && P.state && P.generate) {
+          try {
+            P.state.mode = pm;
+            P.state.input = inp.poem || {};
+            var pr = P.generate(pm, P.state.input);
+            P.state.result = (pr && pr.ok !== false) ? pr : null;
+          } catch (eP) {}
+        }
+        openAxis('dream', pm, { parent: 'shelf' });
+        return;
+      }
+      if (k === 'elements') {
+        openAxis('elements', null, { parent: 'shelf' });
+        return;
+      }
+      replayBirth = inp.birth || null;
+      openAxis('chart', null, { parent: 'shelf', keepBirth: true });
+    },
     /* 입장 화면·오라클·통합 뽑기처럼 축 밖의 화면으로 갈 때 — 이전 축의 잠금 연결을 끊습니다 */
     reset: function () {
       flow.axis = null; flow.sub = null; flow.parent = null; flow.steps = []; flow.make = null; flow.title = '';
@@ -2246,7 +2436,7 @@
     }
   };
 
-  /* 무료 경계 한 벌 — 해몽·연금술도 같은 칸을 씁니다(js/dream.js · js/elements.js).
+  /* 무료 경계 한 벌 — 시인의 방·연금술도 같은 칸을 씁니다(js/poet.js · js/elements.js).
      화면 조각만 넘기고, 유료 본문은 넘기지 않습니다. */
   window.STARLIT_CUT = {
     html: cutHTML,
