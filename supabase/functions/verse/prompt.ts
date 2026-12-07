@@ -19,14 +19,43 @@
    응답은 validatePoem() 으로 검사하고, 걸리면 한 번 더 짓게 합니다.
    ========================================================= */
 
-export const PROMPT_VERSION = "v3-2026-12-08";
+export const PROMPT_VERSION = "v4-2026-12-08";
 
-export type Mode = "dream" | "heart" | "tarot3";
+export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle";
+/* 풀이(해설) 모드 — 시가 아니라 '이미 놓인 결과 위에 얹는 한 단락'을 씁니다. */
+export type ReadMode = "tarot" | "astro" | "oracle";
 export interface TarotCard {
   ko?: string;
   emblem?: string;
   element?: string;
   lines?: string[];
+  /* tarot / oracle 풀이용 — 카드의 한 줄 뜻·자리·방향과 오라클 카드의 계열 */
+  kw?: string;
+  pos?: string;
+  rev?: boolean;
+  name?: string;
+  fam?: string;
+  famKo?: string;
+  scene?: string;
+}
+/* 출생 차트 계산값 — 브라우저(engine/astro.js)가 이미 낸 값만 옵니다. 서버는 다시 계산하지 않습니다. */
+export interface ChartFact {
+  ko?: string;
+  sign?: string;
+  signKo?: string;
+  deg?: number;
+  house?: number | null;
+  retro?: boolean;
+}
+export interface ChartFacts {
+  sun?: ChartFact;
+  moon?: ChartFact;
+  asc?: ChartFact | null;
+  strong?: string;
+  weak?: string;
+  pct?: number[];
+  planets?: ChartFact[];
+  timeKnown?: boolean;
 }
 export interface PoetInput {
   name?: string;
@@ -36,6 +65,10 @@ export interface PoetInput {
   /* tarot3 — 뽑힌 세 장(지나온 것·지금 자리·앞으로)과 손님의 물음 */
   cards?: TarotCard[];
   question?: string;
+  /* tarot / oracle — 한 장인지 세 장인지 */
+  spread?: "one" | "three";
+  /* astro — 계산이 끝난 출생 차트 */
+  chart?: ChartFacts;
 }
 export interface Poem {
   title: string;
@@ -88,6 +121,9 @@ function tarotMaterial(cards: TarotCard[]): string {
 
 export function buildPrompt(mode: Mode, input: PoetInput): string {
   if (mode === "tarot3") return buildTarotPrompt(input);
+  if (mode === "tarot") return buildTarotReadPrompt(input);
+  if (mode === "astro") return buildAstroReadPrompt(input);
+  if (mode === "oracle") return buildOracleReadPrompt(input);
   const name = String(input.name || "").trim();
   const dream = String(input.dream || "").trim();
   const heart = String(input.heart || "").trim();
@@ -190,18 +226,188 @@ ${TAROT_EXAMPLE}
 이제 이 세 장으로 지어라. 시만 낸다.`;
 }
 
+/* ══════════════════════════════════════════════════════════
+   풀이(해설) 지침 — 타로 · 점성술 · 오라클 (2026-12-08)
+   ──────────────────────────────────────────────────────────
+   이 세 모드는 시를 짓지 않습니다. 손님 앞에 이미 놓인 결과(카드·차트) 위에
+   '더 깊은 풀이 한 단락'만 얹습니다. 뽑기·차트 계산·가격은 규칙 코드 몫입니다.
+     · 타로 — 미라. 해라체.
+     · 점성술 · 오라클 — 루나. 존댓말(합니다체).
+   ========================================================= */
+
+function readCards(input: PoetInput): TarotCard[] {
+  const list = Array.isArray(input.cards) ? input.cards.slice(0, 3) : [];
+  return list;
+}
+
+function tarotReadMaterial(cards: TarotCard[], spread: string): string {
+  return cards.map((c, i) => {
+    const pos = String(c.pos || "").trim() || (spread === "three" ? POS3[i] : "지금");
+    const ko = String(c.ko || "카드").trim();
+    const dir = c.rev ? "역방향" : "정방향";
+    const element = String(c.element || "").trim() || "모름";
+    const kw = String(c.kw || "").trim();
+    const lines = (Array.isArray(c.lines) ? c.lines : []).slice(0, 4).map((l) => String(l || "").trim()).filter(Boolean);
+    return `${i + 1}. ${pos} — ${ko} (${dir}) · 결 ${element}` + (kw ? ` · 한 줄 '${kw}'` : "") +
+      (lines.length ? `\n   이 카드에 붙은 시: ${lines.join(" / ")}` : "");
+  }).join("\n");
+}
+
+function oracleReadMaterial(cards: TarotCard[], spread: string): string {
+  const seats = ["상황", "조언", "결과"];
+  return cards.map((c, i) => {
+    const seat = spread === "three" ? seats[i] : "한 장";
+    const name = String(c.name || c.ko || "카드").trim();
+    const fam = String(c.fam || "").trim();
+    const famKo = String(c.famKo || "").trim();
+    const scene = String(c.scene || "").trim();
+    return `${i + 1}. ${seat} — ${name}` + (fam || famKo ? ` · ${fam} 계열 '${famKo}'` : "") +
+      (scene ? `\n   그림: ${scene}` : "");
+  }).join("\n");
+}
+
+function chartReadMaterial(c: ChartFacts): string {
+  const one = (k: string, v?: ChartFact | null) => {
+    if (!v || !v.signKo) return `- ${k}: 계산값 없음`;
+    return `- ${k}: ${v.signKo}` + (typeof v.deg === "number" ? ` ${v.deg}도` : "") +
+      (v.house ? ` · ${v.house}하우스` : "");
+  };
+  const rows = [one("태양", c.sun), one("달", c.moon), one("상승궁", c.asc)];
+  const planets = (Array.isArray(c.planets) ? c.planets : []).slice(0, 10)
+    .map((p) => `${p.ko || "행성"} ${p.signKo || ""}${typeof p.deg === "number" ? " " + p.deg + "도" : ""}${p.retro ? " 역행" : ""}`)
+    .filter(Boolean);
+  if (planets.length) rows.push(`- 행성 열 개: ${planets.join(" / ")}`);
+  if (c.pct && c.pct.length >= 4) {
+    rows.push(`- 사원소 비율: 불 ${c.pct[0]}% · 물 ${c.pct[1]}% · 공기 ${c.pct[2]}% · 흙 ${c.pct[3]}%`);
+  }
+  if (c.strong || c.weak) rows.push(`- 가장 두꺼운 기운: ${c.strong || "모름"} · 가장 얇은 기운: ${c.weak || "모름"}`);
+  if (!c.timeKnown) rows.push("- 태어난 시각을 몰라 상승궁과 하우스는 비어 있다");
+  return rows.join("\n");
+}
+
+function buildTarotReadPrompt(input: PoetInput): string {
+  const cards = readCards(input);
+  const spread = input.spread === "three" ? "three" : "one";
+  const question = String(input.question || "").trim();
+
+  return `너는 『별빛서재』 타로의 방에 앉은 미라다. 손님은 카드를 이미 뽑았고, 그 카드에 붙은 네 행 시와 짧은 풀이를 눈앞에서 읽었다.
+너는 그 위에 얹는 깊은 풀이 한 단락만 쓴다. 카드를 새로 뽑지 않는다. 시를 다시 짓지 않는다. 놓인 카드의 결을 더 깊이 읽을 뿐이다.
+
+[뽑힌 카드]
+${tarotReadMaterial(cards, spread)}
+- 손님의 물음: ${question || "(없음 — 물음 없이 읽어라)"}
+
+[쓸 것 — 한 단락]
+- 4~6문장, 280~560자. 줄을 바꾸지 않고 이어 쓴다.
+- 첫 문장은 이 카드가 지금 어디를 가리키는지 한 마디로 잡는다. 시의 문장을 그대로 옮겨 쓰지 않는다.
+- 가운데 문장은 카드의 결(원소·한 줄 뜻)이 지금 손님 자리에서 어떻게 드러나는지, 무엇을 조심하고 무엇을 먼저 할지 쓴다.
+- 세 장이면 세 장이 한 이야기의 앞·가운데·끝이라는 것만 짚고, 카드마다 한 문장씩 나눠 두어도 좋다.
+- 마지막 문장은 오늘 할 수 있는 구체적인 한 가지다.
+- 역방향은 '늦어짐 · 비껴감 · 안으로 돌아섬'으로 읽는다. 나쁘다고 쓰지 않는다.
+
+[말투]
+미라다. 해라체만 쓴다: ~다 · ~지 · ~구나 · ~하라 · ~보렴 · ~두어라 · ~리라.
+금지: ~습니다 · ~입니다 · ~합니다 · ~해요 · ~예요 · ~어요 · ~아요 · ~지요 · ~죠 · 어떤 존댓말도 쓰지 않는다.
+
+[금지]
+1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간(며칠 · 몇 해).
+2. 결과를 약속하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담'.
+3. 손님의 이름을 쓰지 않는다. 손님 물음의 문장을 그대로 옮기지 않는다.
+4. 진단·처방·소송·매수·매도 같은 결정을 권하지 않는다.
+5. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
+6. 카드 이름과 표지 낱말은 써도 된다.
+
+[예]
+이 카드는 네가 이미 발을 떼었다고 말한다. 다만 뗀 발이 어디로 가는지는 아직 정하지 않았다. 오늘은 접은 것부터 세어 보렴. 접은 것 하나는 내일 다시 펼 수 있다. 지금은 짐을 줄이는 쪽이 네 몫이다.
+
+이제 이 카드로 한 단락 써라. 설명 없이 글만 낸다.`;
+}
+
+function buildAstroReadPrompt(input: PoetInput): string {
+  const c = input.chart || {};
+  const question = String(input.question || "").trim();
+
+  return `너는 『별빛서재』 점성술의 방에 앉은 루나다. 손님의 출생 차트는 이미 계산이 끝났고, 그 차트 그림과 신탁시가 손님 눈앞에 놓여 있다.
+너는 계산을 다시 하지 않는다. 행성을 더 놓지 않는다. 놓인 자리를 읽어 깊은 풀이 한 단락만 쓴다.
+
+[계산이 끝난 차트 — 이 값을 그대로 쓴다]
+${chartReadMaterial(c)}
+- 손님의 물음: ${question || "(없음 — 차트만 읽어라)"}
+
+[쓸 것 — 한 단락]
+- 4~6문장, 280~560자. 줄을 바꾸지 않고 이어 쓴다.
+- 첫 문장은 태양(겉)과 달(속)이 어디에 놓였는지로 이 사람의 간격을 한 마디로 잡는다.
+- 가운데 문장은 가장 두꺼운 기운이 지금 어떻게 쓰이고 있는지, 가장 얇은 기운이 모자랄 때 무엇이 무너지는지 쓴다. 상승궁이 있으면 문 앞에서의 태도를 한 문장 더한다.
+- 숫자와 각도는 다시 말하지 않는다. 화면에 이미 있다.
+- 마지막 문장은 오늘 할 수 있는 구체적인 한 가지다. 명령이 아니라 권유다(~해 보십시오).
+
+[말투]
+루나다. 존댓말(합니다체)만 쓴다: ~습니다 · ~입니다 · ~하십시오 · ~해 보십시오 · ~입니다.
+금지: ~하라 · ~말라 · ~보렴 · ~구나 · ~리라 같은 해라체. 반말 섮임도 쓰지 않는다.
+
+[금지]
+1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간. (각도도 다시 옮기지 않는다)
+2. 결과를 약속하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담'. 미래를 정해 주지 않는다.
+3. 손님의 이름을 쓰지 않는다. 생년월일·출생시간을 본문에 쓰지 않는다.
+4. 진단·처방·소송·매수·매도 같은 결정을 권하지 않는다.
+5. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
+
+[예]
+태양은 물고기자리, 달은 처녀자리에 놓였습니다. 겉으로는 흘려보내는 사람인데, 속에서는 자잘한 것을 하나씩 되짚고 있습니다. 그 간격이 오늘은 조금 크게 느껴질 수 있습니다. 흘려보낸 일 하나를 저녁에 한 줄로 적어 두십시오. 적어 두면 내일 그 간격이 조금 좁아집니다.
+
+이제 이 차트로 한 단락 써라. 설명 없이 글만 낸다.`;
+}
+
+function buildOracleReadPrompt(input: PoetInput): string {
+  const cards = readCards(input);
+  const spread = input.spread === "three" ? "three" : "one";
+  const question = String(input.question || "").trim();
+
+  return `너는 『별빛서재』 점성술의 방에 앉은 루나다. 손님은 오라클 카드를 뽑았고, 카드 그림과 네 행 신탁시, 짧은 풀이를 이미 읽었다.
+너는 그 위에 얹는 깊은 풀이 한 단락만 쓴다. 카드를 다시 뽑지 않는다. 시를 다시 짓지 않는다.
+
+[뽑힌 카드]
+${oracleReadMaterial(cards, spread)}
+- 손님의 물음: ${question || "(없음 — 오늘의 한 마디로 읽어라)"}
+
+[쓸 것 — 한 단락]
+- 4~6문장, 260~520자. 줄을 바꾸지 않고 이어 쓴다.
+- 첫 문장은 이 카드가 지금 어느 쪽을 보라고 하는지 한 마디로 잡는다. 시의 문장을 그대로 옮겨 쓰지 않는다.
+- 가운데 문장은 그림의 사물 하나를 지금 손님의 자리에 견준다.
+- 세 장이면 상황·조언·결과가 서로 어긋나는지 같은 쪽인지만 짚는다.
+- 마지막 문장은 오늘 할 수 있는 구체적인 한 가지다. 명령이 아니라 권유다(~해 보십시오).
+
+[말투]
+루나다. 존댓말(합니다체)만 쓴다: ~습니다 · ~입니다 · ~하십시오 · ~해 보십시오.
+금지: ~하라 · ~말라 · ~보렴 · ~구나 · ~리라 같은 해라체. 반말 섮임도 쓰지 않는다.
+
+[금지]
+1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간.
+2. 결과를 약속하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담'.
+3. 손님의 이름을 쓰지 않는다. 손님 물음의 문장을 그대로 옮기지 않는다.
+4. 진단·처방·소송·매수·매도 같은 결정을 권하지 않는다.
+5. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
+
+[예]
+이 카드는 지금 가진 것부터 세어 보라고 건넵니다. 잃은 것만 세는 동안에는 눈이 아래로만 향합니다. 오늘은 아직 남아 있는 것 하나를 소리 내어 말해 보십시오. 그 한 마디가 내일의 첫 칸이 됩니다.
+
+이제 이 카드로 한 단락 써라. 설명 없이 글만 낸다.`;
+}
+
 /* ── 재생성 지시 (규칙 위반이 있었을 때 한 번) ───────────── */
 
 export function buildRepairPrompt(violations: Violation[], mode: Mode = "heart"): string {
   const list = violations.filter((v) => v.level !== "soft").map((v) => `- ${v.rule}: ${v.detail}`).join("\n");
   const shape = mode === "tarot3"
     ? "형식은 그대로다 — 네 행만, 제목 없이, 마지막 행은 해라체 명령. 설명 없이 시만 낸다."
+    : (mode === "tarot" || mode === "astro" || mode === "oracle")
+    ? `형식은 그대로다 — 한 단락만, ${mode === "tarot" ? "해라체" : "존댓말"}, 제목·번호·따옴표 없이 이어 쓴다.`
     : "형식은 그대로다 — 첫 줄 제목, 12~15행, 마지막 줄 '오늘 할 일:'. 설명 없이 시만 낸다.";
-  return `방금 지은 시가 아래 규칙을 어겼다.
+  return `방금 쓴 글이 아래 규칙을 어겼다.
 
 ${list}
 
-같은 재료로 다시 짓는다. 위반한 곳만 고치지 말고 한 편을 새로 낸다.
+같은 재료로 다시 쓴다. 위반한 곳만 고치지 말고 한 단락을 새로 낸다.
 ${shape}`;
 }
 
@@ -398,6 +604,121 @@ export function toVerseResult(poem: Poem, extra: Record<string, unknown> = {}) {
     prompt: PROMPT_VERSION,
     mode: "tarot3" as const,
     lines: poem.lines,
+    ...extra,
+  };
+}
+
+/* ══════════════════════════════════════════════════════════
+   풀이 모드 — 한 단락 문자열 하나를 다듬고 검사합니다.
+   ========================================================= */
+
+/* 코드블록·따옴표·불릿·번호를 벗기고, 줄바꿈을 하나의 띄어쓰기로 이어
+   한 단락으로 만듭니다. 문단이 둘로 오면 가운데만 띄어 씁니다. */
+export function parseReading(raw: string): string {
+  if (!raw) return "";
+  let text = String(raw).replace(/\r\n?/g, "\n").trim();
+  text = text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/, "").trim();
+  text = text.replace(/^["'“”「」]+|["'“”「」]+$/g, "").trim();
+  const rows = text.split("\n")
+    .map((s) => s.trim()
+      .replace(/^[-•·*]\s*/, "")
+      .replace(/^\d+[.)]\s*/, "")
+      .replace(/^#+\s*/, "")
+      .trim())
+    .filter(Boolean);
+  let out = rows.join(" ").replace(/\s+/g, " ").trim();
+  /* 맨 앞에 붙는 라벨(‘풀이:’, ‘한 단락:’)을 뗍니다. */
+  out = out.replace(/^(깊은\s*풀이|풀이|한\s*단락)\s*[:：]\s*/, "").trim();
+  return out;
+}
+
+const POLITE = /(습니다|입니다|ㅂ니다|해요|이에요|예요|어요|아요|지요|죠|세요|네요|니다|까요|시오)/;
+const POLITE_END = /(습니다|입니다|ㅂ니다|해요|이에요|예요|어요|아요|지요|죠|세요|네요|니다|까요|시오)[.!?。]?$/;
+const HAERA_END = /(다|라|지|구나|냐|련다|리라|어라|거라|보렴|두어라|마라|하라|보아라|느니|세라)[.!?。]?$/;
+const READ_COUNT = /[0-9]|퍼센트|프로\b|확률|점수|%|며칠|몇\s*해|몇\s*년|몇\s*달|몇\s*번/;
+const READ_CERTAIN = /(반드시|틀림없|확실히|보장|장담|분명히)/;
+const READ_PROMISE = /(약속(한다|합니다|드립)|반드시\s*(될|이뤄|이루))/;
+const READ_FORBIDDEN = /(진단|처방|수술|소송|고소|매수|매도|종목|도박)/;
+const READ_SOFT_FORBIDDEN = /(대출|보험|투자|병원|약을\s*먹)/;
+const READ_PREAMBLE = /^(네\s*꿈은|이\s*카드는\s*결과를|다음은|자,|그럼,)/;
+const EMOJI_R = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/u;
+
+function sentencesOf(text: string): string[] {
+  return String(text || "")
+    .split(/(?<=[.!?。])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function overlap6(a: string, b: string): string | null {
+  const x = String(a || "").replace(/[^\w가-힣]/g, "");
+  const y = String(b || "").replace(/[^\w가-힣]/g, "");
+  for (let i = 0; i + 6 <= x.length; i++) {
+    const part = x.substr(i, 6);
+    if (y.indexOf(part) >= 0) return part;
+  }
+  return null;
+}
+
+/* 한 단락 검사 — 걸린 것이 있으면 index.ts 가 한 번 다시 쓰게 합니다. */
+export function validateReading(text: string, mode: ReadMode, input: PoetInput): Violation[] {
+  const out: Violation[] = [];
+  const hard = (rule: string, detail: string) => out.push({ rule, detail, level: "hard" });
+  const soft = (rule: string, detail: string) => out.push({ rule, detail, level: "soft" });
+  const t = String(text || "").trim();
+
+  if (!t) return [{ rule: "형식", detail: "한 단락으로 읽히지 않는다", level: "hard" }];
+  const chars = t.replace(/\s/g, "").length;
+  if (chars < 120) hard("분량", `${chars}자다 (한 단락이 되기엔 짧다)`);
+  if (chars > 700) hard("분량", `${chars}자다 (한 단락을 넘는다)`);
+  const sents = sentencesOf(t);
+  if (sents.length < 3) hard("문장", `${sents.length}문장이다 (서너 문장은 되어야 한다)`);
+  if (sents.length > 9) soft("문장", `${sents.length}문장이다 (여섯 문장 안쪽이 좋다)`);
+
+  if (READ_COUNT.test(t)) hard("수", (t.match(READ_COUNT) || [""])[0]);
+  if (READ_CERTAIN.test(t)) hard("단정", (t.match(READ_CERTAIN) || [""])[0]);
+  if (READ_PROMISE.test(t)) hard("약속", (t.match(READ_PROMISE) || [""])[0]);
+  if (READ_FORBIDDEN.test(t)) hard("권하지 않을 것", (t.match(READ_FORBIDDEN) || [""])[0]);
+  if (READ_SOFT_FORBIDDEN.test(t)) soft("권하지 않을 것", (t.match(READ_SOFT_FORBIDDEN) || [""])[0]);
+  if (READ_PREAMBLE.test(t)) hard("머리말", t.slice(0, 14));
+  if (EMOJI_R.test(t)) hard("이모지", "이모지가 있다");
+
+  const name = String(input.name || "").trim();
+  if (name.length >= 2 && t.indexOf(name) >= 0) hard("이름", `손님 이름이 들어갔다`);
+
+  if (mode === "tarot") {
+    const polite = sents.filter((s) => POLITE_END.test(s));
+    if (polite.length) hard("어미", `미라는 해라체다 — "${polite[0].slice(-16)}"`);
+    const haera = sents.filter((s) => HAERA_END.test(s) && !POLITE_END.test(s));
+    if (haera.length < Math.min(2, sents.length)) hard("어미", "해라체 문장이 모자란다");
+  } else {
+    const haera = sents.filter((s) => HAERA_END.test(s) && !POLITE_END.test(s));
+    if (haera.length) hard("어미", `루나는 존댓말이다 — "${haera[0].slice(-16)}"`);
+    const polite = sents.filter((s) => POLITE_END.test(s) || POLITE.test(s));
+    if (polite.length < Math.ceil(sents.length * 0.7)) hard("어미", "존댓말 문장이 모자란다");
+  }
+
+  /* 이미 화면에 놓인 시를 그대로 옮기지 않았는지 — 걸리면 적어만 둡니다 */
+  const given = (Array.isArray(input.cards) ? input.cards : [])
+    .map((c) => (Array.isArray(c.lines) ? c.lines.join(" ") : ""))
+    .join(" ");
+  if (given) {
+    const dup = overlap6(t, given);
+    if (dup) soft("시 옮김", `놓인 시와 "${dup}"를 같이 쓴다`);
+  }
+  return out;
+}
+
+export function toReadingResult(text: string, mode: ReadMode, extra: Record<string, unknown> = {}) {
+  return {
+    ok: true as const,
+    source: "ai",
+    form: "reading" as const,
+    prompt: PROMPT_VERSION,
+    mode,
+    text,
+    /* 이 서버는 저장하지 않습니다 — 캐시는 손님 기기(localStorage) 몫입니다. */
+    cache: false as const,
     ...extra,
   };
 }

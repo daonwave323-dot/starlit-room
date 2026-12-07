@@ -8,6 +8,8 @@
 
 /* ---------- 몸통 : 아래 버튼이 없으니 여백을 줄입니다 ---------- */
 body.onepage .st-main{padding-bottom:44px}
+/* 하단 고정 탭(62px)이 마지막 줄을 덮지 않게 — 2026-12-08 */
+body.onepage .st-main{padding-bottom:calc(var(--shtab-h) + env(safe-area-inset-bottom) + 24px)}
 
 /* ---------- 도입 : 그림 한 장 + 그 위의 제목 ---------- */
 .op-hero{position:relative;border:1px solid rgba(201,183,138,.40);border-radius:20px;overflow:hidden;background:#0E1A2A;

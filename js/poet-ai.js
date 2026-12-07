@@ -1,5 +1,5 @@
 /* =========================================================
-   별빛서재 · 시인의 방 — 'AI에게 새로 짓게 하기' (2026-12-08)
+   별빛서재 · 시인의 방 — '바드에게 새로 짓게 하기' (2026-12-08)
    ─────────────────────────────────────────────────────────────
    정해진 시(data/poet-modes.js 조립)는 그대로 두고, 손님이 한 번 더
    누를 때만 서버(엣지펑션 supabase/functions/verse)에 부탁해 새 시를 받습니다.
@@ -65,9 +65,9 @@
   /* ── 버튼 붙이기 ──────────────────────────────────────── */
   var AI_BTN =
     '<button class="pt-ai" type="button" data-pt-ai>' +
-      '<span class="pt-ai-k">AI</span>' +
-      '<span class="pt-ai-t"><b>AI에게 새로 짓게 하기</b>' +
-        '<i>지금 시는 그대로 두고, 같은 이야기로 한 편 더 · 무료</i></span>' +
+      '<span class="pt-ai-k">무료</span>' +
+      '<span class="pt-ai-t"><b>바드에게 새로 짓게 하기</b>' +
+        '<i>지금 시는 그대로 두고, 적은 이야기로 한 편 더</i></span>' +
     '</button>';
 
   function ensureButton() {
@@ -127,12 +127,12 @@
   function sheetHTML(r) {
     var poem = r.poem || { title: '', lines: [] };
     var lines = poem.lines || [];
-    var kick = r.mode === 'dream' ? '시인의 방 · 바드 — AI가 꿈으로 새로 지은 시' : '시인의 방 · 바드 — AI가 마음으로 새로 지은 시';
+    var kick = r.mode === 'dream' ? '시인의 방 · 바드 — 꿈으로 지은 시' : '시인의 방 · 바드 — 마음으로 지은 시';
+    var head = r.mode === 'dream' ? '적은 꿈으로 시를 지었다' : '적은 마음으로 시를 지었다';
     return '<article class="alc-sheet pt-sheet pt-ai-sheet" data-pt-ai-sheet>' +
       '<header class="alc-head">' +
         '<p class="alc-kicker">' + esc(kick) + '</p>' +
-        '<span class="pt-ai-free">무료 · AI가 새로 지음</span>' +
-        '<h1 class="alc-h1">같은 이야기로 한 편 더 지었다</h1>' +
+        '<h1 class="alc-h1">' + esc(head) + '</h1>' +
         '<p class="alc-stamp">' + esc(todayStr() + ' · 시 ' + lines.length + '행') + '</p>' +
       '</header>' +
       '<section class="alc-block">' +
@@ -142,7 +142,6 @@
       (r.today ? '<div class="opc pt-today"><p class="opc-k">오늘 할 일</p><p class="opc-a">' + esc(r.today) + '</p></div>' : '') +
       '<p class="pt-ai-min">이 시에는 아직 풀이가 붙지 않는다. 풀이와 장면은 정해진 시에 붙어 있다.</p>' +
       '<div class="pt-ai-tools">' +
-        '<button class="pt-ai-again" type="button" data-pt-ai-again>한 번 더 짓기</button>' +
         '<button class="pt-ai-back" type="button" data-pt-ai-back>정해진 시로 돌아가기</button>' +
       '</div>' +
     '</article>';
@@ -173,7 +172,7 @@
     b.disabled = on;
     b.classList.toggle('is-busy', on);
     var t = b.querySelector('.pt-ai-t b');
-    if (t) t.textContent = on ? (label || '바드가 새로 짓는 중이다…') : 'AI에게 새로 짓게 하기';
+    if (t) t.textContent = on ? (label || '바드가 새로 짓는 중이다…') : '바드에게 새로 짓게 하기';
   }
 
   function scrollTo(el) {
@@ -288,9 +287,6 @@
   document.addEventListener('click', function (e) {
     var again = e.target.closest && e.target.closest('[data-pt-ai]');
     if (again) { run(); return; }
-
-    var once = e.target.closest && e.target.closest('[data-pt-ai-again]');
-    if (once) { run(); return; }
 
     var back = e.target.closest && e.target.closest('[data-pt-ai-back]');
     if (back) {
