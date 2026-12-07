@@ -104,7 +104,7 @@
       { room: '타로의 방', keeper: '미라', href: '#/room/tarot', face: 'assets/img/faces/portrait-mira.jpg',
         sub: rd ? '최근 뽑은 카드' : '',
         front: rd ? (rd.line || '') : '', at: rd ? dateKo(rd.at) : '' },
-      { room: '해몽의 방', keeper: '바드', href: '#/room/dream', face: 'assets/img/faces/portrait-bard.jpg',
+      { room: '시인의 방', keeper: '바드', href: '#/room/dream', face: 'assets/img/faces/portrait-bard.jpg',
         sub: dr ? '지난 꿈' : '',
         front: dr ? (dr.name ? dr.name + ' — ' + dr.text : dr.text) : '', at: dr ? dateKo(dr.at) : '' },
       { room: '연금술의 방', keeper: '솔', href: '#/room/alchemy', face: 'assets/img/faces/portrait-sol.jpg',
@@ -131,6 +131,8 @@
       '<p class="uni-k">STARLIT ROOM · 서재</p>' +
       '<h1 class="uni-t">네 방의 답을, <em>한 장에</em></h1>' +
       '<p class="uni-lead">서재는 방이 아니라 현관입니다. 새로 점치지 않고, 네 방이 낸 답을 한자리에 놓습니다.</p>' +
+      /* 내 책장 — 네 방에서 본 결과가 책등으로 꽂히는 자리 (2026-12-07) */
+      (window.STARLIT_SHELF ? window.STARLIT_SHELF.blockHTML() : '') +
       chartStrip() +
       '<ul class="uni-cells">' + cells.map(cell).join('') + '</ul>' +
       close +
