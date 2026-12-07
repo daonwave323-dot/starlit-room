@@ -80,6 +80,13 @@
 .vs-verse{margin-top:12px;padding:16px 17px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:var(--panel)}
 .vs-verse p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:2.15;letter-spacing:-.01em;color:var(--ink)}
 .vs-verse p + p{margin-top:0}
+.vs-lines{margin:0}
+.vs-by{margin:14px 0 0 !important;font-family:var(--sans) !important;font-size:9.5px !important;line-height:1.6 !important;
+  letter-spacing:.16em !important;color:var(--gold) !important;font-weight:800}
+.vs-read{margin-top:7px;padding-top:0;border-top:0;text-align:left}
+.vs-read p{font-family:var(--sans) !important;font-size:12.5px !important;line-height:1.85 !important;color:var(--ink) !important}
+.vs-read p + p{margin-top:2px}
+.vs-note{margin-top:12px;font-size:10px;line-height:1.6;color:var(--sage)}
 
 /* ── 오라클 한 장 / 세 장 ───────────────────────────────── */
 .o3{padding:2px 0 10px}

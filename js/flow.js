@@ -1470,20 +1470,20 @@
 
     function isDaily() { return st.topic === 'today' && st.mode === 'one'; }
 
-    /* 신탁시 — 시가 있는 카드(탑·별·달)만. 1·2행 무료, 3·4행 + 쉬운 풀이는 결제 후 */
+    /* 신탁시 — 78장 모두. 시 네 행과 미라의 풀이 전부 무료입니다(2026-12-08 지시).
+       유료는 카드별 심화 해설뿐이라 여기서는 아무것도 숨기지 않습니다. */
     function verseHTML() {
       if (st.mode !== 'one' || !st.picks.length) return '';
-      var v = window.TAROT_VERSE && window.TAROT_VERSE[st.picks[0].card.id];
+      var cid = st.picks[0].card.id;
+      var v = window.TAROT_VERSE && window.TAROT_VERSE[cid];
       if (!v) return '';
-      var open = !paywallOn() || bought('tarot-one');
       return '<section class="tp-verse">' +
         '<p class="tp-verse-k">신탁시 · 미라가 전하는 시</p>' +
-        '<p class="tp-verse-l">' + S.esc(v.lines[0]) + '<br>' + S.esc(v.lines[1]) + '</p>' +
-        '<p class="tp-verse-more" data-tp-verse-more' + (open ? ' hidden' : '') + '>3·4행과 쉬운 풀이 10줄은 이 카드의 심화 해설에 이어집니다.</p>' +
-        '<div data-tp-verse-full' + (open ? '' : ' hidden') + '>' +
-          '<p class="tp-verse-l mod">' + S.esc(v.lines[2]) + '<br>' + S.esc(v.lines[3]) + '</p>' +
-          '<div class="tp-verse-read">' + v.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div>' +
-        '</div>' +
+        '<p class="tp-verse-l">' + v.lines.map(S.esc).join('<br>') + '</p>' +
+        '<p class="tp-verse-by">미라의 풀이</p>' +
+        '<div class="tp-verse-read">' + v.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div>' +
+        '<p class="tp-verse-free">시와 풀이는 무료입니다. 심화 해설만 유료입니다.</p>' +
+        '<a class="tp-verse-go" href="#/verse?card=' + S.esc(cid) + '">이 카드의 신탁시만 크게 보기 ›</a>' +
         '</section>';
     }
 
@@ -2263,18 +2263,6 @@
     if (main && typeof main.__opUnlock === 'function') { main.__opUnlock(); return; }
     rebuild();
   });
-  /* 타로 신탁시 — 결제 없이 다시 그리지 않고, 그 자리에서 3·4행을 드러냅니다 */
-  document.addEventListener('starlit:unlock', function (e) {
-    var pr = e && e.detail ? e.detail.product : '';
-    if (pr !== 'tarot-one' && pr !== 'tarot-three') return;
-    [].forEach.call(document.querySelectorAll('.tp-verse'), function (box) {
-      var more = box.querySelector('[data-tp-verse-more]');
-      var full = box.querySelector('[data-tp-verse-full]');
-      if (more) more.hidden = true;
-      if (full) full.hidden = false;
-    });
-  });
-
   /* ---------- 손잡이 ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -2361,7 +2349,8 @@
       if (window.STARLIT_ORACLE3) window.STARLIT_ORACLE3.mount();
       return true;
     }
-    if (parts[0] === 'verse') {
+    /* #/verse?card=major_XVI — 물음표 뒤는 화면이 직접 읽습니다 */
+    if (parts[0] === 'verse' || parts[0].indexOf('verse?') === 0) {
       if (window.STARLIT_VERSE) window.STARLIT_VERSE.mount();
       return true;
     }
