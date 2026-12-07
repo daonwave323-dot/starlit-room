@@ -214,3 +214,134 @@
 /* 연금술 → 점성술로 돌아가기 */
 .alc-back{margin-top:14px;text-align:center}
 .alc-back a{font-size:10.6px;color:var(--sage);text-decoration:underline;text-underline-offset:3px}
+
+/* =========================================================
+   2026-12-07 v2 · 연금술의 방 — 리포트형 화면
+   사원소 가로 막대 · 대작업 네 칸 눈금 · 덕목 두 칸 · 처방 카드
+   ========================================================= */
+
+/* 방 그림 — 솔의 기존 원본(static/rooms/alchemy.jpg)을 그대로, 위쪽만 씁니다. */
+.alc-hero{display:block;width:calc(100% + 36px);max-width:720px;margin:0 -18px;height:min(34vh,230px);
+  object-fit:cover;object-position:50% 22%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,0) 100%)}
+
+/* 리포트 한 장 */
+.alc-sheet{margin-top:12px;padding:16px 15px 17px;border:1px solid rgba(201,183,138,.38);
+  border-radius:18px;background:#1B352C}
+.alc-head{padding-bottom:13px;border-bottom:1px solid rgba(201,183,138,.35)}
+
+.alc-kicker{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-d)}
+.alc-h1{margin-top:5px;font-family:var(--serif);font-size:22px;line-height:1.32;font-weight:700;
+  color:var(--ink);word-break:keep-all}
+.alc-stamp{margin-top:6px;font-size:10.4px;line-height:1.6;color:var(--sage);word-break:keep-all}
+.alc-block{margin-top:15px;padding-top:13px;border-top:1px solid rgba(201,183,138,.22)}
+.alc-block:first-of-type{border-top:none;padding-top:0}
+.alc-bh{display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:13.5px;
+  font-weight:700;color:var(--ink)}
+.alc-bh span{font-family:inherit;font-size:9.6px;font-weight:700;letter-spacing:.04em;color:var(--gold-d)}
+.alc-cap{margin-top:9px;font-size:9.8px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.alc-stage-n{margin-top:11px;font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--ink)}
+.alc-stage-n em{font-style:normal;font-size:9.4px;font-weight:700;letter-spacing:.04em;color:var(--gold-d)}
+.alc-stage-p{margin-top:3px;font-size:10.6px;line-height:1.6;color:var(--sage);word-break:keep-all}
+
+/* 가로 막대 — 사원소 · 삼원질 */
+.hbars{display:grid;gap:9px;margin-top:12px}
+.hb{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:8px}
+.hb-n{display:flex;align-items:center;gap:4px;min-width:0;font-size:11px;color:var(--ink)}
+.hb-n b{font-family:var(--serif);font-size:11.5px;font-weight:700}
+.hb-n i{font-style:normal;font-size:8.6px;color:var(--sage);white-space:nowrap}
+.hb-track{position:relative;height:13px;border:1px solid rgba(201,183,138,.30);border-radius:7px;
+  background:#12291F;overflow:hidden}
+.hb-fill{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3E6B57,#6E9A83)}
+.hb.weak .hb-fill{background:linear-gradient(90deg,#8A6A2E,#C9A961)}
+.hb-v{font-family:var(--serif);font-size:12px;line-height:1.1;color:var(--ink);text-align:right;white-space:nowrap}
+.hb-v i{font-style:normal;font-size:8.4px;color:var(--sage);margin-left:1px}
+.hb-v em{display:block;margin-top:2px;font-style:normal;font-family:inherit;font-size:8.4px;color:var(--muted)}
+.hb.top .hb-fill{background:linear-gradient(90deg,#A98944,#D8C193)}
+.hb.top .hb-v{color:var(--gold-d)}
+
+/* 대작업 네 칸 눈금 */
+.au-gauge{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+  list-style:none;margin:14px 0 0;padding:0}
+.au-gauge::before{content:'';position:absolute;left:9%;right:9%;top:7px;height:1px;
+  background:rgba(201,183,138,.42)}
+.au-cell{position:relative;text-align:center;min-width:0}
+.au-dot{position:relative;z-index:1;display:block;width:15px;height:15px;margin:0 auto;border-radius:50%;
+  border:1px solid rgba(201,183,138,.55);background:#12291F}
+.au-cell.past .au-dot{background:#3E6B57;border-color:#3E6B57}
+.au-cell.on .au-dot{background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,183,138,.16)}
+.au-cell b{display:block;margin-top:8px;font-family:var(--serif);font-size:9.2px;font-weight:700;
+  line-height:1.25;color:var(--sage);word-break:keep-all}
+.au-cell.on b{color:var(--ink)}
+.au-c{display:block;margin-top:2px;font-size:8px;color:var(--muted)}
+
+/* 솔의 한 문장 */
+.alc-say{margin-top:15px;padding:12px 13px 12px 14px;border-left:2px solid var(--gold);
+  border-radius:0 12px 12px 0;background:#16302A}
+.alc-say-k{display:block;font-size:8.6px;font-weight:800;letter-spacing:.18em;color:var(--gold-d)}
+.alc-say p{margin-top:5px;font-family:var(--serif);font-size:13.2px;line-height:1.9;color:var(--ink);
+  word-break:keep-all}
+
+/* 출발 재료 카드 */
+.pri{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 14px;
+  border:1px solid rgba(201,183,138,.45);border-radius:14px;background:#16302A}
+.pri-g{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:52px;height:52px;
+  border:1px solid rgba(201,183,138,.40);border-radius:50%;background:#12291F}
+.pri-tx{min-width:0}
+.pri-k{font-size:8.6px;font-weight:800;letter-spacing:.14em;color:var(--gold-d)}
+.pri-tx b{display:block;margin-top:3px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink)}
+.pri-tx b em{font-style:normal;font-size:9.4px;letter-spacing:.08em;color:var(--sage)}
+.pri-s{display:block;margin-top:2px;font-size:10.2px;color:var(--sage)}
+
+/* 덕목 두 칸 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.duo-c{padding:12px 12px 13px;border:1px solid rgba(201,183,138,.35);border-radius:14px;background:#16302A}
+.duo-k{font-size:8.6px;font-weight:800;letter-spacing:.12em;color:var(--gold-d)}
+.duo-c b{display:block;margin-top:5px;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink)}
+.duo-c em{display:block;margin-top:1px;font-style:normal;font-size:8.6px;letter-spacing:.04em;color:var(--sage)}
+.duo-p{margin-top:7px;font-size:10.6px;line-height:1.7;color:#E9DEC2;word-break:keep-all}
+.duo-c.born{border-color:rgba(201,183,138,.55)}
+.duo-c.grow{background:#12291F;border-style:dashed}
+
+/* 처방 카드 */
+.opc{margin-top:12px;padding:15px 15px 14px;border:1px solid var(--gold);border-radius:16px;
+  background:linear-gradient(180deg,#24453A,#1B352C)}
+.opc-k{font-size:8.6px;font-weight:800;letter-spacing:.16em;color:var(--gold-d)}
+.opc-n{margin-top:6px;font-family:var(--serif);font-size:26px;line-height:1.15;font-weight:700;color:var(--ink)}
+.opc-l{margin-top:2px;font-size:10px;letter-spacing:.06em;color:var(--sage)}
+.opc-a{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(201,183,138,.45);
+  font-size:11.6px;line-height:1.75;color:#FBF3DC;word-break:keep-all}
+.opc-a b{display:block;margin-bottom:3px;font-size:8.6px;font-weight:800;letter-spacing:.14em;color:var(--gold-d)}
+
+/* 유료 본문 — 다섯 항목 */
+.alc-psec h2{flex-wrap:wrap}
+.alc-psub{flex-basis:100%;margin-top:1px;font-family:var(--sans,inherit);font-style:normal;
+  font-size:10.2px;font-weight:700;letter-spacing:.02em;color:var(--gold-d)}
+.alc-psec .p{margin-top:10px;font-size:12.8px;line-height:1.9}
+.alc-psec .p.lead{margin-top:12px}
+.alc-paid .op-opened{margin-top:10px}
+
+/* 안내문 */
+.alc-notice{margin-top:22px;padding-top:14px;border-top:1px solid rgba(201,183,138,.30)}
+.alc-notice p{font-size:10px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.alc-notice p+p{margin-top:3px}
+
+/* 생년월일 입력 화면 */
+.alc-form-lead{margin-top:4px;font-size:11.8px;line-height:1.85;color:var(--sage);word-break:keep-all}
+.alc-form-lead+.alc-form-lead{margin-top:6px}
+.alc-form{margin-top:14px;padding:13px 13px 14px;border:1px solid rgba(201,183,138,.40);
+  border-radius:16px;background:#1B352C}
+/* 솔은 생년월일과 태어난 시각만 받는다(방 규칙: 이름·도시 없음).
+   칸을 지우면 저장 코드가 깨지므로 화면에서만 감춥니다. 값은 기본값(서울)으로 남습니다. */
+.alc-form .frow:nth-of-type(1),
+.alc-form .frow:nth-of-type(2),
+.alc-form .frow:nth-of-type(5){display:none}
+
+/* 넓은 화면 — 리포트가 지나치게 늘어나지 않게 한 단에 모읍니다. */
+@media (min-width:900px){
+  .alc-hero{width:100%;margin:0;height:270px;object-position:50% 10%;border-radius:16px}
+  .hb{grid-template-columns:70px minmax(0,1fr) 66px}
+  .au-cell b{font-size:10px}
+}

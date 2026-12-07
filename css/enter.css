@@ -128,6 +128,22 @@ body.st-room .st-main > .st-scr{padding:0;max-width:none;margin:0}
 .stage .iresult{margin-top:9px; padding-top:8px; border-top:1px solid rgba(201,183,138,.3);
   font-size:11px; line-height:1.6; color:rgba(251,243,220,.62)}
 
+/* 시인의 방 — 세 칸 진행 막대 + 두 갈래 카드 (2026-12-07) */
+.stage .steps{display:flex; align-items:center; gap:5px; margin:2px 0 9px}
+.stage .steps span{display:inline-flex; align-items:center; gap:4px; font-size:9.5px; font-weight:700;
+  letter-spacing:-.01em; color:rgba(251,243,220,.78); white-space:nowrap}
+.stage .steps i{display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px;
+  border-radius:50%; border:1px solid rgba(201,183,138,.6); font-style:normal; font-size:8.5px; color:var(--gold)}
+.stage .steps b{font-weight:400; font-size:10px; color:rgba(201,183,138,.55)}
+.stage .modes{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.stage .mode{padding:9px 10px 9px; text-align:left; border:1px solid rgba(201,183,138,.5);
+  border-radius:11px; background:rgba(251,243,220,.05)}
+.stage .mode b{display:block; font-family:var(--serif); font-size:12.5px; font-weight:700; color:var(--cream)}
+.stage .mode span{display:block; margin-top:2px; font-size:9.5px; line-height:1.45;
+  color:rgba(251,243,220,.66); word-break:keep-all}
+.stage .mode.on{border-color:var(--gold); background:rgba(201,183,138,.16)}
+.stage .mode.on b{color:var(--goldD, #D9C79E)}
+
 /* 알아보기 */
 .stage .more{align-self:center; margin-top:-1px; padding:4px 10px;
   display:inline-flex; align-items:center; gap:5px;

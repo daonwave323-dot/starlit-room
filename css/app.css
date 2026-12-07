@@ -6,7 +6,7 @@
 
 :root{
   color-scheme:only light;
-  /* 2026-12-06 딥그린 바탕 — 해몽의 방 화면(IMG_4292) 톤에 맞춤.
+  /* 2026-12-06 딥그린 바탕 — 시인의 방 화면(IMG_4292) 톤에 맞춤.
      바탕은 짙은 초록 3단(페이지 · 카드 · 한 톤 위), 글자는 크림·세이지, 선은 금빛입니다. */
   --ink:#FBF3DC; --deep:#1E3A31; --mid:#2F5445; --leaf:#C2D1C7;
   --gold:#C9B78A; --gold-d:#D9C79E; --cream:#FBF3DC; --cream2:#EFE4C8;
