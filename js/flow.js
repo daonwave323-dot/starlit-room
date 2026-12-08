@@ -165,6 +165,8 @@
       return { t: it.title, c: n ? n + '문장' : '' };
     });
     if (items.length > 6) toc.push({ t: '그 밖에 ' + (items.length - 6) + '개 항목', c: '' });
+    /* 결제 뒤에 이어지는 것을 목차에 한 줄 더 — 본문은 싣지 않습니다 */
+    (opts.extraToc || []).forEach(function (r) { toc.push(r); });
     return cutHTML({
       lock: true,
       line: opts.line || '',
@@ -1098,7 +1100,8 @@
       function coverHTML() {
         var toc = [
           { t: '사원소 비율', s: '네 기운의 두께 — 막대', c: '막대' },
-          { t: '행성 한눈에', s: '열 개의 자리와 한 줄 뜻', c: '표' }
+          { t: '행성 한눈에', s: '열 개의 자리와 한 줄 뜻', c: '표' },
+          { t: '루나의 신탁시 한 편', s: '놓인 차트로 지은 네 행', c: '' }
         ];
         items.slice(0, 6).forEach(function (it) {
           toc.push({ t: it.title, c: (it.paras || []).length ? (it.paras || []).length + '문장' : '' });
@@ -1111,6 +1114,38 @@
           meta: volText(items) + ' · 도식 2개',
           foot: '사원소 막대와 행성 표, 그리고 ' + items.length + '개 항목이 이어집니다.',
           after: payRow(p, '내 차트 — 한 번 결제로 끝까지 읽습니다.', '결제')
+        });
+      }
+
+      /* 결제한 본문 끝에 붙는 한 단락 — 루나의 깊은 풀이.
+         차트는 이미 계산된 값만 넘깁니다. 생년월일·출생시간은 보내지 않습니다(2026-12-08). */
+      function astroDeepBlock() {
+        if (!window.AIRA || !ch || !ch.planets || !ch.planets.length) return '';
+        var t2 = R ? R.tally(ch) : null;
+        function fact(f) {
+          return f ? { ko: f.ko || '', sign: f.sign || '', signKo: f.signKo || '',
+            deg: (typeof f.deg === 'number' ? f.deg : undefined), house: f.house || null,
+            retro: !!f.retrograde } : null;
+        }
+        return window.AIRA.make({
+          mode: 'astro', gate: p && p.id,
+          title: '루나가 지은 신탁시', kicker: '점성술의 방 · 루나',
+          sub: '놓인 차트로 지은 네 행', voice: 'luna',
+          art: 'assets/img/poses/staff.jpg',
+          alt: '지팡이를 짚고 선 루나',
+          pos: '50% 14%',
+          waitSr: '루나가 신탁시를 짓는 중입니다.',
+          hums: ['루나가 수정구를 문지릅니다…', '행성의 자리를 짚습니다…', '한 행씩 앉힙니다…'],
+          note: '계산이 끝난 별자리와 각도만 시를 받기 위해 루나의 서버로 보냅니다. 생년월일과 출생시간은 보내지 않습니다.',
+          body: { chart: {
+            sun: fact(ch.planets[0]), moon: fact(ch.planets[1]), asc: asc ? fact(asc) : null,
+            strong: t2 ? t2.strongest : '', weak: t2 ? t2.weakest : '',
+            pct: t2 ? t2.pct : undefined,
+            planets: ch.planets.slice(0, 10).map(function (x) {
+              return { ko: x.ko, signKo: x.signKo, deg: x.deg, retro: !!x.retrograde };
+            }),
+            timeKnown: !!ch.timeKnown
+          } }
         });
       }
 
@@ -1135,7 +1170,7 @@
             R.secs(items, 3) +
             (o.full ? '<div class="rpt-more">' + o.full + '</div>' : '') +
             R.todo(items[0] && items[0].action, '오늘 할 일') +
-          '</article>';
+          '</article>' + astroDeepBlock();
       }
 
       var body = '<img class="rpt-hero" src="assets/img/poses/staff.jpg" alt="수정구에 손을 얹고 앉은 루나">' +
@@ -1522,6 +1557,35 @@
       return head + cards;
     }
 
+    /* 결제한 본문 끝에 붙는 한 단락 — 미라의 깊은 풀이.
+       뽑기·시·조합 풀이는 그대로 두고, 그 위에 얹는 한 단락만 받습니다(2026-12-08). */
+    function deepReadBlock() {
+      if (!window.AIRA || !st.picks.length) return '';
+      var one = st.mode === 'one';
+      var p = pOf();
+      var byId = window.TAROT_VERSE || {};
+      var cards = st.picks.map(function (pk, i) {
+        var v = byId[pk.card.id] || {};
+        return {
+          ko: pk.card.ko, kw: pk.card.kw || '', element: pk.card.element || '',
+          pos: one ? '지금' : posName(i), rev: !!pk.rev,
+          lines: (v.lines || []).slice(0, 4)
+        };
+      });
+      return window.AIRA.make({
+        mode: 'tarot', spread: one ? 'one' : 'three', gate: p && p.id,
+        title: one ? '이 카드로 지은 신탁시' : '세 장으로 지은 신탁시', kicker: '타로의 방 · 미라',
+        sub: one ? '규칙으로 놓인 카드 위에 한 편 더' : '놓인 세 장으로 한 편 더',
+        voice: 'mira',
+        art: 'static/rooms/tarot.jpg',
+        alt: '탁자에 카드를 펼쳐 놓은 미라',
+        waitSr: '미라가 신탁시를 짓는 중입니다.',
+        hums: ['미라가 카드를 다시 뒤집는다…', '표지의 결을 살핀다…', '한 행씩 앉힌다…'],
+        note: '뽑힌 카드와 적어 주신 물음은 이 시를 받기 위해 미라의 서버로 보내집니다.',
+        body: { question: st.question || '', cards: cards }
+      });
+    }
+
     function resultHTML() {
       if (!done() || !st.out) return '';
       var one = st.mode === 'one';
@@ -1594,7 +1658,8 @@
           var last = st.out.items[st.out.items.length - 1] || {};
           act = last.action || (st.out.items[0] || {}).action || '';
         }
-        return '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>';
+        return '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>' +
+          deepReadBlock();
       }
 
       return '<div class="tp-out" data-tp-out>' + sheet + verseHTML() + verse3HTML() +
@@ -1604,7 +1669,8 @@
           : lockFromItems(p, st.out.items, {
             line: ['여기까지. 아래는 카드가 더 말한다.', '들을 거면 앉아라.'],
             note: '카드별 심화 해설 ' + st.out.items.length + '개 항목과 개운법이 이어집니다.',
-            payNote: (isDaily() ? '한 장 타로' : (one ? '한 장 타로' : '세 장 타로')) + ' — 결제하면 바로 열립니다.'
+            payNote: (isDaily() ? '한 장 타로' : (one ? '한 장 타로' : '세 장 타로')) + ' — 결제하면 바로 열립니다.',
+            extraToc: [{ t: '미라의 신탁시 한 편', s: '뽑힌 카드로 새로 지은 네 행', c: '' }]
           })) +
         (window.STARLIT_ORACLE ? window.STARLIT_ORACLE.linkHTML('타로의 방 · 서재의 어른 한 마디') : '') +
         '<div class="op-foot">' + shareBtn({
@@ -1741,9 +1807,10 @@
           var last = st.out.items[st.out.items.length - 1] || {};
           act = last.action || (st.out.items[0] || {}).action || '';
         }
-        html = '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>';
+        html = '<article class="rpt rpt-paid">' + R.secs(st.out.items, 1) + R.todo(act, '오늘 할 한 가지') + '</article>' +
+          deepReadBlock();
       } else {
-        html = catHTML(st.out.items);
+        html = catHTML(st.out.items) + deepReadBlock();
       }
       return { product: pOf(), html: html };
     }

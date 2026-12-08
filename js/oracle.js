@@ -119,6 +119,24 @@
         '</div>';
     }
 
+    /* 깊은 풀이 한 단락 — 결제해서 연 화면에만 붙습니다(2026-12-08).
+       뽑기·가격·기록은 그대로 두고 문장만 더합니다. */
+    function deepRead(c) {
+      if (!window.AIRA) return '';
+      var v = (c.verse && c.verse.lines) ? c.verse.lines.slice(0, 4) : [];
+      return window.AIRA.make({
+        mode: 'oracle', spread: 'one', gate: 'oracle-one',
+        title: '루나가 지은 신탁시', kicker: '점성술의 방 · 루나',
+        sub: '뽑힌 카드로 지은 네 행', voice: 'luna',
+        art: 'static/oracle/back.webp',
+        alt: '오라클 카드 뒷면',
+        waitSr: '루나가 신탁시를 짓는 중입니다.',
+        hums: ['루나가 카드를 오래 들여다봅니다…', '그림의 사물을 짚습니다…', '한 행씩 앉힙니다…'],
+        note: '뽑힌 카드와 그림만 시를 받기 위해 루나의 서버로 보냅니다.',
+        body: { cards: [{ name: c.name, fam: c.fam, famKo: c.famKo, scene: c.scene, lines: v }] }
+      });
+    }
+
     function reveal(c) {
       out.innerHTML = '<section class="orc-out" aria-live="polite">' +
         '<div class="orc-card"><img src="' + art(c.n) + '" alt="' + esc(c.name) + ' 카드"></div>' +
@@ -128,6 +146,7 @@
         verseHTML(c) +
         '<div class="orc-talk"><span class="orc-face">서재</span>' +
           '<p>이 카드는 결과를 약속하지 않습니다. 오늘 어디에 눈을 둘지 정하는 표식으로만 쓰세요.</p></div>' +
+        deepRead(c) +
         '<p class="orc-btn-note" style="margin-top:12px">' + todayKo() + ' 뽑음 · ' + won(2900) + '원</p>' +
         '<div class="orc-stage" style="margin-top:14px"><button class="orc-btn sub" type="button" data-orc-again>한 장 더 뽑기</button></div>' +
       '</section>';

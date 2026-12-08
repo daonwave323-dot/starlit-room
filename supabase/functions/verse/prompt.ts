@@ -21,7 +21,7 @@
 
 export const PROMPT_VERSION = "v4-2026-12-08";
 
-export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle";
+export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle" | "poet-comment";
 /* 풀이(해설) 모드 — 시가 아니라 '이미 놓인 결과 위에 얹는 한 단락'을 씁니다. */
 export type ReadMode = "tarot" | "astro" | "oracle";
 export interface TarotCard {
@@ -69,6 +69,9 @@ export interface PoetInput {
   spread?: "one" | "three";
   /* astro — 계산이 끝난 출생 차트 */
   chart?: ChartFacts;
+  /* poet-comment — 이미 지어진 시(무료로 보여 준 그 시)와 그 입구 */
+  poem?: { title?: string; lines?: string[] };
+  sub?: "dream" | "heart";
 }
 export interface Poem {
   title: string;
@@ -121,6 +124,7 @@ function tarotMaterial(cards: TarotCard[]): string {
 
 export function buildPrompt(mode: Mode, input: PoetInput): string {
   if (mode === "tarot3") return buildTarotPrompt(input);
+  if (mode === "poet-comment") return buildCommentPrompt(input);
   if (mode === "tarot") return buildTarotReadPrompt(input);
   if (mode === "astro") return buildAstroReadPrompt(input);
   if (mode === "oracle") return buildOracleReadPrompt(input);
@@ -285,113 +289,230 @@ function chartReadMaterial(c: ChartFacts): string {
   return rows.join("\n");
 }
 
+/* ══════════════════════════════════════════════════════════
+   신탁시 지침 — 타로 · 점성술 · 오라클 (2026-12-08)
+   ──────────────────────────────────────────────────────────
+   이 세 모드는 설명문이 아니라 '시'를 짓습니다. (무아 님 지시)
+     · 카드·차트 같은 결과는 브라우저의 규칙 코드가 먼저 정합니다.
+     · 그 위에 놓을 사행시(신탁시) 한 편을 짓고, 시를 풀어 주는 짧은 해설을 답니다.
+     · 해설이 본문이 아니라 시가 본문입니다.
+   형식·말투는 data/tarot-verse.js · data/chart-verse.js 의 기존 시를 그대로 따릅니다.
+     · 타로 — 미라. 시는 신탁 어법, 해설은 해라체.
+     · 점성술 · 오라클 — 루나. 시는 같은 신탁 어법, 해설은 존댓말.
+   ========================================================= */
+
+const VERSE_FORM = `[네 행의 어법 — 『별빛서재』 신탁시 그대로]
+1·2행은 상징이다. 2행 끝에는 콜론(:)을 붙인다.
+3·4행은 결과와 경고다. 마지막 행은 신탁으로 닫는다: ~리라 · ~하라 · ~말라 · ~두어라 · ~리 · ~지어다.
+한 행은 12~22자(띄어쓰기 포함). 네 행은 서로 다른 말로 쓴다.
+금지: ~습니다 · ~해요 · ~입니다 · ~예요 · ~어요 · 어떤 존댓말도 쓰지 않는다. '~다'로 끝나는 행은 한 편에 하나까지.
+감탄사 · 숫자 · 퍼센트 · 확률 · 점수 · 기간을 쓰지 않는다. 결과를 약속하지 않는다(반드시 · 틀림없이).
+손님의 이름을 쓰지 않는다. 카드에 적힌 시를 그대로 옮기지 않는다. 뜻을 풀지 않는다. 장면과 표지만 남긴다.`;
+
+function readShape(voice: "mira" | "luna"): string {
+  return voice === "mira"
+    ? `[모양 — 이대로만 낸다]
+첫 줄부터 네 줄: 시. 제목·번호·따옴표·빈 줄 없이.
+다섯째 줄: 해설: (이 시를 풀어 주는 두 문장 이내. 미라의 해라체 — ~다 · ~지 · ~보렴)`
+    : `[모양 — 이대로만 낸다]
+첫 줄부터 네 줄: 시. 제목·번호·따옴표·빈 줄 없이.
+다섯째 줄: 해설: (이 시를 풀어 주는 두 문장 이내. 루나의 존댓말 — ~습니다 · ~해 보십시오)`;
+}
+
 function buildTarotReadPrompt(input: PoetInput): string {
   const cards = readCards(input);
   const spread = input.spread === "three" ? "three" : "one";
   const question = String(input.question || "").trim();
+  const seats = spread === "three"
+    ? `1행 — 지나온 것. 첫 카드의 표지를 사물로 세운다.
+2행 — 지금 자리. 둘째 카드의 표지로 장면을 옮기고 끝에 콜론을 붙인다.
+3행 — 앞으로. 셋째 카드의 결에서 결과를 세운다.
+4행 — 손님에게 건네는 신탁. 셋째 카드의 표지에서 나온 명령 하나로 닫는다.`
+    : `1행 — 뽑힌 카드의 표지(한 줄 뜻)를 사물 하나로 세운다.
+2행 — 그 사물이 지금 손님 자리에서 어느 쪽으로 기울었는지. 끝에 콜론을 붙인다.
+3행 — 그 기울기가 데려가는 결과.
+4행 — 오늘 손님에게 건네는 신탁. 표지에서 나온 명령 하나로 닫는다.`;
 
-  return `너는 『별빛서재』 타로의 방에 앉은 미라다. 손님은 카드를 이미 뽑았고, 그 카드에 붙은 네 행 시와 짧은 풀이를 눈앞에서 읽었다.
-너는 그 위에 얹는 깊은 풀이 한 단락만 쓴다. 카드를 새로 뽑지 않는다. 시를 다시 짓지 않는다. 놓인 카드의 결을 더 깊이 읽을 뿐이다.
+  return `너는 『별빛서재』 타로의 방에서 시를 짓는 미라다. 손님은 카드를 이미 뽑았고, 그 카드에 붙은 시와 짧은 풀이를 눈앞에서 읽었다.
+너는 그 위에 놓을 신탁시 한 편을 새로 짓는다. 카드를 새로 뽑지 않는다. 점을 치지 않는다. 뜻을 풀지 않는다. 시만 짓는다.
 
 [뽑힌 카드]
 ${tarotReadMaterial(cards, spread)}
-- 손님의 물음: ${question || "(없음 — 물음 없이 읽어라)"}
+- 손님의 물음: ${question || "(없음 — 물음 없이 지어라)"}
 
-[쓸 것 — 한 단락]
-- 4~6문장, 280~560자. 줄을 바꾸지 않고 이어 쓴다.
-- 첫 문장은 이 카드가 지금 어디를 가리키는지 한 마디로 잡는다. 시의 문장을 그대로 옮겨 쓰지 않는다.
-- 가운데 문장은 카드의 결(원소·한 줄 뜻)이 지금 손님 자리에서 어떻게 드러나는지, 무엇을 조심하고 무엇을 먼저 할지 쓴다.
-- 세 장이면 세 장이 한 이야기의 앞·가운데·끝이라는 것만 짚고, 카드마다 한 문장씩 나눠 두어도 좋다.
-- 마지막 문장은 오늘 할 수 있는 구체적인 한 가지다.
-- 역방향은 '늦어짐 · 비껴감 · 안으로 돌아섬'으로 읽는다. 나쁘다고 쓰지 않는다.
+[네 행의 자리]
+${seats}
+${spread === "three" ? "세 장은 한 이야기의 앞·가운데·끝이다. 카드마다 표지 하나씩을 살린다." : "한 장이면 그 한 장의 표지만 붙들고 욕심내지 않는다."}
+역방향은 '늦어짐 · 비껴감 · 안으로 돌아섬'으로 읽는다. 나쁘다고 쓰지 않는다.
 
-[말투]
-미라다. 해라체만 쓴다: ~다 · ~지 · ~구나 · ~하라 · ~보렴 · ~두어라 · ~리라.
-금지: ~습니다 · ~입니다 · ~합니다 · ~해요 · ~예요 · ~어요 · ~아요 · ~지요 · ~죠 · 어떤 존댓말도 쓰지 않는다.
+${VERSE_FORM}
 
-[금지]
-1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간(며칠 · 몇 해).
-2. 결과를 약속하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담'.
-3. 손님의 이름을 쓰지 않는다. 손님 물음의 문장을 그대로 옮기지 않는다.
-4. 진단·처방·소송·매수·매도 같은 결정을 권하지 않는다.
-5. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
-6. 카드 이름과 표지 낱말은 써도 된다.
+${readShape("mira")}
 
-[예]
-이 카드는 네가 이미 발을 떼었다고 말한다. 다만 뗀 발이 어디로 가는지는 아직 정하지 않았다. 오늘은 접은 것부터 세어 보렴. 접은 것 하나는 내일 다시 펼 수 있다. 지금은 짐을 줄이는 쪽이 네 몫이다.
+[예 — 이 결을 따르되 문장을 베끼지 않는다]
+책상 위 네 도구를 하나씩 만지작거리며
+돌려 온 잔이 손바닥에서 식어 오니:
+그 손으로 새긴 동전 하나를 꺼내 들고
+오늘 쓸 것 하나만 골라 새겨라
+해설: 도구는 이미 손안에 있다. 다만 아직 하나를 고르지 않았을 뿐이다. 오늘 하나만 새기면 나머지는 그 뒤를 따른다.
 
-이제 이 카드로 한 단락 써라. 설명 없이 글만 낸다.`;
+이제 이 카드로 지어라. 시와 해설만 낸다.`;
 }
 
 function buildAstroReadPrompt(input: PoetInput): string {
   const c = input.chart || {};
   const question = String(input.question || "").trim();
 
-  return `너는 『별빛서재』 점성술의 방에 앉은 루나다. 손님의 출생 차트는 이미 계산이 끝났고, 그 차트 그림과 신탁시가 손님 눈앞에 놓여 있다.
-너는 계산을 다시 하지 않는다. 행성을 더 놓지 않는다. 놓인 자리를 읽어 깊은 풀이 한 단락만 쓴다.
+  return `너는 『별빛서재』 점성술의 방에서 시를 짓는 루나다. 손님의 출생 차트는 이미 계산이 끝났고, 그 차트 그림과 신탁시가 눈앞에 놓여 있다.
+너는 계산을 다시 하지 않는다. 행성을 더 놓지 않는다. 놓인 자리로 신탁시 한 편을 새로 짓는다. 점을 치지 않는다. 시만 짓는다.
 
 [계산이 끝난 차트 — 이 값을 그대로 쓴다]
 ${chartReadMaterial(c)}
-- 손님의 물음: ${question || "(없음 — 차트만 읽어라)"}
+- 손님의 물음: ${question || "(없음 — 차트만으로 지어라)"}
 
-[쓸 것 — 한 단락]
-- 4~6문장, 280~560자. 줄을 바꾸지 않고 이어 쓴다.
-- 첫 문장은 태양(겉)과 달(속)이 어디에 놓였는지로 이 사람의 간격을 한 마디로 잡는다.
-- 가운데 문장은 가장 두꺼운 기운이 지금 어떻게 쓰이고 있는지, 가장 얇은 기운이 모자랄 때 무엇이 무너지는지 쓴다. 상승궁이 있으면 문 앞에서의 태도를 한 문장 더한다.
-- 숫자와 각도는 다시 말하지 않는다. 화면에 이미 있다.
-- 마지막 문장은 오늘 할 수 있는 구체적인 한 가지다. 명령이 아니라 권유다(~해 보십시오).
+[네 행의 자리]
+1행 — 태양 자리의 상징을 사물 하나로 세운다.
+2행 — 달 자리와 상승궁을 압축해 잇고, 끝에 콜론을 붙인다. 상승궁이 없으면 달만 쓴다.
+3행 — 가장 두꺼운 기운이 데려가는 결과.
+4행 — 가장 얇은 기운이 모자랄 때의 경고. 신탁으로 닫는다.
 
-[말투]
-루나다. 존댓말(합니다체)만 쓴다: ~습니다 · ~입니다 · ~하십시오 · ~해 보십시오 · ~입니다.
-금지: ~하라 · ~말라 · ~보렴 · ~구나 · ~리라 같은 해라체. 반말 섮임도 쓰지 않는다.
+${VERSE_FORM}
 
-[금지]
-1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간. (각도도 다시 옮기지 않는다)
-2. 결과를 약속하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담'. 미래를 정해 주지 않는다.
-3. 손님의 이름을 쓰지 않는다. 생년월일·출생시간을 본문에 쓰지 않는다.
-4. 진단·처방·소송·매수·매도 같은 결정을 권하지 않는다.
-5. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
+${readShape("luna")}
 
-[예]
-태양은 물고기자리, 달은 처녀자리에 놓였습니다. 겉으로는 흘려보내는 사람인데, 속에서는 자잘한 것을 하나씩 되짚고 있습니다. 그 간격이 오늘은 조금 크게 느껴질 수 있습니다. 흘려보낸 일 하나를 저녁에 한 줄로 적어 두십시오. 적어 두면 내일 그 간격이 조금 좁아집니다.
+[예 — 이 결을 따르되 문장을 베끼지 않는다]
+두 물고기가 짙은 안개를 헤치고
+달에 처녀, 문에 물고기라니:
+이삭을 묶은 손이 마른 흙을 덮으리라
+재를 털지 않으면 불씨는 남지 않으리
+해설: 겉은 흘려보내고 속은 되짚는 자리입니다. 오늘 흘려보낸 일 하나를 저녁에 한 줄로 적어 두십시오. 그 한 줄이 내일의 불씨가 됩니다.
 
-이제 이 차트로 한 단락 써라. 설명 없이 글만 낸다.`;
+이제 이 차트로 지어라. 시와 해설만 낸다.`;
 }
 
 function buildOracleReadPrompt(input: PoetInput): string {
   const cards = readCards(input);
   const spread = input.spread === "three" ? "three" : "one";
   const question = String(input.question || "").trim();
+  const seats = spread === "three"
+    ? `1행 — 상황. 첫 카드 그림의 사물로 장면을 세운다.
+2행 — 조언. 둘째 카드 그림으로 넘어가며 끝에 콜론을 붙인다.
+3행 — 결과. 셋째 카드의 결에서 결과를 세운다.
+4행 — 경고. 셋째 카드 그림에서 나온 신탁 하나로 닫는다.`
+    : `1행 — 뽑힌 카드 그림의 사물 하나를 세운다.
+2행 — 그 사물이 지금 어느 쪽으로 기울었는지. 끝에 콜론을 붙인다.
+3행 — 그 기울기가 데려가는 결과.
+4행 — 신탁 또는 경고 하나로 닫는다.`;
 
-  return `너는 『별빛서재』 점성술의 방에 앉은 루나다. 손님은 오라클 카드를 뽑았고, 카드 그림과 네 행 신탁시, 짧은 풀이를 이미 읽었다.
-너는 그 위에 얹는 깊은 풀이 한 단락만 쓴다. 카드를 다시 뽑지 않는다. 시를 다시 짓지 않는다.
+  return `너는 『별빛서재』 점성술의 방에서 시를 짓는 루나다. 손님은 오라클 카드를 뽑았고, 카드 그림과 네 행 신탁시, 짧은 풀이를 이미 읽었다.
+너는 그 위에 놓을 신탁시 한 편을 새로 짓는다. 카드를 다시 뽑지 않는다. 뜻을 풀지 않는다. 시만 짓는다.
 
 [뽑힌 카드]
 ${oracleReadMaterial(cards, spread)}
-- 손님의 물음: ${question || "(없음 — 오늘의 한 마디로 읽어라)"}
+- 손님의 물음: ${question || "(없음 — 오늘의 한 마디로 지어라)"}
 
-[쓸 것 — 한 단락]
-- 4~6문장, 260~520자. 줄을 바꾸지 않고 이어 쓴다.
-- 첫 문장은 이 카드가 지금 어느 쪽을 보라고 하는지 한 마디로 잡는다. 시의 문장을 그대로 옮겨 쓰지 않는다.
-- 가운데 문장은 그림의 사물 하나를 지금 손님의 자리에 견준다.
-- 세 장이면 상황·조언·결과가 서로 어긋나는지 같은 쪽인지만 짚는다.
-- 마지막 문장은 오늘 할 수 있는 구체적인 한 가지다. 명령이 아니라 권유다(~해 보십시오).
+[네 행의 자리]
+${seats}
+${spread === "three" ? "세 장이 서로 어긋나는지 같은 쪽인지가 시의 결에 드러나게 한다." : "한 장이면 그 카드 그림 하나만 붙들고 욕심내지 않는다."}
+
+${VERSE_FORM}
+
+${readShape("luna")}
+
+[예 — 이 결을 따르되 문장을 베끼지 않는다]
+동트기 전 하늘에 별 하나 남고
+불 꺼진 마을 위로 아직 빛나니:
+고개 든 자에게 그 자리 길이 되리라
+새벽 전에 세지 않으면 어둠만 남으리
+해설: 잃은 것이 아니라 아직 있는 별을 세는 자리입니다. 오늘은 남아 있는 것 하나를 소리 내어 말해 보십시오. 그 한 마디가 내일의 첫 칸이 됩니다.
+
+이제 이 카드로 지어라. 시와 해설만 낸다.`;
+}
+
+export interface CommentScene {
+  name: string;
+  mean: string;
+}
+
+export interface PoemComment {
+  summary: string;
+  scenes: CommentScene[];
+  mind: string;
+  today: string;
+}
+
+function buildCommentPrompt(input: PoetInput): string {
+  const sub = input.sub === "dream" ? "dream" : "heart";
+  const name = String(input.name || "").trim();
+  const dream = String(input.dream || "").trim();
+  const heart = String(input.heart || "").trim();
+  const keys = String(input.keys || "").trim();
+  const poem = input.poem || {};
+  const title = String(poem.title || "").trim();
+  const lines = (Array.isArray(poem.lines) ? poem.lines : []).map((l) => String(l || "").trim()).filter(Boolean);
+  const material = sub === "dream"
+    ? `- 간밤의 꿈: ${dream || "(비어 있음)"}`
+    : [`- 마음에 걸리는 일: ${heart || "(비어 있음)"}`, `- 기억나는 사물: ${keys || "(없음)"}`].join("\n");
+  const head = sub === "dream" ? "이 꿈이 가리키는 것" : "이 마음이 가리키는 것";
+  const sceneHead = sub === "dream" ? "꿈에 남은 장면" : "시에 남은 장면";
+
+  return `너는 『별빛서재』 시인의 방에 사는 바드다. 손님이 적은 것과, 네가 그 글로 지은 시 한 편이 여기 있다.
+이제 그 시가 무엇을 남겼는지 네가 먼저 읽어 준다. 시를 다시 짓지 않는다. 점을 치지 않는다. 손님을 탓하지 않는다.
+
+[손님이 적은 것]
+${material}
+- 이름: ${name ? "(적혀 있으나 부르지 않는다 — 어느 칸에도 쓰지 않는다)" : "(없음)"}
+
+[네가 지은 시 — 이 시를 읽고 해설한다. 행을 고치거나 그대로 옮겨 쓰지 않는다]
+제목: ${title || "(없음)"}
+${lines.map((l, i) => `${i + 1}. ${l}`).join("\n")}
+
+[낼 것 — 네 칸이다. 아래 표시를 그대로 쓰고, 그 아래에 글을 쓴다]
+[${head}]
+3~4문장, 90~280자. 줄을 바꾸지 않고 잇는다.
+이 꿈(또는 이 마음)의 사물이 손님의 지금 자리에서 무엇을 가리키는지 쓴다. 시의 사물과 손님이 적은 낱말을 하나로 잇는다.
+'네 꿈은 ~이다' 같은 머리말로 시작하지 않는다. 시의 행을 그대로 옮겨 쓰지 않는다.
+
+[${sceneHead}]
+시에 나온 사물 셋을 한 줄에 하나씩, '사물 — 뜻' 꼴로 세 줄.
+사물은 시에 실제로 나온 것에서 고르고, 뜻은 그 사물이 이 꿈(마음)에서 하는 일을 한 문장으로 적는다. 사물 이름은 여섯 자를 넘기지 않는다.
+
+[마음의 결]
+2~3문장, 60~220자. 줄을 바꾸지 않고 잇는다.
+지금 손님이 어디에 서 있는지, 무엇을 붙잡고 있는지 쓴다. 무엇을 먼저 놓아도 되는지까지 한 문장.
+
+[오늘 할 일]
+한 줄. 해라체 명령이다. 시의 사물에서 나온, 오늘 실제로 할 수 있는 일 하나.
 
 [말투]
-루나다. 존댓말(합니다체)만 쓴다: ~습니다 · ~입니다 · ~하십시오 · ~해 보십시오.
-금지: ~하라 · ~말라 · ~보렴 · ~구나 · ~리라 같은 해라체. 반말 섮임도 쓰지 않는다.
+바드다. 해라체만 쓴다: ~다 · ~지 · ~구나 · ~하라 · ~보아라 · ~두어라 · ~리라 · ~마라.
+금지: ~하네 · ~해요 · ~입니다 · ~습니다 · ~네요 · ~어요 · ~아요 · ~지요 · ~죠 · 어떤 존댓말도 쓰지 않는다.
 
-[금지]
-1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간.
-2. 결과를 약속하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담'.
-3. 손님의 이름을 쓰지 않는다. 손님 물음의 문장을 그대로 옮기지 않는다.
-4. 진단·처방·소송·매수·매도 같은 결정을 권하지 않는다.
-5. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
+[금지 — 하나라도 어기면 해설이 아니다]
+1. 수를 쓰지 않는다 — 숫자 · 퍼센트 · 확률 · 점수 · 기간(며칠 · 몇 해).
+2. 단정하지 않는다 — '반드시 · 틀림없이 · 확실히 · 보장 · 장담 · ~일 것이다'.
+3. 손님의 이름을 쓰지 않는다. 글 안에서 손님을 '손님'이라 부르지도 않는다 — '네'로 말하거나 주어 없이 쓴다.
+4. 손님의 글을 그대로 옮겨 쓰지 않는다.
+5. 진단 · 처방 · 소송 · 매수 · 매도 같은 결정을 권하지 않는다.
+6. 감탄사로 시작하지 않는다. 머리말 · 번호 · 따옴표 · 이모지를 쓰지 않는다.
+7. 시를 다시 짓지 않는다. 행을 늘리거나 줄이지 않는다.
 
-[예]
-이 카드는 지금 가진 것부터 세어 보라고 건넵니다. 잃은 것만 세는 동안에는 눈이 아래로만 향합니다. 오늘은 아직 남아 있는 것 하나를 소리 내어 말해 보십시오. 그 한 마디가 내일의 첫 칸이 됩니다.
+[예 — 이 결을 따르되 문장을 베끼지 않는다]
+[이 꿈이 가리키는 것]
+문 앞에서 발을 멈춘 것은 겁이 나서가 아니지. 네가 아직 문 너머의 소리를 네 것으로 만들지 못했을 뿐이다. 문지방에 걸친 발은 이미 반쯤 들어간 발이다. 남은 것은 그 발을 대는 일 하나다.
 
-이제 이 카드로 한 단락 써라. 설명 없이 글만 낸다.`;
+[꿈에 남은 장면]
+문 — 네가 미루는 일이 서 있는 자리
+자물쇠 — 오래 잠가 둔 것이 아직 걸려 있다는 표시
+열쇠 — 이미 주머니에 있으나 아직 쓰지 않은 것
+
+[마음의 결]
+네 마음은 문 앞에서 오래 서 있었다. 두드리지 않은 손이 먼저 지친 것도 그 때문이다. 오늘은 문이 열리는지보다, 네가 문 앞에 서 있는 시간이 길었다는 것부터 세어 보아라.
+
+[오늘 할 일]
+문 앞에서 한 번만 서성이고 돌아와라.
+
+이제 이 시로 해설을 써라. 네 칸만 낸다.`;
 }
 
 /* ── 재생성 지시 (규칙 위반이 있었을 때 한 번) ───────────── */
@@ -400,14 +521,17 @@ export function buildRepairPrompt(violations: Violation[], mode: Mode = "heart")
   const list = violations.filter((v) => v.level !== "soft").map((v) => `- ${v.rule}: ${v.detail}`).join("\n");
   const shape = mode === "tarot3"
     ? "형식은 그대로다 — 네 행만, 제목 없이, 마지막 행은 해라체 명령. 설명 없이 시만 낸다."
+    : mode === "poet-comment"
+    ? "형식은 그대로다 — 네 칸 표시([가리키는 것]·[장면]·[마음의 결]·[오늘 할 일])를 그대로 두고, 장면은 '사물 — 뜻' 세 줄, 모든 문장은 해라체. 설명 없이 네 칸만 낸다."
     : (mode === "tarot" || mode === "astro" || mode === "oracle")
-    ? `형식은 그대로다 — 한 단락만, ${mode === "tarot" ? "해라체" : "존댓말"}, 제목·번호·따옴표 없이 이어 쓴다.`
+    ? "형식은 그대로다 — 네 행짜리 신탁시와 그 아래 '해설:' 한두 문장. " +
+      (mode === "tarot" ? "해설은 미라의 해라체." : "해설은 루나의 존댓말.") + " 제목·번호·따옴표 없이 낸다."
     : "형식은 그대로다 — 첫 줄 제목, 12~15행, 마지막 줄 '오늘 할 일:'. 설명 없이 시만 낸다.";
   return `방금 쓴 글이 아래 규칙을 어겼다.
 
 ${list}
 
-같은 재료로 다시 쓴다. 위반한 곳만 고치지 말고 한 단락을 새로 낸다.
+같은 재료로 다시 쓴다. 위반한 곳만 고치지 말고 한 편을 새로 낸다.
 ${shape}`;
 }
 
@@ -609,47 +733,50 @@ export function toVerseResult(poem: Poem, extra: Record<string, unknown> = {}) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   풀이 모드 — 한 단락 문자열 하나를 다듬고 검사합니다.
+   신탁시 모드 — 네 행과 짧은 해설을 다듬고 검사합니다.
+   시가 본문이고, 해설은 시를 풀어 주는 한두 문장입니다.
    ========================================================= */
 
-/* 코드블록·따옴표·불릿·번호를 벗기고, 줄바꿈을 하나의 띄어쓰기로 이어
-   한 단락으로 만듭니다. 문단이 둘로 오면 가운데만 띄어 씁니다. */
-export function parseReading(raw: string): string {
-  if (!raw) return "";
+export interface VerseReadout {
+  lines: string[];
+  read: string;
+}
+
+export function parseVerseReading(raw: string): VerseReadout | null {
+  if (!raw) return null;
   let text = String(raw).replace(/\r\n?/g, "\n").trim();
   text = text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/, "").trim();
-  text = text.replace(/^["'“”「」]+|["'“”「」]+$/g, "").trim();
-  const rows = text.split("\n")
-    .map((s) => s.trim()
-      .replace(/^[-•·*]\s*/, "")
-      .replace(/^\d+[.)]\s*/, "")
-      .replace(/^#+\s*/, "")
-      .trim())
-    .filter(Boolean);
-  let out = rows.join(" ").replace(/\s+/g, " ").trim();
-  /* 맨 앞에 붙는 라벨(‘풀이:’, ‘한 단락:’)을 뗍니다. */
-  out = out.replace(/^(깊은\s*풀이|풀이|한\s*단락)\s*[:：]\s*/, "").trim();
-  return out;
+  const rows = text.split("\n").map((s) => s.trim()).filter(Boolean);
+  if (rows.length < 4) return null;
+  const lines: string[] = [];
+  let read = "";
+  for (const row of rows) {
+    const m = row.match(/^해설\s*[:：]\s*(.*)$/);
+    if (m) { read = m[1].trim(); continue; }
+    if (lines.length < 4) {
+      lines.push(row
+        .replace(/^[-•·*]\s*/, "")
+        .replace(/^\d+[.)]\s*/, "")
+        .replace(/^["'“”「」]+|["'“”「」]+$/g, "")
+        .trim());
+    } else if (!read) {
+      read = row.replace(/^해설\s*[:：]?\s*/, "").trim();
+    }
+  }
+  /* 다섯 줄이 오면(제목이 섞이면) 마지막 네 줄을 시로 봅니다 — 제목은 시가 아닙니다. */
+  const kept = lines.filter(Boolean);
+  return { lines: kept.length > 4 ? kept.slice(-4) : kept, read };
 }
 
 const POLITE = /(습니다|입니다|ㅂ니다|해요|이에요|예요|어요|아요|지요|죠|세요|네요|니다|까요|시오)/;
-const POLITE_END = /(습니다|입니다|ㅂ니다|해요|이에요|예요|어요|아요|지요|죠|세요|네요|니다|까요|시오)[.!?。]?$/;
-const HAERA_END = /(다|라|지|구나|냐|련다|리라|어라|거라|보렴|두어라|마라|하라|보아라|느니|세라)[.!?。]?$/;
-const READ_COUNT = /[0-9]|퍼센트|프로\b|확률|점수|%|며칠|몇\s*해|몇\s*년|몇\s*달|몇\s*번/;
-const READ_CERTAIN = /(반드시|틀림없|확실히|보장|장담|분명히)/;
-const READ_PROMISE = /(약속(한다|합니다|드립)|반드시\s*(될|이뤄|이루))/;
-const READ_FORBIDDEN = /(진단|처방|수술|소송|고소|매수|매도|종목|도박)/;
-const READ_SOFT_FORBIDDEN = /(대출|보험|투자|병원|약을\s*먹)/;
-const READ_PREAMBLE = /^(네\s*꿈은|이\s*카드는\s*결과를|다음은|자,|그럼,)/;
-const EMOJI_R = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/u;
+const VERSE_COUNT = /[0-9]|퍼센트|프로\b|확률|점수|%|며칠|몇\s*해|몇\s*년|몇\s*달|몇\s*번|(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*도/;
+const VERSE_CERTAIN = /(반드시|틀림없|확실히|보장|장담)/;
+const VERSE_EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/u;
+const VERSE_END = /(라|리|니|다|구나)[.!?。:]?$/;
 
-function sentencesOf(text: string): string[] {
-  return String(text || "")
-    .split(/(?<=[.!?。])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+function bare(s: string): string {
+  return String(s || "").replace(/[.!?…"'”’),\]】]+$/g, "").trim();
 }
-
 function overlap6(a: string, b: string): string | null {
   const x = String(a || "").replace(/[^\w가-힣]/g, "");
   const y = String(b || "").replace(/[^\w가-힣]/g, "");
@@ -660,42 +787,40 @@ function overlap6(a: string, b: string): string | null {
   return null;
 }
 
-/* 한 단락 검사 — 걸린 것이 있으면 index.ts 가 한 번 다시 쓰게 합니다. */
-export function validateReading(text: string, mode: ReadMode, input: PoetInput): Violation[] {
+export function validateVerseReading(v: VerseReadout | null, mode: ReadMode, input: PoetInput): Violation[] {
   const out: Violation[] = [];
   const hard = (rule: string, detail: string) => out.push({ rule, detail, level: "hard" });
   const soft = (rule: string, detail: string) => out.push({ rule, detail, level: "soft" });
-  const t = String(text || "").trim();
+  if (!v) return [{ rule: "형식", detail: "네 행과 해설로 읽히지 않는다", level: "hard" }];
 
-  if (!t) return [{ rule: "형식", detail: "한 단락으로 읽히지 않는다", level: "hard" }];
-  const chars = t.replace(/\s/g, "").length;
-  if (chars < 120) hard("분량", `${chars}자다 (한 단락이 되기엔 짧다)`);
-  if (chars > 700) hard("분량", `${chars}자다 (한 단락을 넘는다)`);
-  const sents = sentencesOf(t);
-  if (sents.length < 3) hard("문장", `${sents.length}문장이다 (서너 문장은 되어야 한다)`);
-  if (sents.length > 9) soft("문장", `${sents.length}문장이다 (여섯 문장 안쪽이 좋다)`);
-
-  if (READ_COUNT.test(t)) hard("수", (t.match(READ_COUNT) || [""])[0]);
-  if (READ_CERTAIN.test(t)) hard("단정", (t.match(READ_CERTAIN) || [""])[0]);
-  if (READ_PROMISE.test(t)) hard("약속", (t.match(READ_PROMISE) || [""])[0]);
-  if (READ_FORBIDDEN.test(t)) hard("권하지 않을 것", (t.match(READ_FORBIDDEN) || [""])[0]);
-  if (READ_SOFT_FORBIDDEN.test(t)) soft("권하지 않을 것", (t.match(READ_SOFT_FORBIDDEN) || [""])[0]);
-  if (READ_PREAMBLE.test(t)) hard("머리말", t.slice(0, 14));
-  if (EMOJI_R.test(t)) hard("이모지", "이모지가 있다");
+  const lines = v.lines || [];
+  if (lines.length !== 4) hard("행 수", `${lines.length}행이다 (네 행이어야 한다)`);
 
   const name = String(input.name || "").trim();
-  if (name.length >= 2 && t.indexOf(name) >= 0) hard("이름", `손님 이름이 들어갔다`);
+  lines.forEach((line, i) => {
+    const t = bare(line);
+    const chars = t.replace(/\s/g, "").length;
+    if (chars < 6) hard("행 길이", `${i + 1}행이 ${chars}자다 (너무 짧다)`);
+    if (chars > 34) hard("행 길이", `${i + 1}행이 ${chars}자다 (한 행을 넘는다)`);
+    if (POLITE.test(t)) hard("어미", `${i + 1}행에 존댓말 — "${t.slice(-14)}"`);
+    if (VERSE_COUNT.test(t)) hard("수", `${i + 1}행 — ${(t.match(VERSE_COUNT) || [""])[0]}`);
+    if (VERSE_CERTAIN.test(t)) hard("단정", `${i + 1}행 — ${(t.match(VERSE_CERTAIN) || [""])[0]}`);
+    if (VERSE_EMOJI.test(t)) hard("이모지", `${i + 1}행에 이모지`);
+    if (name.length >= 2 && t.indexOf(name) >= 0) hard("이름", `${i + 1}행에 손님 이름`);
+  });
+  if (lines[1] && !/[:：]$/.test(lines[1].trim())) soft("2행 콜론", "2행 끝에 콜론이 없다");
+  if (lines[3] && !VERSE_END.test(bare(lines[3]))) soft("신탁 종결", `4행이 신탁으로 닫히지 않는다 — "${bare(lines[3]).slice(-12)}"`);
 
-  if (mode === "tarot") {
-    const polite = sents.filter((s) => POLITE_END.test(s));
-    if (polite.length) hard("어미", `미라는 해라체다 — "${polite[0].slice(-16)}"`);
-    const haera = sents.filter((s) => HAERA_END.test(s) && !POLITE_END.test(s));
-    if (haera.length < Math.min(2, sents.length)) hard("어미", "해라체 문장이 모자란다");
-  } else {
-    const haera = sents.filter((s) => HAERA_END.test(s) && !POLITE_END.test(s));
-    if (haera.length) hard("어미", `루나는 존댓말이다 — "${haera[0].slice(-16)}"`);
-    const polite = sents.filter((s) => POLITE_END.test(s) || POLITE.test(s));
-    if (polite.length < Math.ceil(sents.length * 0.7)) hard("어미", "존댓말 문장이 모자란다");
+  /* 해설 — 시를 풀어 주는 짧은 문장. 본문이 아니므로 길면 깎습니다. */
+  const read = String(v.read || "").trim();
+  if (read.length < 12) hard("해설", "해설이 없다");
+  if (read.length > 240) soft("해설", `${read.length}자다 (두 문장 안쪽이 좋다)`);
+  if (read) {
+    if (mode === "tarot") {
+      if (POLITE.test(read)) hard("해설 어미", `미라는 해라체다 — "${read.slice(-14)}"`);
+    } else if (!POLITE.test(read)) {
+      hard("해설 어미", "루나는 존댓말이다");
+    }
   }
 
   /* 이미 화면에 놓인 시를 그대로 옮기지 않았는지 — 걸리면 적어만 둡니다 */
@@ -703,21 +828,209 @@ export function validateReading(text: string, mode: ReadMode, input: PoetInput):
     .map((c) => (Array.isArray(c.lines) ? c.lines.join(" ") : ""))
     .join(" ");
   if (given) {
-    const dup = overlap6(t, given);
+    const dup = overlap6(lines.join(" "), given);
     if (dup) soft("시 옮김", `놓인 시와 "${dup}"를 같이 쓴다`);
   }
   return out;
 }
 
-export function toReadingResult(text: string, mode: ReadMode, extra: Record<string, unknown> = {}) {
+export function toReadingResult(v: VerseReadout, mode: ReadMode, extra: Record<string, unknown> = {}) {
   return {
     ok: true as const,
     source: "ai",
-    form: "reading" as const,
+    form: "verse" as const,
     prompt: PROMPT_VERSION,
     mode,
-    text,
+    lines: v.lines,
+    read: v.read,
     /* 이 서버는 저장하지 않습니다 — 캐시는 손님 기기(localStorage) 몫입니다. */
+    cache: false as const,
+    ...extra,
+  };
+}
+
+/* 표시줄 하나를 칸 이름으로 읽습니다. '[이 꿈이 가리키는 것]' 처럼 대괄호로
+   싸여 오면 그 안을, 아니면 줄 전체를 봅니다. 긴 문장은 표시줄이 아닙니다. */
+function commentSeat(line: string): CommentSeat | null {
+  let t = String(line || "").trim();
+  t = t.replace(/^[①②③④]\s*/, "").replace(/^\d+[.)]\s*/, "").trim();
+  const boxed = /^[\[\(【]\s*(.+?)\s*[\]\)】]\s*[:：]?$/.exec(t);
+  if (boxed) t = boxed[1].trim();
+  else t = t.replace(/[:：]$/, "").trim();
+  if (!t || t.length > 16) return null;
+  if (/^(?:이\s*)?(?:꿈|마음)이\s*가리키는\s*것$/.test(t) || /^가리키는\s*것$/.test(t)) return "summary";
+  if (/^(?:시|시에|꿈에|마음에)?\s*(?:남은|나온)?\s*장면(?:\s*셋)?$/.test(t)) return "scenes";
+  if (/^(?:마음의\s*결|마음결)(?:\s*한\s*단락)?$/.test(t)) return "mind";
+  if (/^오늘\s*할\s*일(?:\s*한\s*줄)?$/.test(t)) return "today";
+  return null;
+}
+
+function oneParagraph(rows: string[]): string {
+  return rows.join(" ").replace(/\s+/g, " ").trim();
+}
+
+function splitScene(line: string): CommentScene | null {
+  const t = String(line || "").trim()
+    .replace(/^[-•·*]\s*/, "")
+    .replace(/^\d+[.)]\s*/, "")
+    .replace(/^[\"'“”「」]+|[\"'“”「」]+$/g, "")
+    .trim();
+  if (!t) return null;
+  const m = /^(.*?)\s*(?:—|–|::|:|=|\s-\s)\s*(.+)$/.exec(t);
+  if (!m) return null;
+  const name = m[1].replace(/[\[\]()]/g, "").trim();
+  const mean = m[2].trim();
+  if (!name || !mean) return null;
+  return { name, mean };
+}
+
+export function parseComment(raw: string): PoemComment | null {
+  if (!raw) return null;
+  let text = String(raw).replace(/\r\n?/g, "\n").trim();
+  text = text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/, "").trim();
+  const buckets: Record<CommentSeat, string[]> = { summary: [], scenes: [], mind: [], today: [] };
+  let cur: CommentSeat | null = null;
+  for (const row of text.split("\n")) {
+    const line = row.trim();
+    if (!line) continue;
+    /* '[마음의 결] 너는 지금…' 처럼 표시줄 뒤에 글이 붙어 오면 그 글도 받는다 */
+    const boxed = /^[\[\(【]\s*(.+?)\s*[\]\)】]\s*[:：]?\s*(.*)$/.exec(line);
+    if (boxed) {
+      const seat = commentSeat(`[${boxed[1]}]`);
+      if (seat) {
+        cur = seat;
+        if (boxed[2].trim()) buckets[seat].push(boxed[2].trim());
+        continue;
+      }
+    }
+    const seat = commentSeat(line);
+    if (seat) { cur = seat; continue; }
+    if (cur) buckets[cur].push(line);
+  }
+  const summary = oneParagraph(buckets.summary);
+  const mind = oneParagraph(buckets.mind);
+  const today = oneParagraph(buckets.today).replace(/^[\"'“”「」]+|[\"'“”「」]+$/g, "").trim();
+  const scenes = buckets.scenes.map(splitScene).filter(Boolean) as CommentScene[];
+  if (!summary && !mind && !scenes.length) return null;
+  return { summary, scenes: scenes.slice(0, 4), mind, today };
+}
+
+const COMMENT_BAD_START = /^(아|어|오|와|아하|음|흠|야)([,.!?\s]|$)|^(네\s*꿈은|이\s*시는|다음은|자,|그럼,|여기)/;
+
+/* 이 칸에서만 쓰는 검사기 — 다른 모드의 상수 이름과 엮이지 않게 따로 둡니다. */
+const COMMENT_POLITE = /(습니다|입니다|ㅂ니다|해요|이에요|예요|어요|아요|지요|죠|세요|네요|까요|시오)[.!?。]?$/;
+const COMMENT_COUNT = /[0-9]|퍼센트|프로\b|확률|점수|%|며칠|몇\s*해|몇\s*년|몇\s*달|몇\s*번/;
+const COMMENT_CERTAIN = /(반드시|틀림없|확실히|보장|장담|분명히)/;
+const COMMENT_PROMISE = /(약속(한다|합니다|드립)|반드시\s*(될|이뤄|이루))/;
+const COMMENT_FORBIDDEN = /(진단|처방|수술|소송|고소|매수|매도|종목|도박)/;
+const COMMENT_EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/u;
+
+function commentSentences(text: string): string[] {
+  return String(text || "")
+    .split(/(?<=[.!?。])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/* 해설은 시의 사물을 부르는 것이 일이라, 여섯 자 겹침은 자연스럽습니다.
+   행을 통째로 옮겨 쓴 경우만 잡도록 열 자로 봅니다. */
+function commentOverlap(a: string, b: string): string | null {
+  const x = String(a || "").replace(/[^\w가-힣]/g, "");
+  const y = String(b || "").replace(/[^\w가-힣]/g, "");
+  for (let i = 0; i + 10 <= x.length; i++) {
+    const part = x.substr(i, 10);
+    if (y.indexOf(part) >= 0) return part;
+  }
+  return null;
+}
+
+/* 해설 네 칸 검사 — 걸린 것이 있으면 index.ts 가 한 번 다시 쓰게 합니다.
+   시 본문 검사(validatePoem)와 달리 '장면 셋'은 정확히 셋이어야 하고,
+   모든 칸이 해라체여야 합니다. */
+export function validateComment(c: PoemComment | null, input: PoetInput): Violation[] {
+  const out: Violation[] = [];
+  const hard = (rule: string, detail: string) => out.push({ rule, detail, level: "hard" });
+  const soft = (rule: string, detail: string) => out.push({ rule, detail, level: "soft" });
+  if (!c) return [{ rule: "형식", detail: "네 칸(가리키는 것·장면·마음의 결·오늘 할 일)으로 읽히지 않는다", level: "hard" }];
+
+  const chars = (s: string) => String(s || "").replace(/\s/g, "").length;
+
+  /* ① 가리키는 것 — 3~4문장 */
+  if (!c.summary) hard("가리키는 것", "① 칸이 비었다");
+  else {
+    const n = chars(c.summary);
+    if (n < 70) hard("가리키는 것", `${n}자다 (너무 짧다)`);
+    if (n > 480) hard("가리키는 것", `${n}자다 (너무 길다)`);
+    const sents = commentSentences(c.summary);
+    if (sents.length < 3) hard("가리키는 것", `${sents.length}문장이다 (서너 문장이어야 한다)`);
+    if (sents.length > 6) soft("가리키는 것", `${sents.length}문장이다 (네 문장 안쪽이 좋다)`);
+  }
+
+  /* ② 장면 셋 */
+  if (!c.scenes || c.scenes.length !== 3) {
+    hard("장면", `${c.scenes ? c.scenes.length : 0}개다 (셋이어야 한다)`);
+  } else {
+    c.scenes.forEach((s, i) => {
+      if (!s.name) hard("장면", `${i + 1}번째 사물 이름이 비었다`);
+      else if (s.name.length > 8) soft("장면", `사물 이름이 길다 — "${s.name}"`);
+      if (chars(s.mean) < 4) hard("장면", `${i + 1}번째 뜻이 비었다`);
+      if (chars(s.mean) > 160) hard("장면", `${i + 1}번째 뜻이 너무 길다`);
+    });
+  }
+
+  /* ③ 마음의 결 — 한 단락 */
+  if (!c.mind) hard("마음의 결", "③ 칸이 비었다");
+  else {
+    const n = chars(c.mind);
+    if (n < 40) hard("마음의 결", `${n}자다 (한 단락이 되기엔 짧다)`);
+    if (n > 400) hard("마음의 결", `${n}자다 (한 단락을 넘는다)`);
+    if (commentSentences(c.mind).length < 2) hard("마음의 결", "문장이 하나뿐이다");
+  }
+
+  /* ④ 오늘 할 일 — 한 줄 */
+  if (!c.today) hard("오늘 할 일", "④ 칸이 비었다");
+  else {
+    const n = chars(c.today);
+    if (n < 5) hard("오늘 할 일", `${n}자다 (한 줄이 되기엔 짧다)`);
+    if (n > 90) hard("오늘 할 일", `${n}자다 (한 줄을 넘는다)`);
+    if (commentSentences(c.today).length > 1) soft("오늘 할 일", "문장이 둘이다");
+  }
+
+  const all = [c.summary, c.mind, c.today].concat(c.scenes.map((s) => `${s.name} ${s.mean}`)).join(" ");
+  if (!all.trim()) return out;
+
+  if (COMMENT_COUNT.test(all)) hard("수", (all.match(COMMENT_COUNT) || [""])[0]);
+  if (COMMENT_CERTAIN.test(all)) hard("단정", (all.match(COMMENT_CERTAIN) || [""])[0]);
+  if (COMMENT_PROMISE.test(all)) hard("약속", (all.match(COMMENT_PROMISE) || [""])[0]);
+  if (COMMENT_FORBIDDEN.test(all)) hard("권하지 않을 것", (all.match(COMMENT_FORBIDDEN) || [""])[0]);
+  if (COMMENT_EMOJI.test(all)) hard("이모지", "이모지가 있다");
+  if (COMMENT_BAD_START.test(String(c.summary || ""))) hard("머리말", String(c.summary).slice(0, 16));
+
+  /* 해라체 — 모든 문장이 존댓말이면 안 된다. '~아니다'는 해라체라 따로 빼 준다. */
+  const sents = commentSentences(all);
+  const polite = sents.filter((s) => COMMENT_POLITE.test(s) && !/아니다[.!?。]?$/.test(s));
+  if (polite.length) hard("어미", `바드는 해라체다 — "${polite[0].slice(-16)}"`);
+
+  const name = String(input.name || "").trim();
+  if (name.length >= 2 && all.indexOf(name) >= 0) hard("이름", "손님 이름이 들어갔다");
+
+  /* 놓인 시를 그대로 옮겨 쓰지 않았는지 — 걸리면 적어만 둔다 */
+  const given = (Array.isArray(input.poem?.lines) ? input.poem!.lines : []).join(" ");
+  if (given) {
+    const dup = commentOverlap(all, given);
+    if (dup) soft("시 옮김", `놓인 시와 "${dup}"를 같이 쓴다`);
+  }
+  return out;
+}
+
+export function toCommentResult(c: PoemComment, extra: Record<string, unknown> = {}) {
+  return {
+    ok: true as const,
+    source: "ai",
+    form: "comment" as const,
+    prompt: PROMPT_VERSION,
+    mode: "poet-comment" as const,
+    comment: c,
     cache: false as const,
     ...extra,
   };

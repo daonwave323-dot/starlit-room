@@ -1,0 +1,127 @@
+/* =========================================================
+   별빛서재 · 깊은 풀이 한 단락 (2026-12-08)
+   유료 본문 안에서만 보입니다. 색은 기존 팔레트만 —
+   딥그린 · 크림 · 금. 그라데이션·반짝임·이모지 없음.
+   기다리는 동안에는 방 그림 한 장 위에서 한 줄이 바뀝니다
+   (시인의 방 '바드가 류트를 켜는' 연출과 같은 방식).
+   ========================================================= */
+
+.air-mount { margin-top: 18px; }
+.air {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(30, 58, 49, .55);
+  padding: 15px 14px 14px;
+}
+
+/* ---------- 머리 ---------- */
+.air-head { position: relative; }
+.air-k {
+  font-size: 9px; font-weight: 800; letter-spacing: .20em;
+  color: var(--gold-d);
+}
+.air-h {
+  margin-top: 6px;
+  font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.4;
+  color: var(--ink); letter-spacing: -.01em; word-break: keep-all;
+}
+.air-s {
+  margin-top: 5px; font-size: 10.5px; line-height: 1.6;
+  color: rgba(251, 243, 220, .60); word-break: keep-all;
+}
+.air-cache {
+  display: inline-block; margin-top: 7px; padding: 2px 7px 2px;
+  border: 1px solid var(--line); border-radius: 99px;
+  font-size: 8.6px; font-weight: 700; letter-spacing: .06em;
+  color: var(--gold-d);
+}
+
+/* ---------- 기다림 — 방 그림 한 장 ---------- */
+.air-stage { margin-top: 12px; }
+.air-art {
+  margin: 0; overflow: hidden; border-radius: 12px;
+  border: 1px solid rgba(201, 183, 138, .32);
+  background: #0F241C;
+}
+.air-art img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%;
+  animation: airBreathe 5.4s ease-in-out infinite;
+  transform-origin: 50% 55%;
+}
+@keyframes airBreathe { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.018) } }
+
+.air-cap { padding: 11px 2px 2px; text-align: center; }
+.air-line {
+  min-height: 1.6em;
+  font-family: var(--serif); font-size: 13.5px; line-height: 1.65;
+  color: var(--ink); word-break: keep-all;
+  transition: opacity .24s ease;
+}
+.air-line.is-out { opacity: 0; }
+.air-dots { display: inline-flex; gap: 5px; margin-top: 7px; }
+.air-dots i {
+  width: 4.6px; height: 4.6px; border-radius: 50%;
+  background: var(--gold); animation: airDot 1.1s infinite ease-in-out;
+}
+.air-dots i:nth-child(2) { animation-delay: .16s; }
+.air-dots i:nth-child(3) { animation-delay: .32s; }
+@keyframes airDot { 0%, 100% { opacity: .25 } 45% { opacity: 1 } }
+.air-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 한 단락 ---------- */
+.air-text {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(201, 183, 138, .22);
+}
+/* 네 행 — 시가 본문입니다 */
+.air-text .air-poem p {
+  font-family: var(--serif);
+  font-size: 14px; line-height: 1.95; letter-spacing: -.01em;
+  color: var(--ink); word-break: keep-all;
+}
+.air-text .air-poem p + p { margin-top: 1px; }
+/* 그 아래 짧은 해설 */
+.air-read {
+  margin-top: 11px; padding-top: 10px;
+  border-top: 1px solid rgba(201, 183, 138, .18);
+  font-size: 12px; line-height: 1.8;
+  color: rgba(251, 243, 220, .80); word-break: keep-all;
+}
+
+/* ---------- 실패·곁들임 ---------- */
+.air-msg {
+  margin-top: 12px; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid rgba(226, 168, 140, .45);
+  background: rgba(226, 168, 140, .08);
+  font-size: 11.5px; line-height: 1.65; color: #F0C4AC; word-break: keep-all;
+}
+.air-foot { margin-top: 11px; }
+.air-note {
+  font-size: 9.5px; line-height: 1.6;
+  color: rgba(251, 243, 220, .52); word-break: keep-all;
+}
+.air-retry {
+  margin-top: 9px; min-height: 40px; padding: 0 14px;
+  border-radius: 10px; border: 1px solid var(--line-2);
+  background: transparent; color: var(--gold-d);
+  font-size: 11.5px; font-weight: 800;
+}
+
+@media (min-width: 600px) {
+  .air { padding: 18px 18px 16px; }
+  .air-h { font-size: 19px; }
+  .air-art img { aspect-ratio: 16 / 8.4; }
+  .air-line { font-size: 15px; }
+  .air-text .air-poem p { font-size: 15.5px; line-height: 2.0; }
+  .air-read { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air-art img { animation: none; }
+  .air-line { transition: none; }
+  .air-dots i { animation: none; opacity: .8; }
+}

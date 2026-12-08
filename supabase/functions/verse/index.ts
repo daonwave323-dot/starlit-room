@@ -1,5 +1,5 @@
 /* =========================================================
-   별빛서재 · 시인의 방 — AI 시 생성 엣지펑션 (2026-12-08)
+   별빛서재 · 시인의 방 — AI 시 생성 엣지펑션 (2026-12-08 · 풀이 모드 확장)
    ─────────────────────────────────────────────────────────────
    손님이 'AI에게 새로 짓게 하기'를 누르면 브라우저가 이 함수를 부릅니다.
    제미나이 키는 여기(환경변수 GEMINI_API_KEY)에만 있고, 브라우저로 나가지 않습니다.
@@ -8,11 +8,22 @@
      POST /functions/v1/verse
      { "mode": "dream" | "heart", "name": "", "dream": "", "heart": "", "keys": "" }
      { "mode": "tarot3", "cards": [{ko, emblem, element, lines[4]} x 3], "question": "" }
+     { "mode": "tarot",  "spread": "one" | "three", "cards": [{ko, kw, element, pos, rev, lines[4]}], "question": "" }
+     { "mode": "oracle", "spread": "one" | "three", "cards": [{name, fam, famKo, scene}], "question": "" }
+     { "mode": "astro",  "chart": {sun, moon, asc, strong, weak, pct[4], planets[], timeKnown}, "question": "" }
+     { "mode": "poet-comment", "sub": "dream" | "heart", "dream"|"heart"|"keys"|"name": "", "poem": {"title": "", "lines": [..]} }
    돌려주는 것
      200 { ok:true, source:"ai", poem:{title, lines:[...]}, today, prompt, ms, regen }
      200 { ok:true, source:"ai", mode:"tarot3", lines:[4], prompt, ms, regen }
+     200 { ok:true, source:"ai", form:"reading", mode:"tarot|astro|oracle", text, cache:false, prompt, ms, regen }
+     200 { ok:true, source:"ai", form:"comment", mode:"poet-comment", comment:{summary, scenes[3], mind, today}, cache:false, prompt, ms, regen }
      200 { ok:false, code:"no_input" | "bad_output" | "quota" | "upstream" | "config", message }
      405 잘못된 메서드 · 413 너무 긴 입력 · 400 잘못된 본문
+
+   지키는 선
+     · 뽑기·차트 계산·가격 잠금은 브라우저의 규칙 코드 몫입니다. 이 함수는 문장만 씁니다.
+     · 풀이 모드는 이미 놓인 결과(카드·차트)를 재료로 받기만 하고, 새로 뽑거나 계산하지 않습니다.
+     · 이 함수는 아무것도 저장하지 않습니다(캐시는 손님 기기 localStorage 몫).
 
    키를 넣는 곳 (배포 전 한 번)
      supabase secrets set GEMINI_API_KEY=...
@@ -22,14 +33,22 @@
 import {
   buildPrompt,
   buildRepairPrompt,
+  parseComment,
   parsePoem,
+  parseVerseReading,
   parseVerse4,
+  toCommentResult,
   toResult,
+  toReadingResult,
   toVerseResult,
+  validateComment,
   validatePoem,
+  validateVerseReading,
   PROMPT_VERSION,
+  type ChartFacts,
   type Mode,
   type PoetInput,
+  type ReadMode,
   type TarotCard,
 } from "./prompt.ts";
 
@@ -42,9 +61,14 @@ const ORIGINS = [
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ];
+/* 시 — 4KB. 풀이(카드 여러 장·행성 열 개) — 6KB. 그 위는 받지 않습니다. */
 const MAX_BODY = 4 * 1024;
+const MAX_READ_BODY = 6 * 1024;
+const MAX_BODY_HARD = 8 * 1024;
 
 const LIMIT = { name: 20, dream: 600, heart: 200, keys: 120, question: 160 };
+
+const READ_MODES: ReadMode[] = ["tarot", "astro", "oracle"];
 
 /* Deno(배포)와 node(로컬 검증)에서 같이 돌도록 환경변수를 이 한 곳에서만 읽습니다. */
 function env(name: string): string {
@@ -81,12 +105,27 @@ function pick(input: Record<string, unknown>, key: keyof typeof LIMIT): string {
   return raw.slice(0, LIMIT[key]);
 }
 
-/* tarot3 — 카드 세 장만 받습니다. 긴 글은 자르고, 모자라면 부르는 쪽에서 no_input 으로 답합니다. */
+function num(v: unknown): number | undefined {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.round(n * 10) / 10 : undefined;
+}
+
+/* poet-comment — 손님이 방금 받은 시(제목·행)를 그대로 받습니다. 20행·120자에서 자릅니다. */
+function pickPoem(body: Record<string, unknown>): { title: string; lines: string[] } {
+  const raw = (body.poem || {}) as Record<string, unknown>;
+  const lines = (Array.isArray(raw.lines) ? raw.lines : [])
+    .slice(0, 20)
+    .map((l) => String(l || "").trim().slice(0, 120))
+    .filter(Boolean);
+  return { title: String(raw.title || "").trim().slice(0, 40), lines };
+}
+
+/* 카드 — tarot3(표지·시), tarot(한 줄 뜻·자리·방향), oracle(이름·계열·그림)을 함께 받습니다. */
 function pickCards(body: Record<string, unknown>): TarotCard[] {
   const raw = Array.isArray(body.cards) ? body.cards : [];
   return raw.slice(0, 3).map((item) => {
     const c = (item || {}) as Record<string, unknown>;
-    return {
+    const card: TarotCard = {
       ko: String(c.ko || "").trim().slice(0, 20),
       emblem: String(c.emblem || "").trim().slice(0, 20),
       element: String(c.element || "").trim().slice(0, 4),
@@ -94,18 +133,60 @@ function pickCards(body: Record<string, unknown>): TarotCard[] {
         .slice(0, 4)
         .map((l) => String(l || "").trim().slice(0, 80)),
     };
+    if (c.kw !== undefined) card.kw = String(c.kw || "").trim().slice(0, 40);
+    if (c.pos !== undefined) card.pos = String(c.pos || "").trim().slice(0, 10);
+    if (c.rev !== undefined) card.rev = !!c.rev;
+    if (c.name !== undefined) card.name = String(c.name || "").trim().slice(0, 20);
+    if (c.fam !== undefined) card.fam = String(c.fam || "").trim().slice(0, 8);
+    if (c.famKo !== undefined) card.famKo = String(c.famKo || "").trim().slice(0, 20);
+    if (c.scene !== undefined) card.scene = String(c.scene || "").trim().slice(0, 120);
+    return card;
   });
 }
 
-async function askGemini(prompt: string, key: string): Promise<{ text: string; status: number; detail?: string }> {
+/* 출생 차트 — 브라우저가 계산해 낸 값만 받습니다(생년월일·출생시간은 받지 않습니다). */
+function pickChart(body: Record<string, unknown>): ChartFacts | undefined {
+  const c = body.chart;
+  if (!c || typeof c !== "object") return undefined;
+  const src = c as Record<string, unknown>;
+  const fact = (v: unknown) => {
+    if (!v || typeof v !== "object") return undefined;
+    const f = v as Record<string, unknown>;
+    return {
+      ko: String(f.ko || "").trim().slice(0, 8),
+      sign: String(f.sign || "").trim().slice(0, 16),
+      signKo: String(f.signKo || "").trim().slice(0, 12),
+      deg: num(f.deg),
+      house: Number.isFinite(Number(f.house)) && Number(f.house) > 0 ? Number(f.house) : null,
+      retro: !!f.retro,
+    };
+  };
+  const pct = Array.isArray(src.pct) ? src.pct.slice(0, 4).map((n) => num(n) ?? 0) : undefined;
+  return {
+    sun: fact(src.sun),
+    moon: fact(src.moon),
+    asc: fact(src.asc) || null,
+    strong: String(src.strong || "").trim().slice(0, 4),
+    weak: String(src.weak || "").trim().slice(0, 4),
+    pct,
+    planets: (Array.isArray(src.planets) ? src.planets : []).slice(0, 10).map(fact).filter(Boolean) as ChartFacts["planets"],
+    timeKnown: !!src.timeKnown,
+  };
+}
+
+async function askGemini(
+  prompt: string,
+  key: string,
+  opts: { maxOutputTokens?: number; temperature?: number } = {},
+): Promise<{ text: string; status: number; detail?: string }> {
   const model = env("GEMINI_MODEL") || DEFAULT_MODEL;
   const url = `${API}/${model}:generateContent?key=${encodeURIComponent(key)}`;
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: {
-      temperature: 1.05,
+      temperature: opts.temperature ?? 1.05,
       topP: 0.95,
-      maxOutputTokens: 1200,
+      maxOutputTokens: opts.maxOutputTokens ?? 1200,
       candidateCount: 1,
     },
     safetySettings: [
@@ -133,23 +214,11 @@ async function askGemini(prompt: string, key: string): Promise<{ text: string; s
   return { text, status: 200 };
 }
 
-async function handle(req: Request): Promise<Response> {
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
-  if (req.method !== "POST") return json({ ok: false, code: "method", message: "POST 만 받는다." }, 405, req);
+const hardCount = (list: { level?: string }[]) => list.filter((v) => v.level !== "soft").length;
 
-  const key = env("GEMINI_API_KEY");
-  if (!key) return json({ ok: false, code: "config", message: "서버에 시인의 키가 없다." }, 500, req);
-
-  const raw = await req.text();
-  if (raw.length > MAX_BODY) return json({ ok: false, code: "too_long", message: "적은 글이 너무 길다." }, 413, req);
-
-  let body: Record<string, unknown> = {};
-  try { body = JSON.parse(raw || "{}"); } catch {
-    return json({ ok: false, code: "bad_body", message: "본문을 읽지 못했다." }, 400, req);
-  }
-
-  const tarot = body.mode === "tarot3";
-  const mode: Mode = tarot ? "tarot3" : body.mode === "dream" ? "dream" : "heart";
+/* ── 시 생성 (기존 모드 — 동작을 바꾸지 않습니다) ─────────── */
+async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Request, key: string): Promise<Response> {
+  const tarot = mode === "tarot3";
   const input: PoetInput = {
     name: pick(body, "name"),
     dream: pick(body, "dream"),
@@ -198,7 +267,6 @@ async function handle(req: Request): Promise<Response> {
   let violations = check(poem);
   /* 첫 번째가 왜 다시 짓게 했는지 — tarot3 계측용으로만 돌려줍니다 */
   const firstViolations = violations;
-  const hardCount = (list: { level?: string }[]) => list.filter((v) => v.level !== "soft").length;
   let regen = false;
 
   if (hardCount(violations)) {
@@ -230,6 +298,187 @@ async function handle(req: Request): Promise<Response> {
     ...(tarot ? { firstViolations: firstViolations.map((v) => `${v.rule}: ${v.detail}`) } : {}),
   };
   return json(tarot ? toVerseResult(poem, extra) : toResult(poem, mode, extra), 200, req);
+}
+
+/* ── 해설 생성 (poet-comment) ────────────────────────────────
+   이미 지어 놓은 시(제목·행) 위에 얹는 네 칸만 씁니다. 시를 다시 짓지 않고,
+   결제 여부도 여기서 판단하지 않습니다(잠금은 브라우저 몫). */
+async function handleComment(body: Record<string, unknown>, req: Request, key: string): Promise<Response> {
+  const input: PoetInput = {
+    name: pick(body, "name"),
+    dream: pick(body, "dream"),
+    heart: pick(body, "heart"),
+    keys: pick(body, "keys"),
+    sub: body.sub === "dream" ? "dream" : "heart",
+    poem: pickPoem(body),
+  };
+  if (!input.poem || input.poem.lines.length < 3) {
+    return json({ ok: false, code: "no_input", message: "해설할 시가 오지 않았다." }, 200, req);
+  }
+
+  const started = Date.now();
+  const first = await askGemini(buildPrompt("poet-comment", input), key, { maxOutputTokens: 1400 });
+
+  if (first.status === 429) {
+    return json({
+      ok: false, code: "quota",
+      message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 내일 다시 오너라.",
+      prompt: PROMPT_VERSION,
+    }, 200, req);
+  }
+  if (first.status !== 200) {
+    return json({
+      ok: false, code: "upstream",
+      message: "바드가 지금 목이 쉬었다. 잠시 뒤 다시 불러라.",
+      detail: first.detail,
+    }, 200, req);
+  }
+
+  let comment = parseComment(first.text);
+  let violations = validateComment(comment, input);
+  const firstViolations = violations;
+  let regen = false;
+
+  if (hardCount(violations)) {
+    /* 한 번만 다시 쓴다 — 어긴 규칙을 붙여서 */
+    regen = true;
+    const repairPrompt = buildPrompt("poet-comment", input) + "\n\n" + buildRepairPrompt(violations, "poet-comment");
+    const second = await askGemini(repairPrompt, key, { maxOutputTokens: 1400 });
+    if (second.status === 429) {
+      return json({ ok: false, code: "quota", message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+    }
+    if (second.status === 200) {
+      const alt = parseComment(second.text);
+      const altViolations = validateComment(alt, input);
+      if (alt && hardCount(altViolations) <= hardCount(violations)) {
+        comment = alt; violations = altViolations;
+      }
+    }
+  }
+
+  if (!comment || !comment.summary || !comment.mind) {
+    return json({ ok: false, code: "bad_output", message: "해설이 서지 않았다. 놓인 시는 그대로 있다." }, 200, req);
+  }
+
+  return json(toCommentResult(comment, {
+    ms: Date.now() - started,
+    regen,
+    violations: violations.map((v) => `${v.rule}: ${v.detail}`),
+    firstViolations: firstViolations.map((v) => `${v.rule}: ${v.detail}`),
+  }), 200, req);
+}
+
+/* ── 신탁시 생성 (tarot · astro · oracle) ─────────────────────
+   이미 놓인 결과(카드·차트) 위에 사행시 한 편과 짧은 해설을 얹습니다.
+   뽑기·계산·가격은 여기서 하지 않습니다. */
+async function handleReading(mode: ReadMode, body: Record<string, unknown>, req: Request, key: string): Promise<Response> {
+  const spread = body.spread === "three" ? "three" : "one";
+  const input: PoetInput = {
+    name: pick(body, "name"),
+    question: pick(body, "question"),
+    spread,
+  };
+
+  if (mode === "astro") {
+    const chart = pickChart(body);
+    const ok = !!(chart && chart.sun && chart.sun.signKo && chart.moon && chart.moon.signKo);
+    if (!ok) {
+      return json({ ok: false, code: "no_input", message: "계산된 차트(태양·달)가 오지 않았다." }, 200, req);
+    }
+    input.chart = chart;
+  } else {
+    const cards = pickCards(body);
+    const want = spread === "three" ? 3 : 1;
+    const ref = mode === "oracle" ? (c: TarotCard) => String(c.name || c.ko || "").trim() : (c: TarotCard) => String(c.ko || "").trim();
+    const ok = cards.length === want && cards.every((c) => !!ref(c));
+    if (!ok) {
+      return json({
+        ok: false, code: "no_input",
+        message: mode === "oracle" ? `오라클 카드 ${want}장(이름)이 오지 않았다.` : `카드 ${want}장(이름)이 오지 않았다.`,
+      }, 200, req);
+    }
+    input.cards = cards;
+  }
+
+  const started = Date.now();
+  const opts = { maxOutputTokens: 900, temperature: 0.95 };
+  const first = await askGemini(buildPrompt(mode, input), key, opts);
+
+  if (first.status === 429) {
+    return json({
+      ok: false, code: "quota",
+      message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌다. 내일 다시 오너라.",
+      prompt: PROMPT_VERSION,
+    }, 200, req);
+  }
+  if (first.status !== 200) {
+    return json({
+      ok: false, code: "upstream",
+      message: "지금은 풀이가 오지 않는다. 화면의 풀이는 그대로 있다.",
+      detail: first.detail,
+      prompt: PROMPT_VERSION,
+    }, 200, req);
+  }
+
+  let verse = parseVerseReading(first.text);
+  let violations = validateVerseReading(verse, mode, input);
+  const firstViolations = violations;
+  let regen = false;
+
+  if (hardCount(violations)) {
+    regen = true;
+    const repairPrompt = buildPrompt(mode, input) + "\n\n" + buildRepairPrompt(violations, mode);
+    const second = await askGemini(repairPrompt, key, opts);
+    if (second.status === 429) {
+      return json({ ok: false, code: "quota", message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+    }
+    if (second.status === 200) {
+      const alt = parseVerseReading(second.text);
+      const altViolations = validateVerseReading(alt, mode, input);
+      if (alt && hardCount(altViolations) <= hardCount(violations)) {
+        verse = alt; violations = altViolations;
+      }
+    }
+  }
+
+  if (!verse || !verse.lines.length || !verse.read) {
+    return json({ ok: false, code: "bad_output", message: "시가 서지 않았다. 화면의 시와 풀이는 그대로 있다." }, 200, req);
+  }
+
+  return json(toReadingResult(verse, mode, {
+    ms: Date.now() - started,
+    regen,
+    violations: violations.map((v) => `${v.rule}: ${v.detail}`),
+    firstViolations: firstViolations.map((v) => `${v.rule}: ${v.detail}`),
+  }), 200, req);
+}
+
+async function handle(req: Request): Promise<Response> {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
+  if (req.method !== "POST") return json({ ok: false, code: "method", message: "POST 만 받는다." }, 405, req);
+
+  const key = env("GEMINI_API_KEY");
+  if (!key) return json({ ok: false, code: "config", message: "서버에 시인의 키가 없다." }, 500, req);
+
+  const raw = await req.text();
+  if (raw.length > MAX_BODY_HARD) return json({ ok: false, code: "too_long", message: "적은 글이 너무 길다." }, 413, req);
+
+  let body: Record<string, unknown> = {};
+  try { body = JSON.parse(raw || "{}"); } catch {
+    return json({ ok: false, code: "bad_body", message: "본문을 읽지 못했다." }, 400, req);
+  }
+
+  const readMode = READ_MODES.indexOf(body.mode as ReadMode) >= 0 ? body.mode as ReadMode : null;
+  /* 해설은 꿈 글과 시 전문을 함께 받으므로 풀이와 같은 6KB를 씁니다. */
+  const budget = readMode || body.mode === "poet-comment" ? MAX_READ_BODY : MAX_BODY;
+  if (raw.length > budget) return json({ ok: false, code: "too_long", message: "적은 글이 너무 길다." }, 413, req);
+
+  if (readMode) return handleReading(readMode, body, req, key);
+  if (body.mode === "poet-comment") return handleComment(body, req, key);
+
+  const tarot = body.mode === "tarot3";
+  const mode: Mode = tarot ? "tarot3" : body.mode === "dream" ? "dream" : "heart";
+  return handlePoem(mode, body, req, key);
 }
 
 /* Deno(엣지펑션)에서는 바로 서고, node 로컬 검증에서는 부르는 쪽이 handle 을 씁니다. */
