@@ -120,3 +120,83 @@
 .tp-v3 .tp-verse-l{font-size:16px}
 .v3-chain b{font-size:12.4px}
 .v3-card .v3c-l{font-size:14px}}
+
+/* =========================================================
+   타로 결과지 한 벌 · 미라와 한마디 (2026-12-11)
+   시 4행 → 풀이 한 덩어리 → 오늘 할 한 가지 → 다음에 볼 것
+   색·글꼴·괘선은 위쪽 기존 규칙을 그대로 씁니다(새 색 없음).
+   ========================================================= */
+.ts{margin-top:16px;padding:16px 15px 15px;border:1px solid var(--gold);border-radius:14px;background:#24453A}
+.ts-k{font-size:9.5px;letter-spacing:.2em;font-weight:800;color:var(--gold-d);text-align:center}
+.ts-t{margin-top:7px;font-family:var(--serif);font-size:21px;line-height:1.35;letter-spacing:-.02em;color:var(--ink);text-align:center;word-break:keep-all}
+.ts-t em{display:block;margin-top:3px;font-style:normal;font-size:12px;letter-spacing:.02em;color:var(--silver2,#C2D1C7)}
+.ts-key{margin-top:9px;text-align:center;font-family:var(--serif);font-size:13.5px;letter-spacing:.04em;color:var(--gold);word-break:keep-all}
+.ts-art{margin:13px auto 0;max-width:150px}
+.ts-art img{display:block;width:100%;height:auto;border:1px solid var(--gold);border-radius:9px}
+.ts-art img.rev{transform:rotate(180deg)}
+.ts-body{margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,183,138,.45)}
+.ts-poem{margin:0;text-align:center;font-family:var(--serif);font-size:15.5px;line-height:2;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+.ts-poem.sm{margin-top:7px;font-size:12.6px;line-height:1.95}
+.ts-src{margin-top:7px;text-align:center;font-size:9.5px;letter-spacing:.03em;color:var(--muted)}
+.ts-read{margin:12px 0 0;font-size:13px;line-height:1.95;color:#FBF3DC;word-break:keep-all}
+.ts-today{margin-top:13px;padding:10px 12px;border:1px solid rgba(201,183,138,.6);border-radius:10px;background:rgba(30,58,49,.55)}
+.ts-today span{display:block;font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--gold-d)}
+.ts-today p{margin-top:4px;font-size:13px;line-height:1.8;color:var(--ink);word-break:keep-all}
+.ts-next{margin-top:12px;font-size:11px;line-height:1.7;color:var(--muted)}
+.ts-next a{color:var(--gold);font-weight:700;text-decoration:none}
+.ts-cards3{margin-top:14px;border-top:1px solid rgba(201,183,138,.45);padding-top:12px}
+.ts-card{padding:10px 0}
+.ts-card+.ts-card{border-top:1px solid rgba(201,183,138,.22)}
+.ts-card-k{font-size:10.5px;letter-spacing:.05em;color:var(--gold-d);font-weight:800}
+.ts-card-k b{color:var(--ink);font-size:12px}
+.ts-card-k em{font-style:normal;color:#E3B7A0}
+
+/* 미라와 한마디 */
+.ts-chat{margin-top:15px;padding-top:14px;border-top:1px solid rgba(201,183,138,.45)}
+.ts-chat-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ts-chat-t{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.ts-chat-c{font-size:9.5px;color:var(--gold-d);white-space:nowrap}
+.ts-msgs{margin-top:10px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.ts-m{max-width:88%}
+.ts-m.mira{align-self:flex-start}
+.ts-m.me{align-self:flex-end}
+.ts-b{margin:0;padding:9px 11px;font-size:12.5px;line-height:1.75;word-break:keep-all;border-radius:12px}
+.ts-m.mira .ts-b{background:rgba(251,243,220,.08);border:1px solid rgba(201,183,138,.5);color:var(--ink);border-top-left-radius:3px}
+.ts-m.me .ts-b{background:rgba(201,183,138,.16);border:1px solid rgba(201,183,138,.7);color:var(--ink);border-top-right-radius:3px}
+.ts-fb{display:block;margin-top:3px;font-size:8.5px;color:var(--muted)}
+.ts-typing .ts-b{display:flex;gap:4px;padding:12px 13px}
+.ts-typing i{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:ts-dot 1s infinite}
+.ts-typing i:nth-child(2){animation-delay:.15s}
+.ts-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ts-dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.ts-chat-note{margin-top:8px;font-size:9.5px;line-height:1.6;color:var(--muted)}
+.ts-in-row{display:flex;gap:7px;margin-top:8px}
+.ts-in{flex:1;min-width:0;padding:9px 11px;font-size:13px;color:var(--ink);background:rgba(30,58,49,.7);
+  border:1px solid var(--gold);border-radius:10px;font-family:inherit}
+.ts-in::placeholder{color:rgba(251,243,220,.5)}
+.ts-send{flex:none;padding:0 14px;font-size:12px;font-weight:800;color:#1E3A31;background:var(--gold);
+  border:1px solid var(--gold);border-radius:10px;font-family:inherit}
+.ts-send:disabled{opacity:.45}
+.ts-msg{margin-top:7px;font-size:10px;line-height:1.6;color:#E3B7A0}
+.ts-gate{margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:11px;background:rgba(30,58,49,.6);text-align:center}
+.ts-gate-k{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.ts-gate-l{margin-top:5px;font-size:11px;line-height:1.7;color:var(--muted)}
+.ts-gate-b{margin-top:9px;width:100%;padding:11px;font-size:12.5px;font-weight:800;color:#1E3A31;background:var(--gold);border:0;border-radius:10px;font-family:inherit}
+
+/* 질문 칸 · 용어 */
+.ts-q{margin-top:14px;padding-top:13px;border-top:1px solid rgba(201,183,138,.45)}
+.ts-q-k{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--ink)}
+.ts-q-row{display:flex;gap:7px;margin-top:8px}
+.ts-q-in{flex:1;min-width:0;padding:9px 11px;font-size:12.5px;color:var(--ink);background:rgba(30,58,49,.7);
+  border:1px solid rgba(201,183,138,.6);border-radius:10px;font-family:inherit}
+.ts-q-btn{flex:none;padding:0 12px;font-size:11px;font-weight:800;color:var(--muted);background:transparent;
+  border:1px solid rgba(201,183,138,.5);border-radius:10px;font-family:inherit}
+.ts-q-note{margin-top:6px;font-size:9.5px;color:var(--muted)}
+.ts-gloss{margin-top:13px;padding-top:12px;border-top:1px solid rgba(201,183,138,.3)}
+.ts-gloss-k{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--gold-d)}
+.ts-gloss-r{margin-top:5px;font-size:10.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.ts-gloss-r b{color:var(--ink);font-weight:700}
+.tp-rand{margin-top:8px;text-align:center;font-size:9px;letter-spacing:.01em;color:var(--muted)}
+.ts-cut{margin-top:12px;padding:11px 12px;border:1px dashed rgba(201,183,138,.7);border-radius:10px;text-align:center}
+.ts-cut-l{font-size:11px;line-height:1.7;color:var(--muted)}
+.ts-cut-b{margin-top:8px;width:100%;padding:10px;font-size:12px;font-weight:800;color:#1E3A31;background:var(--gold);border:0;border-radius:9px;font-family:inherit}

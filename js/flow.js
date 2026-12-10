@@ -1341,15 +1341,23 @@
     function pOf() { return prod(st.mode === 'three' ? 'tarot-three' : 'tarot-one'); }
     function topicKo() { for (var i = 0; i < (P ? P.TOPICS.length : 0); i++) if (P.TOPICS[i].id === st.topic) return P.TOPICS[i].ko; return '오늘'; }
 
-    /* 78장을 섞어 그중 서른 장만 탁자에 뿌립니다. 이미 집은 카드는 그대로 두고 나머지만 새로 뽑습니다. */
-    function odds() { return Math.random() < 0.38; }
+    /* 78장을 섞어 그중 서른 장만 탁자에 뿌립니다. 이미 집은 카드는 그대로 두고 나머지만 새로 뽑습니다.
+       2026-12-11 — Math.random 대신 암호 난수(crypto.getRandomValues)로 섞습니다. */
+    function rnd() {
+      try {
+        var b = new Uint32Array(1);
+        (window.crypto || window.msCrypto).getRandomValues(b);
+        return b[0] / 4294967296;
+      } catch (e) { return Math.random(); }
+    }
+    function odds() { return rnd() < 0.38; }
     function dealt() {
       var taken = {};
       st.picks.forEach(function (p) { taken[p.card.id] = 1; });
       var pool = [], all = tarotDeck(), i;
       for (i = 0; i < all.length; i++) if (!taken[all[i].id]) pool.push(all[i]);
       for (i = pool.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1)), t = pool[i];
+        var j = Math.floor(rnd() * (i + 1)), t = pool[i];
         pool[i] = pool[j]; pool[j] = t;
       }
       var rows = [];
@@ -1468,7 +1476,9 @@
         '<span class="tp-seg">' +
         '<button type="button" data-tp-mode="one" class="' + (st.mode === 'one' ? 'on' : '') + '">한 장</button>' +
         '<button type="button" data-tp-mode="three" class="' + (st.mode === 'three' ? 'on' : '') + '">세 장</button>' +
-        '</span></div></div>';
+        '</span></div>' +
+        '<p class="tp-rand">섞기는 무작위 — 카드는 암호 난수로 섞고, 뽑는 순서를 미리 정해 두지 않습니다.</p>' +
+        '</div>';
     }
 
     function buildOut() {
@@ -1508,53 +1518,23 @@
     function isDaily() { return st.topic === 'today' && st.mode === 'one'; }
 
     /* 신탁시 — 78장 모두. 시 네 행과 미라의 풀이 전부 무료입니다(2026-12-08 지시).
+       결과지 골격(2026-12-11): 방 이름 → 회차 제목 → 핵심 한 줄 → 본문 한 덩어리
+       → 오늘 할 한 가지 → 다음에 볼 것 → 미라와 한마디. 그리는 일은 js/tarot-sheet.js 몫입니다.
        유료는 카드별 심화 해설뿐이라 여기서는 아무것도 숨기지 않습니다. */
     function verseHTML() {
-      if (st.mode !== 'one' || !st.picks.length) return '';
-      var cid = st.picks[0].card.id;
-      var v = window.TAROT_VERSE && window.TAROT_VERSE[cid];
-      if (!v) return '';
-      return '<section class="tp-verse">' +
-        '<p class="tp-verse-k">신탁시 · 미라가 전하는 시</p>' +
-        '<p class="tp-verse-l">' + v.lines.map(S.esc).join('<br>') + '</p>' +
-        '<p class="tp-verse-by">미라의 풀이</p>' +
-        '<div class="tp-verse-read">' + v.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div>' +
-        '<p class="tp-verse-free">시와 풀이는 무료입니다. 심화 해설만 유료입니다.</p>' +
-        '<a class="tp-verse-go" href="#/verse?card=' + S.esc(cid) + '">이 카드의 신탁시만 크게 보기 ›</a>' +
-        '</section>';
+      if (st.mode !== 'one' || !st.picks.length || !window.TAROT_SHEET) return '';
+      var pk = st.picks[0];
+      return window.TAROT_SHEET.one(pk.card.id, { kind: 'one', rev: !!pk.rev, topic: st.topic });
     }
 
-    /* 세 장 조합 4행시 — 카드 셋을 한 편의 시로 엮고, 그 시에 맞춰 풀이합니다(2026-12-08).
-       한 장 모드와 같이 시·조합 풀이·카드별 풀이 모두 무료이고, 유료는 아래 심화 해설뿐입니다. */
+    /* 세 장 조합 결과지 — 1장과 같은 골격으로 js/tarot-sheet.js 가 그립니다.
+       조합 4행시와 조합 풀이는 규칙 코드(tarot-combo.js)가 엮고, 시는 78장 고정 문구입니다. */
     function verse3HTML() {
-      if (st.mode !== 'three' || st.picks.length < 3) return '';
+      if (st.mode !== 'three' || st.picks.length < 3 || !window.TAROT_SHEET) return '';
       var TC = window.TarotCombo;
       var vr = TC && TC.verse ? TC.verse(st.picks.map(function (p) { return p.card; })) : null;
       if (!vr) return '';
-      var chain = '<p class="v3-cap">1행 지나온 것 · 2행 지금 자리 · 3–4행 앞으로</p>' +
-        '<div class="v3-chain">' + vr.chain.map(function (c, i) {
-        return (i ? '<i class="v3-ar" aria-hidden="true">→</i>' : '') +
-          '<div class="v3-c"><span class="v3-pos">' + S.esc(c.pos) + '</span>' +
-          '<b>' + S.esc(c.emblem) + '</b><span class="v3-el">' + S.esc(c.element || '') + '</span></div>';
-      }).join('') + '</div>';
-      var head = '<section class="tp-verse tp-v3" data-tp-v3>' +
-        '<p class="tp-verse-k">조합 4행시 · 세 장에 붙인 시</p>' +
-        '<p class="tp-verse-l">' + vr.lines.map(S.esc).join('<br>') + '</p>' +
-        chain +
-        '<p class="tp-verse-by">미라의 조합 풀이</p>' +
-        '<div class="tp-verse-read v3-read">' + vr.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div>' +
-        '<p class="tp-verse-free">시와 풀이는 무료입니다. 카드별 심화 해설만 유료입니다.</p>' +
-        '</section>';
-      var cards = '<section class="v3-cards"><p class="v3-cards-k">카드 셋의 시와 풀이</p>' +
-        st.picks.map(function (pk, i) {
-          var v = window.TAROT_VERSE && window.TAROT_VERSE[pk.card.id];
-          if (!v) return '';
-          return '<article class="v3-card"><p class="v3c-k">' + S.esc(posName(i)) + ' · <b>' + S.esc(pk.card.ko) + '</b>' +
-            (pk.rev ? ' <em>역방향</em>' : '') + '<small>· ' + S.esc(vr.chain[i].emblem) + '</small></p>' +
-            '<p class="v3c-l">' + v.lines.map(S.esc).join('<br>') + '</p>' +
-            '<div class="v3c-read">' + v.read.map(function (l) { return '<p>' + S.esc(l) + '</p>'; }).join('') + '</div></article>';
-        }).join('') + '</section>';
-      return head + cards;
+      return window.TAROT_SHEET.three(st.picks, vr);
     }
 
     /* 결제한 본문 끝에 붙는 한 단락 — 미라의 깊은 풀이.

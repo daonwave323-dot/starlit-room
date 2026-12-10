@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   var S = window.SL;
-  var FREE_ALL = true;   /* 유료 경계를 되살릴 때만 false 로 — 그때는 3·4행을 DOM에 싣지 않습니다 */
+  var FREE_ALL = false;  /* 2026-12-11 — 무료는 풀이 두 문장까지. 유료면 전부. */
 
   function esc(s) { return S ? S.esc(String(s == null ? '' : s)) : String(s == null ? '' : s); }
   function art(n) { return 'static/oracle/cards/' + (n < 10 ? '0' + n : n) + '.webp'; }
@@ -150,8 +150,9 @@
         poemBlock(c.verse.lines, '신탁시 · 네 행') +
         '<div class="o3-read">' +
           '<p class="o3-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나의 풀이</p>' +
-          c.verse.read.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
-          (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>오늘 할 한 가지는 유료</span></div>') +
+          '<p class="o3-read-p">' + esc((FREE_ALL ? c.verse.read : c.verse.read.slice(0, 2)).join(' ')) + '</p>' +
+          '<p class="o3-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
+          (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>여기까지가 두 문장입니다. 남은 풀이는 유료입니다.</span></div>') +
         '</div>';
     } else {
       var a = card(threeIds[0]), b = card(threeIds[1]), cc = card(threeIds[2]);
@@ -165,8 +166,9 @@
         }).join('') + '</div>' +
         '<div class="o3-read">' +
           '<p class="o3-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나가 세 장을 이어 읽으면</p>' +
-          chainRead(a, b, cc).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
-          (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>이어 읽기의 처방은 유료</span></div>') +
+          '<p class="o3-read-p">' + esc((FREE_ALL ? chainRead(a, b, cc) : chainRead(a, b, cc).slice(0, 2)).join(' ')) + '</p>' +
+          '<p class="o3-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
+          (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>여기까지가 두 문장입니다. 이어 읽기의 처방은 유료입니다.</span></div>') +
         '</div>';
     }
 

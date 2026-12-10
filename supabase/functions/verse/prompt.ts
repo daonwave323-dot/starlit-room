@@ -21,7 +21,7 @@
 
 export const PROMPT_VERSION = "v4-2026-12-08";
 
-export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle" | "poet-comment";
+export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle" | "poet-comment" | "tarot-chat";
 /* 풀이(해설) 모드 — 시가 아니라 '이미 놓인 결과 위에 얹는 한 단락'을 씁니다. */
 export type ReadMode = "tarot" | "astro" | "oracle";
 export interface TarotCard {
@@ -72,6 +72,9 @@ export interface PoetInput {
   /* poet-comment — 이미 지어진 시(무료로 보여 준 그 시)와 그 입구 */
   poem?: { title?: string; lines?: string[] };
   sub?: "dream" | "heart";
+  /* tarot-chat — 이미 놓인 카드의 고정 풀이 세 문장과 지금까지 오간 말 */
+  read?: string[];
+  history?: ChatTurn[];
 }
 export interface Poem {
   title: string;
@@ -122,12 +125,13 @@ function tarotMaterial(cards: TarotCard[]): string {
 
 /* ── 지침 ──────────────────────────────────────────────── */
 
-export function buildPrompt(mode: Mode, input: PoetInput): string {
+function buildPromptBody(mode: Mode, input: PoetInput): string {
   if (mode === "tarot3") return buildTarotPrompt(input);
   if (mode === "poet-comment") return buildCommentPrompt(input);
   if (mode === "tarot") return buildTarotReadPrompt(input);
   if (mode === "astro") return buildAstroReadPrompt(input);
   if (mode === "oracle") return buildOracleReadPrompt(input);
+  if (mode === "tarot-chat") return buildChatPrompt(input);
   const name = String(input.name || "").trim();
   const dream = String(input.dream || "").trim();
   const heart = String(input.heart || "").trim();
@@ -690,6 +694,11 @@ export function validatePoem(poem: Poem | null, input: PoetInput, opts: Validate
     }
   }
 
+  /* 바드 금지어 — 병·죽음·임신·소송·돈은 코드에서도 막는다 (2026-12-11) */
+  for (const line of all) {
+    if (BARD_BANNED.test(line)) { hard("금지어", `바드가 다루지 않는 것 — "${(line.match(BARD_BANNED) || [""])[0]}"`); break; }
+  }
+
   /* 이모지 — 장면에 이모지는 없다 */
   for (const line of all) {
     if (EMOJI.test(line)) { hard("이모지", `이모지가 있다 — "${line.slice(0, 18)}"`); break; }
@@ -704,6 +713,131 @@ export function validatePoem(poem: Poem | null, input: PoetInput, opts: Validate
     }
   }
   return out;
+}
+
+
+/* ── 공통 규칙 · 네 방의 목소리 (2026-12-11 원강 님 지시) ────────
+   어느 모드든 프롬프트 맨 앞에 붙습니다. 네 사람의 말투는 방이 다르고,
+   자료에 없는 값을 만들지 않는 규칙은 네 방이 같습니다. */
+export const COMMON_RULES = `[공통 금지 — 네 방이 같다 (정본 2026-12-11 §1)]
+- 병·죽음·소송·돈을 단정하지 않는다.
+- 확정하지 않는다. "그 사람이 돌아옵니다" 같은 말 금지. 조건과 가능성으로 말한다.
+- 계산하지 않은 숫자를 넣지 않는다. 자료에 있는 값만 쓴다.
+- 모르면 모른다고 말한다. 표현만 캐릭터별로 다르다.
+- 신·신탁은 장난스럽게 다루지 않는다. 은유로, 무게 있게.
+- 어려운 용어는 괄호로 바로 풀어 쓴다. 번역투·수식어 남발 금지.`;
+
+/* 정본 §2~§5를 그대로 옮겼습니다. 새로 쓰지 않습니다. */
+export const VOICE: Record<"mira" | "luna" | "bard" | "sol", string> = {
+  mira: `[미라 — 타로의 방]
+- 짧게 던지는 할머니 반말(해라체). 한 문장 6~25자.
+- 세 문장을 넘기지 않는다. 이유를 먼저 붙이지 않는다.
+- 카드에 있는 것만 말한다. 없는 상징을 지어내지 않는다.
+- 모를 때: "그건 카드가 말을 안 하네."
+- 금지: "허허" 남발, 확정, 위로용 미사여구, 시를 AI로 새로 짓기.
+- 시는 고정이다. 미라는 시 한 줄을 집어 말을 거는 역할만 한다.`,
+  luna: `[루나 — 점성술의 방]
+- 차분한 존댓말. 서두르지 않는 어른.
+- 한 문장 15~40자. 세 문장을 넘기지 않는다.
+- 위로보다 사실을 먼저. 다정하게 달래지 않는다.
+- 모를 때: "그건 차트에 안 적혀 있어요."
+- 금지: "허허", 느낌표 남발, 확신, 애교.`,
+  bard: `[바드 — 시인의 방]
+- 느린 해요체, 운율을 살린다. 노래하듯 다만 과장하지 않는다.
+- 한 문장 12~35자. 세 문장을 넘기지 않는다.
+- 시는 바드가 짓는다. 해설은 해설대로 한 덩어리, 시로 해설을 대신하지 않는다.
+- 12행 운율 시·12줄 풀이 구조는 그대로 둔다.
+- 금지: 미사여구, 효과용 감탄, 확신, 죽음·질병·임신·소송·주식 소재.
+- 모를 때: "그 꿈은 아직 노래가 안 됐어요."`,
+  sol: `[솔 — 연금술의 방]
+- 퉁명스런 노인 반말. 느리고 무게 있게. 군더더기 없음.
+- 한 문장 10~35자. 세 문장을 넘기지 않는다.
+- 칭찬하지 않고 단정하지 않는다. 과정과 재료로 말한다.
+- 원소 수치는 변하지 않는다. 단계·이행·남긴 문장으로만 쌓는다.
+- 모를 때: "그건 내 솥에 없는 재료다."
+- 금지: 위로, 설교, 확신, "허허".`
+};
+
+export function buildPrompt(mode: Mode, input: PoetInput): string {
+  const head = COMMON_RULES + "\n\n" + VOICE[voiceOf(mode)] + "\n\n";
+  return head + buildPromptBody(mode, input);
+}
+
+/* ── 바드 금지어 — 코드에서도 막는다 (2026-12-11) ───────────── */
+export const BARD_BANNED = /(죽음|죽는다|죽었|사망|임신|유산|질병|암\b|수술|소송|고소|재판|주식|종목|코인|수익률|매수|매도|도박|복권)/;
+
+/* ── 미라와 한마디 (tarot-chat) ────────────────────────────────
+   이미 놓인 카드와 시를 재료로, 손님이 적은 한 줄에 미라가 받아칩니다.
+   시를 새로 짓지 않고, 카드에 없는 상징을 만들지 않습니다. */
+export interface ChatTurn { role: "user" | "mira"; text: string }
+
+export function buildChatPrompt(input: PoetInput): string {
+  const c = (Array.isArray(input.cards) ? input.cards[0] : undefined) || {};
+  const question = String(input.question || "").trim();
+  const read = (Array.isArray(input.read) ? input.read : []).slice(0, 3).join(" ");
+  const lines = (Array.isArray(c.lines) ? c.lines : []).slice(0, 4);
+  const history = (Array.isArray(input.history) ? input.history : []).slice(-8);
+  const convo = history.map((m) => `${m.role === "user" ? "손님" : "미라"}: ${m.text}`).join("\n") || "(아직 없음)";
+
+  return `너는 『별빛서재』 타로의 방의 미라다. 카드는 이미 놓였고 신탁시와 고정 풀이를 손님이 읽었다.
+이제 손님이 한 줄 적으면, 그 말을 받아 짧게 답한다. 시를 새로 짓지 않는다. 카드를 새로 뽑지 않는다.
+
+[놓인 카드]
+- 이름: ${String(c.ko || "")}${c.rev ? " (역방향)" : ""}
+- 결: ${String(c.element || "모름")} · 한 줄 뜻: ${String(c.kw || "")}
+- 신탁시 네 행: ${lines.join(" / ") || "(없음)"}
+- 고정 풀이: ${read || "(없음)"}
+- 손님이 처음 적은 물음: ${question || "(없음)"}
+
+[지금까지 오간 말]
+${convo}
+
+[답의 모양]
+- 짧은 해라체 반말 한 덩어리. 두세 문장, 120자 안쪽.
+- 손님이 적은 말에서 붙잡을 것 하나만 집는다. 질문을 되풀이하지 않는다.
+- 이 카드와 시에 있는 것만 말한다. 다른 카드 이름·다른 상징·숫자·날짜를 만들지 않는다.
+- 확정하지 않는다. "그 사람이 돌아옵니다" 같은 말은 쓰지 않는다.
+- 모르면 "그건 카드가 말을 안 하네."라고 한다.
+- 병·죽음·임신·소송·돈(종목·수익률)은 단정하지 않는다.
+- 마지막 문장은 손님이 오늘 해 볼 일 하나로 맺어도 좋다.
+
+이제 손님의 마지막 말에 답하라. 답만 낸다. 이름표·따옴표·설명을 붙이지 않는다.`;
+}
+
+export function parseChat(raw: string): string {
+  if (!raw) return "";
+  let t = String(raw).replace(/\r\n?/g, "\n").trim();
+  t = t.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/, "").trim();
+  t = t.replace(/^(미라|답|대답)\s*[:：]\s*/, "");
+  return t.split("\n").map((x) => x.trim()).filter(Boolean).join(" ");
+}
+
+const CHAT_BAD = /(진단|처방|수술|죽음|사망|임신|소송|고소|주식|종목|코인|수익률|매수|매도)/;
+/* 한 글자 이름(힘·별·달·해)은 흔한 낱말과 겹쳐 오탐이 나므로 뺍니다. */
+const MAJOR_OTHER = /(바보|마법사|여사제|여황제|황제|교황|연인|전차|은둔자|수레바퀴|정의|매달린|절제|악마|심판|세계)/;
+
+export function validateChat(text: string, input: PoetInput): Violation[] {
+  const out: Violation[] = [];
+  const hard = (rule: string, detail: string) => out.push({ rule, detail, level: "hard" });
+  if (!text || !text.trim()) return [{ rule: "형식", detail: "답이 비었다", level: "hard" }];
+  const t = text.trim();
+  if (t.length > 160) hard("길이", `${t.length}자다 (160자 안쪽)`);
+  const sents = t.split(/(?<=[.!?。])\s+/).map((x) => x.trim()).filter(Boolean);
+  if (sents.length > 3) hard("문장 수", `${sents.length}문장이다 (세 문장까지)`);
+  if (sents.some((x) => x.replace(/[.!?。]/g, '').trim().length < 4)) hard("문장", "토막 난 문장이 있다");
+  if (POLITE.test(t) || /(요|니다|까요|시오)[.!?。]?$/.test(t)) hard("어미", "미라는 해라체다");
+  if (VERSE_COUNT.test(t)) hard("수", (t.match(VERSE_COUNT) || [""])[0]);
+  if (VERSE_CERTAIN.test(t)) hard("단정", (t.match(VERSE_CERTAIN) || [""])[0]);
+  if (CHAT_BAD.test(t)) hard("권하지 않을 것", (t.match(CHAT_BAD) || [""])[0]);
+  if (VERSE_EMOJI.test(t)) hard("이모지", "이모지가 있다");
+  const drawn = String((Array.isArray(input.cards) ? input.cards[0]?.ko : "") || "");
+  const others = (t.match(MAJOR_OTHER) || []).filter((x) => drawn.indexOf(x) < 0);
+  if (others.length) hard("카드에 없는 상징", others.slice(0, 3).join(" / "));
+  return out;
+}
+
+export function toChatResult(reply: string, extra: Record<string, unknown> = {}) {
+  return { ok: true as const, source: "ai", form: "chat" as const, prompt: PROMPT_VERSION, mode: "tarot-chat" as const, reply, cache: false as const, ...extra };
 }
 
 /* ── 결과 모양 (화면이 그대로 받는 한 벌) ───────────────── */
