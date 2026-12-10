@@ -99,8 +99,15 @@
     return '<div class="o3-poem">' +
       '<p class="o3-poem-k">' + esc(label) + '</p>' +
       rows +
-      (FREE_ALL ? '' : '<p class="free-note">1·2행까지 무료 · 3·4행과 풀이는 유료</p>') +
+      (FREE_ALL ? '' : '<p class="free-note">시 네 행은 무료 · 풀이는 두 문장까지</p>') +
       '</div>';
+  }
+
+  /* 무료는 두 문장까지 — 문장 중간에서 자르지 않습니다 (2026-12-11). */
+  function cut2(t) {
+    var s = String(t || '').replace(/\s+/g, ' ').trim();
+    var p = s.match(/[^.!?]+[.!?]/g) || (s ? [s] : []);
+    return p.slice(0, 2).join(' ').trim();
   }
 
   function spreadHTML(ids) {
@@ -150,7 +157,7 @@
         poemBlock(c.verse.lines, '신탁시 · 네 행') +
         '<div class="o3-read">' +
           '<p class="o3-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나의 풀이</p>' +
-          '<p class="o3-read-p">' + esc((FREE_ALL ? c.verse.read : c.verse.read.slice(0, 2)).join(' ')) + '</p>' +
+          '<p class="o3-read-p">' + esc((FREE_ALL ? c.verse.read.join(' ') : cut2(c.verse.read.join(' ')))) + '</p>' +
           '<p class="o3-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
           (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>여기까지가 두 문장입니다. 남은 풀이는 유료입니다.</span></div>') +
         '</div>';
@@ -166,7 +173,7 @@
         }).join('') + '</div>' +
         '<div class="o3-read">' +
           '<p class="o3-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나가 세 장을 이어 읽으면</p>' +
-          '<p class="o3-read-p">' + esc((FREE_ALL ? chainRead(a, b, cc) : chainRead(a, b, cc).slice(0, 2)).join(' ')) + '</p>' +
+          '<p class="o3-read-p">' + esc((FREE_ALL ? chainRead(a, b, cc).join(' ') : cut2(chainRead(a, b, cc).join(' '))) ) + '</p>' +
           '<p class="o3-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
           (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>여기까지가 두 문장입니다. 이어 읽기의 처방은 유료입니다.</span></div>') +
         '</div>';

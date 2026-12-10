@@ -26,6 +26,12 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 앞에서부터 n문장만 남깁니다(문장 중간에서 자르지 않음). */
+  function cutSentences(text, n) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    var parts = t.match(/[^.!?]+[.!?]/g) || (t ? [t] : []);
+    return parts.slice(0, n).join(' ').trim();
+  }
   function won(n) { return S.won ? S.won(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
   var FREE_TURNS = 3;      /* 무료로 미라가 받아 주는 마디 수 */
@@ -76,7 +82,7 @@
     var tail = read[1] || '';
     var opener = line ? '‘' + line + '’' : '';
     var head = opener ? opener + ' — 이 줄에서 손이 멈췄다.' : '카드가 놓였다.';
-    return head + (tail ? ' ' + tail : '') + ' 네 쪽은 어떤가. 한 줄만 적어라.';
+    return head + (tail ? ' ' + tail : '');
   }
 
   function fallback(kind) {
@@ -119,7 +125,7 @@
     var paid = isPaid(prod.id);
     /* 무료 미리보기는 정확히 두 문장(2026-12-11 지시). 문장 중간에서 자르지 않습니다.
        셋째 문장('오늘 할 한 가지')부터는 삯을 낸 손님에게만 폅니다. */
-    var body = [read[0], read[1]].filter(Boolean).join(' ');
+    var body = paid ? read.slice(0, 2).filter(Boolean).join(' ') : cutSentences(read.filter(Boolean).join(' '), 2);
     var today = paid ? (read[2] || '') : '';
     var todayLock = !paid && read[2];
     var art = c.art || ('assets/img/tarot-art/' + id + '.jpg');
@@ -156,7 +162,7 @@
     var prod = productOf('three');
     var paid = isPaid(prod.id);
     var combo = (vr.read || []);
-    var comboBody = paid ? combo.join(' ') : combo.slice(0, 2).join(' ');
+    var comboBody = paid ? combo.join(' ') : cutSentences(combo.join(' '), 2);
     var cards = picks.map(function (pk, i) {
       var v = verseOf(pk.card.id) || { lines: [], read: [] };
       return '<article class="ts-card">' +
@@ -307,11 +313,9 @@
       } else {
         var code = (r && r.code) || 'unknown';
         st.msgs.push({ who: 'mira', text: fallback(code), fallback: 1 });
-        if (msg) {
+        if (msg && code === 'quota') {
           msg.hidden = false;
-          msg.textContent = code === 'quota'
-            ? '오늘 미라가 받아 줄 수 있는 말이 다 떨어졌습니다. 풀이는 위에 그대로 있습니다.'
-            : '서버가 막혀 대신 놓은 문장입니다. 위의 고정 풀이는 그대로 있습니다.';
+          msg.textContent = '오늘 미라가 받아 줄 수 있는 말이 다 떨어졌습니다. 풀이는 위에 그대로 있습니다.';
         }
         if (code === 'turns') st.done = true;
       }
