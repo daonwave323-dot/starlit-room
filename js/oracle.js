@@ -115,7 +115,8 @@
         '</div>' +
         '<div class="orc-read">' +
           '<p class="orc-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나의 풀이</p>' +
-          v.read.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+          '<p class="orc-read-p">' + esc((v.read || []).join(' ')) + '</p>' +
+          '<p class="orc-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
         '</div>';
     }
 

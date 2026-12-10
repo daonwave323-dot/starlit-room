@@ -183,3 +183,23 @@
   .rpt-pt tbody th,.rpt-pt tbody td{font-size:12px}
   .rpt-pt tbody td:nth-child(3){font-size:11.4px}
 }
+
+/* ── 점성술의 방 — 2026-12-11 골격 개편으로 새로 붙은 칸 ────────────
+   기존 색·글꼴·여백 값만 씁니다. 새 색·그라데이션·아이콘 없음. */
+.rpt-body{margin-top:4px}
+.rpt-body .rpt-p:first-child{margin-top:0}
+.rpt-next{margin-top:22px;padding-top:17px;border-top:1px solid rgba(201,183,138,.26)}
+.rpt-next-t{margin-top:7px;font-size:12.4px;line-height:1.9;color:var(--sage);word-break:keep-all}
+.rpt-next-l{margin-top:11px;font-size:11.6px;line-height:2;color:var(--ink);word-break:keep-all}
+.rpt-next-l a{color:var(--gold-d);text-decoration:none;border-bottom:1px solid rgba(201,183,138,.45)}
+.rpt-next-l i{margin:0 6px;font-style:normal;color:var(--muted)}
+.rpt-next-deep{margin-top:10px}
+.rpt-gloss{margin-top:20px;padding-top:14px;border-top:1px solid rgba(201,183,138,.22)}
+.rpt-gloss p{font-size:10.4px;line-height:1.85;color:var(--muted);word-break:keep-all}
+.rpt-gloss p+p{margin-top:4px}
+.rpt-src{margin-top:8px;font-size:9.6px;line-height:1.7;color:var(--muted);letter-spacing:.01em}
+@media (min-width:600px){
+  .rpt-next-t{font-size:13.2px}
+  .rpt-next-l{font-size:12.2px}
+  .rpt-gloss p{font-size:11.2px}
+}

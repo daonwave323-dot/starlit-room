@@ -80,3 +80,9 @@
 
   .orc-card{width:320px}
 }
+
+/* 2026-12-11 — 풀이는 한 덩어리, 출처 한 줄. 새 색 없이 기존 글자 규칙만 씁니다. */
+.orc-read-p{margin-top:6px;font-size:13px;line-height:1.9;color:inherit;word-break:keep-all}
+.orc-src{margin-top:6px;font-size:9.5px;letter-spacing:.02em;opacity:.7}
+.o3-read-p{margin-top:6px;font-size:13px;line-height:1.9;word-break:keep-all}
+.o3-src{margin-top:6px;font-size:9.5px;letter-spacing:.02em;opacity:.7}

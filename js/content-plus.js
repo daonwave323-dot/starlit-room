@@ -682,7 +682,27 @@
     }).join('');
   }
 
+  /* 무료 미리보기 — 2026-12-11 원강 님 지시로 '정확했 두 문장'으로 통일했습니다.
+     문장 중간에서 자르지 않고(… 없음), 마침표·물음표 뒤에서만 끊습니다.
+     네 방(시인의 방·점성술· 타로·연금술)이 모두 이 함수를 씁니다. */
+  function splitSent(text) {
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!s) return [];
+    var out = [], buf = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      buf += c;
+      if (c === '.' || c === '?' || c === '!') {
+        var nx = s.charAt(i + 1);
+        if (!nx || nx === ' ') { out.push(buf.trim()); buf = ''; }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
   function preview(items, lines) {
+    var need = Math.max(1, lines || 2);
     var out = [];
     function dup(t) {
       for (var k = 0; k < out.length; k++) {
@@ -693,11 +713,14 @@
       }
       return false;
     }
-    for (var i = 0; i < items.length && out.length < lines; i++) {
-      for (var j = 0; j < items[i].paras.length && out.length < lines; j++) {
-        var t = items[i].paras[j];
-        if (dup(t)) continue;
-        out.push(t.length > 66 ? t.slice(0, 64) + '…' : t);
+    for (var i = 0; i < items.length && out.length < need; i++) {
+      var paras = (items[i] && items[i].paras) || [];
+      for (var j = 0; j < paras.length && out.length < need; j++) {
+        var ss = splitSent(paras[j]);
+        for (var x = 0; x < ss.length && out.length < need; x++) {
+          if (dup(ss[x])) continue;
+          out.push(ss[x]);
+        }
       }
     }
     return out;

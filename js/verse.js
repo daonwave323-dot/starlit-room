@@ -55,23 +55,15 @@
 
     if (!v) { main.innerHTML = '<p>시 데이터를 찾지 못했습니다.</p>'; return; }
 
-    /* 네 줄은 가로 구분선 없이 한 덩어리로. 풀이도 그 아래 같은 결로 잇습니다. */
-    var verse = '<p class="vs-lines">' + v.lines.map(esc).join('<br>') + '</p>';
-    var read = v.read.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
-    var art = c.art || 'assets/img/tarot-art/16-maj_XVI.jpg';
-
+    /* 2026-12-11 — 결과지 골격을 js/tarot-sheet.js 한 벌로 모았습니다.
+       방 이름 → 제목 → 핵심 한 줄 → 본문 한 덩어리 → 오늘 할 한 가지 → 다음에 볼 것
+       → 미라와 한마디 → 질문 칸 → 용어. 시와 이름·부제는 이 파일의 값을 그대로 넘깁니다. */
+    if (!window.TAROT_SHEET) {
+      main.innerHTML = '<p>결과지를 그리지 못했습니다. 잠시 뒤 다시 열어 보세요.</p>';
+      return;
+    }
     main.innerHTML = '<div class="st-scr"><div class="op-page vs">' +
-      '<p class="vs-k">TAROT · 타로의 방</p>' +
-      '<h1 class="vs-t">' + esc(v.ko) + ', <em>' + esc(v.sub) + '</em></h1>' +
-      '<p class="vs-lead">미라가 이 카드에 붙여 둔 신탁시입니다. 네 줄이 끊기지 않고 한 덩어리로 이어집니다.</p>' +
-      '<div class="vs-card"><img src="' + esc(art) + '" alt="' + esc(v.ko) + ' 카드"></div>' +
-      '<div class="vs-head"><p class="vs-name">' + esc(v.ko) + '<small>' + esc(v.sub) + '</small></p>' +
-        '<span class="vs-free">정방향 · 시와 풀이 무료</span></div>' +
-      '<div class="vs-verse"><p class="o3-poem-k" style="margin-bottom:9px">신탁시 · 미라가 전하는 시</p>' +
-        verse +
-        '<p class="vs-by">미라의 풀이</p>' +
-        '<div class="vs-read">' + read + '</div></div>' +
-      '<p class="vs-note">시와 풀이는 무료입니다. 카드별 심화 해설만 유료입니다.</p>' +
+      window.TAROT_SHEET.one(KEY, { kind: 'one' }) +
       '<button class="o3-btn sub" type="button" data-vs-back>서재로 돌아가기</button>' +
       '</div></div>';
 

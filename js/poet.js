@@ -1,37 +1,30 @@
 /* =========================================================
-   별빛 서재 · 시인의 방 — 바드가 시를 짓는 화면 (2026-12-08)
+   별빛 서재 · 시인의 방 — 바드가 시를 짓는 화면 (2026-12-11 전면 개편)
    ─────────────────────────────────────────────────────────────
-   방은 하나, 입구는 둘입니다. 2026-12-08 무아 님 지적
-   ("둘이 똑같이 나오는 것 같은데") 뒤로 두 입구는 재료부터 다릅니다.
-     · 꿈으로 짓기  — 이름(선택) + 간밤의 꿈.
-       꿈에서 고른 장면 셋이 시의 재료입니다. 시의 중심 사물은 첫 장면.
-     · 마음으로 짓기 — 이름(선택) + 마음에 걸리는 일 + 기억나는 사물.
-       시의 사물은 사물 칸의 첫 낱말, 마음 한 줄의 낱말 하나가 앞 두 행에 삽니다.
-   엔진은 generate(mode, input) 하나이고, 재료는 data/poet-modes.js 두 벌입니다.
+   말투 정본: work/guides/별빛서재-문지기-말투-정본-20261211.md 5장(바드).
+     느린 해요체 · 운율 · 한 문장 12~35자 · 미사여구와 확신 없음.
+     12/08까지 쓰던 해라체 조각과 짧은 결과값은 전부 걷어냈습니다.
 
-   ── 실제 서비스로 넘어갈 때 ─────────────────────────────
-   지금은 data/poet-modes.js 의 조각을 골라 잇습니다(서버 없음, 원가 0).
-   제미나이를 붙일 때는 generate() 의 본문만 바꿉니다 —
-   window.POET_GEN.generate(mode, input) 의 반환 모양을 그대로 두고
-   poem{title, lines[]} · concl · scenes[{name, noun, mean}] · mind[] ·
-   lean · object · today 를 채우면 화면은 손대지 않아도 됩니다.
-   실패는 { ok:false } 로 돌려주면 화면이 '다시 짓기' 카드를 세웁니다.
+   ── 결과지 골격 (네 방 공통) ────────────────────────────
+     ① 방 이름 ② 이번 회차 제목 ③ 핵심 한 줄
+     ④ 본문 한 덩어리(시 12행 + 풀이 12문장) ⑤ 오늘 해 볼 한 가지
+     ⑥ 다음에 볼 것 → 용어 2~3줄 → 출처 한 줄.
+   접기·단계 넘김 없이 한 번에 보입니다.
 
-   ── 화면 골격 ───────────────────────────────────────────
-   결과는 연금술의 방 리포트와 같은 한 벌입니다(css/elements.css 의 alc-*).
-     ① 방 주인 이름표 + 제목 → ② 결론 한 줄(큰 글자) → ③ 시의 뼈대 눈금
-     → ④ 모드별 섹션(꿈: 장면 셋 / 마음: 마음의 결) → ⑤ 시 → ⑥ 오늘 할 일
-     → ⑦ 다시 짓기
+   ── 무료 경계 (2026-12-11 원강 님 지시) ────────────────
+     무료는 풀이 본문 정확히 두 문장입니다(문장 단위로 자름, 코드에서 자름).
+     시는 시 몫의 경계 그대로 — 제목과 앞 세 행. 그림은 손대지 않습니다.
+     유료는 시 12행 + 풀이 12문장 + 오늘 해 볼 한 가지입니다.
+     풀이의 남은 문장은 결제 전 DOM에 넣지 않습니다.
 
-   ── 무료 경계 ───────────────────────────────────────────
-   결과는 끝까지 계산해 둔 뒤 앞부분만 화면에 싣습니다.
-   무료는 제목과 앞 세 행까지. 잠금 뒤 본문은 HTML/DOM에 넣지 않습니다.
-   잠금 자리에는 흐린 자리표시(글자가 아닌 막대)와 목차만 둡니다.
+   ── 실패 ──────────────────────────────────────────────
+     서버(엣지펑션 verse)가 막혀도 이 화면은 비지 않습니다. 정해진 시는
+     서버 없이 이 기기에서 조립하고, 꿈에서 사물을 못 건지면 대체 문구를
+     세웁니다: "그 꿈은 아직 노래가 안 됐어요."
 
-   ── 말투 ───────────────────────────────────────────────
-   work/starlit-voices/별빛서재-캐릭터-말투-지침서-v1.pdf 바드 항목.
-   해라체 · 은유 하나 · 수 없음 · 단정 없음.
-   한 편에 '~다' 종결은 하나까지, 이웃한 행의 어미는 겹치지 않게 — choose() 가 지킵니다.
+   ── 엔진 ──────────────────────────────────────────────
+     generate(mode, input) 하나. 재료는 data/poet-modes.js 두 벌.
+     poem{title, lines[12]} · read[[단락]] · concl · today · object.
    ========================================================= */
 (function () {
   'use strict';
@@ -41,18 +34,21 @@
   var DL = window.POET_DREAM || {};
   var HL = window.POET_HEART || {};
   var PRODUCT = 'poet';
+  var FREE_POEM = 3;      /* 무료로 보이는 시 행 수 — 시 몫의 경계 그대로 */
+  var FREE_READ = 2;      /* 무료로 보이는 풀이 문장 수 — 정확히 두 줄 */
+
   var MODES = {
     dream: {
       ko: '꿈으로 짓기',
       sub: '간밤의 꿈 → 장면 셋 + 시',
-      h1: '간밤의 꿈을 시로 짓는다',
-      lead: '어젯밤 꿈을 그대로 적어라. 바드가 꿈에서 장면 셋을 골라 그 꿈으로 시를 짓는다.'
+      h1: '간밤의 꿈을 시로 지어요',
+      lead: '어젯밤에 본 꿈을 그대로 적어 주세요. 바드가 꿈에서 장면 셋을 골라 시로 옮겨요.'
     },
     heart: {
       ko: '마음으로 짓기',
       sub: '마음에 걸리는 일 → 시 한 편',
-      h1: '마음에 걸리는 일을 시로 짓는다',
-      lead: '요즘 자꾸 생각나는 일 한 줄과 눈에 남은 사물을 적어라. 바드가 그것으로 시를 짓는다.'
+      h1: '마음에 걸리는 일을 시로 지어요',
+      lead: '요즘 자꾸 생각나는 일 한 줄과 눈에 남은 사물을 적어 주세요. 바드가 그것으로 시를 지어요.'
     }
   };
 
@@ -80,14 +76,6 @@
     var x = (seed ^ Math.imul(k | 0, 2654435761)) >>> 0;
     return arr[x % arr.length];
   }
-  function order(arr, seed) {
-    var a = (arr || []).slice(), x = seed || 7;
-    for (var i = a.length - 1; i > 0; i--) {
-      x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
-      var j = x % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
 
   /* ── 받침 · 조사 ───────────────────────────────────────── */
   function hasJong(w) {
@@ -97,7 +85,6 @@
     if (c < 0xAC00 || c > 0xD7A3) return false;
     return (c - 0xAC00) % 28 !== 0;
   }
-  function vocative(name) { return hasJong(name) ? '아' : '야'; }
   /* {o|이가} 처럼 적으면 받침을 보고 조사를 붙입니다. */
   function josa(w, pair) {
     var t = String(w || '').trim();
@@ -110,7 +97,7 @@
     return t;
   }
   function fillLine(tpl, vars) {
-    return String(tpl || '').replace(/\{(o|h)\|?([가-힣]{2})?\}/g, function (m, key, pair) {
+    return String(tpl || '').replace(/\{([a-z0-9]+)(?:\|([가-힣]{2}))?\}/g, function (m, key, pair) {
       var w = (vars || {})[key] || '';
       if (!w) return '';
       return pair ? josa(w, pair) : w;
@@ -118,47 +105,51 @@
   }
   function ready(tpl, vars) {
     if (!tpl) return false;
-    if (/\{o/.test(tpl) && !(vars || {}).o) return false;
-    if (/\{h/.test(tpl) && !(vars || {}).h) return false;
+    var re = /\{([a-z0-9]+)(?:\|[가-힣]{2})?\}/g, m;
+    while ((m = re.exec(String(tpl)))) { if (!(vars || {})[m[1]]) return false; }
+    return true;
+  }
+  function readyAll(list, vars) {
+    if (!list || !list.length) return false;
+    for (var i = 0; i < list.length; i++) if (!ready(list[i], vars)) return false;
     return true;
   }
 
   /* ── 어미 결 — 이웃한 행이 같은 어미로 끝나지 않게 ──────── */
   var ENDS = [
-    [/련다$/, 'L'], [/리라$/, 'M'], [/더라$/, 'T'], [/더군$/, 'T'],
-    [/으라$/, 'U'], [/어라$/, 'R'], [/거라$/, 'R'], [/하라$/, 'R'], [/마라$/, 'R'], [/다오$/, 'R'],
-    [/구나$/, 'G'], [/느냐$/, 'Q'], [/냐$/, 'Q'], [/까$/, 'K'], [/네$/, 'N'], [/지$/, 'J'],
-    [/거든$/, 'E'], [/는데$/, 'H'], [/도록$/, 'H'], [/게$/, 'GE'], [/어$/, 'Y'], [/아$/, 'Y'],
-    [/다$/, 'D'], [/라$/, 'RA'], [/니$/, 'NI']
+    [/했어요$/, 'Y1'], [/있어요$/, 'Y2'], [/돼요$/, 'Y3'], [/나요$/, 'Y4'],
+    [/어요$/, 'Y5'], [/아요$/, 'Y5'], [/예요$/, 'Y6'], [/네요$/, 'Y7'], [/지요$/, 'Y8'],
+    [/려요$/, 'Y9'], [/겨요$/, 'Y9'], [/켜요$/, 'Y9'], [/워요$/, 'Y9'], [/와요$/, 'Y9'],
+    [/요$/, 'Y']
   ];
   function endKind(line) {
-    var t = String(line || '').trim().replace(/[.!?…"'"'”’),\]]+$/, '').trim();
+    var t = String(line || '').trim().replace(/[.!?…"'”’),]+$/, '').trim();
     if (!t) return 'S';
     var parts = t.split(/\s+/), w = parts[parts.length - 1] || '';
     for (var i = 0; i < ENDS.length; i++) if (ENDS[i][0].test(w)) return ENDS[i][1];
     return 'S';
   }
+  /* 같은 행을 다시 쓰지 않고, 이웃한 두 행의 끝소리가 겹치지 않게 고릅니다. */
   function choose(list, seed, k, st, used, vars) {
     var all = (list || []).slice();
     var pool = all.filter(function (l) { return l && ready(l, vars) && (!used || !used[l]); });
     if (!pool.length) pool = all.filter(function (l) { return l && ready(l, vars); });
     if (!pool.length) return '';
-    var ok = pool.filter(function (l) {
-      var t = endKind(l);
-      return t !== st.prev && !(t === 'D' && st.d > 0);
-    });
-    if (!ok.length) ok = pool.filter(function (l) { return endKind(l) !== st.prev; });
+    var ok = pool.filter(function (l) { return endKind(l) !== st.prev; });
     if (!ok.length) ok = pool.slice();
     var line = pick(ok, seed, k);
-    var t = endKind(line);
+    st.prev = endKind(line);
     if (used) used[line] = 1;
-    st.prev = t;
-    if (t === 'D') st.d += 1;
     return line;
   }
   function pickReady(list, seed, k, vars) {
     var pool = (list || []).filter(function (l) { return ready(l, vars); });
     return pick(pool.length ? pool : (list || []), seed, k);
+  }
+  /* 풀이 단락 — 한 단락 안 문장이 모두 채워질 때만 고릅니다 */
+  function pickPara(paras, seed, k, vars) {
+    var pool = (paras || []).filter(function (v) { return readyAll(v, vars); });
+    return pick(pool.length ? pool : (paras || []), seed, k) || [];
   }
 
   /* ── 손님이 적은 글에서 낱말 건지기 ────────────────────── */
@@ -175,11 +166,11 @@
     '누가': 1, '하는': 1, '있는': 1, '없는': 1, '같은': 1, '라는': 1, '이라는': 1, '이런': 1, '그런': 1,
     '저런': 1, '모른다': 1, '모르겠다': 1, '싶다': 1, '같다': 1, '있다': 1, '없다': 1, '하다': 1,
     '한다': 1, '했다': 1, '된다': 1, '됐다': 1, '이다': 1, '아니다': 1, '때문': 1, '정도': 1,
-    /* 형용사 꼴 — 사물로 세우면 시가 이상해집니다 */
     '하얀': 1, '검은': 1, '붉은': 1, '푸른': 1, '까만': 1, '누런': 1, '큰': 1, '작은': 1, '많은': 1,
     '적은': 1, '다른': 1, '어린': 1, '늙은': 1, '예쁜': 1, '슬픈': 1, '기쁜': 1, '무서운': 1,
     '이상한': 1, '조용한': 1, '조그만': 1, '헌': 1, '옛': 1, '첫': 1, '무슨': 1, '몇': 1, '온갖': 1,
-    '혼자': 1, '서로': 1, '아까': 1, '방금': 1, '이미': 1, '거의': 1, '아마': 1, '꼭': 1, '늘': 1
+    '혼자': 1, '서로': 1, '아까': 1, '방금': 1, '이미': 1, '거의': 1, '아마': 1, '꼭': 1, '늘': 1,
+    '아무것': 1, '아무것도': 1, '생각': 1, '기분': 1, '진짜로': 1
   };
   /* 한 글자 사물 — 꿈 글에서 흔히 나오는 것만 받습니다 */
   var ONE = {
@@ -192,8 +183,10 @@
   };
   /* 꿈 어휘는 마음 모드에 들이지 않습니다 */
   var DREAMWORD = { '꿈': 1, '간밤': 1, '잠': 1, '꿈속': 1 };
+  /* 바드가 다루지 않는 갈래 — 죽음·질병·임신·소송·주식 (정본 5장 금지) */
+  var BANNED = /(죽|사망|장례|무덤|유령|임신|출산|낙태|질병|병원|수술|암|소송|고소|재판|감옥|주식|종목|코인|수익률|매수|매도|도박|복권)/;
   var SUF = /(에서는|에게서|한테서|에서|에게|한테|으로|부터|까지|이라고|라고|이라는|라는|보다|처럼|하고|이랑|라도|이란|을|를|이|가|은|는|도|만|에|의|와|과|로|께|랑)$/;
-  var VERBTAIL = /(다|요|죠|까|니|면|며|고|서|지|해|돼|봐|줘|와|워|어|여|네|래|냐|져|쳐|겨|려|러|키|히|데|한|던|준|난|린|긴)$/;
+  var VERBTAIL = /(다|요|죠|까|니|면|며|고|서|지|해|돼|봐|줘|와|워|어|아|여|네|래|냐|져|쳐|겨|려|러|키|히|데|한|던|준|난|린|긴)$/;
 
   function nounsIn(text) {
     var out = [], seen = {};
@@ -201,7 +194,7 @@
       var t = String(raw || '').trim();
       if (t.length < 2) return;
       var w = t.replace(SUF, '');
-      if (!w) return;
+      if (!w || BANNED.test(w)) return;
       if (STOP[w] || DREAMWORD[w]) return;
       if (w.length < 2) { if (!ONE[w]) return; }
       else if (VERBTAIL.test(w) || (w.length >= 3 && /게$/.test(w))) return;
@@ -210,15 +203,13 @@
     });
     return out;
   }
-  /* 꿈 글에서 사물을 못 건졌을 때만 — 마음 모드와 달리 1~2글자도 받습니다 */
   function dreamNouns(text) {
     var out = [], seen = {};
     String(text || '').split(/[^가-힣]+/).forEach(function (raw) {
       var t = String(raw || '').trim();
       if (t.length < 1) return;
       var w = t.length === 1 ? t : t.replace(SUF, '');
-      if (!w) return;
-      if (STOP[w] || w === '꿈' || w === '간밤') return;
+      if (!w || w === '꿈' || w === '간밤' || STOP[w] || w.indexOf('아무') === 0 || BANNED.test(w)) return;
       if (w.length < 2) { if (!ONE[w]) return; }
       else if (VERBTAIL.test(w) || (w.length >= 3 && /게$/.test(w))) return;
       if (seen[w]) return;
@@ -241,23 +232,9 @@
     if (!t) t = String(it.title || '').replace(/\s*꿈$/, '').trim();
     return t;
   }
-  function firstSentenceMean(sym) {
-    var t = String(sym || '').trim();
-    if (!t) return '';
-    var m = t.match(/^.*?[.!?](?=\s|$)/);
-    var s = m ? m[0] : t;
-    var cut = s.match(/(?:다면|라면|면),\s*/);
-    if (cut) s = s.slice(cut.index + cut[0].length);
-    s = s.replace(/이에요\.?$/, '이다.').replace(/예요\.?$/, '이다.').replace(/에요\.?$/, '이다.');
-    return s.trim();
-  }
-  /* 시가 곁들여 고를 때는 방이 다루지 않기로 한 갈래를 빼 둡니다
-     (rooms.js '다루지 않음' — 죽음 · 질병 · 임신 · 소송) */
   var NOFILL = { dead: 1, grave: 1, funeral: 1, ghost: 1, birth: 1, war: 1, accident: 1, prison: 1 };
   function allItems() { return (window.DREAMS && window.DREAMS.items) || []; }
   function normText(s) { return String(s || '').replace(/[^가-힣]/g, ''); }
-  /* 사전 태그는 넓게 걸립니다('따라왔다'를 '따다'로). 시의 장면은
-     꿈 글에 이름이나 두 글자 이상 태그가 실제로 있는 소재만 세웁니다. */
   var PART = /(에서는|에게서|한테서|에서|에게|한테|으로|부터|까지|이라고|라고|이라는|라는|보다|처럼|하고|이랑|라도|이란|을|를|이|가|은|는|도|만|에|의|와|과|로|께|랑)$/;
   function bare(w) { return String(w || '').replace(PART, ''); }
   function strongHit(it, flat, toks) {
@@ -265,7 +242,6 @@
     var nm = sceneNoun(it);
     if (!nm) return false;
     if (nm.length >= 2) return flat.indexOf(normText(nm)) >= 0;
-    /* 한 글자 사물은 낱말에서 조사를 떼어 낸 꼴이 같을 때만 — '비어'를 '비'로 읽지 않게 */
     for (var i = 0; i < toks.length; i++) if (bare(toks[i]) === nm) return true;
     return false;
   }
@@ -274,7 +250,7 @@
     var toks = String(dreamText || '').split(/[^가-힣]+/).filter(function (w) { return w.length > 0; });
     function push(sc) {
       if (!sc || !sc.noun || used[sc.noun] || out.length >= 3) return;
-      /* 이미 선 장면에 들어 있는 낱말이면 따로 세우지 않습니다 — '낯선 사람'과 '사람' */
+      if (BANNED.test(sc.noun)) return;
       for (var i = 0; i < out.length; i++) {
         var a = out[i].noun, b = sc.noun;
         if (a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return;
@@ -286,22 +262,15 @@
     hits.forEach(function (h) {
       if (!strongHit(h.item, flat, toks)) return;
       var it = h.item;
-      push({ name: it.title || it.name, noun: sceneNoun(it), mean: firstSentenceMean(it.symbol),
-        kind: 'dict', cat: it.cat, eased: false });
+      push({ name: it.title || it.name, noun: sceneNoun(it), cat: it.cat });
     });
     if (out.length < 3) {
-      dreamNouns(dreamText).forEach(function (w) {
-        push({ name: w, noun: w, mean: '', kind: 'word', cat: '', eased: false });
-      });
+      dreamNouns(dreamText).forEach(function (w) { push({ name: w, noun: w, cat: '' }); });
     }
     if (out.length && out.length < 3) {
-      /* 모자란 장면은 같은 갈래에서 곁들입니다. 꿈 글의 사물과 태그가 닿는 소재를 먼저. */
       var cat = out[0].cat || (hits[0] && hits[0].item.cat) || '';
       var keys = [out[0].noun].concat(dreamNouns(dreamText));
-      var pool = allItems().filter(function (it) {
-        if (NOFILL[it.id]) return false;
-        return !cat || it.cat === cat;
-      });
+      var pool = allItems().filter(function (it) { return !NOFILL[it.id] && (!cat || it.cat === cat); });
       var ranked = pool.map(function (it) {
         var sc = 0;
         (it.tags || []).forEach(function (t) {
@@ -315,20 +284,16 @@
       ranked.forEach(function (x) {
         var it = x.it;
         if (it.cat !== (cat || it.cat)) return;
-        push({ name: it.title || it.name, noun: sceneNoun(it), mean: firstSentenceMean(it.symbol),
-          kind: 'dict', cat: it.cat, eased: true });
+        push({ name: it.title || it.name, noun: sceneNoun(it), cat: it.cat });
       });
     }
     return out;
   }
 
-  /* ── 생성기 (한 함수) ────────────────────────────────────
-     실제 서비스에서는 이 함수 안에서 제미나이를 부릅니다.
-     반환 모양만 지키면 화면은 그대로 씁니다. */
+  /* ── 생성기 (한 함수) ──────────────────────────────────── */
   function generate(mode, input) {
     input = input || {};
-    if (window.__POET_FAIL_ONCE) { window.__POET_FAIL_ONCE = false; return { ok: false }; }
-    /* 씨앗은 그 모드가 실제로 쓰는 칸만 — 숨은 칸의 글이 시를 흔들지 않게 */
+    if (window.__POET_FAIL_ONCE) { window.__POET_FAIL_ONCE = false; return { ok: false, code: 'retry' }; }
     var seedStr = mode === 'dream'
       ? ['dream', input.name, input.dream].join('|')
       : ['heart', input.name, input.heart, input.keys].join('|');
@@ -340,77 +305,106 @@
     return res;
   }
 
-  /* 꿈으로 짓기 — 장면 셋이 재료입니다. 여는 두 행 → 장면마다 한 연 →
-     돌아서는 행 → 후렴 → 손님에게 거는 말 → 후렴. */
+  /* 꿈으로 짓기 — 여는 두 행 → 장면 셋(두 행씩) → 돌아서는 행 →
+     후렴 → 손님에게 거는 말 → 후렴. 늘 12행입니다. */
   function genDream(seed, input) {
     var text = String(input.dream || '');
-    var name = String(input.name || '').trim();
     var scenes = takeScenes(text, seed);
-    var res = { ok: true, mode: 'dream', keys: [], scenes: scenes, object: '', poem: null, mind: [] };
-    if (!scenes.length) return res;
+    if (!bannedFree(text)) {
+      return { ok: false, code: 'off_topic' };
+    }
+    if (!scenes.length) {
+      return { ok: false, code: 'no_scene' };
+    }
     var L = DL;
-    var vars = { o: scenes[0].noun, h: '' };
-    var st = { prev: '', d: 0 }, used = {}, lines = [];
+    var first = scenes[0].noun;
+    var vars = { o: first, n: scenes.length >= 3 ? '셋' : (scenes.length === 2 ? '둘' : '하나') };
+    var st = { prev: '' }, used = {}, lines = [];
 
     lines.push(fillLine(choose(L.opens, seed, 1, st, used, vars), vars));
     lines.push(fillLine(choose(L.opens, seed, 2, st, used, vars), vars));
-    for (var i = 0; i < scenes.length; i++) {
-      var v = { o: scenes[i].noun, h: '' };
+    for (var i = 0; i < 3; i++) {
+      var sc = scenes[i % scenes.length];
+      var v = { o: sc.noun };
       lines.push(fillLine(choose(L.sceneA, seed, 11 + i * 3, st, used, v), v));
       lines.push(fillLine(choose(L.sceneB, seed, 12 + i * 3, st, used, v), v));
     }
-    if (seed % 2 === 0) lines.push(fillLine(choose(L.tail, seed, 30, st, used, vars), vars));
     lines.push(fillLine(choose(L.turns, seed, 31, st, used, vars), vars));
     var refr = fillLine(choose(L.refrains, seed, 32, st, used, vars), vars);
     lines.push(refr);
     var addr = fillLine(choose(L.addr, seed, 33, st, used, vars), vars);
-    if (name && addr) addr = name + vocative(name) + ', ' + addr;
-    lines.push(addr);
-    lines.push(refr);
-
-    res.poem = { title: fillLine(pick(L.titles, seed, 34), vars), lines: lines.filter(Boolean) };
-    res.concl = fillLine(pickReady(L.concl, seed, 41, vars), vars);
-    res.today = fillLine(pickReady(L.today, seed, 42, vars), vars);
-    res.mind = order(L.mind, seed + 5).slice(0, 3);
-    res.object = scenes[0].noun;
-    return res;
-  }
-
-  /* 마음으로 짓기 — 사물 칸의 첫 낱말과 마음 한 줄의 낱말.
-     여는 두 행(둘째 행에 마음의 낱말) → 마음의 낱말이 들어간 행 → 가운데 행들
-     → 돌아서는 행 → 후렴 → 손님에게 거는 말 → 후렴. */
-  function genHeart(seed, input) {
-    var L = HL;
-    var keys = wordList(input.keys).filter(function (w) { return !DREAMWORD[w]; });
-    var words = nounsIn(input.heart);
-    var obj = keys.length ? keys[0] : (words[0] || '손');
-    var h1 = words[0] || '';
-    var st = { prev: '', d: 0 }, used = {}, lines = [];
-    var vo = { o: obj }, vh = { h: h1 };
-
-    lines.push(fillLine(choose(L.openObj, seed, 1, st, used, vo), vo));
-    /* 마음의 낱말은 앞 두 행 안에 반드시 삽니다 — 낱말을 못 건졌을 때만 다른 행 */
-    lines.push(fillLine(choose(h1 ? L.openHeart : L.openNoWord, seed, 2, st, used, vh), vh));
-    if (h1) lines.push(fillLine(choose(L.heartLine, seed, 3, st, used, vh), vh));
-    for (var i = 0; i < 4; i++) lines.push(fillLine(choose(L.mids, seed, 11 + i, st, used, vo), vo));
-    lines.push(fillLine(choose(L.turns, seed, 21, st, used, vo), vo));
-    var vref = { o: obj, h: h1 };
-    var refr = fillLine(choose(L.refrains, seed, 22, st, used, vref), vref);
-    lines.push(refr);
-    var addr = fillLine(choose(L.addr, seed, 23, st, used, vref), vref);
-    var name = String(input.name || '').trim();
-    if (name && addr) addr = name + vocative(name) + ', ' + addr;
     lines.push(addr);
     lines.push(refr);
 
     return {
-      ok: true, mode: 'heart', keys: keys, scenes: [], heartWord: h1,
-      object: obj, lean: fillLine(pickReady(L.lean, seed, 51, vref), vref),
-      poem: { title: fillLine(pick(L.titles, seed, 34), vo), lines: lines.filter(Boolean) },
-      concl: fillLine(pickReady(L.concl, seed, 41, vref), vref),
-      today: fillLine(pickReady(L.today, seed, 42, vref), vref)
+      ok: true, mode: 'dream', keys: [], scenes: scenes, object: first,
+      poem: { title: fillLine(pickReady(L.titles, seed, 34, vars), vars), lines: lines.filter(Boolean) },
+      read: readParas(L.read, seed, vars),
+      concl: fillLine(pickReady(L.concl, seed, 41, vars), vars),
+      today: fillLine(pickReady(L.today, seed, 42, vars), vars)
     };
   }
+
+  /* 마음으로 짓기 — 사물 칸의 첫 낱말과 마음 한 줄의 낱말.
+     여는 두 행 → 마음의 낱말 행 → 가운데 다섯 행 → 돌아서는 행 →
+     후렴 → 손님에게 거는 말 → 후렴. 늘 12행입니다. */
+  function genHeart(seed, input) {
+    var L = HL;
+    var keys = wordList(input.keys).filter(function (w) { return !DREAMWORD[w] && !BANNED.test(w); });
+    var words = nounsIn(input.heart);
+    var obj = keys.length ? keys[0] : (words[0] || '손');
+    var h1 = words[0] || '';
+    var vars = { o: obj, h: h1 };
+    var st = { prev: '' }, used = {}, lines = [];
+
+    lines.push(fillLine(choose(L.opens, seed, 1, st, used, vars), vars));
+    var pairA = h1 ? L.openHeart : L.openNoWord;
+    var pairB = h1 ? L.heartLine : L.heartLineNoWord;
+    lines.push(fillLine(choose(pairA, seed, 2, st, used, vars), vars));
+    lines.push(fillLine(choose(pairB, seed, 3, st, used, vars), vars));
+    for (var i = 0; i < 5; i++) lines.push(fillLine(choose(L.mids, seed, 11 + i, st, used, vars), vars));
+    lines.push(fillLine(choose(L.turns, seed, 21, st, used, vars), vars));
+    var refr = fillLine(choose(h1 ? L.refrains : L.refrainsNoWord, seed, 22, st, used, vars), vars);
+    lines.push(refr);
+    var addr = fillLine(choose(L.addr, seed, 23, st, used, vars), vars);
+    lines.push(addr);
+    lines.push(refr);
+
+    return {
+      ok: true, mode: 'heart', keys: keys, scenes: [], object: obj, heartWord: h1,
+      poem: { title: fillLine(pickReady(L.titles, seed, 34, vars), vars), lines: lines.filter(Boolean) },
+      read: readParas(h1 ? L.read : (L.readNoWord || L.read), seed, vars),
+      concl: fillLine(pickReady(L.concl, seed, 41, vars), vars),
+      today: fillLine(pickReady(L.today, seed, 42, vars), vars)
+    };
+  }
+
+  /* 풀이 12문장 — 다섯 단락. 첫 단락 두 문장이 무료 두 줄입니다. */
+  function readParas(list, seed, vars) {
+    var out = [];
+    (list || []).forEach(function (paras, i) {
+      out.push(pickPara(paras, seed, 51 + i, vars).map(function (s) { return fillLine(s, vars); }));
+    });
+    return out;
+  }
+  /* 꿈 글 자체가 다루지 않는 갈래면 시를 짓지 않습니다 */
+  function bannedFree(text) { return !BANNED.test(String(text || '')); }
+  function readCount(read) {
+    var n = 0;
+    (read || []).forEach(function (p) { n += (p || []).length; });
+    return n;
+  }
+  function readText(read, max) {
+    var left = max == null ? Infinity : max, out = [];
+    (read || []).forEach(function (p) {
+      if (!p || !p.length || left <= 0) return;
+      var take = p.slice(0, left);
+      left -= take.length;
+      out.push(take.join(' '));
+    });
+    return out;
+  }
+
   window.POET_GEN = { generate: generate, modes: MODES, product: PRODUCT };
 
   /* ── 화면 ──────────────────────────────────────────────── */
@@ -422,11 +416,6 @@
     var d = (S.kstNow ? S.kstNow() : new Date());
     return d.getFullYear() + '. ' + S.pad(d.getMonth() + 1) + '. ' + S.pad(d.getDate()) + '.';
   }
-  function clipped(s, n) {
-    var t = String(s || '').trim();
-    return t.length > n ? t.slice(0, n) + '…' : t;
-  }
-
   /* ── 입력 화면 — 모드마다 칸이 다릅니다 ────────────────── */
   function formHTML() {
     var st = state.input, dream = state.mode === 'dream';
@@ -435,7 +424,7 @@
         '<h1 class="pt-h1" data-pt-h1>' + esc(MODES[state.mode].h1) + '</h1>' +
         '<p class="pt-lead" data-pt-lead>' + esc(MODES[state.mode].lead) + '</p>' +
       '</div>' +
-      '<div class="pt-modes" role="group" aria-label="어떤 이야기로 시를 지을까">' +
+      '<div class="pt-modes" role="group" aria-label="어떤 이야기로 시를 지을까요">' +
         Object.keys(MODES).map(function (id) {
           return '<button class="pt-mode' + (state.mode === id ? ' on' : '') + '" type="button" data-pt-mode="' + id + '"' +
             ' aria-pressed="' + (state.mode === id ? 'true' : 'false') + '">' +
@@ -447,73 +436,88 @@
           '<label for="ptName">이름 또는 별칭 <i>선택</i></label>' +
           '<input id="ptName" type="text" maxlength="20" autocomplete="off" data-pt-name ' +
             'placeholder="예: 무아" value="' + esc(st.name) + '">' +
-          '<p class="pt-hint">시 끝에서 바드가 이 이름을 부른다.</p>' +
+          '<p class="pt-hint">시 끝에서 바드가 이 이름을 불러요.</p>' +
         '</div>' +
         '<div class="pt-fld" data-pt-dreamrow' + (dream ? '' : ' hidden') + '>' +
           '<label for="ptDream">간밤의 꿈 <i>편하게</i></label>' +
           '<textarea id="ptDream" rows="4" maxlength="400" data-pt-dream ' +
-            'placeholder="예: 마당에 물이 차올랐는데 발이 떨어지지 않았다. 누가 뒤에서 불렀다.">' + esc(st.dream) + '</textarea>' +
-          '<p class="pt-hint">어젯밤에 본 것을 그대로 적어라. 다 적지 않아도 된다. 꿈에 나온 것 셋을 시로 옮긴다.</p>' +
+            'placeholder="예: 마당에 물이 차올랐는데 발이 떨어지지 않았어요. 누가 뒤에서 불렀어요.">' + esc(st.dream) + '</textarea>' +
+          '<p class="pt-hint">어젯밤에 본 것을 그대로 적어 주세요. 다 적지 않아도 돼요. 꿈에 나온 것 셋을 시로 옮겨요.</p>' +
         '</div>' +
         '<div class="pt-fld" data-pt-heartrow' + (dream ? ' hidden' : '') + '>' +
           '<label for="ptHeart">마음에 걸리는 일 <i>한 줄</i></label>' +
           '<input id="ptHeart" type="text" maxlength="120" autocomplete="off" data-pt-heart ' +
-            'placeholder="예: 가게를 옮길지 아직 못 정했다" value="' + esc(st.heart) + '">' +
-          '<p class="pt-hint">요즘 자꾸 생각나는 일 하나면 된다. 그 안의 낱말 하나를 시가 안는다.</p>' +
+            'placeholder="예: 가게를 옮길지 아직 못 정했어요" value="' + esc(st.heart) + '">' +
+          '<p class="pt-hint">요즘 자꾸 생각나는 일 하나면 돼요. 그 안의 낱말 하나를 시가 안아요.</p>' +
         '</div>' +
         '<div class="pt-fld" data-pt-keysrow' + (dream ? ' hidden' : '') + '>' +
           '<label for="ptKeys">기억나는 사물 <i>두세 개</i></label>' +
           '<input id="ptKeys" type="text" maxlength="60" autocomplete="off" data-pt-keys ' +
             'placeholder="예: 문, 신발, 비" value="' + esc(st.keys) + '">' +
-          '<p class="pt-hint">눈에 남은 것을 쉼표로 나눠 적어라. 시가 그중 첫 사물을 붙잡는다.</p>' +
+          '<p class="pt-hint">눈에 남은 것을 쉼표로 나눠 적어 주세요. 시가 그중 첫 사물을 붙잡아요.</p>' +
         '</div>' +
         '<p class="pt-err" data-pt-err hidden></p>' +
         '<button class="pt-go" type="submit">바드에게 들려주기</button>' +
-        '<p class="pt-caution">적은 글은 이 기기에만 남는다.</p>' +
+        '<p class="pt-caution">적은 글은 이 기기에만 남아요.</p>' +
       '</form>' +
       '<div class="pt-wait" data-pt-wait hidden>' +
         '<span class="pt-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<p>운을 맞추는 중이다. 잠깐 기다려라.</p>' +
+        '<p>운을 맞추는 중이에요. 잠깐 기다려 주세요.</p>' +
       '</div>' +
       '<div class="pt-fail" data-pt-fail hidden>' +
-        '<p class="pt-fail-k">시가 서지 않았다.</p>' +
-        '<p class="pt-fail-t">적어 둔 글은 그대로 있다. 한 번 더 불러 보겠느냐.</p>' +
+        '<p class="pt-fail-k">아직 노래가 서지 않았어요.</p>' +
+        '<p class="pt-fail-t">적어 둔 글은 그대로 있어요. 한 번 더 불러 볼까요.</p>' +
         '<button class="pt-again" type="button" data-pt-retry>다시 짓기</button>' +
       '</div>' +
       '<div class="pt-out" data-pt-out hidden></div>';
   }
 
-  /* ── 리포트 한 장 (연금술의 방과 같은 골격) ─────────────── */
-  function spineHTML(r) {
-    var dream = r.mode === 'dream';
-    var src = dream ? (clipped(r.raw && r.raw.dream, 14) || '꿈 한 편')
-      : ((r.keys && r.keys.length) ? r.keys.slice(0, 3).join(' · ') : '마음 한 줄');
-    var cap = dream
-      ? '시는 꿈에서 고른 장면을 그대로 옮긴다. 뜻은 붙이지 않고, 끝에서 같은 줄이 한 번 더 돌아온다.'
-      : '시는 ' + esc(r.object) + ' 하나를 끝까지 끌고 간다. 마음의 낱말 하나를 안고, 끝에서 같은 줄이 한 번 더 돌아온다.';
-    return '<section class="alc-block">' +
-      '<h2 class="alc-bh">시의 뼈대 <span>낱말 · 사물 · 후렴</span></h2>' +
-      '<ol class="au-gauge pt-spine" aria-label="낱말에서 사물로, 사물에서 후렴으로">' +
-        '<li class="au-cell past"><span class="au-dot"></span><b>' + (dream ? '네가 적은 꿈' : '네가 적은 것') + '</b>' +
-          '<span class="au-c">' + esc(src) + '</span></li>' +
-        '<li class="au-cell on"><span class="au-dot"></span><b>시가 붙잡은 사물</b>' +
-          '<span class="au-c">' + esc(r.object) + '</span></li>' +
-        '<li class="au-cell"><span class="au-dot"></span><b>후렴</b><span class="au-c">두 번</span></li>' +
-      '</ol>' +
-      '<p class="alc-cap">' + cap + '</p>' +
-    '</section>';
-  }
+  /* ── 결과지 — 네 방 공통 골격 ───────────────────────────── */
   function poemHTML(poem, show) {
     var n = show == null ? poem.lines.length : show;
     return '<div class="pt-poem">' + poem.lines.slice(0, n).map(function (l) {
       return '<p>' + esc(l) + '</p>';
     }).join('') + '</div>';
   }
-  function scenesHTML(scenes, show) {
-    return '<ol class="pt-scenes">' + scenes.slice(0, show).map(function (s) {
-      return '<li><b>' + esc(s.name) + (s.eased ? '<i class="pt-eased">곁들여 고름</i>' : '') + '</b>' +
-        (s.mean ? '<p><em>뜻</em>' + esc(s.mean) + '</p>' : '') + '</li>';
-    }).join('') + '</ol>';
+  function glossHTML(dream) {
+    var rows = dream ? [
+      ['후렴', '시 끝에서 같은 줄이 한 번 더 돌아오는 자리예요.'],
+      ['장면', '꿈에서 고른 사물 셋이에요. 시에서 한 연이 돼요.'],
+      ['풀이', '시를 설명하는 열두 문장이에요. 시와 따로 써요.']
+    ] : [
+      ['후렴', '시 끝에서 같은 줄이 한 번 더 돌아오는 자리예요.'],
+      ['마음의 낱말', '적어 준 한 줄에서 시가 골라 안은 낱말이에요.'],
+      ['풀이', '시를 설명하는 열두 문장이에요. 시와 따로 써요.']
+    ];
+    return '<div class="pt-gloss"><p class="pt-gloss-k">이 화면에 나온 말</p>' +
+      rows.map(function (r) {
+        return '<p class="pt-gloss-r"><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</p>';
+      }).join('') + '</div>';
+  }
+  function cutHTML(r, paid) {
+    var p = prod();
+    var n = r.poem ? r.poem.lines.length : 0;
+    var restPoem = n > FREE_POEM ? n - FREE_POEM : 0;
+    var restRead = Math.max(0, readCount(r.read) - FREE_READ);
+    var what = (restPoem ? '남은 시 ' + restPoem + '행 · ' : '') +
+      (restRead ? '풀이 ' + restRead + '줄 · ' : '') + '오늘 해 볼 한 가지';
+    return '<div class="pt-cut" data-pt-lock>' +
+      '<p class="pt-cut-k">' + LOCK_SVG + '여기까지가 무료로 보이는 두 줄이에요</p>' +
+      '<p class="pt-cut-l">문 안쪽은 손님이 앉아야 열려요. 아래부터는 삯을 받아요.</p>' +
+      '<button class="pt-cut-b" type="button" data-buy="' + PRODUCT + '">' +
+        '<span class="pt-cut-t"><b>이어서 듣기</b><em>' + esc(what) + '</em></span>' +
+        '<span class="pt-cut-w">' + S.won(p.price) + '원</span></button>' +
+      '<p class="pt-cut-f">한 번 내면 끝이에요. 달마다 내는 게 아니에요.</p>' +
+    '</div>';
+  }
+  function nextHTML(r, dream) {
+    var o = esc(r.object);
+    var dict = '<a href="#/dream/dict">꿈 소재 148가지 사전</a>';
+    var other = dream
+      ? '<a href="#/dream/heart">마음으로 짓기</a>'
+      : '<a href="#/dream/dream">꿈으로 짓기</a>';
+    return '<p class="pt-next">다음에 볼 것 — ' +
+      (dream ? dict + '에서 「' + o + '」 찾아보기 · ' : '') + other + '</p>';
   }
 
   function resultHTML() {
@@ -522,12 +526,11 @@
     var paid = paidOk();
     var dream = r.mode === 'dream';
     var poem = r.poem;
-    var scenes = r.scenes || [];
-    var empty = dream && !poem;
-    var kick = dream ? '시인의 방 · 바드 — 간밤의 꿈' : '시인의 방 · 바드 — 마음 한 줄';
-    var h1 = empty ? '꿈에서 사물을 하나 더 찾아라' : (dream ? '네 꿈을 시로 옮겼다' : poem.title);
-    var stamp = todayStr() + (poem ? (' · ' + (dream && scenes.length ? '장면 ' + scenes.length + ' · ' : '') +
-      '시 ' + poem.lines.length + '행') : '');
+    var empty = !poem || !poem.lines || !poem.lines.length;
+    var kick = '시인의 방 · 바드';
+    var h1 = empty ? '그 꿈은 아직 노래가 안 됐어요' : poem.title;
+    var stamp = empty ? todayStr()
+      : todayStr() + ' · 시 ' + poem.lines.length + '행 · 풀이 ' + readCount(r.read) + '줄';
 
     var body = '<article class="alc-sheet pt-sheet' + (empty ? ' pt-empty' : '') + '">' +
       '<header class="alc-head">' +
@@ -535,49 +538,52 @@
         '<h1 class="alc-h1">' + esc(h1) + '</h1>' +
         '<p class="alc-stamp">' + esc(stamp) + '</p>' +
       '</header>';
-    if (r.concl) body += '<p class="pt-concl">' + esc(r.concl) + '</p>';
-    if (!empty) body += spineHTML(r);
 
-    if (dream) {
-      if (scenes.length) {
-        body += '<section class="alc-block">' +
-          '<h2 class="alc-bh">꿈에 나온 장면 <span>' + (scenes.length === 1 ? '하나' : scenes.length === 2 ? '둘' : '셋') + '</span></h2>' +
-          scenesHTML(scenes, paid ? scenes.length : 1) + '</section>';
-      } else {
-        body += '<section class="alc-block">' +
-          '<h2 class="alc-bh">꿈에 나온 장면</h2>' +
-          '<p class="pt-nosce">네가 적은 꿈에서 사물을 하나도 건지지 못했다. 꿈에 나온 것을 하나 더 적어라. ' +
-          '시는 사물 하나에서 선다.</p></section>';
-      }
-    }
+    if (empty) {
+      var off = r && r.offTopic;
+      body += '<p class="pt-nosce">' + (off
+        ? '그 꿈은 바드가 노래하지 않아요. 죽음과 병, 임신과 소송, 돈 이야기는 다루지 않아요. 다른 꿈으로 들려주세요.'
+        : '꿈에 나온 것을 하나만 더 적어 주세요. 시는 사물 하나에서 서요. 바드는 꿈에 있던 것만 노래로 옮겨요.') +
+        '</p>' +
+        '<p class="pt-src">바드 · 적어 준 글에서 사물을 찾지 못함</p>';
+    } else {
+      if (r.concl) body += '<p class="pt-concl">' + esc(r.concl) + '</p>';
 
-    if (poem && paid) {
-      if (!dream) {
-        body += '<section class="alc-block">' +
-          '<h2 class="alc-bh">마음의 결 <span>한 줄</span></h2>' +
-          '<p class="pt-lean">' + esc(r.lean) + '</p></section>';
-      } else {
-        body += '<section class="alc-block">' +
-          '<h2 class="alc-bh">지금 마음이 하는 말</h2>' +
-          (r.mind || []).map(function (l) { return '<p class="pt-ml">' + esc(l) + '</p>'; }).join('') +
+      /* ④ 본문 ① — 시 */
+      var showPoem = paid ? poem.lines.length : Math.min(FREE_POEM, poem.lines.length);
+      body += '<section class="alc-block">' +
+          '<h2 class="alc-bh">' + (dream ? '간밤의 꿈을 시로 옮기면' : '마음 한 줄을 시로 옮기면') +
+            ' <span>시 ' + poem.lines.length + '행' + (paid ? '' : ' 가운데 셋') + '</span></h2>' +
+          poemHTML(poem, showPoem) +
+          '<p class="pt-src">시 · 바드가 지음 — ' + (dream ? '꿈에서 고른 ' : '적어 준 ') +
+            '「' + esc(r.object) + '」 하나로</p>' +
         '</section>';
+
+      /* ④ 본문 ② — 풀이 (무료는 정확히 두 문장) */
+      var paras = readText(r.read, paid ? null : FREE_READ);
+      if (paras.length) {
+        body += '<section class="alc-block">' +
+            '<h2 class="alc-bh">' + (dream ? '이 꿈이 남긴 말' : '이 마음이 남긴 말') +
+              ' <span>풀이 ' + readCount(r.read) + '줄' + (paid ? '' : ' 가운데 둘') + '</span></h2>' +
+            paras.map(function (p) { return '<p class="pt-read">' + esc(p) + '</p>'; }).join('') +
+            '<p class="pt-src">풀이 · 바드가 씀 — 계산 없이, 적어 준 글에서 읽음</p>' +
+          '</section>';
       }
-      body += '<section class="alc-block">' +
-          '<h2 class="alc-bh">' + (dream ? '간밤의 꿈을 시로 옮기면' : '마음 한 줄을 시로 옮기면') +
-            ' <span>' + poem.lines.length + '행</span></h2>' +
-          (dream ? '<p class="pt-ptitle">' + esc(poem.title) + '</p>' : '') + poemHTML(poem) +
-        '</section>' +
-        '<div class="opc pt-today">' +
-          '<p class="opc-k">오늘 할 일</p>' +
-          '<p class="opc-a">' + esc(r.today) + '</p></div>' +
-        '<p class="pt-done">삯은 받았다. 이 시는 네 것이다.</p>';
-    } else if (poem) {
-      body += '<section class="alc-block">' +
-          '<h2 class="alc-bh">' + (dream ? '간밤의 꿈을 시로 옮기면' : '마음 한 줄을 시로 옮기면') +
-            ' <span>' + poem.lines.length + '행 가운데 셋</span></h2>' +
-          (dream ? '<p class="pt-ptitle">' + esc(poem.title) + '</p>' : '') + poemHTML(poem, 3) +
-        '</section>' + lockHTML(r);
     }
+
+    /* 무료 — 결제 안내 / 유료 — 오늘 해 볼 한 가지 */
+    if (!empty && !paid) body += cutHTML(r, paid);
+    if (!empty && paid) {
+      if (r.today) body += '<div class="opc pt-today">' +
+        '<p class="opc-k">오늘 해 볼 한 가지</p>' +
+        '<p class="opc-a">' + esc(r.today) + '</p></div>';
+      body += '<p class="pt-done">삯은 받았어요. 이 시는 이제 여기 남아 있어요.</p>';
+    }
+
+    /* ⑥ 다음에 볼 것 → 용어 → 출처 */
+    if (!empty) body += nextHTML(r, dream) + glossHTML(dream) +
+      '<p class="pt-src pt-src-foot">시와 풀이는 바드가 씀 — 장면은 꿈 소재 148가지에서 고름</p>';
+
     body += '</article>' +
       '<div class="pt-foot">' +
         '<button class="pt-again2" type="button" data-pt-restart>다시 짓기</button>' +
@@ -586,31 +592,9 @@
     return body;
   }
 
-  function lockHTML(r) {
-    var p = prod();
-    var n = r.poem ? r.poem.lines.length : 0;
-    var rest = n > 3 ? n - 3 : 0;
-    var what = r.mode === 'dream'
-      ? (r.scenes && r.scenes.length > 1 ? '남은 장면 ' + (r.scenes.length - 1) + ' · ' : '') +
-        '마음의 말 · 남은 시 ' + rest + '행 · 오늘 할 일'
-      : '마음의 결 · 남은 시 ' + rest + '행 · 오늘 할 일';
-    var bars = [92, 68, 86, 54, 90, 72, 44].map(function (w) {
-      return '<i style="width:' + w + '%"></i>';
-    }).join('');
-    return '<div class="pt-lock" data-pt-lock>' +
-      '<div class="pt-ghost" aria-hidden="true">' + bars + '</div>' +
-      '<p class="pt-lock-k">' + LOCK_SVG + '여기까지가 문 밖에서 보이는 것이다</p>' +
-      '<p class="pt-lock-l">문 안쪽은 네가 앉아야 열린다. 아래부터는 삯을 받는다.</p>' +
-      '<button class="alc-buy pt-buy" type="button" data-buy="' + PRODUCT + '">' +
-        '<span class="alc-buy-tx"><b>끝까지 듣기</b><span>' + esc(what) + '</span></span>' +
-        '<em>' + S.won(p.price) + '원</em></button>' +
-      '<p class="pt-lock-f">한 번 내면 끝이다. 달마다 내는 게 아니다.</p>' +
-    '</div>';
-  }
-
   /* ── 붙이기 ────────────────────────────────────────────── */
   function wire(host) {
-    document.title = '시인의 방 — 꿈 해몽과 시 | 별빛 서재';
+    document.title = '시인의 방 — 꿈과 마음으로 짓는 시 | 별빛 서재';
     var form = host.querySelector('[data-pt-form]');
     var out = host.querySelector('[data-pt-out]');
     var wait = host.querySelector('[data-pt-wait]');
@@ -636,6 +620,10 @@
       out.hidden = false;
       out.innerHTML = resultHTML();
     }
+    /* 결제가 끝나면 flow 가 이 함수를 부릅니다 — 같은 자리에서 유료 본문으로 */
+    var main = document.getElementById('main');
+    if (main) main.__opUnlock = function () { if (state.result) paint(); };
+
     function showErr(msg) {
       if (!err) return;
       if (!msg) { err.hidden = true; err.textContent = ''; return; }
@@ -651,13 +639,19 @@
     function run() {
       var input = readInput();
       if (state.mode === 'dream' && !input.dream) {
-        showErr('꿈 이야기를 적어라. 한 줄이면 된다.');
+        showErr('꿈 이야기를 적어 주세요. 한 줄이면 돼요.');
         var d = host.querySelector('[data-pt-dream]'); if (d) d.focus();
         return;
       }
       if (state.mode === 'heart' && !input.heart) {
-        showErr('마음에 걸리는 일을 한 줄 적어라.');
+        showErr('마음에 걸리는 일을 한 줄 적어 주세요.');
         var h = host.querySelector('[data-pt-heart]'); if (h) h.focus();
+        return;
+      }
+      /* 마음 한 줄에서도 사물 칸에서도 낱말을 못 건지면 시가 서지 않습니다 */
+      if (state.mode === 'heart' && !String(input.keys || '').trim() && !nounsIn(input.heart).length) {
+        showErr('시의 사물이 될 낱말을 찾지 못했어요. 기억나는 사물 칸에 하나만 적어 주세요.');
+        var kk = host.querySelector('[data-pt-keys]'); if (kk) kk.focus();
         return;
       }
       showErr('');
@@ -669,7 +663,15 @@
         var r = null;
         try { r = generate(state.mode, input); } catch (e) { r = { ok: false }; }
         if (wait) wait.hidden = true;
-        if (!r || !r.ok) { if (fail) fail.hidden = false; return; }
+        if (!r || !r.ok) {
+          /* 사물을 못 건진 꿈은 빈 화면 대신 바드의 대체 문구를 세웁니다 */
+          if (r && (r.code === 'no_scene' || r.code === 'off_topic')) {
+            state.result = { mode: state.mode, read: [], scenes: [], offTopic: r.code === 'off_topic' };
+            paint(); scrollToOut(); return;
+          }
+          if (fail) fail.hidden = false;
+          return;
+        }
         state.result = r;
         paint();
         scrollToOut();
@@ -694,7 +696,6 @@
         });
         if (h1) h1.textContent = MODES[m].h1;
         if (lead) lead.textContent = MODES[m].lead;
-        /* 칸도 모드에 맞춰 즉시 갈립니다 — 꿈은 꿈 칸만, 마음은 마음·사물 칸만 */
         if (dreamRow) dreamRow.hidden = m !== 'dream';
         if (heartRow) heartRow.hidden = m !== 'heart';
         if (keysRow) keysRow.hidden = m !== 'heart';

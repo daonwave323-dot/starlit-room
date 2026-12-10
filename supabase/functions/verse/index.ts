@@ -32,7 +32,11 @@
 
 import {
   buildPrompt,
+  buildChatPrompt,
   buildRepairPrompt,
+  parseChat,
+  validateChat,
+  toChatResult,
   parseComment,
   parsePoem,
   parseVerseReading,
@@ -50,6 +54,7 @@ import {
   type PoetInput,
   type ReadMode,
   type TarotCard,
+  type ChatTurn,
 } from "./prompt.ts";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
@@ -69,6 +74,11 @@ const MAX_BODY_HARD = 8 * 1024;
 const LIMIT = { name: 20, dream: 600, heart: 200, keys: 120, question: 160 };
 
 const READ_MODES: ReadMode[] = ["tarot", "astro", "oracle"];
+
+/* 미라와 한마디 — 무료 세 마디, 삯을 낸 손님은 열두 마디. 서버가 셉니다. */
+const CHAT_FREE = 3;
+const CHAT_PAID = 12;
+const CHAT_MSG_MAX = 120;
 
 /* Deno(배포)와 node(로컬 검증)에서 같이 돌도록 환경변수를 이 한 곳에서만 읽습니다. */
 function env(name: string): string {
@@ -242,8 +252,8 @@ async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Reques
   /* tarot3 는 제목·오늘 할 일 없이 네 행만, 나머지는 12~15행 + 제목 + 오늘 할 일 */
   const parse = tarot ? parseVerse4 : parsePoem;
   const check = (p: ReturnType<typeof parsePoem>) => tarot
-    ? validatePoem(p, input, { minLines: 4, maxLines: 4, needTitle: false, needToday: false, line3Distinct: true })
-    : validatePoem(p, input);
+    ? validatePoem(p, input, { minLines: 4, maxLines: 4, needTitle: false, needToday: false, line3Distinct: true, wantPolite: false })
+    : validatePoem(p, input, { wantPolite: true });
 
   const started = Date.now();
   const first = await askGemini(buildPrompt(mode, input), key);
@@ -251,14 +261,14 @@ async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Reques
   if (first.status === 429) {
     return json({
       ok: false, code: "quota",
-      message: "오늘 바드가 지을 수 있는 시가 다 떨어졌다. 내일 다시 오너라.",
+      message: "오늘 바드가 지을 수 있는 시가 다 떨어졌어요. 내일 다시 와 주세요.",
       prompt: PROMPT_VERSION,
     }, 200, req);
   }
   if (first.status !== 200) {
     return json({
       ok: false, code: "upstream",
-      message: "바드가 지금 목이 쉬었다. 잠시 뒤 다시 불러라.",
+      message: "바드가 지금 목이 쉬었어요. 잠시 뒤 다시 불러 주세요.",
       detail: first.detail,
     }, 200, req);
   }
@@ -275,7 +285,7 @@ async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Reques
     const repairPrompt = buildPrompt(mode, input) + "\n\n" + buildRepairPrompt(violations, mode);
     const second = await askGemini(repairPrompt, key);
     if (second.status === 429) {
-      return json({ ok: false, code: "quota", message: "오늘 바드가 지을 수 있는 시가 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+      return json({ ok: false, code: "quota", message: "오늘 바드가 지을 수 있는 시가 다 떨어졌어요. 내일 다시 와 주세요.", prompt: PROMPT_VERSION }, 200, req);
     }
     if (second.status === 200) {
       const alt = parse(second.text);
@@ -322,14 +332,14 @@ async function handleComment(body: Record<string, unknown>, req: Request, key: s
   if (first.status === 429) {
     return json({
       ok: false, code: "quota",
-      message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 내일 다시 오너라.",
+      message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌어요. 내일 다시 와 주세요.",
       prompt: PROMPT_VERSION,
     }, 200, req);
   }
   if (first.status !== 200) {
     return json({
       ok: false, code: "upstream",
-      message: "바드가 지금 목이 쉬었다. 잠시 뒤 다시 불러라.",
+      message: "바드가 지금 목이 쉬었어요. 잠시 뒤 다시 불러 주세요.",
       detail: first.detail,
     }, 200, req);
   }
@@ -345,7 +355,7 @@ async function handleComment(body: Record<string, unknown>, req: Request, key: s
     const repairPrompt = buildPrompt("poet-comment", input) + "\n\n" + buildRepairPrompt(violations, "poet-comment");
     const second = await askGemini(repairPrompt, key, { maxOutputTokens: 1400 });
     if (second.status === 429) {
-      return json({ ok: false, code: "quota", message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+      return json({ ok: false, code: "quota", message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌어요. 내일 다시 와 주세요.", prompt: PROMPT_VERSION }, 200, req);
     }
     if (second.status === 200) {
       const alt = parseComment(second.text);
@@ -407,7 +417,7 @@ async function handleReading(mode: ReadMode, body: Record<string, unknown>, req:
   if (first.status === 429) {
     return json({
       ok: false, code: "quota",
-      message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌다. 내일 다시 오너라.",
+      message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌어요. 내일 다시 와 주세요.",
       prompt: PROMPT_VERSION,
     }, 200, req);
   }
@@ -430,7 +440,7 @@ async function handleReading(mode: ReadMode, body: Record<string, unknown>, req:
     const repairPrompt = buildPrompt(mode, input) + "\n\n" + buildRepairPrompt(violations, mode);
     const second = await askGemini(repairPrompt, key, opts);
     if (second.status === 429) {
-      return json({ ok: false, code: "quota", message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+      return json({ ok: false, code: "quota", message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌어요. 내일 다시 와 주세요.", prompt: PROMPT_VERSION }, 200, req);
     }
     if (second.status === 200) {
       const alt = parseVerseReading(second.text);
@@ -450,6 +460,96 @@ async function handleReading(mode: ReadMode, body: Record<string, unknown>, req:
     regen,
     violations: violations.map((v) => `${v.rule}: ${v.detail}`),
     firstViolations: firstViolations.map((v) => `${v.rule}: ${v.detail}`),
+  }), 200, req);
+}
+
+
+/* ── 미라와 한마디 (tarot-chat · 2026-12-11) ─────────────────────
+   손님이 보낸 대화 전체를 받아, 사용자 마디 수를 서버에서 다시 셉니다.
+   화면 코드가 막아도 서버가 한 번 더 자릅니다(무료 3 · 유료 12).
+   길이도 여기서 자릅니다 — 한 마디 120자, 답 120~160자, 세 문장. */
+function pickHistory(body: Record<string, unknown>): ChatTurn[] {
+  const raw = Array.isArray(body.history) ? body.history : [];
+  return raw.slice(-40).map((item) => {
+    const m = (item || {}) as Record<string, unknown>;
+    const role = m.role === "mira" ? "mira" : "user";
+    return { role, text: String(m.text || "").trim().slice(0, CHAT_MSG_MAX) } as ChatTurn;
+  }).filter((m) => !!m.text);
+}
+
+async function handleChat(body: Record<string, unknown>, req: Request, key: string): Promise<Response> {
+  const paid = !!body.paid;
+  const cap = paid ? CHAT_PAID : CHAT_FREE;
+  const all = pickHistory(body);
+  /* 마디 수는 보낸 대화 전체에서 셉니다. 프롬프트에는 마지막 열 마디만 넣습니다. */
+  const turns = all.filter((m) => m.role === "user").length;
+  const history = all.slice(-10);
+  if (!turns) return json({ ok: false, code: "no_input", message: "한 줄이 비어 있다." }, 200, req);
+  if (turns > cap) {
+    return json({
+      ok: false, code: "turns",
+      message: paid ? "오늘은 여기까지다." : "무료로 받는 말은 세 마디까지다.",
+      free: !paid, turns,
+    }, 200, req);
+  }
+
+  const cards = pickCards(body);
+  const card = cards[0];
+  if (!card || !card.ko) {
+    return json({ ok: false, code: "no_input", message: "놓인 카드가 오지 않았다." }, 200, req);
+  }
+  const input = {
+    cards,
+    read: (Array.isArray(body.read) ? body.read : []).slice(0, 3).map((x) => String(x || "").trim().slice(0, 80)),
+    question: pick(body, "question"),
+    history,
+  };
+
+  const started = Date.now();
+  const opts = { maxOutputTokens: 260, temperature: 0.95 };
+  const first = await askGemini(buildChatPrompt(input), key, opts);
+
+  if (first.status === 429) {
+    return json({ ok: false, code: "quota", message: "오늘 미라가 받아 줄 수 있는 말이 다 떨어졌다." }, 200, req);
+  }
+  if (first.status !== 200) {
+    return json({ ok: false, code: "upstream", message: "미라가 지금 말이 없다.", detail: first.detail }, 200, req);
+  }
+
+  let reply = parseChat(first.text);
+  let violations = validateChat(reply, input);
+  let regen = false;
+
+  if (hardCount(violations)) {
+    /* 한 번만 다시 쓴다 — 어긴 규칙을 붙여서 */
+    regen = true;
+    const second = await askGemini(buildChatPrompt(input) + "\n\n" + buildRepairPrompt(violations, "tarot-chat"), key, opts);
+    if (second.status === 200) {
+      const alt = parseChat(second.text);
+      const altV = validateChat(alt, input);
+      if(hardCount(altV) <= hardCount(violations)) { reply = alt; violations = altV; }
+    }
+  }
+
+  /* 두 번째도 걸리면 걸린 문장만 빼고 내보낸다. 남는 게 없으면 화면이 대체 문구를 놓는다. */
+  if (hardCount(violations)) {
+    const sent = reply.split(/(?<=[.!?。])\s+/).map((x) => x.trim()).filter(Boolean);
+    const kept = sent.filter((sn) => sn.replace(/[.!?。]/g, '').trim().length >= 4 && !hardCount(validateChat(sn, input)));
+    reply = kept.slice(0, 3).join(" ").trim();
+    if (!reply) {
+      return json({
+        ok: false, code: "bad_output",
+        message: "카드가 말을 아낀다. 위의 풀이는 그대로 있다.",
+        violations: violations.map((v) => `${v.rule}: ${v.detail}`),
+        prompt: PROMPT_VERSION,
+      }, 200, req);
+    }
+  }
+
+  return json(toChatResult(reply, {
+    turns, free: !paid, freeLeft: paid ? Math.max(0, CHAT_PAID - turns) : Math.max(0, CHAT_FREE - turns),
+    ms: Date.now() - started, regen,
+    violations: violations.map((v) => `${v.rule}: ${v.detail}`),
   }), 200, req);
 }
 
@@ -473,6 +573,7 @@ async function handle(req: Request): Promise<Response> {
   const budget = readMode || body.mode === "poet-comment" ? MAX_READ_BODY : MAX_BODY;
   if (raw.length > budget) return json({ ok: false, code: "too_long", message: "적은 글이 너무 길다." }, 413, req);
 
+  if (body.mode === "tarot-chat") return handleChat(body, req, key);
   if (readMode) return handleReading(readMode, body, req, key);
   if (body.mode === "poet-comment") return handleComment(body, req, key);
 

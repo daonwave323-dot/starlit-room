@@ -1,24 +1,29 @@
-/* 별빛서재 · 연금술의 방 (2026-12-07 v2 · 솔의 단독 풀이 · 리포트형)
+/* 별빛서재 · 연금술의 방 (2026-12-11 v3 · 솔의 단독 풀이 · 리포트형)
    ─────────────────────────────────────────────────────────────
    출생차트(engine/astro.js)의 행성 황경 → 12궁 → 네 원소 집계.
    새 데이터도 외부 라이브러리도 쓰지 않습니다. 이미 계산된 sign에서만 나옵니다.
 
    이 파일이 맡는 것
      ① 계산(원소 집계·퍼센트)과 대작업 단계·덕목 (js/content-alchemy.js 의 글)
-     ② 무료 화면 — 리포트 한 장. 사원소 가로 막대 · 대작업 네 칸 눈금 · 솔의 두 문장
-     ③ 무료/유료 경계 — 그 자리에서 끊고, 다섯 항목 목차와 분량만
-     ④ 유료 본문 — 2,900원 단독. 다섯 항목을 도식 + 짧은 문장으로.
-        결제 전에는 HTML/DOM에 싣지 않고, 결제 뒤 그 자리에서 만듭니다
-     ⑤ 대문 '무료로 보기' 줄 한 칸 (entryHTML)
+     ② 무료 화면 — 방 이름 · 이번 회차 제목 · 도식(사원소 막대·대작업 눈금) · 해설 두 줄
+     ③ 무료/유료 경계 — 해설 두 문장에서 코드로 자르고, 그 아래는 결제 안내
+     ④ 유료 본문 — 2,900원 단독. 골격은 네 방 공통(본문 → 오늘 해 볼 한 가지 → 다음에 볼 것)
+     ⑤ 결과 하단 — 초보자용 용어 설명 세 줄, 그 아래 출처 한 줄
+     ⑥ 대문 '무료로 보기' 줄 한 칸 (entryHTML)
 
-   궁합(두 사람)은 이 방에서 뺐습니다 — 점성술의 방과 겹칩니다(2026-12-07 무아 님 지시).
+   정본: work/guides/별빛서재-문지기-말투-정본-20261211.md
+     · 솔 — 퉁명스런 노인 반말. 느리고 무게 있게. 한 문장 10~35자, 세 문장을 넘기지 않음.
+     · 칭찬하지 않고 단정하지 않음. 과정과 재료로 말함. 위로·설교·확신 금지.
+     · 원소 수치는 변하지 않음 — 단계·이행·남긴 문장으로만 쌓음.
+     · 무료는 정확히 두 줄(문장 단위), 그 아래 결제 안내.
+
+   궁합(두 사람)은 이 방에서 뺐습니다 — 점성술의 방과 겹칩니다(2026-12-07 지시).
    그래서 love* 함수는 남겨 두되 화면에서 부르지 않습니다.
 
    붙는 곳: js/flow.js 의 builderOf('elements') · makeFull() 의 paidHTML() 호출.
    결제는 js/flow.js 의 openBuy( data-buy )와 js/paywall.js 의 결제 시트를 그대로 쓰고,
    결제가 끝나면 이 파일이 잠금 상자를 유료 본문으로 갈아 끼웁니다(host.__opUnlock).
-*/
-(function () {
+*/(function () {
   'use strict';
   var S = window.SL;
   if (!S) return;
@@ -44,7 +49,7 @@
   };
 
   /* ── 2. 예전 진단 문장 36개 ──────────────────────────────────
-     이 방 화면에서는 더 이상 쓰지 않습니다(2026-12-07 v2 — 솔의 말투로 교체).
+     이 방 화면에서는 더 이상 쓰지 않습니다(2026-12-11 v3 — 솔의 반말로 교체).
      인장(js/seals.js)이 '부족한 원소' 해설에 그대로 쓰고 있어 지우지 않았습니다. */
   var LINES = {
     '불': {
@@ -193,7 +198,7 @@
   function hbarsHTML(t) {
     var maxP = Math.max.apply(null, t.pct);
     var rows = ELS.map(function (el, i) {
-      var p = t.pct[i], w = t.weights[el], m = META[el];
+      var p = t.pct[i], w = t.weights[el];
       var width = Math.max(6, Math.round(p / maxP * 100));
       var weak = (w === Math.min.apply(null, ELS.map(function (k) { return t.weights[k]; })));
       return '<div class="hb' + (weak ? ' weak' : '') + '">' +
@@ -253,10 +258,10 @@
     return '<div class="duo">' +
       '<div class="duo-c born"><p class="duo-k">타고난 덕목</p>' +
       '<b>' + S.esc(v.born.short) + '</b><em>' + S.esc(v.born.en) + '</em>' +
-      '<p class="duo-p">' + S.esc(v.born.born) + '</p></div>' +
+      '<p class="duo-p">' + S.esc(v.born.one) + '</p></div>' +
       '<div class="duo-c grow"><p class="duo-k">기를 덕목</p>' +
       '<b>' + S.esc(v.grow.short) + '</b><em>' + S.esc(v.grow.en) + '</em>' +
-      '<p class="duo-p">' + S.esc(v.grow.grow) + '</p></div></div>';
+      '<p class="duo-p">' + S.esc(v.grow.one) + '</p></div></div>';
   }
 
   /* 처방 카드 — 일곱 조작 가운데 하나. */
@@ -268,37 +273,167 @@
       '<p class="opc-a"><b>오늘 할 일</b>' + S.esc(op.act) + '</p></div>';
   }
 
-  /* ── 7. 무료 화면 — 리포트 한 장 ───────────────────────────
-     막대와 눈금은 도식으로, 글로는 솔의 두 문장만. 그 아래에서 끊습니다. */
-  function freeSayHTML(b, t) {
+  /* ── 7. 이번 회차 — 제목·핵심·본문 ─────────────────────────
+     본문은 문단 묶음으로 만들고, 무료는 그 가운데 '핵심 한 줄 + 첫 문장' 두 줄만
+     코드에서 잘라 냅니다(slice). 문장 중간에서 자르지 않습니다. */
+  function pairOf(t) {
     var maxW = Math.max.apply(null, ELS.map(function (k) { return t.weights[k]; }));
     var minW = Math.min.apply(null, ELS.map(function (k) { return t.weights[k]; }));
-    var thicks = ELS.filter(function (k) { return t.weights[k] === maxW; });
-    var thins = ELS.filter(function (k) { return t.weights[k] === minW; });
-    var tN = thicks.join('·'), nN = thins.join('·');
-    var vals = thicks.concat(thins.filter(function (k) { return thicks.indexOf(k) < 0; }))
-      .map(function (k) { return k + ' ' + pctText(t.pct[ELS.indexOf(k)]) + '%'; }).join(', ');
-    var s1 = tN + josa(tN, '이', '가') + ' 제일 두껍고 ' + nN + josa(nN, '이', '가') + ' 제일 얇다. ' + vals + '다.';
-    return '<div class="alc-say"><span class="alc-say-k">솔</span>' +
-      '<p>' + S.esc(s1) + '</p></div>';
+    return {
+      thicks: ELS.filter(function (k) { return t.weights[k] === maxW; }),
+      thins: ELS.filter(function (k) { return t.weights[k] === minW; }),
+      even: maxW === minW
+    };
   }
 
-  function freeHTML(b, t) {
+  function groupText(list) {
+    if (list.length === 1) return list[0];
+    if (list.length === 2) return list[0] + josa(list[0], '과', '와') + ' ' + list[1];
+    return list.slice(0, -1).join(', ') + ', ' + list[list.length - 1];
+  }
+
+  /* 이번 회차 제목 — 단계 이름과 재료의 두께 한 줄. */
+  function titleOf(t, a) {
+    var p = pairOf(t);
+    var st = a ? a.stage : (window.SOL ? window.SOL.STAGE[1] : null);
+    var head = st ? st.plain : '지금 자리';
+    if (p.even) return head + ' — 네 재료가 고른 차례';
+    var th = groupText(p.thicks), tn = groupText(p.thins);
+    return head + ' — ' + th + josa(th, '이', '가') + ' 두껍고 ' + tn + '이 얇은 차례';
+  }
+
+  /* 핵심 한 줄 — 재어 둔 값 그대로. 문장 하나.
+     두 재료가 같은 점수로 묶이면 점수로, 하나만 제일이면 비율로 말한다. */
+  function coreLine(t) {
+    var p = pairOf(t);
+    if (p.even) {
+      return '네 재료가 ' + t.weights[ELS[0]] + '점씩 고르게 잡혔다.';
+    }
+    var th = groupText(p.thicks), tn = groupText(p.thins);
+    var unit = function (k) { return pctText(t.pct[ELS.indexOf(k)]) + '%로'; };
+    var thv = p.thicks.length > 1 ? t.weights[p.thicks[0]] + '점으로' : unit(p.thicks[0]);
+    var tnv = p.thins.length > 1 ? t.weights[p.thins[0]] + '점으로' : unit(p.thins[0]);
+    return th + josa(th, '이', '가') + ' ' + thv + ' 제일 두껍고, ' +
+      tn + josa(tn, '이', '가') + ' ' + tnv + ' 제일 얇다.';
+  }
+
+  /* 본문 — 문단마다 두세 문장. 유료 본문과 무료 두 줄이 같은 글에서 나옵니다. */
+  function narrative(t, b) {
     var SOLC = window.SOL;
-    var a = SOLC ? SOLC.ageOf(b) : null;
+    if (!SOLC || !t) return null;
+    var thick = t.strongest, thin = t.weakest;
+    var prima = SOLC.PRIMA[thick] || SOLC.PRIMA['흙'];
+    var tri = SOLC.triaOf(t);
+    var virt = SOLC.virtueOf(t);
+    var age = SOLC.ageOf(b);
+    var stage = age ? age.stage : SOLC.STAGE[1];
+    var op = SOLC.OP[thin] || SOLC.OP['흙'];
+    var th = groupText(pairOf(t).thicks), tn = groupText(pairOf(t).thins);
+
+    var triKo = { sulfur: '유황', mercury: '수은', salt: '소금' };
+    var triMin = Math.min(tri.sulfur, tri.mercury, tri.salt);
+    var thinKeys = [];
+    if (tri.sulfur === triMin) thinKeys.push('sulfur');
+    if (tri.mercury === triMin) thinKeys.push('mercury');
+    if (tri.salt === triMin) thinKeys.push('salt');
+    var triFixOne = {
+      sulfur: ['의지가 없다는 말이 아니다.', '정하는 데 남보다 시간이 걸린다는 말이다.'],
+      mercury: ['머리가 나쁘다는 말이 아니다.', '설명보다 몸이 먼저 나간다는 말이다.'],
+      salt: ['몸을 안 챙긴다는 말이 아니다.', '해 놓은 것을 남기는 데 약하다는 말이다.']
+    };
+    var triFix = thinKeys.length > 1
+      ? [triKo[thinKeys[0]] + josa(triKo[thinKeys[0]], '과', '와') + ' ' + triKo[thinKeys[1]] +
+        josa(triKo[thinKeys[1]], '이', '가') + ' 나란히 제일 얇다.', '두 자리가 같이 비어 있다는 말이다.']
+      : triFixOne[thinKeys[0]];
+    var triAdvice = thinKeys.length > 1
+      ? '이번 주에는 그중 하나만 붙들어라. 둘 다 하려 들면 어느 쪽도 안 는다.'
+      : '두꺼운 쪽은 그냥 두고, 얇은 쪽에 시간을 떼라. 얇은 쪽은 저절로 안 는다.';
+
+    return {
+      title: titleOf(t, age),
+      core: coreLine(t),
+      blocks: [
+        {
+          t: '출발 재료', sub: '네가 이미 쥔 것 — ' + thick,
+          dh: primacardHTML(t),
+          paras: [
+            prima.line,
+            prima.meaning,
+            prima.do
+          ]
+        },
+        {
+          t: '삼원질', sub: '유황 · 수은 · 소금 — 의지 · 인식 · 몸',
+          dh: tribarsHTML(tri),
+          paras: [
+            ['유황 ' + pctText(tri.sulfur) + '%, 수은 ' + pctText(tri.mercury) + '%, 소금 ' + pctText(tri.salt) + '%다. 셋을 합치면 100이다.'],
+            [SOLC.TRI[tri.top].what],
+            triFix,
+            [triAdvice]
+          ]
+        },
+        {
+          t: '덕목', sub: '타고난 것과 기를 것',
+          dh: duoHTML(virt),
+          paras: [
+            (function () {
+              var head = '타고난 덕목은 ' + virt.born.short + ', 기를 덕목은 ' +
+                virt.grow.short + josa(virt.grow.short, '이다', '다') + '.';
+              return [head].concat(virt.born.born);
+            }()),
+            virt.grow.grow
+          ]
+        },
+        {
+          t: '지금 단계', sub: stage.ko + ' · ' + stage.plain,
+          dh: gaugeHTML(stage),
+          paras: [
+            stage.body,
+            stage.ask
+          ]
+        },
+        {
+          t: '오늘 해 볼 한 가지', sub: '처방 — ' + op.ko,
+          dh: opcardHTML(op),
+          paras: [
+            [tn + josa(tn, '이', '가') + ' 제일 얇다.'].concat(SOLC.EL_READ[thin].thin),
+            op.one,
+            op.you
+          ]
+        }
+      ],
+      close: [
+        '이 기록은 이 브라우저에만 남는다.',
+        '일주일 뒤에 같은 자리에서 다시 재 봐라. 단계가 움직였는지 보이면 된다.'
+      ]
+    };
+  }
+
+  /* 무료 두 줄 — 본문에서 문장 단위로 정확히 두 개(핵심 한 줄 + 본문 첫 문장). */
+  function freeTwo(narr) {
+    var first = narr.blocks[0].paras[0][0];
+    return [narr.core, first];
+  }
+
+  /* ── 8. 무료 화면 ───────────────────────────────────────── */
+  function freeHTML(b, t) {
+    var narr = narrative(t, b);
+    if (!narr) return '';
     var stamp = b.y + '.' + S.pad(b.m) + '.' + S.pad(b.d) +
       (b.unknown ? ' · 시각 모름' : ' · ' + S.pad(b.h) + ':' + S.pad(b.mi)) + (b.city ? ' · ' + b.city : '');
+    var two = freeTwo(narr);
+    var a = window.SOL ? window.SOL.ageOf(b) : null;
     return '<article class="alc-sheet">' +
       '<header class="alc-head">' +
         '<p class="alc-kicker">연금술의 방 · 솔</p>' +
-        '<h1 class="alc-h1">네 재료와 지금 자리</h1>' +
+        '<h1 class="alc-h1">' + S.esc(narr.title) + '</h1>' +
         '<p class="alc-stamp">' + S.esc(stamp) + '</p>' +
       '</header>' +
       '<section class="alc-block">' +
         '<h2 class="alc-bh">사원소 <span>네 재료</span></h2>' +
         hbarsHTML(t) +
         '<p class="alc-cap">태양·달·상승궁은 2점, 나머지 행성은 1점. 합계 ' + t.total + '점' +
-          (t.ascUsed ? '.' : ' (시각을 몰라 상승궁은 뺐다).') + '</p>' +
+          (t.ascUsed ? '이다.' : '이다. 시각을 몰라 상승궁은 뺐다.') + '</p>' +
       '</section>' +
       (a ? '<section class="alc-block">' +
         '<h2 class="alc-bh">대작업 <span>지금 자리</span></h2>' +
@@ -306,12 +441,17 @@
         '<p class="alc-stage-n">' + S.esc(a.stage.ko) + ' <em>' + S.esc(a.stage.en) + ' · ' + S.esc(a.stage.hanja) + '</em></p>' +
         '<p class="alc-stage-p">' + S.esc(a.stage.plain) + '</p>' +
       '</section>' : '') +
-      freeSayHTML(b, t) +
+      '<section class="alc-block alc-read">' +
+        '<h2 class="alc-bh">판정 <span>먼저 두 줄</span></h2>' +
+        '<div class="alc-say"><span class="alc-say-k">솔</span>' +
+          two.map(function (s) { return '<p>' + S.esc(s) + '</p>'; }).join('') +
+        '</div>' +
+      '</section>' +
       '</article>';
   }
 
-  /* ── 8. 무료 경계 ──────────────────────────────────────────
-     목차와 분량만 보여 주고, 유료 본문은 여기에 싣지 않습니다. */
+  /* ── 9. 무료 경계 ──────────────────────────────────────────
+     두 줄에서 끊고, 목차와 분량만 보여 줍니다. 유료 본문은 여기에 싣지 않습니다. */
   var ALCHEMY_ID = 'alchemy';
   var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#E2A88C" stroke-width="2"/><rect x="4.5" y="11" width="15" height="10" fill="none" stroke="#E2A88C" stroke-width="2"/></svg>';
   function priceOf() {
@@ -325,164 +465,90 @@
   }
   function buyHTML() {
     return '<button class="alc-buy" type="button" data-buy="' + ALCHEMY_ID + '">' +
-      '<span class="alc-buy-tx"><b>다섯 항목 열기</b>' +
-      '<span>출발 재료 · 삼원질 · 덕목 · 단계 · 처방</span></span>' +
+      '<span class="alc-buy-tx"><b>본문 열기</b>' +
+      '<span>출발 재료 · 삼원질 · 덕목 · 지금 단계 · 오늘 해 볼 한 가지</span></span>' +
       '<em>' + won(priceOf()) + '원</em></button>' +
-      '<p class="alc-buy-note">한 번 내면 끝이다. 매달 내는 게 아니다. 결제 기록은 이 브라우저에만 남는다.</p>';
+      '<p class="alc-buy-note">한 번 결제하면 끝이다. 매달 내는 게 아니다. 기록은 이 브라우저에만 남는다.</p>';
   }
 
-  function cutHTML(t, b) {
-    var secs = paidSections(t, b);
-    var nLines = 0;
-    secs.forEach(function (s) { nLines += s.lines.length; });
+  function cutHTML(narr) {
+    var secs = narr ? narr.blocks : [];
+    var nLines = 0, nDh = 0;
+    secs.forEach(function (s) {
+      (s.paras || []).forEach(function (p) { nLines += p.length; });
+      if (s.dh) nDh++;
+    });
     var toc = secs.map(function (s, i) {
       return '<li><span class="n">' + (i + 1) + '</span>' +
         '<span class="t">' + S.esc(s.t) + (s.sub ? '<em>' + S.esc(s.sub) + '</em>' : '') + '</span></li>';
     }).join('');
-    var meta = secs.length + '항목 · 문장 ' + nLines + '개 · 도식 ' + secs.length + '개';
+    var meta = secs.length + '항목 · 문장 ' + nLines + '개 · 도식 ' + nDh + '개';
     return '<div class="op-cut op-lock" data-alc-lock>' +
       '<p class="op-cut-k">' + LOCK_SVG + '여기까지가 무료</p>' +
-      '<p class="op-cut-line">여기까지다. 재료 넷과 단계 하나를 쟀다.</p>' +
-      '<p class="op-cut-line">아래는 다섯 항목이다. 더 볼 사람만 열어라.</p>' +
+      '<p class="op-cut-line">앞의 두 줄까지 읽었다.</p>' +
+      '<p class="op-cut-line">아래는 본문이다. 더 볼 사람만 열어라.</p>' +
       '<ol class="op-toc">' + toc + '</ol>' +
       '<p class="op-toc-meta">' + S.esc(meta) + '</p>' +
       buyHTML() + '</div>';
   }
 
-  /* ── 9. 유료 본문 (2,900원 단독) ─────────────────────────────
-     다섯 항목. 항목마다 도식 하나 + 문장 셋 이하.
+  /* ── 10. 유료 본문 (2,900원 단독) ────────────────────────────
+     다섯 항목. 항목마다 도식 하나와 문단 몇 개. 문단은 두세 문장.
      결제 전에는 만들지 않습니다. 결제가 끝나면 그 자리에서 이 함수가 만듭니다. */
   function paidSections(t, b) {
-    var SOLC = window.SOL;
-    if (!SOLC || !t) return [];
-    var thick = t.strongest, thin = t.weakest;
-    var prima = SOLC.PRIMA[thick] || SOLC.PRIMA['흙'];
-    var tri = SOLC.triaOf(t);
-    var virt = SOLC.virtueOf(t);
-    var age = SOLC.ageOf(b);
-    var stage = age ? age.stage : SOLC.STAGE[1];
-    var op = SOLC.OP[thin] || SOLC.OP['흙'];
-    var secs = [];
-
-    /* ① 출발 재료 */
-    secs.push({
-      t: '출발 재료', sub: '프리마 마테리아 — 네가 이미 쥔 것',
-      dh: primacardHTML(t),
-      lines: [
-        prima.line,
-        '네게는 이렇게 나온다. ' + prima.meaning,
-        prima.do
-      ]
-    });
-
-    /* ② 삼원질 */
-    var triTop = SOLC.TRI[tri.top];
-    var triRead = {
-      sulfur: '유황이 제일 두껍다. 의지가 먼저 나온다. 마음먹으면 서고, 서면 좀처럼 안 앉는다.',
-      mercury: '수은이 제일 두껍다. 이해가 빠르고 말이 잘 나온다. 그 대신 알면서 못 하는 일이 남는다.',
-      salt: '소금이 제일 두껍다. 버티는 힘이 있다. 그 대신 같은 자리에서 맴돈다.'
-    }[tri.top];
-    var triMin = Math.min(tri.sulfur, tri.mercury, tri.salt);
-    var thinKeys = [];
-    if (tri.sulfur === triMin) thinKeys.push('sulfur');
-    if (tri.mercury === triMin) thinKeys.push('mercury');
-    if (tri.salt === triMin) thinKeys.push('salt');
-    var triFixOne = {
-      sulfur: '유황이 가장 얇다. 의지가 없다는 말이 아니다. 정하는 데 남보다 시간이 걸린다는 말이다.',
-      mercury: '수은이 가장 얇다. 머리가 나쁘다는 말이 아니다. 설명보다 몸이 먼저 나간다는 말이다.',
-      salt: '소금이 가장 얇다. 몸을 안 챙긴다는 말이 아니다. 해 놓은 것을 남기는 데 약하다는 말이다.'
-    };
-    var triKo = { sulfur: '유황', mercury: '수은', salt: '소금' };
-    var triFix = thinKeys.length > 1
-      ? triKo[thinKeys[0]] + josa(triKo[thinKeys[0]], '과', '와') + ' ' + triKo[thinKeys[1]] +
-        josa(triKo[thinKeys[1]], '이', '가') + ' 나란히 가장 얇다. 두 자리가 같이 비어 있다는 말이다.'
-      : triFixOne[thinKeys[0]];
-    var triAdvice = thinKeys.length > 1
-      ? '이번 주에는 그중 하나만 골라 붙들어라. 둘 다 하려 들면 어느 쪽도 안 는다.'
-      : '두꺼운 쪽은 그냥 두고, 얇은 쪽에 시간을 떼어라. 얇은 쪽은 저절로 안 는다.';
-    secs.push({
-      t: '삼원질', sub: '유황 · 수은 · 소금 — 의지 · 인식 · 몸',
-      dh: tribarsHTML(tri),
-      lines: [
-        '유황 ' + pctText(tri.sulfur) + '%, 수은 ' + pctText(tri.mercury) + '%, 소금 ' + pctText(tri.salt) + '%다. ' +
-          '사람을 셋으로 나눠 본 값이다.',
-        triRead,
-        triFix,
-        triAdvice
-      ]
-    });
-
-    /* ③ 덕목 */
-    secs.push({
-      t: '덕목', sub: '타고난 것과 기를 것',
-      dh: duoHTML(virt),
-      lines: [
-        '타고난 쪽은 그냥 써라. 기를 쪽은 안 쓰면 굳는다. 한번 굳으면 풀기 어렵다.',
-        '하루에 한 번, 억지로라도 꺼내라. ' + virt.born.short + '는 ' + thick + '에서, ' +
-          virt.grow.short + '는 ' + thin + '에서 나왔다.'
-      ]
-    });
-
-    /* ④ 대작업 단계 */
-    secs.push({
-      t: '대작업의 단계', sub: '지금 어디인가 — ' + stage.ko,
-      dh: gaugeHTML(stage),
-      lines: [
-        stage.now,
-        stage.ask,
-        stage.do
-      ]
-    });
-
-    /* ⑤ 처방 */
-    secs.push({
-      t: '처방', sub: '오늘 할 한 가지 — ' + op.ko,
-      dh: opcardHTML(op),
-      lines: [
-        (function () {
-          var mn = Math.min.apply(null, ELS.map(function (k) { return t.weights[k]; }));
-          var tie = ELS.filter(function (k) { return t.weights[k] === mn; });
-          if (tie.length > 1) {
-            var tn = tie.join('·');
-            return tn + josa(tn, '이', '가') + ' 나란히 얇다. 그중 ' + thin + josa(thin, '을', '를') +
-              ' 골라 ' + op.ko + '로 잡았다. 모자란 재료는 그 재료가 하는 일로 채운다.';
-          }
-          return thin + josa(thin, '이', '가') + ' 가장 얇아서 ' + op.ko + '를 골랐다. 모자란 재료는 그 재료가 하는 일로 채운다.';
-        })(),
-        '실험대에서 ' + op.ko + '는 ' + op.one,
-        op.you
-      ]
-    });
-
-    return secs;
+    var narr = narrative(t, b);
+    return narr ? narr.blocks : [];
   }
 
-  /* intro 를 참으로 주면 '연금술이란'(일곱 단계 설명)을 뒤에 붙입니다.
-     종합 리포트(29,900)는 이 설명을 함께 싣고, 2,900 단독 상품은 다섯 항목만 싣습니다. */
-  function paidHTML(t, b, intro) {
-    var secs = paidSections(t, b);
-    if (!secs.length) return '';
-    var body = secs.map(function (s, i) {
+  function blocksHTML(secs) {
+    return secs.map(function (s, i) {
       return '<section class="plus-sec alc-psec"><h2><i>' + (i + 1) + '</i>' + S.esc(s.t) +
         (s.sub ? '<em class="alc-psub">' + S.esc(s.sub) + '</em>' : '') + '</h2>' +
         (s.dh || '') +
-        s.lines.map(function (p, j) {
-          return '<p class="p' + (j === 0 ? ' lead' : '') + '">' + S.esc(p) + '</p>';
+        (s.paras || []).map(function (p, j) {
+          return '<p class="p' + (j === 0 ? ' lead' : '') + '">' + S.esc(p.join(' ')) + '</p>';
         }).join('') + '</section>';
     }).join('');
+  }
+
+  /* intro 를 참으로 주면 '연금술이란'(일곱 단계 설명)을 뒤에 붙입니다.
+     종합 리포트(19,900)는 이 설명을 함께 싣고, 2,900 단독 상품은 다섯 항목만 싣습니다. */
+  function paidHTML(t, b, intro) {
+    var narr = narrative(t, b);
+    if (!narr) return '';
     return '<p class="op-paid-k">전문 · 솔의 풀이</p>' +
-      '<p class="op-opened">문을 열었다. 읽어라</p>' + body +
+      '<p class="op-opened">문을 열었다. 읽어라</p>' +
+      blocksHTML(narr.blocks) +
+      '<section class="plus-sec alc-psec alc-next"><h2>다음에 볼 것</h2>' +
+        '<p class="p lead">' + S.esc(narr.close.join(' ')) + '</p></section>' +
       (intro ? alchemyIntroHTML() : '');
   }
 
-  /* ── 10. '연금술이란' — 일곱 단계 설명부 ─────────────────────
+  /* ── 11. 용어 설명 · 출처 ───────────────────────────────── */
+  var GLOSSARY = [
+    '원소는 사람을 네 재료로 나눈 것이다. 불은 미는 힘, 물은 감정, 공기는 생각, 흙은 형태다.',
+    '태양은 겉으로 드러나는 방식, 달은 속에서 먼저 반응하는 방식, 상승궁은 태어난 시각 동쪽 하늘의 별자리다. 셋은 2점으로 센다.',
+    '니그레도·알베도·시트리니타스·루베도는 태우고, 씻고, 익히고, 굳히는 네 단계다.'
+  ];
+
+  function glossaryHTML() {
+    return '<section class="alc-gloss">' +
+      '<h2 class="alc-bh">처음 보는 말 <span>세 줄</span></h2>' +
+      GLOSSARY.map(function (g) { return '<p>' + S.esc(g) + '</p>'; }).join('') +
+      '</section>';
+  }
+  function sourceHTML() {
+    return '<p class="alc-src">계산은 천문 엔진, 해설은 솔.</p>';
+  }
+
+  /* ── 12. '연금술이란' — 일곱 단계 설명부 ─────────────────────
      용어 고정: Calcination = 하소(소전). Nigredo(흑화)와 다른 단계로 적습니다. */
   var STEPS7 = [
     { ko: '하소(소전)', en: 'Calcinatio', mean: '하소는 굳은 걸 태워 부수는 단계다. 오래 버티느라 단단해진 습관을 한 번 부숴 보는 자리다.', see: '버티느라 굳어 버린 습관 하나 — 흙과 토성의 자리에서 본다.' },
-    { ko: '용해', en: 'Solutio', mean: '부스러진 것이 물에 풀리듯 감정으로 흘러나오는 단계다. 참아 둔 것이 말보다 먼저 새어 나오는 자리다.', see: '말로 하지 못한 감정 — 달과 물의 자리에서 본다.' },
+    { ko: '용해', en: 'Solutio', mean: '부스러진 것이 물에 풀리듯 감정으로 나오는 단계다. 참아 둔 것이 말보다 먼저 새어 나오는 자리다.', see: '말로 하지 못한 감정 — 달과 물의 자리에서 본다.' },
     { ko: '분리', en: 'Separatio', mean: '섞여 있던 것에서 내 것과 아닌 것을 갈라내는 단계다. 미안함과 책임을 나눠 보는 자리다.', see: '사람과 일에서 어디까지가 내 몫인지 — 수성과 공기의 자리에서 본다.' },
     { ko: '결합', en: 'Coniunctio', mean: '갈라졌던 둘이 다시 짝을 찾는 단계다. 혼자 하던 일을 둘이 나눠 보는 자리다.', see: '관계에서 다시 맞춰 보는 지점 — 금성의 자리에서 본다.' },
-    { ko: '발효', en: 'Fermentatio', mean: '익으면서 냄새가 나고, 숨어 있던 것이 드러나는 단계다. 참아 둔 말이 밖으로 나오는 자리다.', see: '오래 미뤄 둔 것이 표면으로 올라오는 자리 — 목성의 자리에서 본다.' },
+    { ko: '발효', en: 'Fermentatio', mean: '익으면서 숨어 있던 것이 드러나는 단계다. 참아 둔 말이 밖으로 나오는 자리다.', see: '오래 미뤄 둔 것이 표면으로 올라오는 자리 — 목성의 자리에서 본다.' },
     { ko: '증류', en: 'Distillatio', mean: '여러 것 중에서 순수한 것만 따라 올려 남기는 단계다. 벌여 둔 일을 하나로 좁히는 자리다.', see: '벌여 둔 일 가운데 실제로 남길 하나 — 태양의 자리에서 본다.' },
     { ko: '응고', en: 'Coagulatio', mean: '다시 단단해져 손에 잡히는 형태가 되는 단계다. 말이 아니라 결과로 남는 자리다.', see: '말이 아니라 결과로 남았는지 — 상승궁의 자리에서 본다.' }
   ];
@@ -509,7 +575,7 @@
       '</div></div>';
   }
 
-  /* ── 11. 원소 궁합 (이 방에서는 부르지 않음) ─────────────────
+  /* ── 13. 원소 궁합 (이 방에서는 부르지 않음) ─────────────────
      2026-12-07 지시로 궁합은 이 방에서 뺐습니다(점성술의 방과 겹침).
      아래 코드는 되살릴 때를 위해 남겨 둡니다. resultHTML 에서 loveHTML(t) 을 부르면 다시 나옵니다. */
   var KEY_PARTNER = 'starlit.elements.partner';
@@ -580,7 +646,7 @@
       '</div>';
   }
 
-  /* ── 12. 공유 카드 ──────────────────────────────────────── */
+  /* ── 14. 공유 카드 ──────────────────────────────────────── */
   function shareData(t) {
     var el = t.weakest, idx = ELS.indexOf(el);
     var si = ELS.indexOf(t.strongest);
@@ -605,7 +671,7 @@
     return '<button class="el-share" type="button" data-elements-share><i>↗</i>이 결과를 공유 카드로 남기기</button>';
   }
 
-  /* ── 13. 진단 화면 ───────────────────────────────────────── */
+  /* ── 15. 진단 화면 ───────────────────────────────────────── */
   function noticeHTML() {
     return '<div class="alc-notice">' +
       '<p>재는 값이다. 병을 진단하지 않는다. 결정은 네 몫이다.</p>' +
@@ -615,7 +681,7 @@
   function formHTML(msg) {
     return '<div class="op-page alc-form-page">' +
       '<p class="alc-form-lead">생년월일부터 대라. 원소는 출생차트로 센다. 시각을 알면 상승궁까지 세고, 모르면 낮 12시로 잰다.</p>' +
-      '<p class="alc-form-lead">점성술의 방에서 이미 넣어 두었다면 그대로 쓴다. 다시 넣지 않아도 된다.</p>' +
+      '<p class="alc-form-lead">점성술의 방에서 이미 넣어 뒀다면 그대로 쓴다. 다시 넣지 않아도 된다.</p>' +
       '<div class="op-form alc-form"><p class="op-form-k">생년월일 한 번만</p>' +
       (msg ? '<p class="el-warn">' + S.esc(msg) + '</p>' : '') +
       '<p class="lead">이름은 받지 않는다. 생년월일과 태어난 시각만 쓴다.</p>' +
@@ -624,19 +690,21 @@
   }
 
   function resultHTML(b, t) {
-    var paid = paidOk();
+    var narr = narrative(t, b);
     return '<img class="alc-hero" src="' + ALCHEMY_ART + '" width="700" height="1500" ' +
       'alt="' + S.esc(ALCHEMY_ALT) + '" decoding="async">' +
       freeHTML(b, t) +
-      (paid
+      (paidOk()
         ? '<div class="alc-paid op-paid" data-alc-paid>' + paidHTML(t, b) + '</div>'
-        : cutHTML(t, b)) +
+        : cutHTML(narr)) +
+      glossaryHTML() +
+      sourceHTML() +
       shareBtnHTML() +
       '<div class="alc-back"><a href="#/chart">← 점성술의 방 차트로</a></div>' +
       '<button class="el-rebirth" type="button" data-el-rebirth>생년월일 바꿔서 다시 보기</button>';
   }
 
-  /* ── 14. flow.js 연결 ─────────────────────────────────────── */
+  /* ── 16. flow.js 연결 ─────────────────────────────────────── */
   var rebuildFn = null, forceForm = false;
 
   function make() {
@@ -655,7 +723,7 @@
     if (!t) {
       return [{
         id: 'page', k: '연금술', t: '연금술의 방', hideNext: true,
-        html: (window.FRAME ? window.FRAME.bar({ birth: b }) : '') + formHTML('출생 정보로 차트를 세지 못했다. 생년월일을 다시 보라.'),
+        html: (window.FRAME ? window.FRAME.bar({ birth: b }) : '') + formHTML('그건 내 솥에 없는 재료다. 생년월일을 다시 대라.'),
         wire: function (host) {
           S.wireBirthForm(host, function () { if (rebuildFn) rebuildFn(); });
         }
@@ -721,13 +789,15 @@
             '<b>연금술 — 지금 어느 단계인가</b>' +
             '<em class="ee-go">열기 ›</em>' +
           '</span>' +
-          '<span class="ee-sub">네 재료 비율 · 대작업 단계까지 무료</span>' +
+          '<span class="ee-sub">네 재료 비율 · 대작업 단계 · 해설 두 줄까지 무료</span>' +
         '</button></div>';
     },
     steps: function (rebuild) { rebuildFn = rebuild || rebuildFn; return make; },
     paidHTML: paidHTML,
     paidSections: paidSections,
     alchemyIntroHTML: alchemyIntroHTML,
+    narrative: narrative,
+    freeTwo: freeTwo,
     /* 검증용 — 콘솔에서 계산값만 확인할 때 씁니다. 화면은 이 값을 쓰지 않습니다. */
     tally: function (birth) {
       var bb = birth || S.birth();
