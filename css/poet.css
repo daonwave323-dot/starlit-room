@@ -1,5 +1,5 @@
 /* =========================================================
-   별빛 서재 · 시인의 방 (2026-12-07)
+   별빛 서재 · 시인의 방 (2026-12-07 · 결과지 한 벌 2026-12-11)
    입력 → '운을 맞추는 중' → 리포트 한 장 → 잠금 → 결제.
    색은 기존 팔레트만 씁니다 — 딥그린 · 크림 · 금. 그라데이션 없음.
    결과는 연금술의 방 리포트와 같은 골격(css/elements.css 의 alc-*)을
@@ -130,6 +130,33 @@
   color:var(--link);font-size:12.5px;font-weight:800;background:transparent}
 .pt-dict{flex:1 1 50%;min-height:46px;border-radius:11px;border:1px dashed rgba(201,183,138,.45);
   color:var(--gold-d);font-size:12.5px;font-weight:800}
+
+/* ---------- 결과지 한 벌 — 2026-12-11 네 방 공통 골격 ----------
+   풀이 한 덩어리 · 출처 한 줄 · 다음에 볼 것 · 용어 · 무료 두 줄 경계.
+   새 색은 들이지 않습니다. 기존 팔레트 변수만 씁니다. */
+.pt-read{margin-top:9px;font-size:13px;line-height:1.95;color:#F4EBD3;word-break:keep-all}
+.pt-read+.pt-read{margin-top:8px}
+.pt-src{margin-top:7px;font-size:9.6px;line-height:1.6;letter-spacing:.02em;color:var(--muted);word-break:keep-all}
+.pt-src-foot{margin-top:9px;padding-top:9px;border-top:1px solid rgba(201,183,138,.22);text-align:center}
+.pt-next{margin-top:14px;font-size:11px;line-height:1.75;color:var(--muted);word-break:keep-all}
+.pt-next a{color:var(--gold-d);font-weight:800;text-decoration:none}
+.pt-gloss{margin-top:13px;padding-top:12px;border-top:1px solid rgba(201,183,138,.30)}
+.pt-gloss-k{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--gold-d)}
+.pt-gloss-r{margin-top:5px;font-size:10.5px;line-height:1.75;color:var(--muted);word-break:keep-all}
+.pt-gloss-r b{color:var(--ink);font-weight:700}
+.pt-cut{margin-top:16px;padding:13px 13px 12px;border:1px dashed rgba(201,183,138,.7);border-radius:14px;
+  background:#16302A;text-align:center}
+.pt-cut-k{display:flex;align-items:center;justify-content:center;gap:5px;font-size:9px;font-weight:800;
+  letter-spacing:.14em;color:var(--lock)}
+.pt-cut-k svg{flex:0 0 auto}
+.pt-cut-l{margin-top:6px;font-size:11.5px;line-height:1.7;color:var(--sage);word-break:keep-all}
+.pt-cut-b{display:flex;align-items:center;width:100%;margin-top:10px;padding:11px 12px;border:0;
+  border-radius:11px;background:var(--gold);color:#18352B;font-family:inherit;text-align:left}
+.pt-cut-t{min-width:0;flex:1 1 auto}
+.pt-cut-t b{display:block;font-family:var(--serif);font-size:13px;line-height:1.4;color:#18352B}
+.pt-cut-t em{display:block;margin-top:2px;font-style:normal;font-size:10px;line-height:1.5;color:#4E6E5C;word-break:keep-all}
+.pt-cut-w{flex:0 0 auto;margin-left:10px;font-size:12.5px;font-weight:800;color:#18352B;white-space:nowrap}
+.pt-cut-f{margin-top:7px;font-size:9.5px;line-height:1.5;color:rgba(251,243,220,.55)}
 
 /* ---------- 넓은 화면 ---------- */
 @media (min-width:600px){

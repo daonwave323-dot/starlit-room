@@ -252,8 +252,8 @@ async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Reques
   /* tarot3 는 제목·오늘 할 일 없이 네 행만, 나머지는 12~15행 + 제목 + 오늘 할 일 */
   const parse = tarot ? parseVerse4 : parsePoem;
   const check = (p: ReturnType<typeof parsePoem>) => tarot
-    ? validatePoem(p, input, { minLines: 4, maxLines: 4, needTitle: false, needToday: false, line3Distinct: true })
-    : validatePoem(p, input);
+    ? validatePoem(p, input, { minLines: 4, maxLines: 4, needTitle: false, needToday: false, line3Distinct: true, wantPolite: false })
+    : validatePoem(p, input, { wantPolite: true });
 
   const started = Date.now();
   const first = await askGemini(buildPrompt(mode, input), key);
@@ -261,14 +261,14 @@ async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Reques
   if (first.status === 429) {
     return json({
       ok: false, code: "quota",
-      message: "오늘 바드가 지을 수 있는 시가 다 떨어졌다. 내일 다시 오너라.",
+      message: "오늘 바드가 지을 수 있는 시가 다 떨어졌어요. 내일 다시 와 주세요.",
       prompt: PROMPT_VERSION,
     }, 200, req);
   }
   if (first.status !== 200) {
     return json({
       ok: false, code: "upstream",
-      message: "바드가 지금 목이 쉬었다. 잠시 뒤 다시 불러라.",
+      message: "바드가 지금 목이 쉬었어요. 잠시 뒤 다시 불러 주세요.",
       detail: first.detail,
     }, 200, req);
   }
@@ -285,7 +285,7 @@ async function handlePoem(mode: Mode, body: Record<string, unknown>, req: Reques
     const repairPrompt = buildPrompt(mode, input) + "\n\n" + buildRepairPrompt(violations, mode);
     const second = await askGemini(repairPrompt, key);
     if (second.status === 429) {
-      return json({ ok: false, code: "quota", message: "오늘 바드가 지을 수 있는 시가 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+      return json({ ok: false, code: "quota", message: "오늘 바드가 지을 수 있는 시가 다 떨어졌어요. 내일 다시 와 주세요.", prompt: PROMPT_VERSION }, 200, req);
     }
     if (second.status === 200) {
       const alt = parse(second.text);
@@ -332,14 +332,14 @@ async function handleComment(body: Record<string, unknown>, req: Request, key: s
   if (first.status === 429) {
     return json({
       ok: false, code: "quota",
-      message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 내일 다시 오너라.",
+      message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌어요. 내일 다시 와 주세요.",
       prompt: PROMPT_VERSION,
     }, 200, req);
   }
   if (first.status !== 200) {
     return json({
       ok: false, code: "upstream",
-      message: "바드가 지금 목이 쉬었다. 잠시 뒤 다시 불러라.",
+      message: "바드가 지금 목이 쉬었어요. 잠시 뒤 다시 불러 주세요.",
       detail: first.detail,
     }, 200, req);
   }
@@ -355,7 +355,7 @@ async function handleComment(body: Record<string, unknown>, req: Request, key: s
     const repairPrompt = buildPrompt("poet-comment", input) + "\n\n" + buildRepairPrompt(violations, "poet-comment");
     const second = await askGemini(repairPrompt, key, { maxOutputTokens: 1400 });
     if (second.status === 429) {
-      return json({ ok: false, code: "quota", message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+      return json({ ok: false, code: "quota", message: "오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌어요. 내일 다시 와 주세요.", prompt: PROMPT_VERSION }, 200, req);
     }
     if (second.status === 200) {
       const alt = parseComment(second.text);
@@ -417,7 +417,7 @@ async function handleReading(mode: ReadMode, body: Record<string, unknown>, req:
   if (first.status === 429) {
     return json({
       ok: false, code: "quota",
-      message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌다. 내일 다시 오너라.",
+      message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌어요. 내일 다시 와 주세요.",
       prompt: PROMPT_VERSION,
     }, 200, req);
   }
@@ -440,7 +440,7 @@ async function handleReading(mode: ReadMode, body: Record<string, unknown>, req:
     const repairPrompt = buildPrompt(mode, input) + "\n\n" + buildRepairPrompt(violations, mode);
     const second = await askGemini(repairPrompt, key, opts);
     if (second.status === 429) {
-      return json({ ok: false, code: "quota", message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌다. 내일 다시 오너라.", prompt: PROMPT_VERSION }, 200, req);
+      return json({ ok: false, code: "quota", message: "오늘 풀이를 받을 수 있는 몫이 다 떨어졌어요. 내일 다시 와 주세요.", prompt: PROMPT_VERSION }, 200, req);
     }
     if (second.status === 200) {
       const alt = parseVerseReading(second.text);

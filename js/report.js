@@ -326,6 +326,8 @@
       weakest: ELS.filter(function (el) { return w[el] === min; })[0] };
   }
 
+  /* 2026-12-11 — 막대 아래 '2점·1점·합계 N점' 같은 계산 점수를 걷어냈습니다.
+     점수는 결과값으로 읽히고, 세는 방식은 아래 캡션 한 줄로만 밝힙니다. */
   function elemBars(ch) {
     var t = tally(ch);
     if (!t) return '';
@@ -336,13 +338,11 @@
       return '<div class="rpt-hb' + (top ? ' top' : '') + '">' +
         '<span class="rpt-hb-n"><b>' + el + '</b><i>' + elEn(el) + '</i></span>' +
         '<span class="rpt-hb-track"><span class="rpt-hb-fill" style="width:' + width + '%"></span></span>' +
-        '<span class="rpt-hb-v">' + pctText(t.pct[i]) + '<i>%</i><em>' + t.w[el] + '점</em></span>' +
+        '<span class="rpt-hb-v">' + pctText(t.pct[i]) + '<i>%</i></span>' +
         '</div>';
     }).join('');
     var label = ELS.map(function (el, i) { return el + ' ' + pctText(t.pct[i]) + '%'; }).join(', ');
-    return '<div class="rpt-hbs" role="img" aria-label="사원소 비율 — ' + esc(label) + '">' + rows + '</div>' +
-      '<p class="rpt-figcap">태양·달·상승궁은 2점, 나머지 행성은 1점. 합계 ' + t.total + '점' +
-      (t.ascUsed ? '.' : ' (시각을 몰라 상승궁은 뺐습니다).') + '</p>';
+    return '<div class="rpt-hbs" role="img" aria-label="사원소 비율 — ' + esc(label) + '">' + rows + '</div>';
   }
 
   function elEn(el) { return { '불': 'Fire', '물': 'Water', '공기': 'Air', '흙': 'Earth' }[el] || ''; }
@@ -354,7 +354,7 @@
     venus: '좋아하는 방식', mars: '밀어붙이기', jupiter: '넓히기',
     saturn: '버티기', uranus: '뜻밖의 전환', neptune: '경계의 흐림', pluto: '깊은 변화'
   };
-  var EL_TAIL = { '불': '밀어붙인다', '물': '스며든다', '공기': '헤아린다', '흙': '쌓아 둔다' };
+  var EL_TAIL = { '불': '밀어붙임', '물': '스며듦', '공기': '헤아림', '흙': '쌓아 둠' };
 
   function planets(ch) {
     if (!ch || !ch.planets) return '';
@@ -434,6 +434,156 @@
     return o;
   }
 
+  /* =========================================================
+     점성술의 방 — 2026-12-11 톤·골격 개편 (루나)
+     ─────────────────────────────────────────────────────────
+     정본: work/guides/별빛서재-문지기-말투-정본-20261211.md
+
+     ① 방 이름 → ② 이번 회차 제목 → ③ 핵심 한 줄 → ④ 본문 한 덩어리
+     → ⑤ 오늘 해 볼 한 가지 → ⑥ 다음에 볼 것
+     맨 아래에 용어 설명 2~3줄, 그 아래 출처 한 줄.
+
+     무료 경계 — 본문을 문장 단위로 정확히 2문장에서 끊습니다
+     (핵심 한 줄 1 + 본문 첫 문장 1). 잘린 문장은 유료 본문에서 이어집니다.
+     ========================================================= */
+
+  /* 받침 유무 — 조사를 고를 때만 씁니다 */
+  function hasJong(s) {
+    var t = String(s || '');
+    if (!t) return false;
+    var c = t.charCodeAt(t.length - 1);
+    return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : false;
+  }
+  function josa(s, withJong, noJong) { return String(s) + (hasJong(s) ? withJong : noJong); }
+
+  /* 문장 자르기 — 마침표·물음표·느낌표 뒤에서만 끊습니다(문장 중간 금지). */
+  function splitSentences(text) {
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!s) return [];
+    var out = [], buf = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      buf += c;
+      if (c === '.' || c === '?' || c === '!') {
+        var nx = s.charAt(i + 1);
+        if (!nx || nx === ' ') { out.push(buf.trim()); buf = ''; }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  /* 무료 경계 — 문단 배열에서 앞 n문장만 무료로 떼고, 나머지는 문단째 돌려줍니다.
+     잘린 문장은 버리지 않고 유료 본문 첫 문단으로 이어집니다. */
+  function cutPreview(paras, n) {
+    var need = Math.max(1, n || 2);
+    var free = [], paid = [], used = 0;
+    (paras || []).forEach(function (p) {
+      var ss = splitSentences(p);
+      if (!ss.length) return;
+      if (used < need) {
+        var take = Math.min(need - used, ss.length);
+        for (var i = 0; i < take; i++) free.push(ss[i]);
+        used += take;
+        var rest = ss.slice(take);
+        if (rest.length) paid.push(rest.join(' '));
+      } else {
+        paid.push(ss.join(' '));
+      }
+    });
+    return { free: free, paid: paid, count: used };
+  }
+
+  /* 해설 조립 — 계산값(태양·달·상승·원소 두께·역행)에서만 만듭니다. */
+  function astroRead(ch) {
+    var A = window.ASTRO_READ, V = window.CHART_VERSE;
+    if (!A || !ch || !ch.planets || ch.planets.length < 2) return null;
+    var sun = ch.planets[0], moon = ch.planets[1];
+    var asc = (ch.angles && ch.timeKnown) ? ch.angles.asc : null;
+    var S1 = A.sign[sun.sign], S2 = A.sign[moon.sign];
+    if (!S1 || !S2) return null;
+    var t = tally(ch);
+    var sunEl = S.ELEM[sun.sign], moonEl = S.ELEM[moon.sign];
+
+    /* ③ 핵심 한 줄 — 겉(태양 원소)과 속(달 원소) 한 문장 */
+    var key = (sunEl === moonEl)
+      ? String(A.fixed.sameSign).replace('{el}', sunEl)
+      : ((A.fixed.out[sunEl] || '') + ' ' + (A.fixed['in'][moonEl] || '')).trim();
+
+    /* ④ 본문 한 덩어리 — 한 단락 2~3문장 */
+    var paras = [];
+    paras.push(S1.body.join(' '));
+    paras.push(S2.moon.join(' '));
+    if (asc && A.sign[asc.sign] && A.sign[asc.sign].asc) paras.push(A.sign[asc.sign].asc.join(' '));
+    else paras.push(A.fixed.noAsc.join(' '));
+    if (t && t.strongest && t.weakest && A.elem[t.strongest] && A.elem[t.weakest]) {
+      var th = t.strongest, we = t.weakest;
+      paras.push([
+        '네 기운 가운데 ' + josa(th, '이', '가') + ' 제일 두껍고, ' + josa(we, '이', '가') + ' 제일 얇아요.',
+        A.elem[th].thick,
+        A.elem[we].thin
+      ].join(' '));
+    }
+    var retros = (ch.planets || []).filter(function (p) { return p.retrograde && p.ko; });
+    if (retros.length) {
+      paras.push(A.fixed.retro[0].replace('{names}', retros.map(function (p) { return p.ko; }).join('·')) +
+        ' ' + A.fixed.retro[1]);
+    }
+
+    /* ② 이번 회차 제목 */
+    var title = (sun.sign === moon.sign ? A.fixed.titleSame : A.fixed.titleDiff);
+    title = String(title)
+      .replace('{sunFull}', S.SIGN_KO[sun.sign] || shortSign(sun.sign))
+      .replace('{sun}', shortSign(sun.sign))
+      .replace('{moon}', shortSign(moon.sign));
+
+    return { key: key, title: title, paras: paras, todo: S1.todo || '', verse: V || null, tally: t };
+  }
+
+  /* ③ 핵심 한 줄 */
+  function keyLine(text) {
+    if (!text) return '';
+    return '<div class="rpt-verdict"><p class="rpt-vk">핵심 한 줄</p>' +
+      '<p class="rpt-big">' + esc(text) + '</p></div>';
+  }
+
+  /* ④ 본문 한 덩어리 — 문단 사이 여백만 두고 한 덩어리로 */
+  function bodyBlock(paras) {
+    var list = (paras || []).filter(Boolean);
+    if (!list.length) return '';
+    return '<div class="rpt-body">' + list.map(function (p, i) {
+      return '<p class="rpt-p' + (i === 0 ? ' lead' : '') + '">' + esc(p) + '</p>';
+    }).join('') + '</div>';
+  }
+
+  /* ⑥ 다음에 볼 것 — 이어서 볼 곳 한 줄 (+ 그 앞에 붙는 심화 상품) */
+  function nextWrap(inner, links) {
+    var l = (links || []).filter(function (x) { return x && x.ko; });
+    var row = l.map(function (x) {
+      return x.href ? '<a href="' + esc(x.href) + '">' + esc(x.ko) + '</a>' : esc(x.ko);
+    }).join('<i aria-hidden="true">·</i>');
+    if (!inner && !row) return '';
+    return '<section class="rpt-next">' +
+      '<p class="rpt-vk">다음에 볼 것</p>' +
+      (inner || '') +
+      (row ? '<p class="rpt-next-l">' + row + '</p>' : '') +
+      '</section>';
+  }
+
+  /* 결과 하단 — 초보자용 용어 설명 2~3줄 */
+  function glossary() {
+    return '<section class="rpt-gloss" aria-label="용어 설명">' +
+      '<p>별자리 — 태어난 순간 태양이 있던 자리이고, 겉으로 드러나는 방식을 봐요.</p>' +
+      '<p>하우스 — 태어난 시각까지 넣어야 열리는 열두 칸이고, 삶의 자리를 나눠요.</p>' +
+      '<p>원소 — 불·물·공기·흙 네 기운이고, 정역(역행)은 별이 뒤로 가는 것처럼 보이는 때예요.</p>' +
+      '</section>';
+  }
+
+  /* 결과 하단 — 출처 한 줄 */
+  function sourceLine() {
+    return '<p class="rpt-src">출처 — 계산은 천문 엔진, 해설은 루나.</p>';
+  }
+
   /* ── 리포트 조각 묶음 ─────────────────────────────────────── */
   window.REPORT = {
     head: head, verdict: verdict, rule: rule, fig: fig, foot: foot,
@@ -441,7 +591,11 @@
     wheel: wheel, wheelLegend: wheelLegend, tally: tally, elemBars: elemBars, planets: planets,
     verdictLine: verdictLine, chartVerse: chartVerse, verseOf: verseOf,
     tarotCards: tarotCards, flow3: flow3, gauge: gauge, flowValue: flowValue, flowWord: flowWord,
-    pctText: pctText
+    pctText: pctText,
+    /* 2026-12-11 — 점성술의 방 골격·톤 개편용 (네 방 공통 2문장 경계도 이 함수를 씁니다) */
+    astroRead: astroRead, keyLine: keyLine, bodyBlock: bodyBlock, nextWrap: nextWrap,
+    glossary: glossary, sourceLine: sourceLine,
+    splitSentences: splitSentences, cutPreview: cutPreview, josa: josa
   };
 
   /* '위에서 다시 보기' — 페이지 맨 위로 */

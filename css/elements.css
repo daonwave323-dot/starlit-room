@@ -345,3 +345,18 @@
   .hb{grid-template-columns:70px minmax(0,1fr) 66px}
   .au-cell b{font-size:10px}
 }
+
+/* =========================================================
+   2026-12-11 v3 · 무료 두 줄 · 용어 설명 · 출처
+   글만 바뀌었습니다. 그림·색·여백은 그대로입니다.
+   ========================================================= */
+.alc-read .alc-say p{margin-top:6px}
+.alc-read .alc-say p:first-of-type{margin-top:5px}
+
+/* 용어 설명 — 결과 하단, 접기 없이 세 줄 */
+.alc-gloss{margin-top:22px;padding-top:15px;border-top:1px solid rgba(201,183,138,.30)}
+.alc-gloss p{margin-top:8px;font-size:11px;line-height:1.75;color:var(--sage);word-break:keep-all}
+.alc-src{margin-top:12px;font-size:9.6px;line-height:1.5;color:var(--muted);word-break:keep-all}
+
+/* 유료 본문 — 다음에 볼 것 */
+.alc-next{margin-top:6px}

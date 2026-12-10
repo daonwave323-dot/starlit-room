@@ -1,65 +1,60 @@
 /* =========================================================
-   별빛서재 · 시인의 방 — 바드에게 새로 짓게 하기 (2026-12-08)
+   별빛서재 · 시인의 방 — 바드에게 새로 짓게 하기 (2026-12-11 말투·골격 개편)
    ─────────────────────────────────────────────────────────────
-   정해진 시(data/poet-modes.js 조립)는 그대로 두고, 손님이 한 번 더
-   누를 때만 서버(엣지펑션 supabase/functions/verse)에 부탁해 새 시를 받습니다.
+   정해진 시(js/poet.js)는 그대로 두고, 손님이 한 번 더 누를 때만
+   서버(엣지펑션 supabase/functions/verse)에 부탁해 새 시를 받습니다.
 
    · 키는 브라우저에 없습니다. 이 파일은 함수 주소만 압니다.
-   · 두 입구(꿈으로 짓기 / 마음으로 짓기) 모두 결과 화면 아래 같은 버튼이 붙습니다.
-   · 기다림 → 성공(새 시) / 실패(정해진 시 그대로) / 하루 한도 초과 안내.
+   · 말투 — 정본 work/guides/별빛서재-문지기-말투-정본-20261211.md 5장(바드).
+     화면에 보이는 문구도 느린 해요체입니다.
+   · 골격 — 방 이름 → 이번 회차 제목 → 핵심 한 줄 → 본문 한 덩어리 →
+     오늘 해 볼 한 가지 → 다음에 볼 것 → 용어 → 출처.
+     정해진 시(js/poet.js)와 같은 순서, 같은 자리입니다.
 
-   ── 무료와 유료 (2026-12-08 무아 님 지시: "유료를 했을 때 다 보여주게") ──
-     무료  — 시 제목과 앞 세 행까지. 정해진 시와 같은 경계입니다.
-     유료  — 그 자리에서 남은 행 전부 + 해설 네 칸(가리키는 것·장면 셋·
-             마음의 결·오늘 할 일)을 한 화면에 펼칩니다. 2,900원은 정해진
-             시와 같은 상품(poet)이라 두 번 내지 않습니다.
+   ── 무료와 유료 ──────────────────────────────────────────
+     무료 — 시 제목과 앞 세 행까지. 시 몫의 경계는 정해진 시와 같습니다.
+     유료 — 시 전문(12행) + 해설 네 칸을 그 자리에서 펼칩니다.
+     2,900원은 정해진 시와 같은 상품(poet)이라 두 번 내지 않습니다.
 
    ── 결제 전에 유료 본문이 새지 않게 ──────────────────────
      · 남은 행은 DOM에 넣지 않습니다. 서버가 준 시 전문은 이 파일의
        변수(ai)에만 두고, 결제 전에는 앞 세 행만 그립니다.
      · 해설은 결제 뒤에 한 번 부릅니다(poet-comment). 결제 전에는 요청도
        보내지 않으므로 네트워크에도 유료 문장이 없습니다.
-     · 시 자체는 무료 상품이라 생성 응답에 전문이 실려 옵니다(전에는 그
-       전문을 그대로 다 보여 주었습니다). 이제 화면과 저장소에는 세 행만
-       남기고, 나머지는 결제 때 같은 시를 그대로 이어 그립니다.
+
+   ── 실패 ────────────────────────────────────────────────
+     서버가 막혀도 빈 화면을 두지 않습니다. 이 기기에서 지은 정해진 시가
+     그 자리에 그대로 남고, 한 줄 안내만 세웁니다.
 
    붙이는 곳
      index.html 에서 js/poet.js 뒤, js/shell.js 앞에 한 줄.
-     로컬 검증에서는 미리보기 HTML 이 window.POET_AI_URL 을 먼저 심습니다.
    ========================================================= */
 (function () {
   'use strict';
 
-  /* ── 배포 후 바꾸는 한 줄 ─────────────────────────────────
-     supabase functions deploy verse 를 하면 나오는 주소입니다.           */
+  /* ── 배포 후 바꾸는 한 줄 ───────────────────────────────── */
   var ENDPOINT = 'https://ggzfoswcxqqxyyfvjzam.supabase.co/functions/v1/verse';
 
   var S = window.SL || {};
   var TIMEOUT = 30000;
-  var FREE_LINES = 3;            /* 무료로 보이는 시 행 수 — 정해진 시와 같습니다 */
+  var FREE_LINES = 3;            /* 무료로 보이는 시 행 수 — 정해진 시와 같은 경계 */
   var CACHE_KEY = 'starlit.poetcomment';
-  var CACHE_MAX = 6;             /* 기기에 남기는 해설 수 (한도 아끼기) */
+  var CACHE_MAX = 6;
 
   var busy = false;
-
-  /* 이 시 — 전문은 여기에만 둡니다(DOM·localStorage에 남기지 않습니다) */
-  var ai = null;                 /* 서버가 준 시 결과 */
-  var aiMeta = null;             /* 어느 입구로 무엇을 적었는지 */
-  var cmt = null;                /* 이 시의 해설 */
+  var ai = null;                 /* 서버가 준 시 결과 — 전문은 여기에만 둡니다 */
+  var aiMeta = null;
+  var cmt = null;
   var cmtKey = '';
   var cmtBusy = false;
   var cmtErr = '';
 
-  /* ── 기다림 — 바드가 류트를 켜는 방 그림 ─────────────────
-     시를 짓는 5~11초 동안, 방 그림 한 장 위에서 바드의 흥얼거림이
-     한 줄씩 바뀝니다. 소리는 없습니다(시각 연출만). 그림은 입구 화면과
-     같은 static/rooms/dream.jpg 하나뿐이고, 새로 그리지 않습니다.
-     해설을 읽는 동안에도 같은 그림을 씁니다. */
+  /* ── 기다림 — 바드가 류트를 켜는 방 그림 ───────────────── */
   var HUMS = [
-    '바드가 류트를 고른다…',
-    '줄을 손끝으로 훑는다…',
-    '한 줄을 흥얼거린다…',
-    '먹줄을 매만진다…'
+    '바드가 류트를 고르고 있어요…',
+    '줄을 손끝으로 훑고 있어요…',
+    '한 줄을 흥얼거리고 있어요…',
+    '먹줄을 매만지고 있어요…'
   ];
   var HUM_EVERY = 1900;
 
@@ -85,13 +80,11 @@
   }
   function won(n) { return S.won ? S.won(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
-  /* 결제는 정해진 시와 같은 상품입니다 — 한 번 내면 이 방의 두 결과가 함께 열립니다. */
   function isPaid() {
     if (!window.PAYWALL_ON) return true;
     return !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has('poet'));
   }
 
-  /* ── 상태 값 ──────────────────────────────────────────── */
   function stateOf() {
     var P = window.POET && window.POET.state;
     if (!P) return null;
@@ -101,16 +94,14 @@
   /* ── 버튼 붙이기 ──────────────────────────────────────── */
   var AI_BTN =
     '<button class="pt-ai" type="button" data-pt-ai>' +
-      '<span class="pt-ai-k">무료</span>' +
+      '<span class="pt-ai-k">한 편 더</span>' +
       '<span class="pt-ai-t"><b>바드에게 새로 짓게 하기</b>' +
-        '<i>지금 시는 그대로 두고, 적은 이야기로 한 편 더</i></span>' +
+        '<i>지금 시는 그대로 두고, 적은 이야기로 한 편 더 지어요</i></span>' +
     '</button>';
 
   function ensureButton() {
     var out = document.querySelector('[data-pt-out]');
-    /* AI 시가 화면에서 사라지면(다른 방으로 나감·다시 짓기) 입력 화면을 되돌립니다 */
     if (!out || !out.querySelector('[data-pt-ai-sheet]')) document.body.classList.remove('pt-ai-open');
-    /* 기다림 그림도 같은 방식으로 — 화면에서 사라지면 흥얼거림을 멈춥니다 */
     if (!out || !out.querySelector('[data-pt-ai-stage]')) { stopHum(); document.body.classList.remove('pt-ai-wait'); }
     if (!out || out.hidden) return;
     if (out.querySelector('.pt-ai-wrap')) return;
@@ -119,7 +110,7 @@
     var wrap = document.createElement('div');
     wrap.className = 'pt-ai-wrap';
     wrap.innerHTML = AI_BTN +
-      '<p class="pt-ai-note">누르면 적은 글과 지은 시가 바드의 서버(구글 제미나이)로 오간다. 누르기 전에는 이 기기 밖으로 나가지 않는다.</p>' +
+      '<p class="pt-ai-note">누르면 적은 글과 지은 시가 바드의 서버(구글 제미나이)로 오가요. 누르기 전에는 이 기기 밖으로 나가지 않아요.</p>' +
       '<p class="pt-ai-status" data-pt-ai-status role="status" aria-live="polite" hidden></p>';
     foot.parentNode.insertBefore(wrap, foot);
   }
@@ -176,7 +167,7 @@
     });
   }
 
-  /* ── 해설 캐시 (같은 시·같은 입력이면 다시 부르지 않습니다) ── */
+  /* ── 해설 캐시 ────────────────────────────────────────── */
   function hashStr(s) {
     var h = 2166136261, t = String(s || '');
     for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -209,6 +200,16 @@
     writeCache(o);
   }
 
+  /* ── 문장 자르기 — 무료는 문장 단위로, 코드에서 ──────────
+     lookbehind 없이 자릅니다(iOS 사파리 옛 버전에서도 돕니다). */
+  function sentences(text) {
+    var m = String(text || '').replace(/\s+/g, ' ').trim().match(/[^.!?。]+[.!?。]?/g) || [];
+    return m.map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+  }
+  function firstSentences(text, n) {
+    return sentences(text).slice(0, n).join(' ');
+  }
+
   /* ── 새 시 한 장 ──────────────────────────────────────── */
   function poemBlockHTML(r, paid) {
     var poem = r.poem || { title: '', lines: [] };
@@ -216,13 +217,14 @@
     var n = lines.length;
     var show = paid ? n : Math.min(FREE_LINES, n);
     var label = paid ? n + '행' : n + '행 가운데 셋';
-    return '<h2 class="alc-bh">' + esc(poem.title || '제목 없음') + ' <span>' + label + '</span></h2>' +
+    var head = r.mode === 'dream' ? '적은 꿈으로 지은 시' : '적은 마음으로 지은 시';
+    return '<h2 class="alc-bh">' + esc(head) + ' <span>' + label + '</span></h2>' +
       '<div class="pt-poem pt-ai-poem" data-pt-ai-lines>' +
         lines.slice(0, show).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
       '</div>';
   }
 
-  /* 잠금 — 정해진 시(js/poet.js lockHTML)와 같은 모양·같은 상품 */
+  /* 잠금 — 정해진 시(js/poet.js cutHTML)와 같은 모양·같은 상품 */
   var LOCK_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
     '<path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/>' +
     '<rect x="4.5" y="11" width="15" height="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -231,54 +233,95 @@
     var p = prod();
     var n = (r.poem && r.poem.lines.length) || 0;
     var rest = n > FREE_LINES ? n - FREE_LINES : 0;
-    var what = (r.mode === 'dream' ? '꿈이 가리키는 것' : '마음이 가리키는 것') +
-      ' · 장면 셋 · 마음의 결 · 남은 시 ' + rest + '행 · 오늘 할 일';
-    var bars = [92, 68, 86, 54, 90, 72, 44].map(function (w) {
-      return '<i style="width:' + w + '%"></i>';
-    }).join('');
-    return '<div class="pt-lock" data-pt-lock>' +
-      '<div class="pt-ghost" aria-hidden="true">' + bars + '</div>' +
-      '<p class="pt-lock-k">' + LOCK_SVG + '여기까지가 문 밖에서 보이는 것이다</p>' +
-      '<p class="pt-lock-l">문 안쪽은 네가 앉아야 열린다. 아래부터는 삯을 받는다.</p>' +
-      '<button class="alc-buy pt-buy" type="button" data-buy="' + p.id + '">' +
-        '<span class="alc-buy-tx"><b>끝까지 듣기</b><span>' + esc(what) + '</span></span>' +
-        '<em>' + won(p.price) + '원</em></button>' +
-      '<p class="pt-lock-f">한 번 내면 끝이다. 달마다 내는 게 아니다.</p>' +
+    var what = (rest ? '남은 시 ' + rest + '행 · ' : '') + '해설 네 칸 · 오늘 해 볼 한 가지';
+    return '<div class="pt-cut" data-pt-lock>' +
+      '<p class="pt-cut-k">' + LOCK_SVG + '여기까지가 무료로 보이는 세 행이에요</p>' +
+      '<p class="pt-cut-l">문 안쪽은 손님이 앉아야 열려요. 아래부터는 삯을 받아요.</p>' +
+      '<button class="pt-cut-b" type="button" data-buy="' + p.id + '">' +
+        '<span class="pt-cut-t"><b>이어서 듣기</b><em>' + esc(what) + '</em></span>' +
+        '<span class="pt-cut-w">' + won(p.price) + '원</span></button>' +
+      '<p class="pt-cut-f">한 번 내면 끝이에요. 달마다 내는 게 아니에요.</p>' +
     '</div>';
   }
 
   function scenesHTML(list) {
     return '<ol class="pt-scenes">' + (list || []).map(function (s) {
-      return '<li><b>' + esc(s.name) + '</b><p><em>뜻</em>' + esc(s.mean) + '</p></li>';
+      return '<li><b>' + esc(s.name) + '</b>' +
+        (s.mean ? '<p>' + esc(s.mean) + '</p>' : '') + '</li>';
     }).join('') + '</ol>';
   }
 
-  /* 유료 본문 — 남은 행(시 칸에서) 위에 해설 네 칸과 오늘 할 일 */
-  function commentHTML(r) {
+  function glossHTML(dream) {
+    var rows = dream ? [
+      ['장면', '꿈에서 고른 사물 셋이에요. 시에서 한 연이 돼요.'],
+      ['풀이', '시를 설명하는 문장들이에요. 시와 따로 써요.'],
+      ['새로 짓기', '바드가 적은 글로 한 편 더 짓는 일이에요. 서버로 글이 오가요.']
+    ] : [
+      ['마음의 낱말', '적어 준 한 줄에서 시가 골라 안은 낱말이에요.'],
+      ['풀이', '시를 설명하는 문장들이에요. 시와 따로 써요.'],
+      ['새로 짓기', '바드가 적은 글로 한 편 더 짓는 일이에요. 서버로 글이 오가요.']
+    ];
+    return '<div class="pt-gloss"><p class="pt-gloss-k">이 화면에 나온 말</p>' +
+      rows.map(function (g) {
+        return '<p class="pt-gloss-r"><b>' + esc(g[0]) + '</b> ' + esc(g[1]) + '</p>';
+      }).join('') + '</div>';
+  }
+
+  /* ── 유료 본문 — 핵심 한 줄은 제목 아래, 나머지는 시 뒤에 ── */
+  function keyHTML() {
+    if (!cmt) return '';
+    var ss = sentences(String(cmt.summary || ''));
+    return ss.length ? '<p class="pt-concl">' + esc(ss[0]) + '</p>' : '';
+  }
+  function bodyHTML(r) {
     var dream = r.mode === 'dream';
+    var sum = String(cmt.summary || '');
+    var ss = sentences(sum);
+    var rest = ss.slice(1).join(' ');
     var head = dream ? '이 꿈이 가리키는 것' : '이 마음이 가리키는 것';
     var sceneHead = dream ? '꿈에 남은 장면' : '시에 남은 장면';
     var today = String(r.today || cmt.today || '');
-    return '<section class="alc-block">' +
-        '<h2 class="alc-bh">' + esc(head) + ' <span>3~4문장</span></h2>' +
-        '<p class="pt-ai-read">' + esc(cmt.summary) + '</p></section>' +
-      '<section class="alc-block">' +
-        '<h2 class="alc-bh">' + esc(sceneHead) + ' <span>셋</span></h2>' + scenesHTML(cmt.scenes) + '</section>' +
-      '<section class="alc-block">' +
+    var out = '';
+    if (rest) {
+      out += '<section class="alc-block">' +
+        '<h2 class="alc-bh">' + esc(head) + ' <span>풀이</span></h2>' +
+        '<p class="pt-read">' + esc(rest) + '</p></section>';
+    }
+    if (cmt.scenes && cmt.scenes.length) {
+      out += '<section class="alc-block">' +
+        '<h2 class="alc-bh">' + esc(sceneHead) + ' <span>' +
+          (cmt.scenes.length === 1 ? '하나' : cmt.scenes.length === 2 ? '둘' : '셋') + '</span></h2>' +
+        scenesHTML(cmt.scenes) +
+        '<p class="pt-src">장면 · 적어 준 글과 꿈 소재 148가지에서</p></section>';
+    }
+    if (cmt.mind) {
+      out += '<section class="alc-block">' +
         '<h2 class="alc-bh">마음의 결 <span>한 단락</span></h2>' +
-        '<p class="pt-lean">' + esc(cmt.mind) + '</p></section>' +
-      (today ? '<div class="opc pt-today"><p class="opc-k">오늘 할 일</p><p class="opc-a">' + esc(today) + '</p></div>' : '') +
-      '<p class="pt-done">삯은 받았다. 이 시는 네 것이다.</p>';
+        '<p class="pt-read">' + esc(cmt.mind) + '</p>' +
+        '<p class="pt-src">풀이 · 바드가 씀 — 시를 다시 짓지 않고 읽음</p></section>';
+    }
+    if (today) out += '<div class="opc pt-today">' +
+      '<p class="opc-k">오늘 해 볼 한 가지</p>' +
+      '<p class="opc-a">' + esc(today) + '</p></div>';
+    out += '<p class="pt-done">삯은 받았어요. 이 시는 이제 여기 남아 있어요.</p>';
+    return out;
+  }
+
+  function nextHTML(r) {
+    var dream = r.mode === 'dream';
+    return '<p class="pt-next">다음에 볼 것 — ' +
+      (dream ? '<a href="#/dream/dict">꿈 소재 148가지 사전</a>에서 장면 찾아보기 · ' : '') +
+      (dream ? '<a href="#/dream/heart">마음으로 짓기</a>' : '<a href="#/dream/dream">꿈으로 짓기</a>') + '</p>';
   }
 
   function failHTML() {
     var msg = cmtErr === 'quota'
-      ? '오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌다. 정해진 시에는 풀이가 붙어 있으니 그것을 보아라.'
+      ? '오늘 바드가 읽어 줄 수 있는 해설이 다 떨어졌어요. 정해진 시에는 풀이가 붙어 있으니 그것을 보세요.'
       : cmtErr === 'timeout'
-      ? '바드가 대답이 없다. 정해진 시에는 풀이가 붙어 있으니 그것을 보아라.'
+      ? '바드가 대답이 없어요. 정해진 시에는 풀이가 붙어 있으니 그것을 보세요.'
       : cmtErr === 'offline'
-      ? '바드의 서버가 아직 붙지 않았다. 정해진 시에는 풀이가 붙어 있으니 그것을 보아라.'
-      : '바드가 이 시의 풀이를 읽지 못했다. 정해진 시에는 풀이가 붙어 있으니 그것을 보아라.';
+      ? '바드의 서버가 아직 붙지 않았어요. 정해진 시에는 풀이가 붙어 있으니 그것을 보세요.'
+      : '바드가 이 시의 풀이를 읽지 못했어요. 정해진 시에는 풀이가 붙어 있으니 그것을 보세요.';
     return '<div class="pt-ai-fail" data-pt-ai-fail>' +
       '<p class="pt-ai-fail-t">' + esc(msg) + '</p>' +
       '<button class="pt-ai-retry" type="button" data-pt-ai-retry>한 번 더 청하기</button>' +
@@ -286,25 +329,27 @@
   }
 
   function paidSlotHTML(r) {
-    if (cmt) return commentHTML(r);
-    if (cmtBusy) return '<p class="pt-ai-hold">바드가 이 시를 다시 읽는 중이다…</p>';
+    if (cmt) return bodyHTML(r) + nextHTML(r) + glossHTML(r.mode === 'dream') +
+      '<p class="pt-src pt-src-foot">시와 풀이는 바드가 씀 — 장면은 꿈 소재 148가지에서 고름</p>';
     if (cmtErr) return failHTML();
-    return '<p class="pt-ai-hold">바드가 이 시를 다시 읽는 중이다…</p>';
+    return '<p class="pt-ai-hold">바드가 이 시를 다시 읽고 있어요…</p>';
   }
 
   function sheetHTML(r) {
     var poem = r.poem || { title: '', lines: [] };
     var lines = poem.lines || [];
     var paid = isPaid();
-    var kick = r.mode === 'dream' ? '시인의 방 · 바드 — 꿈으로 지은 시' : '시인의 방 · 바드 — 마음으로 지은 시';
-    var head = r.mode === 'dream' ? '적은 꿈으로 시를 지었다' : '적은 마음으로 시를 지었다';
+    var kick = '시인의 방 · 바드';
+    var head = poem.title || (r.mode === 'dream' ? '적은 꿈으로 지은 시' : '적은 마음으로 지은 시');
     return '<article class="alc-sheet pt-sheet pt-ai-sheet" data-pt-ai-sheet>' +
       '<header class="alc-head">' +
         '<p class="alc-kicker">' + esc(kick) + '</p>' +
         '<h1 class="alc-h1">' + esc(head) + '</h1>' +
-        '<p class="alc-stamp">' + esc(todayStr() + ' · 시 ' + lines.length + '행') + '</p>' +
+        '<p class="alc-stamp">' + esc(todayStr() + ' · 바드가 새로 지은 시 · ' + lines.length + '행') + '</p>' +
       '</header>' +
-      '<section class="alc-block" data-pt-ai-poemblock>' + poemBlockHTML(r, paid) + '</section>' +
+      '<div data-pt-ai-key>' + (paid ? keyHTML() : '') + '</div>' +
+      '<section class="alc-block" data-pt-ai-poemblock>' + poemBlockHTML(r, paid) +
+        '<p class="pt-src">시 · 바드가 씀 — 적어 준 글에서 새로 지음</p></section>' +
       '<div class="pt-ai-paid" data-pt-ai-paid>' + (paid ? paidSlotHTML(r) : lockHTML(r)) + '</div>' +
       '<div class="pt-ai-tools">' +
         '<button class="pt-ai-back" type="button" data-pt-ai-back>정해진 시로 돌아가기</button>' +
@@ -312,12 +357,14 @@
     '</article>';
   }
 
-  /* 잠금이 열렸을 때 — 같은 자리에서 시 전문과 해설을 함께 그립니다 */
   function paintPaid() {
     var sheet = document.querySelector('[data-pt-ai-sheet]');
     if (!sheet || !ai) return;
+    var key = sheet.querySelector('[data-pt-ai-key]');
+    if (key) key.innerHTML = keyHTML();
     var block = sheet.querySelector('[data-pt-ai-poemblock]');
-    if (block) block.innerHTML = poemBlockHTML(ai, true);
+    if (block) block.innerHTML = poemBlockHTML(ai, true) +
+      '<p class="pt-src">시 · 바드가 씀 — 적어 준 글에서 새로 지음</p>';
     var slot = sheet.querySelector('[data-pt-ai-paid]');
     if (slot) slot.innerHTML = paidSlotHTML(ai);
   }
@@ -349,7 +396,7 @@
     b.disabled = on;
     b.classList.toggle('is-busy', on);
     var t = b.querySelector('.pt-ai-t b');
-    if (t) t.textContent = on ? (label || '바드가 새로 짓는 중이다…') : '바드에게 새로 짓게 하기';
+    if (t) t.textContent = on ? (label || '바드가 새로 짓고 있어요…') : '바드에게 새로 짓게 하기';
   }
 
   function scrollTo(el) {
@@ -358,7 +405,7 @@
     try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
   }
 
-  /* ── 기다림 그림 — 붙이고 걷고, 흥얼거림 돌리기 ─────────── */
+  /* ── 기다림 그림 ──────────────────────────────────────── */
   var humTimer = null, humIdx = 0;
 
   function stopHum() {
@@ -368,14 +415,14 @@
   function stageHTML() {
     return '<div class="pt-ai-stage" data-pt-ai-stage aria-busy="true">' +
       '<figure class="pt-ai-stage-art">' +
-        '<img src="static/rooms/dream.jpg" width="709" height="1536" alt="시인의 방 — 깃털 모자를 쓴 바드가 무대 난간 앞에서 류트를 켜고 있다" decoding="async">' +
+        '<img src="static/rooms/dream.jpg" width="709" height="1536" alt="시인의 방 — 깃털 모자를 쓴 바드가 무대 난간 앞에서 류트를 켜고 있어요" decoding="async">' +
       '</figure>' +
       '<div class="pt-ai-stage-cap">' +
         '<p class="pt-ai-stage-k">시인의 방 · 바드</p>' +
-        '<p class="pt-ai-stage-sr" role="status" aria-live="polite">바드가 류트를 켜며 새 시를 짓는 중이다.</p>' +
+        '<p class="pt-ai-stage-sr" role="status" aria-live="polite">바드가 류트를 켜며 새 시를 짓고 있어요.</p>' +
         '<p class="pt-ai-stage-line" data-pt-ai-line aria-hidden="true">' + esc(HUMS[0]) + '</p>' +
         '<span class="pt-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<p class="pt-ai-stage-sub">류트 소리를 기다려라. 적은 글은 이 기기에 그대로 있다.</p>' +
+        '<p class="pt-ai-stage-sub">류트 소리를 기다려 주세요. 적은 글은 이 기기에 그대로 있어요.</p>' +
       '</div>' +
     '</div>';
   }
@@ -417,14 +464,14 @@
     var st = stateOf();
     if (!st) return;
     if (!url()) {
-      status('아직 바드의 서버가 붙지 않았다. 지금은 정해진 시로만 짓는다.', 'warn');
+      status('아직 바드의 서버가 붙지 않았어요. 지금은 정해진 시로만 지어요.', 'warn');
       return;
     }
     if (st.mode === 'dream' && !String(st.input.dream || '').trim()) {
-      status('꿈 이야기를 먼저 적어라.', 'warn'); return;
+      status('꿈 이야기를 먼저 적어 주세요.', 'warn'); return;
     }
     if (st.mode === 'heart' && !String(st.input.heart || '').trim()) {
-      status('마음에 걸리는 일을 먼저 적어라.', 'warn'); return;
+      status('마음에 걸리는 일을 먼저 적어 주세요.', 'warn'); return;
     }
     var out = document.querySelector('[data-pt-out]');
     if (!out) return;
@@ -445,7 +492,6 @@
     callPoem(st).then(function (r) {
       hideStage();
       setBusy(false);
-      /* 기다리는 사이 방을 나갔으면 화면에 아무것도 그리지 않는다 */
       if (out.isConnected === false) return;
       if (r && r.ok && r.poem && r.poem.lines && r.poem.lines.length) {
         ai = r;
@@ -456,25 +502,22 @@
         out.insertAdjacentHTML('beforeend', sheetHTML(r));
         status('');
         scrollTo(out.querySelector('[data-pt-ai-sheet]'));
-        /* 이미 이 방의 삯을 낸 손님이면 시 전문과 해설을 바로 펼친다 */
         if (isPaid()) unlockRun();
         return;
       }
-      /* 실패 — 정해진 시를 그대로 둔다 */
       if (r && r.code === 'quota') {
-        status('오늘 바드가 지을 수 있는 시가 다 떨어졌다. 내일 다시 오너라.', 'warn');
+        status('오늘 바드가 지을 수 있는 시가 다 떨어졌어요. 내일 다시 와 주세요.', 'warn');
       } else if (r && r.code === 'timeout') {
-        status('바드가 대답이 없다. 잠시 뒤 다시 눌러라. 지금 시는 그대로 있다.', 'warn');
+        status('바드가 대답이 없어요. 잠시 뒤 다시 눌러 주세요. 지금 시는 그대로 있어요.', 'warn');
       } else if (r && r.code === 'no_input') {
-        status('적은 글이 비어 있다. 한 줄만 적고 다시 눌러라.', 'warn');
+        status('적은 글이 비어 있어요. 한 줄만 적고 다시 눌러 주세요.', 'warn');
       } else {
-        status('시가 서지 않았다. 지금 시는 그대로 있으니 그것을 보아라.', 'warn');
+        status('아직 노래가 서지 않았어요. 지금 시는 그대로 있으니 그것을 보세요.', 'warn');
       }
     });
   }
 
-  /* ── 해설 읽기 (결제 뒤 한 번) ─────────────────────────────
-     같은 시·같은 입력은 기기에 남긴 해설을 그대로 씁니다. */
+  /* ── 해설 읽기 (결제 뒤 한 번) ─────────────────────────── */
   function unlockRun() {
     if (!ai || !aiMeta || cmtBusy) return;
     if (!isPaid()) return;
@@ -498,7 +541,6 @@
     callComment().then(function (res) {
       hideStage();
       cmtBusy = false;
-      /* 읽는 사이 방을 나갔으면 아무것도 그리지 않는다 */
       if (!document.querySelector('[data-pt-ai-sheet]')) return;
       if (res && res.ok && res.comment && res.comment.summary) {
         cmt = res.comment;
@@ -513,15 +555,13 @@
     });
   }
 
-  /* ── 누름 처리 (결과 화면은 다시 그려지므로 위임) ──────── */
+  /* ── 누름 처리 ────────────────────────────────────────── */
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
 
     var again = e.target.closest('[data-pt-ai]');
     if (again) { run(); return; }
 
-    /* 결제 — 이 방(poet)은 정해진 시와 같은 상품입니다.
-       AI 시 화면이 열려 있으면 여기서 받아 flow 의 화면 갈아엎기를 막습니다. */
     var buy = e.target.closest('[data-buy]');
     if (buy && buy.getAttribute('data-buy') === 'poet' && document.querySelector('[data-pt-ai-sheet]')) {
       e.preventDefault();
@@ -546,7 +586,6 @@
       var paid = isPaid();
       clearSheet();
       status('');
-      /* 삯을 낸 손님이면 정해진 시도 그 자리에서 열린 모습으로 다시 그립니다 */
       if (paid && window.PAYWALL) {
         document.dispatchEvent(new CustomEvent('starlit:unlock', { detail: { product: 'poet' } }));
         return;
@@ -557,8 +596,7 @@
     }
   });
 
-  /* 결제가 끝나면 이 시 화면을 지우지 말고 그 자리에서 펼칩니다.
-     (flow 는 이 신호를 받으면 화면을 다시 그립니다 — 여기서 먼저 받아 막습니다) */
+  /* 결제가 끝나면 이 시 화면을 지우지 말고 그 자리에서 펼칩니다. */
   document.addEventListener('starlit:unlock', function (e) {
     if (!e.detail || e.detail.product !== 'poet') return;
     if (!ai || !document.querySelector('[data-pt-ai-sheet]')) return;

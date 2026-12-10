@@ -162,6 +162,13 @@
     opts = opts || {};
     var toc = items.slice(0, 6).map(function (it) {
       var n = (it.paras || []).length;
+      /* 문단 수 대신 문장 수로 셀 때가 있습니다 — 화면 숫자가 본문과 어긋나지 않게 */
+      if (opts.sentences) {
+        n = 0;
+        (it.paras || []).forEach(function (t) {
+          n += (window.REPORT && window.REPORT.splitSentences) ? window.REPORT.splitSentences(t).length : 1;
+        });
+      }
       return { t: it.title, c: n ? n + '문장' : '' };
     });
     if (items.length > 6) toc.push({ t: '그 밖에 ' + (items.length - 6) + '개 항목', c: '' });
@@ -171,7 +178,7 @@
       lock: true,
       line: opts.line || '',
       toc: toc,
-      meta: volText(items),
+      meta: opts.meta || volText(items),
       foot: opts.note || '',
       after: (opts.beforePay || '') + (p ? payRow(p, opts.payNote, '결제') : '')
     });
@@ -284,7 +291,7 @@
     /* 2026-12-04 — 라이브 다섯 장 뒤에 세 장만 붙입니다. 앞 다섯 장의 순서·문구·art는 그대로입니다. */
     { id: 'sign', ko: '별자리', sub: '열두 별자리, 골라서 보기', badge: '요약은 무료 · 해설은 유료', art: 'assets/img/poses/moon.jpg' },
     { id: 'sky', ko: '이번 주 하늘', sub: '이번 주의 흐름, 요일별로', badge: '전부 무료', art: 'assets/img/poses/skymap.jpg' },
-    { id: 'elements', ko: '연금술', sub: '지금 어느 단계인가', badge: '막대와 단계는 무료 · 다섯 항목은 유료', art: 'static/rooms/alchemy.jpg' },
+    { id: 'elements', ko: '연금술', sub: '지금 어느 단계인가', badge: '도식과 해설 두 줄은 무료 · 본문은 유료', art: 'static/rooms/alchemy.jpg' },
   ];
 
   function homeGauge() {
@@ -1059,157 +1066,131 @@
       var items = P ? P.chart(ctx) : [];
       var ch = ctx.chart;
       var R = window.REPORT;
-      var sun = (ch && ch.planets) ? ch.planets[0] : null;
-      var moon = (ch && ch.planets) ? ch.planets[1] : null;
       var asc = (ch && ch.angles && ch.timeKnown) ? ch.angles.asc : null;
-      var sunS = sun ? S.signOf(sun.sign) : null;
-      var moonS = moon ? S.signOf(moon.sign) : null;
-      var dd = F.dayScore(new Date(), sun ? sun.sign : 'aquarius');
       var paid = paywallOn() && bought(p.id);
+      var A = (R && R.astroRead) ? R.astroRead(ch) : null;
+      /* 무료 경계 — 본문을 문장 단위로 1문장만 떼고, 핵심 한 줄과 합쳐 정확히 2줄 */
+      var cut = (A && R && R.cutPreview) ? R.cutPreview(A.paras, 1) : null;
 
-      /* 2026-12-07 — 점성술의 방도 연금술의 방과 같은 리포트 한 장으로 씁니다.
-         ② 결론은 태양(겉)과 달(속)에서, ④ 도식은 실제 황경으로 그린 출생차트입니다. */
+      /* 2026-12-11 — 결과지 골격 개편 (원강 님 지시).
+         방 이름 → 이번 회차 제목 → 핵심 한 줄 → 본문 한 덩어리
+         → 오늘 해 볼 한 가지 → 다음에 볼 것.
+         '오늘의 결 59°' 같은 결과값은 걷어내고 날짜·시각·도시만 남깁니다. */
       var stamp = b.y + '. ' + S.pad(b.m) + '. ' + S.pad(b.d) + '. · ' +
         (b.unknown ? '시각 모름 · 정오 기준' : S.pad(b.h) + ':' + S.pad(b.mi)) +
-        ' · ' + (b.city || '서울') + ' · 오늘의 결 ' + dd.score + '° ' + dd.band;
-      var subs = [];
-      if (sunS) subs.push('태양은 ' + sunS.ko + '. ' + sunS.sunOne);
-      if (moonS) subs.push('달은 ' + moonS.ko + '. ' + moonS.moonOne);
-      var wheelCap = '바깥 띠가 열두 별자리, 안쪽 가는 선이 열두 집입니다. 기호는 행성이고 옆의 숫자는 그 별자리 안의 각도입니다. 금빛 테를 두른 두 점이 태양과 달, 왼쪽의 굵은 금빛 선이 상승궁(ASC)입니다.' +
-        (asc ? '' : ' 태어난 시각을 몰라 상승궁과 집은 비워 두었습니다. 별이 놓인 별자리만 봅니다.');
+        ' · ' + (b.city || '서울');
 
+      var wheelCap = '바깥 띠가 열두 별자리, 안쪽 가는 선이 열두 집이에요. 금빛 테를 두른 두 점이 태양과 달, 왼쪽의 굵은 금빛 선이 상승궁(ASC)이에요.' +
+        (asc ? '' : ' 태어난 시각이 없어 상승궁은 비웠어요.');
+
+      /* ①②③④ 앞부분 — 방 이름 · 회차 제목 · 핵심 한 줄 · 본문 첫 문장 */
       var free;
       if (!ch || !ch.planets) {
         /* 차트를 계산하지 못한 경우 — 예전 화면 그대로 안내만 둡니다. */
         free = '<div class="op-visual">' + (o.free || '') + '</div>';
-      } else if (R) {
+      } else if (A) {
         free = '<article class="rpt rpt-astro">' +
-            R.head('점성술의 방 · 루나', '네 별의 지도', stamp) +
-            R.verdict(R.verdictLine(ch), subs) +
+            R.head('점성술의 방 · 루나', A.title, stamp) +
+            R.keyLine(A.key) +
+            R.bodyBlock(cut.free) +
             R.rule() +
-            /* 2026-12-08 — 결론과 휠 사이에 루나의 신탁시 한 편. 무료로 다 보입니다. */
-            (R.chartVerse ? R.chartVerse(ch) : '') +
             R.fig('출생 차트', '12칸 · 실제 각도', R.wheel(ch) + R.wheelLegend(ch), wheelCap) +
           '</article>';
       } else {
         free = heroHTML({ art: 'assets/img/poses/staff.jpg', k: '내 차트', t: '내 차트', s: stamp }) +
-          cardWith(o.free, 'svg.wheel') + tasteBox('한 줄 요약', previewLines(items, 2), '무료 두 줄');
+          cardWith(o.free, 'svg.wheel') + tasteBox('핵심 한 줄', previewLines(items, 2), '무료 두 줄');
       }
 
-      /* 무료 경계 — 항목 이름과 분량만. 유료 본문은 결제 전 HTML에 싣지 않습니다. */
+      /* 무료 경계 — 2문장 아래는 목차와 결제 안내만. 유료 본문은 HTML에 싣지 않습니다. */
       function coverHTML() {
         var toc = [
-          { t: '사원소 비율', s: '네 기운의 두께 — 막대', c: '막대' },
+          { t: '본문 — 이어지는 해설', s: '태양·달·상승·네 기운', c: '' },
+          { t: '루나의 신탁시 한 편', s: '놓인 차트로 지은 네 행', c: '' },
+          { t: '사원소 비율', s: '네 기운의 두께', c: '막대' },
           { t: '행성 한눈에', s: '열 개의 자리와 한 줄 뜻', c: '표' },
-          { t: '루나의 신탁시 한 편', s: '놓인 차트로 지은 네 행', c: '' }
+          { t: '오늘 해 볼 한 가지', s: '오늘 실제로 할 행동 하나', c: '' }
         ];
-        items.slice(0, 6).forEach(function (it) {
-          toc.push({ t: it.title, c: (it.paras || []).length ? (it.paras || []).length + '문장' : '' });
-        });
-        if (items.length > 6) toc.push({ t: '그 밖에 ' + (items.length - 6) + '개 항목', c: '' });
         return cutHTML({
           lock: true,
-          line: ['여기까지가 무료입니다. 별이 놓인 자리까지 그렸습니다.', '아래는 항목별 풀이입니다. 더 볼 사람만 열어 주세요.'],
+          line: ['여기까지가 무료예요.', '아래부터는 본문과 도식이 이어져요.'],
           toc: toc,
-          meta: volText(items) + ' · 도식 2개',
-          foot: '사원소 막대와 행성 표, 그리고 ' + items.length + '개 항목이 이어집니다.',
-          after: payRow(p, '내 차트 — 한 번 결제로 끝까지 읽습니다.', '결제')
+          meta: '도식 2개 · 시 한 편',
+          foot: '',
+          after: payRow(p, '내 차트 — 한 번 결제로 끝까지 읽어요.', '결제')
         });
       }
 
-      /* 결제한 본문 끝에 붙는 한 단락 — 루나의 깊은 풀이.
-         차트는 이미 계산된 값만 넘깁니다. 생년월일·출생시간은 보내지 않습니다(2026-12-08). */
-      function astroDeepBlock() {
-        if (!window.AIRA || !ch || !ch.planets || !ch.planets.length) return '';
-        var t2 = R ? R.tally(ch) : null;
-        function fact(f) {
-          return f ? { ko: f.ko || '', sign: f.sign || '', signKo: f.signKo || '',
-            deg: (typeof f.deg === 'number' ? f.deg : undefined), house: f.house || null,
-            retro: !!f.retrograde } : null;
-        }
-        return window.AIRA.make({
-          mode: 'astro', gate: p && p.id,
-          title: '루나가 지은 신탁시', kicker: '점성술의 방 · 루나',
-          sub: '놓인 차트로 지은 네 행', voice: 'luna',
-          art: 'assets/img/poses/staff.jpg',
-          alt: '지팡이를 짚고 선 루나',
-          pos: '50% 14%',
-          waitSr: '루나가 신탁시를 짓는 중입니다.',
-          hums: ['루나가 수정구를 문지릅니다…', '행성의 자리를 짚습니다…', '한 행씩 앉힙니다…'],
-          note: '계산이 끝난 별자리와 각도만 시를 받기 위해 루나의 서버로 보냅니다. 생년월일과 출생시간은 보내지 않습니다.',
-          body: { chart: {
-            sun: fact(ch.planets[0]), moon: fact(ch.planets[1]), asc: asc ? fact(asc) : null,
-            strong: t2 ? t2.strongest : '', weak: t2 ? t2.weakest : '',
-            pct: t2 ? t2.pct : undefined,
-            planets: ch.planets.slice(0, 10).map(function (x) {
-              return { ko: x.ko, signKo: x.signKo, deg: x.deg, retro: !!x.retrograde };
-            }),
-            timeKnown: !!ch.timeKnown
-          } }
-        });
-      }
-
-      /* 유료 본문 — 도식 둘 + 항목별 섹션 + 오늘 할 일. */
+      /* ④⑤ — 본문 한 덩어리 · 시 · 도식 2개 · 오늘 해 볼 한 가지 */
       function paidBody() {
-        if (!R) return catHTML(items) + o.full;
-        var t = R.tally(ch);
-        var elLine = '';
-        if (t) {
-          var pcts = ['불', '물', '공기', '흙'].map(function (el, i) { return el + ' ' + R.pctText(t.pct[i]) + '%'; }).join(', ');
-          var thicks = ['불', '물', '공기', '흙'].filter(function (el) { return t.w[el] === t.max; }).join('·');
-          var thins = ['불', '물', '공기', '흙'].filter(function (el) { return t.w[el] === t.min; }).join('·');
-          elLine = pcts + '입니다. 제일 두꺼운 기운은 ' + thicks + ', 제일 얇은 기운은 ' + thins + '입니다.';
-        }
-        var extra = [
-          { t: '사원소 비율', sub: '네 기운의 두께', dh: R.elemBars(ch), lines: elLine ? [elLine] : [] },
-          { t: '행성 한눈에', sub: '별이 놓인 자리', dh: R.planets(ch),
-            lines: ['태양부터 명왕성까지 열 개를 실제 황경에 놓고, 어느 별자리에 있는지 한 줄로 적었습니다.'] }
-        ];
+        if (!R || !A) return catHTML(items) + o.full;
         return '<article class="rpt rpt-paid">' +
-            R.secs([], 1, extra) +
-            R.secs(items, 3) +
-            (o.full ? '<div class="rpt-more">' + o.full + '</div>' : '') +
-            R.todo(items[0] && items[0].action, '오늘 할 일') +
-          '</article>' + astroDeepBlock();
+            R.bodyBlock(cut.paid) +
+            (R.chartVerse ? R.chartVerse(ch) : '') +
+            R.fig('사원소 비율', '네 기운의 두께', R.elemBars(ch),
+              '태양·달·상승궁은 두 번, 나머지 행성은 한 번씩 세었어요.' +
+              (asc ? '' : ' 시각을 몰라 상승궁은 뺐어요.')) +
+            R.fig('행성 한눈에', '별이 놓인 자리', R.planets(ch),
+              '태양부터 명왕성까지, 놓인 자리 그대로 적었어요.') +
+            R.todo(A.todo, '오늘 해 볼 한 가지') +
+          '</article>';
+      }
+
+      /* ⑥ 다음에 볼 것 — 심화 상품(9,900) 한 줄 + 이어서 볼 곳 한 줄 */
+      /* 유료 본문은 태그(근거 칩) 없이 제목·문단만 — 결과값을 붙이지 않습니다. */
+      function plainSecs(list) {
+        return (list || []).map(function (it, i) {
+          return '<section class="rpt-sec"><h2><i>' + (i + 1) + '</i><span class="rpt-sec-t">' + S.esc(it.title) + '</span></h2>' +
+            (it.paras || []).map(function (t, j) {
+              return '<p class="rpt-p' + (j === 0 ? ' lead' : '') + '">' + S.esc(t) + '</p>';
+            }).join('') +
+            '</section>';
+        }).join('');
+      }
+
+      /* 심화 분량 — 문단이 아니라 '문장' 수로 셉니다(화면 숫자가 실제와 어긋나지 않게). */
+      function deepMeta(list) {
+        var n = 0;
+        (list || []).forEach(function (it) {
+          (it.paras || []).forEach(function (t) {
+            n += (R && R.splitSentences) ? R.splitSentences(t).length : 1;
+          });
+        });
+        return (list || []).length + '항목 · 약 ' + n + '문장';
+      }
+
+      function nextInner() {
+        var dp = prod('chart-deep');
+        if (!dp) return '';
+        var deep = (L && L.chartDeep) ? L.chartDeep(ctx) : chartDeepItems(ctx);
+        var opened = !paywallOn() || bought(dp.id);
+        return '<div class="rpt-next-deep">' +
+          '<p class="rpt-next-t">타고난 성향 심화 — 재능과 적성, 과하게 쓸 때 무너지는 자리.</p>' +
+          (opened ? '<div class="op-paid" data-op-paid><p class="op-opened">열려 있습니다</p>' + plainSecs(deep) + '</div>'
+            : lockFromItems(dp, deep, {
+              note: '재능·적성 세 항목이 이어져요.',
+              payNote: '타고난 성향 심화 — 결제하면 바로 열려요.',
+              meta: deepMeta(deep),
+              sentences: true,
+              beforePay: (window.SEALS ? window.SEALS.addonHTML('chart', { price: dp.price, chart: ctx.chart }) : '')
+            })) +
+        '</div>';
       }
 
       var body = '<img class="rpt-hero" src="assets/img/poses/staff.jpg" alt="수정구에 손을 얹고 앉은 루나">' +
         free +
-        '<div class="chart-nav">' +
-        '<button type="button" data-cnav="now">나는 어떤 사람인가</button>' +
-        '<button type="button" data-axis="today">오늘 나에게 무슨 일이</button>' +
-        '<button type="button" data-axis="today">이번 달은</button>' +
-        '<button type="button" data-axis="love">우리는 어울리나</button>' +
-        '</div>' +
         (paid ? paidBlock({ html: paidBody() }) : coverHTML()) +
-        (function () {
-          var dp = prod('chart-deep');
-          if (!dp) return '';
-          var deep = (L && L.chartDeep) ? L.chartDeep(ctx) : chartDeepItems(ctx);
-          var opened = !paywallOn() || bought(dp.id);
-          return '<div class="deep-wrap"><p class="op-lock-k">타고난 성향 심화</p>' +
-            '<p class="op-lock-t">재능·적성과 과하게 쓸 때의 약점 — 별도 항목입니다.</p>' +
-            planBox({
-              hook: '지금 잘하고 있는데도 자꾸 지친다면, 재능이 아니라 쓰는 자리가 어긋나 있어서입니다.',
-              checks: ['타고난 재능이 무엇인지 한 번 정리하고 싶다면', '왜 같은 자리에서 반복해서 지치는지 알고 싶다면', '적성과 약점을 함께 보고 싶은 사람이라면'],
-              inside: ['재능 — 두 개의 축', '적성 — 일의 조건과 조직의 자리', '약점 — 무너지는 순서', '일하는 방식', '관계·돈·몸의 습관', '총평']
-            }) +
-            (opened ? '<div class="op-paid" data-op-paid><p class="op-opened">열려 있습니다</p>' + catHTML(deep) + '</div>'
-              : lockFromItems(dp, deep, { note: '재능·적성 세 항목이 이어집니다.', payNote: '타고난 성향 심화 — 결제하면 바로 열립니다.',
-                beforePay: (window.SEALS ? window.SEALS.addonHTML('chart', { price: dp.price, chart: ctx.chart }) : '') })) +
-            '</div>';
-        })() +
-        (window.STARLIT_ORACLE ? window.STARLIT_ORACLE.linkHTML('점성술의 방 · 루나의 오라클 한 장') : '') +
-        /* 점성술의 방 → 연금술의 방 : 이미 넣은 출생 정보를 그대로 넘깁니다(다시 묻지 않음). 2026-12-07 */
-        '<a class="alc-cross" href="#/elements">' +
-          '<span class="alc-cross-k">연금술의 방 · 솔</span>' +
-          '<span class="alc-cross-t">이 차트를 솔에게 넘기기</span>' +
-          '<span class="alc-cross-s">네 원소 막대와 지금 단계 — 출생 정보는 다시 넣지 않는다</span>' +
-          '<span class="alc-cross-go">넘기기 ›</span></a>' +
+        (A ? R.nextWrap(nextInner(), [
+          { href: '#/sign', ko: '내 별자리' },
+          { href: '#/today', ko: '오늘의 운세' },
+          { href: '#/love', ko: '궁합' },
+          { href: '#/elements', ko: '연금술의 방' },
+          { href: '#/oracle', ko: '오라클 한 장' }
+        ]) : '') +
         '<div class="op-foot">' + shareBtn(o.share) + '</div>' +
-        (R ? R.foot() : '');
+        (R ? R.foot() : '') +
+        (R ? R.glossary() + R.sourceLine() : '');
       return [pageStep({
-        k: '', body: body,
+        k: '', body: body, ev: false,
         getCfg: function () { return { product: p, html: paidBody() }; }
       })];
     };
