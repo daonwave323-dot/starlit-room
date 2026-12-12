@@ -201,7 +201,9 @@
   }
   function lockFromItems(p, items, opts) {
     opts = opts || {};
-    var toc = items.slice(0, 6).map(function (it) {
+    /* 시처럼 본문 앞머리에 오는 것을 목차 맨 앞에 (2026-12-13) */
+    var toc = (opts.firstToc || []).slice();
+    toc = toc.concat(items.slice(0, 6).map(function (it) {
       var n = (it.paras || []).length;
       /* 문단 수 대신 문장 수로 셀 때가 있습니다 — 화면 숫자가 본문과 어긋나지 않게 */
       if (opts.sentences) {
@@ -211,7 +213,7 @@
         });
       }
       return { t: it.title, c: n ? n + '문장' : '' };
-    });
+    }));
     if (items.length > 6) toc.push({ t: '그 밖에 ' + (items.length - 6) + '개 항목', c: '' });
     /* 결제 뒤에 이어지는 것을 목차에 한 줄 더 — 본문은 싣지 않습니다 */
     (opts.extraToc || []).forEach(function (r) { toc.push(r); });
@@ -1074,7 +1076,7 @@
           : lockFromItems(p, items, {
             note: '아래 ' + items.length + '개 항목이 이어집니다.',
             payNote: '내 별자리 해설 — 한 번 결제로 끝까지 읽습니다.',
-            extraToc: [{ t: '루나가 지은 신탁시 한 편', s: '내 별자리로 지은 네 행', c: '' }]
+            firstToc: [{ t: '루나가 지은 신탁시 한 편', s: '내 별자리로 지은 네 행', c: '' }]
           })) +
         '<div class="op-foot">' + shareBtn({ kind: '별자리', name: s.ko, line: s.sunOne, sub: s.el + ' · ' + s.ruler, axes: ch ? S.axesOf(ch) : null }) + '</div>';
       return [pageStep({
@@ -1330,7 +1332,7 @@
           : lockFromItems(f, items, {
             note: '아래 ' + items.length + '개 항목과 세 자리 교차, PDF 소장본이 이어집니다.',
             payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.',
-            extraToc: [{ t: '한 권의 신탁시', s: '세 축을 겹친 네 행', c: '' }],
+            firstToc: [{ t: '한 권의 신탁시', s: '세 축을 겹친 네 행', c: '' }],
             beforePay: (window.SEALS ? window.SEALS.addonHTML('full', { price: f.price, chart: ch }) : '')
           })) +
         '<div class="op-foot">' + promoBtn(promoFullData(), '결과 카드 공유') + '</div>';
@@ -1936,7 +1938,7 @@
             { title: '다섯 자리 조언', paras: ['두 사람 사이 다섯 자리에서 오는 조언을 하나씩 적었습니다.'] },
             { title: '앞으로 12개월', paras: ['앞으로 열두 달의 흐름을 달마다 짚었습니다.'] }
           ], { note: '각도 전문과 다섯 자리 조언, 앞으로 12개월이 이어집니다.', payNote: '궁합 — 한 번 결제로 끝까지 읽습니다.',
-            extraToc: [{ t: '루나가 지은 신탁시 한 편', s: '두 사람의 별로 지은 네 행', c: '' }] })) +
+            firstToc: [{ t: '루나가 지은 신탁시 한 편', s: '두 사람의 별로 지은 네 행', c: '' }] })) +
         '<div class="op-foot">' + shareBtn(o.share) +
         '<button class="op-again" type="button" data-partner-reset>상대 다시 넣기</button></div>';
 
@@ -2102,7 +2104,7 @@
         (paid ? paidBlock({ html: subPaid() })
           : lockFromItems(p, [{ title: '이 주제의 나머지 풀이', paras: [o.blur || '이 주제의 풀이가 이어집니다.'] }],
             { note: '이 주제의 나머지 풀이가 이어집니다.', payNote: p.ko + ' — 한 번 결제로 끝까지 읽습니다.',
-              extraToc: [{ t: '이 주제의 신탁시', s: p.ko + '로 지은 네 행', c: '' }] })) +
+              firstToc: [{ t: '이 주제의 신탁시', s: p.ko + '로 지은 네 행', c: '' }] })) +
         '<div class="op-foot">' + shareBtn(o.share) + '</div>';
       return [pageStep({ k: '', body: body, getCfg: function () { return { product: p, html: subPaid() }; } })];
     };
