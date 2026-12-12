@@ -277,8 +277,11 @@
     return { lines: [sun, l2, strong, weak], read: read, asc: !!asc };
   }
 
-  /* 화면 한 칸 — 결론과 구분선 아래, 출생 차트 휠 위. 네 줄은 한 덩어리. */
+  /* 화면 한 칸 — 결론과 구분선 아래, 출생 차트 휠 위. 네 줄은 한 덩어리.
+     2026-12-08 무아 님 지시("AI로만 만든 것만") — 이 시는 화면에서 끕니다(VERSE_LEGACY = false).
+     데이터(data/chart-verse.js)는 한 글자도 지우지 않았습니다. */
   function chartVerse(ch) {
+    if (window.VERSE_LEGACY === false) return '';
     var t = tally(ch);
     if (!t || !ch || !ch.planets || !ch.planets.length) return '';
     var sun = ch.planets[0], moon = ch.planets[1];

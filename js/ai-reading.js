@@ -229,8 +229,17 @@
     var msgEl = mount.querySelector('[data-air-msg]');
     var retry = mount.querySelector('[data-air-retry]');
     if (stage) stage.hidden = true;
-    var voice = cfg.voice === 'mira' ? 'mira' : 'luna';
+    var voice = cfg.voice === 'mira' ? 'mira' : (cfg.voice === 'sol' ? 'sol' : 'luna');
     var line;
+    if (voice === 'sol') {
+      /* 솔 — 퉁명스러운 반말. 위로하지 않는다. */
+      if (code === 'quota') line = '오늘은 여기까지다. 솥의 값은 그대로 있으니 그것으로 족하다.';
+      else if (code === 'timeout' || code === 'network') line = '대답이 늦다. 잠시 뒤 다시 걸어라. 아래 값은 그대로 있다.';
+      else line = '지금은 쓸 말이 없다. 아래 값은 그대로 있다.';
+      if (msgEl) { msgEl.hidden = false; msgEl.textContent = line; }
+      if (retry) { retry.hidden = false; retry.textContent = '다시 청하기'; }
+      return;
+    }
     if (code === 'quota') {
       line = voice === 'mira'
         ? '오늘은 여기까지 읽었다. 위의 풀이는 그대로 있으니 그것으로 족하다.'

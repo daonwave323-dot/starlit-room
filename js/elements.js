@@ -489,6 +489,7 @@
       '<p class="op-cut-line">아래는 본문이다. 더 볼 사람만 열어라.</p>' +
       '<ol class="op-toc">' + toc + '</ol>' +
       '<p class="op-toc-meta">' + S.esc(meta) + '</p>' +
+      '<p class="op-cut-line">솔이 지은 신탁시 네 행도 함께 열린다.</p>' +
       buyHTML() + '</div>';
   }
 
@@ -513,15 +514,40 @@
 
   /* intro 를 참으로 주면 '연금술이란'(일곱 단계 설명)을 뒤에 붙입니다.
      종합 리포트(19,900)는 이 설명을 함께 싣고, 2,900 단독 상품은 다섯 항목만 싣습니다. */
-  function paidHTML(t, b, intro) {
+  function paidHTML(t, b, intro, noVerse) {
     var narr = narrative(t, b);
     if (!narr) return '';
     return '<p class="op-paid-k">전문 · 솔의 풀이</p>' +
       '<p class="op-opened">문을 열었다. 읽어라</p>' +
+      (noVerse ? '' : solVerse(b, t)) +
       blocksHTML(narr.blocks) +
       '<section class="plus-sec alc-psec alc-next"><h2>다음에 볼 것</h2>' +
         '<p class="p lead">' + S.esc(narr.close.join(' ')) + '</p></section>' +
       (intro ? alchemyIntroHTML() : '');
+  }
+
+  /* ── 10-1. 솔의 신탁시 — 결제한 본문 머리에만 붙습니다 (2026-12-13) ──
+     사원소 비율과 대작업 단계는 이미 센 값입니다. 서버는 시만 짓습니다.
+     실패·한도 초과면 이 상자에 한 줄이 남고, 아래 본문은 그대로 있습니다. */
+  function solVerse(b, t) {
+    if (!window.AIRA || !t) return '';
+    var age = window.SOL ? window.SOL.ageOf(b) : null;
+    var st = age ? age.stage : null;
+    return window.AIRA.make({
+      mode: 'alchemy', gate: ALCHEMY_ID,
+      title: '솔이 지은 신탁시', kicker: '연금술의 방 · 솔', sub: '놓인 재료와 단계로 지은 네 행',
+      voice: 'sol',
+      art: ALCHEMY_ART, alt: ALCHEMY_ALT,
+      waitSr: '솔이 솥을 살피는 중입니다.',
+      hums: ['솔이 솥의 재를 털어 봅니다…', '가장 얇은 재료를 짚습니다…', '한 행씩 식힙니다…'],
+      note: '계산이 끝난 원소 비율과 단계만 솔의 서버로 보냅니다. 생일·태어난 시각은 보내지 않습니다.',
+      body: {
+        alchemy: {
+          pct: t.pct, strong: t.strongest, weak: t.weakest, total: t.total, timeKnown: !!t.ascUsed,
+          stage: st ? { ko: st.ko, en: st.en, hanja: st.hanja, plain: st.plain } : null
+        }
+      }
+    });
   }
 
   /* ── 11. 용어 설명 · 출처 ───────────────────────────────── */

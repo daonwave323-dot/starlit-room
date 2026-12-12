@@ -138,6 +138,21 @@
 .o3-read-k img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,183,138,.6)}
 .o3-read p{margin-top:8px;font-size:13px;line-height:1.95;color:var(--ink)}
 .o3-cut{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(201,183,138,.45);font-size:10.5px;color:var(--sage)}
+
+/* 2026-12-13 — 결제 전 목차·금액 상자, 결제 뒤 오늘 할 한 가지 */
+.o3-pay{margin-top:16px;padding:16px 15px 17px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:var(--panel)}
+.o3-pay-k{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--gold-d)}
+.o3-toc{margin-top:9px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.o3-toc li{position:relative;padding-left:13px;font-size:12px;line-height:1.6;color:var(--ink)}
+.o3-toc li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.o3-buy{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:50px;margin-top:13px;
+  border-radius:11px;background:var(--gold);color:#142D24;font-size:14px;font-weight:800}
+.o3-buy b{font-weight:800}
+.o3-buy span{font-weight:700}
+.o3-fine{margin-top:8px;font-size:10px;line-height:1.55;color:var(--sage);text-align:center}
+.o3-today{margin-top:14px;padding:14px 15px;border:1px solid rgba(201,183,138,.55);border-radius:14px;background:#24453A}
+.o3-today-k{font-size:9.5px;letter-spacing:.18em;font-weight:800;color:var(--gold)}
+.o3-today p:last-child{margin-top:7px;font-size:13px;line-height:1.9;color:#FBF3DC}
 .o3-note{margin-top:12px;font-size:10.5px;line-height:1.65;color:var(--sage)}
 .o3-btn{margin-top:16px;width:100%;min-height:50px;border-radius:11px;background:var(--gold);color:#142D24;
   font-size:15px;font-weight:800}

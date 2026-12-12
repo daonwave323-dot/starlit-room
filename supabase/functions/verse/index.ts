@@ -10,7 +10,8 @@
      { "mode": "tarot3", "cards": [{ko, emblem, element, lines[4]} x 3], "question": "" }
      { "mode": "tarot",  "spread": "one" | "three", "cards": [{ko, kw, element, pos, rev, lines[4]}], "question": "" }
      { "mode": "oracle", "spread": "one" | "three", "cards": [{name, fam, famKo, scene}], "question": "" }
-     { "mode": "astro",  "chart": {sun, moon, asc, strong, weak, pct[4], planets[], timeKnown}, "question": "" }
+     { "mode": "astro",  "chart": {sun, moon, asc, strong, weak, pct[4], planets[], timeKnown}, "question": "", "focus": "" }
+     { "mode": "alchemy", "alchemy": {pct[4], strong, weak, total, timeKnown, stage:{ko,en,hanja,plain}}, "question": "" }
      { "mode": "poet-comment", "sub": "dream" | "heart", "dream"|"heart"|"keys"|"name": "", "poem": {"title": "", "lines": [..]} }
    돌려주는 것
      200 { ok:true, source:"ai", poem:{title, lines:[...]}, today, prompt, ms, regen }
@@ -50,6 +51,7 @@ import {
   validateVerseReading,
   PROMPT_VERSION,
   type ChartFacts,
+  type AlchemyFacts,
   type Mode,
   type PoetInput,
   type ReadMode,
@@ -71,9 +73,9 @@ const MAX_BODY = 4 * 1024;
 const MAX_READ_BODY = 6 * 1024;
 const MAX_BODY_HARD = 8 * 1024;
 
-const LIMIT = { name: 20, dream: 600, heart: 200, keys: 120, question: 160 };
+const LIMIT = { name: 20, dream: 600, heart: 200, keys: 120, question: 160, focus: 200 };
 
-const READ_MODES: ReadMode[] = ["tarot", "astro", "oracle"];
+const READ_MODES: ReadMode[] = ["tarot", "astro", "oracle", "alchemy"];
 
 /* 미라와 한마디 — 무료 세 마디, 삯을 낸 손님은 열두 마디. 서버가 셉니다. */
 const CHAT_FREE = 3;
@@ -181,6 +183,26 @@ function pickChart(body: Record<string, unknown>): ChartFacts | undefined {
     pct,
     planets: (Array.isArray(src.planets) ? src.planets : []).slice(0, 10).map(fact).filter(Boolean) as ChartFacts["planets"],
     timeKnown: !!src.timeKnown,
+  };
+}
+
+/* alchemy — 브라우저가 센 사원소 비율과 대작업 단계 (2026-12-13)
+   서버는 다시 세지 않습니다. 온 값만 시의 재료로 씁니다. */
+function pickAlchemy(body: Record<string, unknown>): AlchemyFacts | undefined {
+  const a = body.alchemy;
+  if (!a || typeof a !== "object") return undefined;
+  const src = a as Record<string, unknown>;
+  const pct = Array.isArray(src.pct) ? src.pct.slice(0, 4).map((n) => num(n) ?? 0) : undefined;
+  if (!pct || pct.length < 4) return undefined;
+  const raw = (src.stage && typeof src.stage === "object") ? src.stage as Record<string, unknown> : {};
+  const cl = (v: unknown, n: number) => String(v || "").trim().slice(0, n);
+  return {
+    pct,
+    strong: cl(src.strong, 4),
+    weak: cl(src.weak, 4),
+    total: Number.isFinite(Number(src.total)) ? Number(src.total) : undefined,
+    timeKnown: src.timeKnown === undefined ? undefined : !!src.timeKnown,
+    stage: { ko: cl(raw.ko, 12), en: cl(raw.en, 20), hanja: cl(raw.hanja, 8), plain: cl(raw.plain, 160) },
   };
 }
 
@@ -396,6 +418,13 @@ async function handleReading(mode: ReadMode, body: Record<string, unknown>, req:
       return json({ ok: false, code: "no_input", message: "계산된 차트(태양·달)가 오지 않았다." }, 200, req);
     }
     input.chart = chart;
+    input.focus = pick(body, "focus");
+  } else if (mode === "alchemy") {
+    const alchemy = pickAlchemy(body);
+    if (!alchemy) {
+      return json({ ok: false, code: "no_input", message: "계산된 사원소와 단계가 오지 않았다." }, 200, req);
+    }
+    input.alchemy = alchemy;
   } else {
     const cards = pickCards(body);
     const want = spread === "three" ? 3 : 1;

@@ -8,8 +8,15 @@
      · 한 장  = 그 카드의 verse.lines 4행 + verse.read(루나의 풀이)
      · 세 장  = 상황·조언·결과 세 카드의 세 장 전용 조각(three.sit/adv/res/wr)을
                 합쳐 새로 조립한 4행 — 한 장 시의 문장을 가져다 쓰지 않습니다.
-   카드 그림·뒷면은 static/oracle/ 그대로. 가격·결제·기록 저장은 붙이지 않았습니다.
-   시와 풀이는 전부 무료로 열어 둡니다(12-08 통화 "시랑 풀이까지 다 무료").
+   카드 그림·뒷면은 static/oracle/ 그대로.
+   무료는 시 네 행과 루나의 풀이 두 문장까지입니다(12-11 경계 그대로).
+   2026-12-13 — 결제창과 AI 신탁시를 붙였습니다. 2,900원을 내면
+     · 루나가 새로 지은 신탁시 네 행과 해설(서버)
+     · 남은 풀이(이어 읽기)
+     · 세 자리 해설 — 상황·조언·결과
+     · 오늘 할 한 가지
+   가 이어집니다. 결제 전 HTML/DOM에는 위 유료 본문을 한 글자도 싣지 않습니다.
+   한 장은 'oracle-one', 세 장은 'oracle-three' 상품입니다(둘 다 2,900원).
    ========================================================= */
 (function () {
   'use strict';
@@ -36,6 +43,66 @@
     if (c < 0xAC00 || c > 0xD7A3) return t + b;
     return t + ((c - 0xAC00) % 28 ? a : b);
   }
+  function won(n) { return S && S.won ? S.won(n) : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ── 결제 — 다른 방과 같은 상품·같은 시트(js/paywall.js) ────
+     한 장은 오라클 한 장(#/oracle)과 같은 상품을 씁니다. 한 번 사면 두 화면이 함께 열립니다. */
+  function productId() { return mode === 'one' ? 'oracle-one' : 'oracle-three'; }
+  function product() {
+    var list = (window.CATALOG && window.CATALOG.products) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === productId()) return list[i];
+    return { id: productId(), ko: mode === 'one' ? '오라클 한 장' : '오라클 세 장', price: 2900 };
+  }
+  function paidNow() {
+    if (!window.PAYWALL_ON) return true;
+    return !!(window.PAYWALL && window.PAYWALL.has && window.PAYWALL.has(productId()));
+  }
+
+  /* 결제 전 — 목차와 분량만. 유료 본문은 여기에 싣지 않습니다. */
+  function payBox(toc) {
+    var p = product();
+    return '<div class="o3-pay">' +
+      '<p class="o3-pay-k">여기까지가 두 문장입니다</p>' +
+      '<ol class="o3-toc">' + (toc || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+      '<button class="o3-buy" type="button" data-buy="' + esc(p.id) + '">' +
+        '<b>' + won(p.price) + '원</b><span>에 이어 읽기</span></button>' +
+      '<p class="o3-fine">한 번 결제하면 끝입니다 · 매달 내는 게 아닙니다 · 기록은 이 브라우저에만 남습니다</p>' +
+    '</div>';
+  }
+
+  /* 결제 뒤 — 루나가 새로 지은 신탁시 네 행과 해설 (js/ai-reading.js) */
+  function aiBlock(cards, spread) {
+    if (!window.AIRA) return '';
+    return window.AIRA.make({
+      mode: 'oracle', spread: spread, gate: productId(),
+      title: spread === 'three' ? '세 장으로 지은 신탁시' : '루나가 지은 신탁시',
+      kicker: '점성술의 방 · 루나',
+      sub: spread === 'three' ? '놓인 세 장으로 지은 네 행' : '뽑힌 카드로 지은 네 행',
+      voice: 'luna',
+      art: 'static/oracle/back.webp',
+      alt: '오라클 카드 뒷면',
+      waitSr: '루나가 신탁시를 짓는 중입니다.',
+      hums: ['루나가 카드를 오래 들여다봅니다…', '그림의 사물을 짚습니다…', '한 행씩 앉힙니다…'],
+      note: '뽑힌 카드와 그림만 루나의 서버로 보냅니다.',
+      body: { cards: cards.map(function (c) {
+        return { name: c.name, fam: c.fam, famKo: c.famKo, scene: c.scene };
+      }) }
+    });
+  }
+
+  /* 결제 뒤 — 오늘 할 한 가지. 카드에 붙은 고정 문구(one)를 그대로 씁니다. */
+  function todayHTML(c) {
+    if (!c || !c.one) return '';
+    return '<div class="o3-today"><p class="o3-today-k">오늘 할 한 가지</p><p>' + esc(c.one) + '</p></div>';
+  }
+
+  /* 결제 뒤 — 세 자리 해설. 카드마다 붙은 한 문장(verse.seat)입니다. */
+  function seatsHTML(a, b, cc) {
+    return '<div class="o3-seats">' +
+      [['상황', a], ['조언', b], ['결과', cc]].map(function (r) {
+        return '<div class="o3-seatrow"><b>' + esc(r[0]) + '</b><div><i>' + esc(r[1].name) + '</i>' + esc(r[1].verse.seat) + '</div></div>';
+      }).join('') + '</div>';
+  }
 
   var TOPICS = [
     { ko: '연애·관계', q: '지금 이 사람과 계속 가도 될까요?' },
@@ -50,6 +117,7 @@
   var dealing = false;
   var oneId = null;
   var threeIds = null;
+  var unlockBound = false;
 
   /* 처음 열 때 — 무작위로 한 벌씩 잡아 둡니다 */
   function drawOne() { oneId = pick([]).n; }
@@ -93,13 +161,13 @@
     return main.querySelector('#o3page');
   }
 
-  function poemBlock(lines, label) {
+  function poemBlock(lines, label, paid) {
     /* 네 줄은 가로 구분선 없이 한 덩어리로 읽히게. 행 사이에 아무 표도 넣지 않습니다. */
     var rows = lines.map(function (ln) { return '<p>' + esc(ln) + '</p>'; }).join('');
     return '<div class="o3-poem">' +
       '<p class="o3-poem-k">' + esc(label) + '</p>' +
       rows +
-      (FREE_ALL ? '' : '<p class="free-note">시 네 행은 무료 · 풀이는 두 문장까지</p>') +
+      (FREE_ALL || paid ? '' : '<p class="free-note">시 네 행은 무료 · 풀이는 두 문장까지</p>') +
       '</div>';
   }
 
@@ -145,6 +213,8 @@
     } else if (mode === 'one') {
       var c = card(oneId);
       if (!c) { box.innerHTML = '<p class="o3-note">카드가 아직 실리지 않았습니다.</p>'; return; }
+      var paidOne = paidNow();
+      var readOne = (c.verse.read || []).join(' ');
       body =
         '<div class="o3-spread" style="grid-template-columns:1fr">' +
           '<div class="o3-slot">' +
@@ -154,29 +224,34 @@
           '</div>' +
         '</div>' +
         '<p class="o3-note">' + esc(c.scene) + '</p>' +
-        poemBlock(c.verse.lines, '신탁시 · 네 행') +
+        poemBlock(c.verse.lines, '신탁시 · 네 행', paidOne) +
+        ((FREE_ALL || paidOne) ? aiBlock([c], 'one') : '') +
         '<div class="o3-read">' +
           '<p class="o3-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나의 풀이</p>' +
-          '<p class="o3-read-p">' + esc((FREE_ALL ? c.verse.read.join(' ') : cut2(c.verse.read.join(' ')))) + '</p>' +
+          '<p class="o3-read-p">' + esc((FREE_ALL || paidOne) ? readOne : cut2(readOne)) + '</p>' +
           '<p class="o3-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
-          (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>여기까지가 두 문장입니다. 남은 풀이는 유료입니다.</span></div>') +
-        '</div>';
+        '</div>' +
+        (FREE_ALL || paidOne
+          ? todayHTML(c)
+          : payBox(['루나가 새로 지은 신탁시 네 행과 해설', '남은 풀이 — 두 문장', '오늘 할 한 가지 — 카드가 건네는 한 줄']));
     } else {
       var a = card(threeIds[0]), b = card(threeIds[1]), cc = card(threeIds[2]);
       if (!a || !b || !cc) { box.innerHTML = '<p class="o3-note">카드가 아직 실리지 않았습니다.</p>'; return; }
       var lines = composeThree(a, b, cc);
+      var paidThree = paidNow();
+      var chain = chainRead(a, b, cc).join(' ');
       body =
         spreadHTML(threeIds) +
-        poemBlock(lines, '세 장을 한 편으로 · 신탁시 네 행') +
-        '<div class="o3-seats">' + [[ '상황', a ], [ '조언', b ], [ '결과', cc ]].map(function (r) {
-          return '<div class="o3-seatrow"><b>' + esc(r[0]) + '</b><div><i>' + esc(r[1].name) + '</i>' + esc(r[1].verse.seat) + '</div></div>';
-        }).join('') + '</div>' +
+        poemBlock(lines, '세 장을 한 편으로 · 신탁시 네 행', paidThree) +
+        ((FREE_ALL || paidThree) ? aiBlock([a, b, cc], 'three') : '') +
         '<div class="o3-read">' +
           '<p class="o3-read-k"><img src="assets/img/faces/portrait-luna.jpg" alt="">루나가 세 장을 이어 읽으면</p>' +
-          '<p class="o3-read-p">' + esc((FREE_ALL ? chainRead(a, b, cc).join(' ') : cut2(chainRead(a, b, cc).join(' '))) ) + '</p>' +
+          '<p class="o3-read-p">' + esc((FREE_ALL || paidThree) ? chain : cut2(chain)) + '</p>' +
           '<p class="o3-src">오라클 55장 고정 문구 · 루나 · 고정 해설</p>' +
-          (FREE_ALL ? '' : '<div class="o3-cut" role="note"><span>여기까지가 두 문장입니다. 이어 읽기의 처방은 유료입니다.</span></div>') +
-        '</div>';
+        '</div>' +
+        (FREE_ALL || paidThree
+          ? seatsHTML(a, b, cc) + todayHTML(cc)
+          : payBox(['루나가 새로 지은 신탁시 네 행과 해설', '이어 읽기 — 남은 처방 두 문장', '세 자리 해설 — 상황·조언·결과', '오늘 할 한 가지 — 결과 카드가 건네는 한 줄']));
     }
 
     box.innerHTML =
@@ -194,7 +269,7 @@
       body +
       '<button class="o3-btn" type="button" data-o3-again>' + (mode === 'one' ? '한 장 다시 펼치기' : '세 장 다시 펼치기') + '</button>' +
       '<button class="o3-btn sub" type="button" data-o3-back>서재로 돌아가기</button>' +
-      '<p class="o3-note">카드 그림과 뒷면은 오라클 55장 것을 그대로 씁니다. 가격·결제·기록 저장은 아직 붙이지 않았습니다.</p>';
+      '<p class="o3-note">카드 그림과 뒷면은 오라클 55장 것을 그대로 씁니다. 무료는 시 네 행과 루나의 풀이 두 문장까지입니다.</p>';
   }
 
   /* 주소로 카드를 고정할 수 있게 — 검수용(#/oracle3?one=12, #/oracle3?three=12,23,25) */
@@ -252,6 +327,23 @@
     });
     window.scrollTo(0, 0);
     if (window.SHELL) window.SHELL.sync();
+
+    /* 결제가 끝나면 화면을 갈아엎지 않고 그 자리에서 유료 본문을 폅니다.
+       (다른 방과 같은 사건 — js/paywall.js 의 시험 결제도 이 사건을 쏩니다) */
+    if (!unlockBound) {
+      unlockBound = true;
+      document.addEventListener('starlit:unlock', function (e) {
+        if (!document.getElementById('o3page')) return;
+        if (!e || !e.detail || e.detail.product !== productId()) return;
+        render();
+        setTimeout(function () {
+          var el = document.querySelector('.o3-pay') || document.querySelector('.o3-read');
+          if (!el) return;
+          var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - 54;
+          try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, y); }
+        }, 90);
+      });
+    }
   }
 
   window.STARLIT_ORACLE3 = {

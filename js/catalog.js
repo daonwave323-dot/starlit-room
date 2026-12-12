@@ -43,9 +43,11 @@ window.CATALOG = {
     { id: 'calendar', cat: 'today', ko: '날짜별 상세', sub: '이번 달 날짜를 눌러 보는 상세 풀이',
       price: 2900, art: 'assets/img/poses/lantern.jpg', needs: 'birth', kind: 'calendar' },
 
-    /* 오라클 한 장 — 2,900 (2026-12-07) */
+    /* 오라클 한 장 — 2,900 (2026-12-07) · 세 장 — 2,900 (2026-12-13) */
     { id: 'oracle-one', cat: 'saju', ko: '오라클 한 장', sub: '55장 가운데 한 장이 건네는 한 마디',
       price: 2900, art: 'assets/img/poses/skymap.jpg', needs: 'none', kind: 'oracle' },
+    { id: 'oracle-three', cat: 'saju', ko: '오라클 세 장', sub: '상황·조언·결과 세 장이 잇는 한 편',
+      price: 2900, art: 'assets/img/poses/skymap.jpg', needs: 'none', kind: 'oracle3' },
 
     /* 연금술 — 단독 풀이 2,900 (2026-12-07) · 원소 궁합 해설 2,900 (2026-12-04) */
     { id: 'alchemy', cat: 'all', ko: '연금술 단독 풀이', sub: '프리마 마테리아 · 삼원질 · 덕목 · 단계 · 조작법',

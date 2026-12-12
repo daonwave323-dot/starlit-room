@@ -58,6 +58,47 @@
     try { return C.todayFacts ? C.todayFacts() : null; } catch (e) { return null; }
   }
 
+  /* ---------- 루나의 신탁시 (결제한 본문 전용 · 2026-12-13) ----------
+     별자리·차트·오늘·궁합·종합이 같은 차트를 쓰므로, 화면마다 focus 한 줄을 달리 넘겨
+     서로 다른 각도로 짓게 합니다. 같은 차트·같은 focus 면 기기에 저장된 시를 다시 씁니다.
+     결제 전 HTML/DOM에는 이 상자가 만들어지지 않습니다. */
+  function chartFact(p) {
+    if (!p) return null;
+    return { ko: p.ko || '', sign: p.sign || '', signKo: p.signKo || '', deg: p.deg,
+      house: p.house || null, retro: !!p.retro };
+  }
+  function astroFacts(ch) {
+    if (!ch || !ch.planets || !ch.planets.length) return null;
+    var t = (window.REPORT && window.REPORT.tally) ? window.REPORT.tally(ch) : null;
+    var asc = (ch.angles && ch.timeKnown) ? ch.angles.asc : null;
+    return {
+      sun: chartFact(ch.planets[0]), moon: chartFact(ch.planets[1]), asc: chartFact(asc),
+      strong: t ? t.strongest : '', weak: t ? t.weakest : '',
+      pct: t ? t.pct : undefined,
+      planets: ch.planets.slice(0, 10).map(chartFact).filter(Boolean),
+      timeKnown: !!ch.timeKnown
+    };
+  }
+  function lunaVerse(cfg) {
+    if (!window.AIRA) return '';
+    var chart = astroFacts(cfg.chart);
+    if (!chart) return '';
+    return window.AIRA.make({
+      mode: 'astro', gate: cfg.gate,
+      title: cfg.title || '루나가 지은 신탁시',
+      kicker: '점성술의 방 · 루나',
+      sub: cfg.sub || '놓인 차트로 지은 네 행',
+      voice: 'luna',
+      art: cfg.art || 'assets/img/poses/staff.jpg',
+      alt: cfg.alt || '수정구에 손을 얹고 앉은 루나',
+      pos: cfg.pos,
+      waitSr: cfg.waitSr || '루나가 신탁시를 짓는 중입니다.',
+      hums: cfg.hums || ['루나가 수정구를 문지릅니다…', '행성의 자리를 짚습니다…', '한 행씩 앉힙니다…'],
+      note: cfg.note || '별자리와 각도만 보냅니다. 생일·출생시간은 보내지 않습니다.',
+      body: { chart: chart, focus: cfg.focus || '', question: cfg.question || '' }
+    });
+  }
+
   /* ---------- 도구 ---------- */
   function cardWith(html, sel) {
     var w = document.createElement('div');
@@ -266,8 +307,17 @@
     host.__opUnlock = function () {
       var cfg = null;
       try { cfg = getCfg(); } catch (e) { cfg = null; }
-      var lock = host.querySelector('[data-op-lock]');
-      if (!cfg || !cfg.product || !lock) { rebuild(); return; }
+      /* 2026-12-13 — 이 화면의 잠금(본편)만 엽니다. 심화 잠금(.rpt-next-deep)은
+         제 주인(data-deep-lock)이 따로 엽니다. 두 번 열려도 본문을 두 번 싣지 않습니다. */
+      var lock = null;
+      var list = host.querySelectorAll('[data-op-lock]');
+      for (var i = 0; i < list.length; i++) {
+        if (!list[i].closest('.rpt-next-deep')) { lock = list[i]; break; }
+      }
+      if (!cfg || !cfg.product || !lock) {
+        if (host.querySelector('[data-op-paid]')) return;
+        rebuild(); return;
+      }
       if (paywallOn() && !bought(cfg.product.id)) { openBuy(cfg.product.id); return; }
       var d = document.createElement('div');
       d.innerHTML = paidBlock(cfg);
@@ -1003,6 +1053,16 @@
       if (L && L.sign) items = L.merge(items, L.sign(ctx, sid));
       var lines = previewLines(items, 3);
       var paid = paywallOn() && bought(p.id);
+
+      /* 결제한 본문 — 루나가 지은 신탁시 한 편 + 별자리 해설 (2026-12-13) */
+      function signPaid() {
+        return lunaVerse({
+          chart: ch, gate: p.id, title: '루나가 지은 신탁시', sub: '내 별자리로 지은 네 행',
+          art: zodiacArt(sid), alt: s.ko + ' 별자리 그림',
+          focus: '이 화면은 내 별자리 결과다. 태양이 놓인 ' + s.ko + ' 하나를 앞세우고, 달과 상승궁은 곁들인다. 별자리 해설을 시로 옮기지 않는다.'
+        }) + catHTML(items);
+      }
+
       var myDeg = (ch && ch.planets && ch.planets[0]) ? ch.planets[0].deg : 0;
       var body = heroHTML({
         art: zodiacArt(sid), k: '내 별자리', t: s.ko,
@@ -1010,15 +1070,16 @@
       }) +
         S.signCard(sid, { k: '내 별자리 · ' + s.ko, line: s.tag, deg: myDeg + '°', art: false }) +
         tasteBox('이 별의 두세 줄', lines, '무료') +
-        (paid ? paidBlock({ html: catHTML(items) })
+        (paid ? paidBlock({ html: signPaid() })
           : lockFromItems(p, items, {
             note: '아래 ' + items.length + '개 항목이 이어집니다.',
-            payNote: '내 별자리 해설 — 한 번 결제로 끝까지 읽습니다.'
+            payNote: '내 별자리 해설 — 한 번 결제로 끝까지 읽습니다.',
+            extraToc: [{ t: '루나가 지은 신탁시 한 편', s: '내 별자리로 지은 네 행', c: '' }]
           })) +
         '<div class="op-foot">' + shareBtn({ kind: '별자리', name: s.ko, line: s.sunOne, sub: s.el + ' · ' + s.ruler, axes: ch ? S.axesOf(ch) : null }) + '</div>';
       return [pageStep({
         k: '', body: body,
-        getCfg: function () { return { product: p, html: catHTML(items) }; }
+        getCfg: function () { return { product: p, html: signPaid() }; }
       })];
     };
   }
@@ -1123,7 +1184,11 @@
       /* ④⑤ — 본문 한 덩어리 · 시 · 도식 2개 · 오늘 해 볼 한 가지 */
       function paidBody() {
         if (!R || !A) return catHTML(items) + o.full;
-        return '<article class="rpt rpt-paid">' +
+        return lunaVerse({
+          chart: ch, gate: p.id, title: '루나가 지은 신탁시', sub: '놓인 차트로 지은 네 행',
+          focus: '이 화면은 내 차트 결과다. 태양·달·상승궁과 사원소 비율을 그대로 살려 한 편을 짓는다.'
+        }) +
+          '<article class="rpt rpt-paid">' +
             R.bodyBlock(cut.paid) +
             (R.chartVerse ? R.chartVerse(ch) : '') +
             R.fig('사원소 비율', '네 기운의 두께', R.elemBars(ch),
@@ -1163,16 +1228,20 @@
         if (!dp) return '';
         var deep = (L && L.chartDeep) ? L.chartDeep(ctx) : chartDeepItems(ctx);
         var opened = !paywallOn() || bought(dp.id);
+        var deepOpen = function () {
+          return '<div class="op-paid" data-op-paid><p class="op-opened">열려 있습니다</p>' + plainSecs(deep) + '</div>';
+        };
+        if (!opened) DEEP[dp.id] = deepOpen;
         return '<div class="rpt-next-deep">' +
           '<p class="rpt-next-t">타고난 성향 심화 — 재능과 적성, 과하게 쓸 때 무너지는 자리.</p>' +
-          (opened ? '<div class="op-paid" data-op-paid><p class="op-opened">열려 있습니다</p>' + plainSecs(deep) + '</div>'
+          (opened ? deepOpen()
             : lockFromItems(dp, deep, {
               note: '재능·적성 세 항목이 이어져요.',
               payNote: '타고난 성향 심화 — 결제하면 바로 열려요.',
               meta: deepMeta(deep),
               sentences: true,
               beforePay: (window.SEALS ? window.SEALS.addonHTML('chart', { price: dp.price, chart: ctx.chart }) : '')
-            })) +
+            })).replace('<div class="op-cut op-lock" ', '<div class="op-cut op-lock" data-deep-lock="' + dp.id + '" ') +
         '</div>';
       }
 
@@ -1236,27 +1305,38 @@
       if (window.ELEMENTS && window.ELEMENTS.paidHTML) {
         try {
           var pt = window.ELEMENTS.tally(S.birth());
-          if (pt) extra += '<section class="plus-sec">' + window.ELEMENTS.paidHTML(pt, S.birth(), true) + '</section>';
+          if (pt) extra += '<section class="plus-sec">' + window.ELEMENTS.paidHTML(pt, S.birth(), true, true) + '</section>';
         } catch (e) { if (window.console) console.warn('[paid elements]', e); }
       }
       /* 인쇄본(양피지 리포트)이 쓸 재료 — 화면과 같은 items·pages 를 넘깁니다. */
       window.__SL_REPORT = { items: items, pages: pages,
         addon: (function () { try { return localStorage.getItem('starlit.addon.alchemy') === '1'; } catch (e) { return false; } })() };
       var paid = paywallOn() && bought(f.id);
+
+      /* 결제한 본문 — 루나가 지은 신탁시 한 편 + 세 축 교차 + 인쇄본 (2026-12-13) */
+      function fullPaid() {
+        return lunaVerse({
+          chart: ch, gate: f.id, title: '한 권의 신탁시', sub: '오늘·별자리·차트를 겹친 네 행',
+          art: 'assets/img/poses/two-stars.jpg', alt: '두 별을 겹친 그림',
+          focus: '이 화면은 종합 리포트다. 오늘·별자리·차트 세 축을 한 권으로 겹쳤다. 세 축을 꿰는 한 편을 짓는다.'
+        }) + catHTML(items) + extra;
+      }
+
       var body = heroHTML({
         art: 'assets/img/poses/two-stars.jpg', k: '종합 리포트', t: '한 권으로',
         s: '오늘 · 별자리 · 차트를 겹쳐 읽고 PDF로 남깁니다.'
       }) + tasteBox('세 축에서 한 줄씩', lines, '무료') +
-        (paid ? paidBlock({ html: catHTML(items) + extra })
+        (paid ? paidBlock({ html: fullPaid() })
           : lockFromItems(f, items, {
             note: '아래 ' + items.length + '개 항목과 세 자리 교차, PDF 소장본이 이어집니다.',
             payNote: '종합 리포트 — 한 번 결제로 끝까지 읽습니다.',
+            extraToc: [{ t: '한 권의 신탁시', s: '세 축을 겹친 네 행', c: '' }],
             beforePay: (window.SEALS ? window.SEALS.addonHTML('full', { price: f.price, chart: ch }) : '')
           })) +
         '<div class="op-foot">' + promoBtn(promoFullData(), '결과 카드 공유') + '</div>';
       return [pageStep({
         k: '', body: body,
-        getCfg: function () { return { product: f, html: catHTML(items) + extra }; }
+        getCfg: function () { return { product: f, html: fullPaid() }; }
       })];
     };
   }
@@ -1835,16 +1915,28 @@
         if (lines.length < 3) { var t = n.textContent.trim(); if (t && lines.indexOf(t) < 0) lines.push(t); }
       });
 
+      /* 결제한 본문 — 루나가 지은 신탁시 한 편 + 궁합 전문 (2026-12-13) */
+      function lovePaid() {
+        var you = cB && cB.planets ? cB.planets[0] : null;
+        return lunaVerse({
+          chart: cA, gate: p.id, title: '두 사람의 신탁시', sub: '겹친 두 별로 지은 네 행',
+          art: 'assets/img/poses/thread.jpg', alt: '두 사람의 별을 잇는 그림',
+          focus: '이 화면은 궁합이다. 상대의 태양은 보내지 않았으니 내 차트만으로 짓는다. 점수 ' + (cp ? cp.score + '점 ' + cp.band : '계산 전') + '. 두 사람 사이의 거리만 다룬다.',
+          note: '내 별자리와 각도만 보냅니다. 생일·출생시간과 상대 정보는 보내지 않습니다.'
+        }) + o.full;
+      }
+
       var body = heroHTML({
         art: 'assets/img/poses/thread.jpg', k: '궁합', t: (S.birth().name || '나') + ' · ' + (partner.name || '상대'),
         s: '두 사람의 별을 겹쳐 읽습니다.'
       }) + scoreCard + tasteBox('두 사람의 결', lines, '무료') +
-        (paid ? paidBlock({ html: o.full })
+        (paid ? paidBlock({ html: lovePaid() })
           : lockFromItems(p, [
             { title: '각도 전문', paras: [o.blur || '두 사람 사이의 각도를 하나씩 풀어 적었습니다.'] },
             { title: '다섯 자리 조언', paras: ['두 사람 사이 다섯 자리에서 오는 조언을 하나씩 적었습니다.'] },
             { title: '앞으로 12개월', paras: ['앞으로 열두 달의 흐름을 달마다 짚었습니다.'] }
-          ], { note: '각도 전문과 다섯 자리 조언, 앞으로 12개월이 이어집니다.', payNote: '궁합 — 한 번 결제로 끝까지 읽습니다.' })) +
+          ], { note: '각도 전문과 다섯 자리 조언, 앞으로 12개월이 이어집니다.', payNote: '궁합 — 한 번 결제로 끝까지 읽습니다.',
+            extraToc: [{ t: '루나가 지은 신탁시 한 편', s: '두 사람의 별로 지은 네 행', c: '' }] })) +
         '<div class="op-foot">' + shareBtn(o.share) +
         '<button class="op-again" type="button" data-partner-reset>상대 다시 넣기</button></div>';
 
@@ -1857,7 +1949,7 @@
             rebuild();
           });
         },
-        getCfg: function () { return { product: p, html: o.full }; }
+        getCfg: function () { return { product: p, html: lovePaid() }; }
       })];
     };
   }
@@ -1993,14 +2085,26 @@
         if (lines.length < 3) { var t = n.textContent.trim(); if (t && lines.indexOf(t) < 0) lines.push(t); }
       });
       var paid = paywallOn() && bought(p.id);
+
+      /* 결제한 본문 — 루나가 지은 신탁시 한 편 + 이 주제의 풀이 (2026-12-13) */
+      function subPaid() {
+        var subChart = ctxOf().chart;
+        return lunaVerse({
+          chart: subChart, gate: p.id, title: '이 주제의 신탁시', sub: p.ko + '로 지은 네 행',
+          art: p.art || 'assets/img/poses/staff.jpg', alt: '수정구에 손을 얹고 앉은 루나',
+          focus: '이 화면은 "' + p.ko + '" 결과다. 차트에서 그 주제의 자리만 앞세우고, 다른 주제로 넓히지 않는다.'
+        }) + o.full;
+      }
+
       var body = heroHTML({ art: p.art, k: p.ko, t: p.ko, s: p.sub }) +
         tasteBox('먼저 두세 줄', lines, '무료') +
         planBox({ hook: o.hook, checks: o.checks, inside: o.inside }) +
-        (paid ? paidBlock({ html: o.full })
+        (paid ? paidBlock({ html: subPaid() })
           : lockFromItems(p, [{ title: '이 주제의 나머지 풀이', paras: [o.blur || '이 주제의 풀이가 이어집니다.'] }],
-            { note: '이 주제의 나머지 풀이가 이어집니다.', payNote: p.ko + ' — 한 번 결제로 끝까지 읽습니다.' })) +
+            { note: '이 주제의 나머지 풀이가 이어집니다.', payNote: p.ko + ' — 한 번 결제로 끝까지 읽습니다.',
+              extraToc: [{ t: '이 주제의 신탁시', s: p.ko + '로 지은 네 행', c: '' }] })) +
         '<div class="op-foot">' + shareBtn(o.share) + '</div>';
-      return [pageStep({ k: '', body: body, getCfg: function () { return { product: p, html: o.full }; } })];
+      return [pageStep({ k: '', body: body, getCfg: function () { return { product: p, html: subPaid() }; } })];
     };
   }
 
@@ -2325,6 +2429,26 @@
     var main = document.getElementById('main');
     if (main && typeof main.__opUnlock === 'function') { main.__opUnlock(); return; }
     rebuild();
+  });
+
+  /* ---------- 심화 상품 잠금 (2026-12-13) ----------
+     내 차트 끝의 '타고난 성향 심화'처럼 본편과 다른 상품이 붙은 잠금은
+     제 상품(data-deep-lock)으로 열어야 제 본문이 나옵니다. */
+  var DEEP = {};
+  document.addEventListener('starlit:unlock', function (e) {
+    var id = e && e.detail && e.detail.product;
+    if (!id || !DEEP[id]) return;
+    var lock = document.querySelector('[data-deep-lock="' + id + '"]');
+    if (!lock || !lock.isConnected) return;
+    var d = document.createElement('div');
+    d.innerHTML = DEEP[id]();
+    var node = d.firstElementChild;
+    if (!node) return;
+    lock.parentNode.replaceChild(node, lock);
+    try {
+      var y = node.getBoundingClientRect().top + (window.pageYOffset || 0) - 54;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } catch (err) {}
   });
 
   /* ---------- 손잡이 ---------- */

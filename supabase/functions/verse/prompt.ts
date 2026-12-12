@@ -17,11 +17,11 @@
    응답은 검사하고, 걸리면 한 번 더 짓게 합니다.
    ========================================================= */
 
-export const PROMPT_VERSION = "v5-2026-12-11";
+export const PROMPT_VERSION = "v6-2026-12-13";
 
-export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle" | "poet-comment" | "tarot-chat";
+export type Mode = "dream" | "heart" | "tarot3" | "tarot" | "astro" | "oracle" | "alchemy" | "poet-comment" | "tarot-chat";
 /* 풀이(해설) 모드 — 시가 아니라 '이미 놓인 결과 위에 얹는 한 단락'을 씁니다. */
-export type ReadMode = "tarot" | "astro" | "oracle";
+export type ReadMode = "tarot" | "astro" | "oracle" | "alchemy";
 export interface TarotCard {
   ko?: string;
   emblem?: string;
@@ -55,6 +55,15 @@ export interface ChartFacts {
   planets?: ChartFact[];
   timeKnown?: boolean;
 }
+/* 연금술 — 브라우저가 센 사원소 비율과 대작업 단계. 서버는 다시 세지 않습니다. */
+export interface AlchemyFacts {
+  pct?: number[];
+  strong?: string;
+  weak?: string;
+  total?: number;
+  timeKnown?: boolean;
+  stage?: { ko?: string; en?: string; hanja?: string; plain?: string };
+}
 export interface PoetInput {
   name?: string;
   dream?: string;
@@ -67,6 +76,10 @@ export interface PoetInput {
   spread?: "one" | "three";
   /* astro — 계산이 끝난 출생 차트 */
   chart?: ChartFacts;
+  /* astro — 이 화면이 무엇을 앞세우는지 (별자리·오늘·궁합·종합). 같은 차트라도 화면마다 다른 각도 */
+  focus?: string;
+  /* alchemy — 계산이 끝난 사원소와 대작업 단계 */
+  alchemy?: AlchemyFacts;
   /* poet-comment — 이미 지어진 시(무료로 보여 준 그 시)와 그 입구 */
   poem?: { title?: string; lines?: string[] };
   sub?: "dream" | "heart";
@@ -129,6 +142,7 @@ function buildPromptBody(mode: Mode, input: PoetInput): string {
   if (mode === "tarot") return buildTarotReadPrompt(input);
   if (mode === "astro") return buildAstroReadPrompt(input);
   if (mode === "oracle") return buildOracleReadPrompt(input);
+  if (mode === "alchemy") return buildAlchemyReadPrompt(input);
   if (mode === "tarot-chat") return buildChatPrompt(input);
   const name = String(input.name || "").trim();
   const dream = String(input.dream || "").trim();
@@ -317,12 +331,14 @@ const VERSE_FORM = `[네 행의 어법 — 『별빛서재』 신탁시 그대�
 감탄사 · 숫자 · 퍼센트 · 확률 · 점수 · 기간을 쓰지 않는다. 결과를 약속하지 않는다(반드시 · 틀림없이).
 손님의 이름을 쓰지 않는다. 카드에 적힌 시를 그대로 옮기지 않는다. 뜻을 풀지 않는다. 장면과 표지만 남긴다.`;
 
-function readShape(voice: "mira" | "luna"): string {
-  return voice === "mira"
-    ? `[모양 — 이대로만 낸다]
+function readShape(voice: "mira" | "luna" | "sol"): string {
+  if (voice === "mira") return `[모양 — 이대로만 낸다]
 첫 줄부터 네 줄: 시. 제목·번호·따옴표·빈 줄 없이.
-다섯째 줄: 해설: (이 시를 풀어 주는 두 문장 이내. 미라의 해라체 — ~다 · ~지 · ~보렴)`
-    : `[모양 — 이대로만 낸다]
+다섯째 줄: 해설: (이 시를 풀어 주는 두 문장 이내. 미라의 해라체 — ~다 · ~지 · ~보렴)`;
+  if (voice === "sol") return `[모양 — 이대로만 낸다]
+첫 줄부터 네 줄: 시. 제목·번호·따옴표·빈 줄 없이.
+다섯째 줄: 해설: (이 시를 풀어 주는 두 문장 이내. 솔의 반말 — ~다 · ~라 · ~해라. 퉁명스럽게, 위로하지 않는다)`;
+  return `[모양 — 이대로만 낸다]
 첫 줄부터 네 줄: 시. 제목·번호·따옴표·빈 줄 없이.
 다섯째 줄: 해설: (이 시를 풀어 주는 두 문장 이내. 루나의 존댓말 — ~습니다 · ~해 보십시오)`;
 }
@@ -370,6 +386,7 @@ ${readShape("mira")}
 function buildAstroReadPrompt(input: PoetInput): string {
   const c = input.chart || {};
   const question = String(input.question || "").trim();
+  const focus = String(input.focus || "").trim().slice(0, 200);
 
   return `너는 『별빛서재』 점성술의 방에서 시를 짓는 루나다. 손님의 출생 차트는 이미 계산이 끝났고, 그 차트 그림과 신탁시가 눈앞에 놓여 있다.
 너는 계산을 다시 하지 않는다. 행성을 더 놓지 않는다. 놓인 자리로 신탁시 한 편을 새로 짓는다. 점을 치지 않는다. 시만 짓는다.
@@ -377,6 +394,7 @@ function buildAstroReadPrompt(input: PoetInput): string {
 [계산이 끝난 차트 — 이 값을 그대로 쓴다]
 ${chartReadMaterial(c)}
 - 손님의 물음: ${question || "(없음 — 차트만으로 지어라)"}
+${focus ? `\n[이 화면이 앞세우는 것]\n${focus}\n같은 차트라도 이 화면은 위 각도로 읽는다. 다른 화면의 시를 흉내 내지 않는다.` : ""}
 
 [네 행의 자리]
 1행 — 태양 자리의 상징을 사물 하나로 세운다.
@@ -435,6 +453,47 @@ ${readShape("luna")}
 해설: 잃은 것이 아니라 아직 있는 별을 세는 자리입니다. 오늘은 남아 있는 것 하나를 소리 내어 말해 보십시오. 그 한 마디가 내일의 첫 칸이 됩니다.
 
 이제 이 카드로 지어라. 시와 해설만 낸다.`;
+}
+
+function buildAlchemyReadPrompt(input: PoetInput): string {
+  const a = input.alchemy || {};
+  const stage = a.stage || {};
+  const pct = (Array.isArray(a.pct) && a.pct.length >= 4) ? a.pct : null;
+  const rows = [
+    pct ? `- 사원소 비율: 불 ${pct[0]}% · 물 ${pct[1]}% · 공기 ${pct[2]}% · 흙 ${pct[3]}%` : "",
+    a.strong ? `- 가장 두꺼운 재료: ${a.strong}` : "",
+    a.weak ? `- 가장 얇은 재료: ${a.weak}` : "",
+    typeof a.total === "number" ? `- 합계 ${a.total}점 (태양·달·상승궁은 2점씩)` : "",
+    stage.ko ? `- 지금 단계: ${stage.ko}${stage.en ? `(${stage.en}${stage.hanja ? " · " + stage.hanja : ""})` : ""}${stage.plain ? ` — ${stage.plain}` : ""}` : "",
+    a.timeKnown === false ? "- 태어난 시각을 몰라 상승궁은 빼고 셌다" : "",
+  ].filter(Boolean).join("\n");
+
+  return `너는 『별빛서재』 연금술의 방에서 시를 짓는 솔이다. 손님의 출생 차트는 이미 계산이 끝났고, 사원소와 대작업 단계가 눈앞에 놓여 있다.
+너는 다시 세지 않는다. 원소 수치를 바꾸지 않는다. 놓인 값으로 신탁시 한 편을 짓는다. 점을 치지 않는다. 병을 진단하지 않는다. 시만 짓는다.
+
+[계산이 끝난 값 — 이 값을 그대로 쓴다]
+${rows}
+- 손님의 물음: ${String(input.question || "").trim() || "(없음 — 놓인 값으로 지어라)"}
+
+[네 행의 자리]
+1행 — 가장 두꺼운 재료를 사물 하나로 세운다.
+2행 — 가장 얇은 재료와 지금 단계를 잇고, 끝에 콜론을 붙인다.
+3행 — 지금 단계가 데려가는 결과.
+4행 — 다음 단계로 넘어가려면 무엇을 태우고 무엇을 남길지, 신탁으로 닫는다.
+숫자·퍼센트·점수는 시에 쓰지 않는다. 수치는 해설에서도 다시 읽지 않는다.
+
+${VERSE_FORM}
+
+${readShape("sol")}
+
+[예 — 이 결을 따르되 문장을 베끼지 않는다]
+식은 솥바닥에 검은 재가 앉아
+마른 흙과 물기가 한데 붙어 있으니:
+태우지 않은 것이 형태를 잡으리라
+먼저 손에 쥔 것을 놓아라
+해설: 지금은 더 넣을 때가 아니다. 솥에 남은 것을 하나 골라 태우면 나머지가 형태를 갖는다.
+
+이제 이 값으로 지어라. 시와 해설만 낸다.`;
 }
 
 export interface CommentScene {
@@ -777,6 +836,14 @@ export const VOICE: Record<"mira" | "luna" | "bard" | "sol", string> = {
 - 금지: 위로, 설교, 확신, "허허".`
 };
 
+/* 어느 방의 목소리로 짓는지 — 방과 모드가 다르면 말투도 다릅니다. */
+function voiceOf(mode: Mode): "mira" | "luna" | "bard" | "sol" {
+  if (mode === "tarot" || mode === "tarot3" || mode === "tarot-chat") return "mira";
+  if (mode === "dream" || mode === "heart" || mode === "poet-comment") return "bard";
+  if (mode === "alchemy") return "sol";
+  return "luna";
+}
+
 export function buildPrompt(mode: Mode, input: PoetInput): string {
   const head = COMMON_RULES + "\n\n" + VOICE[voiceOf(mode)] + "\n\n";
   return head + buildPromptBody(mode, input);
@@ -971,6 +1038,8 @@ export function validateVerseReading(v: VerseReadout | null, mode: ReadMode, inp
   if (read) {
     if (mode === "tarot") {
       if (POLITE.test(read)) hard("해설 어미", `미라는 해라체다 — "${read.slice(-14)}"`);
+    } else if (mode === "alchemy") {
+      if (POLITE.test(read)) hard("해설 어미", `솔은 반말이다 — "${read.slice(-14)}"`);
     } else if (!POLITE.test(read)) {
       hard("해설 어미", "루나는 존댓말이다");
     }
